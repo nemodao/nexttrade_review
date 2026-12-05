@@ -10245,7 +10245,7 @@ window.__ntBlock = (scope, blk, rimG) => {
   // owner 5 Dec, option: hide the separator above the quick actions (review switch "Separator"; ?sep=on)
   const setSep = v => { po.dataset.sep = v; document.querySelectorAll('#posep button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === v)); };
   const sp = document.getElementById('posep'); if (sp) sp.addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (b) setSep(b.dataset.s); });
-  setSep(new URLSearchParams(location.search).get('sep') === 'on' ? 'on' : 'off');
+  setSep(new URLSearchParams(location.search).get('sep') === 'off' ? 'off' : 'on');   // owner 5 Dec: locked, shown
   // owner 5 Dec, try: the list's top edge as a plain colour fade instead of the blur (review switch "Mép list"; ?fb=blur)
   const setFb = v => { po.dataset.fb = v; document.querySelectorAll('#pofb button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === v)); };
   const fbs = document.getElementById('pofb'); if (fbs) fbs.addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) setFb(b.dataset.f); });
