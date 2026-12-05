@@ -9814,10 +9814,14 @@ window.__ntBlock = (scope, blk, rimG) => {
   // owner 5 Dec, big option (Position, data-pill="list"): the block takes the tab row in and closes round its foot; the
   // chosen tab is cut out of that foot (pill top r = T/2, convex F at the foot), so the page / list colour rises into it.
   // Owner 5 Dec: the block's outer foot corners curve DOWN into the list (the list reads as a sheet with round top corners)
+  let pillD = '';
   const shapeUp = (W, x0, x1, B, T, ax, bx, Rt, R, yT = 0) => {
     const F = 10, rt = T / 2, n = v => Math.round(v * 100) / 100, Y = B + T;
     const room = (gap) => { const g = Math.max(0, gap); if (g >= F + R) return [F, R]; const f = g * F / (F + R); return [f, g - f]; };
     const [fl, rl] = room(ax - x0), [fr, rr] = room(x1 - bx);
+    // the pill itself (what the block leaves open), carried 24 on into the list: the label glow is clipped to it
+    pillD = ['M', n(ax - fl), n(Y + 24), 'V', Y, 'A', n(fl), n(fl), 0, 0, 0, n(ax), n(Y - fl), 'V', n(B + rt), 'A', n(rt), n(rt), 0, 0, 1, n(ax + rt), B,
+      'H', n(bx - rt), 'A', n(rt), n(rt), 0, 0, 1, n(bx), n(B + rt), 'V', n(Y - fr), 'A', n(fr), n(fr), 0, 0, 0, n(bx + fr), Y, 'V', n(Y + 24), 'Z'].join(' ');
     return ['M', n(x0 + Rt), yT, 'H', n(x1 - Rt), 'A', Rt, Rt, 0, 0, 1, n(x1), yT + Rt,
       'V', n(Y + rr), 'A', n(rr), n(rr), 0, 0, 0, n(x1 - rr), Y, 'H', n(bx + fr), 'A', n(fr), n(fr), 0, 0, 1, n(bx), n(Y - fr),
       'V', n(B + rt), 'A', n(rt), n(rt), 0, 0, 0, n(bx - rt), B, 'H', n(ax + rt), 'A', n(rt), n(rt), 0, 0, 0, n(ax), n(B + rt),
@@ -9831,7 +9835,7 @@ window.__ntBlock = (scope, blk, rimG) => {
     const Hh = Math.max(blk.offsetHeight, Math.ceil(B + T + pxv('--mk-blk-rb', B / 2) + 4)), svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + Hh + "' viewBox='0 0 " + W + " " + Hh + "'><path fill='%23000' d='" + d + "'/></svg>";
     bglass.style.clipPath = bglass.style.webkitClipPath = 'none';
     bglass.style.webkitMaskImage = bglass.style.maskImage = 'url("data:image/svg+xml;utf8,' + svg + '")';
-    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + d + "')";
+    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (scope.dataset.pill === 'list' ? pillD : d) + "')";
     if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
     tglow.style.setProperty('--gx', (ax + tabV.w / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gy', (B + T).toFixed(1) + 'px');
     tglow.style.setProperty('--gm', (B + T / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gt', B.toFixed(1) + 'px');
