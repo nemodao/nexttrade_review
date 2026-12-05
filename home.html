@@ -5760,7 +5760,7 @@
    and liquid.js lays a refracted copy of what is under the bar inside it (edges bend, the middle swells a little). */
 :root {
   --tab-bar-liquid-tint: 86%;     /* share of the bar colour kept over the clear glass */
-  --tab-bar-liquid-blur: 4px;      /* owner 5 Dec: locked at 4 (was 5); one menu blur for bar, header, account strip */
+  --tab-bar-liquid-blur: 10px;     /* owner 5 Dec: 10 (was 4, before that 5); one menu blur for bar, header, account strip */
   --tab-bar-liquid-band: 14px;          /* width of the stretched band along the top and bottom */
   --tab-bar-liquid-band-side: 24px;     /* the same at the round left and right ends */
   --tab-bar-liquid-stretch: .35;        /* scale at the top and bottom rim: lower = content drawn out more */
@@ -5796,7 +5796,7 @@
    in a WebKit where the unprefixed name is an alias, the last valid one must win */
 .lg-frost { display: none; }
 .scr[data-glass=liquid] .lg-frost { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }   /* WebKit drops blur(var()) here; liquid.js sets the value from --tab-bar-liquid-blur */
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }   /* WebKit drops blur(var()) here; liquid.js sets the value from --tab-bar-liquid-blur */
 /* owner 5 Dec: the rim itself also ran bright down the left end (the kit's 126° sweep). On the liquid bar the rim light
    comes from above: even along the top, fading as it turns down both round ends, a faint return at the foot */
 .scr[data-glass=liquid] .hm-tabbar .r-tb-glass {
@@ -7898,7 +7898,7 @@ document.addEventListener('click', e => {
   // owner 4 Dec round 15: "nhoè blur chung cả tab". One native backdrop blur over the whole bar, the bent copy included
   // (the same blur the frosted bar already runs on the owner's iPad; an SVG blur did not show there)
   const frost = document.createElement('div'); frost.className = 'lg-frost'; mirror.appendChild(frost);
-  { const v = 'blur(' + cssPx('--tab-bar-liquid-blur', 4) + 'px)'; frost.style.backdropFilter = v; frost.style.webkitBackdropFilter = v; }
+  { const v = 'blur(' + cssPx('--tab-bar-liquid-blur', 10) + 'px)'; frost.style.backdropFilter = v; frost.style.webkitBackdropFilter = v; }
   glass.insertBefore(mirror, glass.firstChild);
   glass.setAttribute('data-fixed', '');            // the shells re-mode every [data-mode]:not([data-fixed]); adapt() owns this one
   const sh = host.attachShadow({ mode: 'open' });

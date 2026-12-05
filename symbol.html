@@ -5760,7 +5760,7 @@
    and liquid.js lays a refracted copy of what is under the bar inside it (edges bend, the middle swells a little). */
 :root {
   --tab-bar-liquid-tint: 86%;     /* share of the bar colour kept over the clear glass */
-  --tab-bar-liquid-blur: 4px;      /* owner 5 Dec: locked at 4 (was 5); one menu blur for bar, header, account strip */
+  --tab-bar-liquid-blur: 10px;     /* owner 5 Dec: 10 (was 4, before that 5); one menu blur for bar, header, account strip */
   --tab-bar-liquid-band: 14px;          /* width of the stretched band along the top and bottom */
   --tab-bar-liquid-band-side: 24px;     /* the same at the round left and right ends */
   --tab-bar-liquid-stretch: .35;        /* scale at the top and bottom rim: lower = content drawn out more */
@@ -5796,7 +5796,7 @@
    in a WebKit where the unprefixed name is an alias, the last valid one must win */
 .lg-frost { display: none; }
 .scr[data-glass=liquid] .lg-frost { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 0; border-radius: inherit;
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }   /* WebKit drops blur(var()) here; liquid.js sets the value from --tab-bar-liquid-blur */
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }   /* WebKit drops blur(var()) here; liquid.js sets the value from --tab-bar-liquid-blur */
 /* owner 5 Dec: the rim itself also ran bright down the left end (the kit's 126° sweep). On the liquid bar the rim light
    comes from above: even along the top, fading as it turns down both round ends, a faint return at the foot */
 .scr[data-glass=liquid] .hm-tabbar .r-tb-glass {
@@ -6663,7 +6663,7 @@
 .mk-blk { position: relative; height: calc(var(--mk-blk-h) + var(--mk-tab-h)); margin: var(--market-page-search-top) 0 10px; }
 .mk-blk-glass { position: absolute; inset: 0; pointer-events: none;
   background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }   /* the menu blur, locked at 4 (owner 5 Dec) */
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }   /* the menu blur: 10 (owner 5 Dec, was 4) */
 .mk-blk-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .mk-blk-shadow { fill: var(--c-bg); filter: drop-shadow(0 10px 30px rgba(10, 11, 12, .12)) drop-shadow(0 2px 8px rgba(10, 11, 12, .04)); }   /* the tab bar shadow, turned to fall down */
 [data-mode=dark] .mk-blk-shadow { filter: drop-shadow(0 16px 40px rgba(0, 0, 0, .5)); }
@@ -6719,7 +6719,7 @@
   height: calc(var(--mk-bb-t, 22px) + 58px + var(--tab-bar-bottom-pad-device)); pointer-events: none; }
 .scr:is([data-bar="2"], [data-bar="3"]) .mk-bb { display: block; }
 .mk-bb-glass { position: absolute; inset: 0; background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .mk-bb svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .mk-bb-shadow { fill: var(--c-bg); filter: drop-shadow(0 -10px 30px rgba(10, 11, 12, .12)) drop-shadow(0 -2px 8px rgba(10, 11, 12, .04)); }   /* the tab bar's own shadow (up) */
 [data-mode=dark] .mk-bb-shadow { filter: drop-shadow(0 -12px 36px rgba(0, 0, 0, .5)); }
@@ -6743,15 +6743,15 @@
   background: color-mix(in srgb, var(--c-bg) 72%, transparent); }
 .mk-phone[data-hdr] .mk-top::before { top: 0; height: var(--mk-blk-top); }
 .mk-phone[data-hdr] .mk-top::after { top: calc(var(--mk-blk-top) + var(--mk-blk-h)); bottom: 0; }
-/* owner 5 Dec: the category line and the column head take the menu blur too (locked at 4), always on */
-.mk-phone[data-hdr] .mk-top::before, .mk-phone[data-hdr] .mk-top::after { -webkit-backdrop-filter: blur(4px) saturate(1.3); backdrop-filter: blur(4px) saturate(1.3); }
+/* owner 5 Dec: the category line and the column head take the menu blur too (10, was 4), always on */
+.mk-phone[data-hdr] .mk-top::before, .mk-phone[data-hdr] .mk-top::after { -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3); }
 .mk-phone[data-hdr] .mk-top.is-scrolled::after { box-shadow: 0 .5px 0 var(--c-line2); }
 
 /* owner 5 Dec: the account strip no longer runs down behind the edge-to-edge bar (its foot showed through the bar's glass
    as a soft cut), and it is glass too: its own colour at the bar's tint over the same blur (the review slider drives both). */
 .scr[data-bar="3"] .mk-strip { margin-bottom: 0; height: var(--account-strip-height);
   background: color-mix(in srgb, var(--account-strip-fill) var(--tab-bar-liquid-tint, 86%), transparent);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 /* owner 5 Dec: the two bands left gaps (under the block's round foot, and a seam between block and category line).
    One band now runs under the whole pinned top; it carries the slider's blur, so the block's glass still follows it. */
 .mk-phone[data-hdr] .mk-top::before { top: 0; bottom: 0; height: auto; }
@@ -6826,7 +6826,7 @@
 .mk-a4 { justify-content: space-between; gap: 6px; padding: 0 var(--tab-bar-side-inset) !important; height: 44px; align-items: center; }
 .mk-a-gp { position: relative; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 999px; white-space: nowrap; flex: none;
   background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); box-shadow: var(--shadow-pill-sel);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-pill-sel);
   --k-ring-w: 1px;
   --k-ring-img: linear-gradient(126deg, var(--c-glass-edge) 0%, color-mix(in srgb, var(--c-glass-edge) 75%, var(--c-glass-hi)) 22%, var(--c-glass-hi) 36%, var(--c-glass-hi) 64%, color-mix(in srgb, var(--c-glass-edge) 75%, var(--c-glass-hi)) 80%, color-mix(in srgb, var(--c-glass-edge) 85%, transparent) 100%); }
 [data-mode=dark] .mk-a-gp { --k-ring-img: linear-gradient(126deg, color-mix(in srgb, var(--c-glass-edge) 85%, transparent) 0%, color-mix(in srgb, var(--c-glass-edge) 35%, var(--c-glass-hi)) 8%, var(--c-glass-hi) 26%, var(--c-glass-hi) 60%, color-mix(in srgb, var(--c-glass-edge) 62%, transparent) 100%); }
@@ -6971,9 +6971,9 @@
 [data-mode=dark] .scr[data-pbg="2"] .mk-goo :is(.mk-g1, .mk-g2), .scr[data-pbg="2"][data-mode=dark] .mk-goo :is(.mk-g1, .mk-g2) { fill: var(--c-box-bg); }
 [data-mode=dark] .scr[data-pbg="2"] .mk-goo .mk-gs-b, .scr[data-pbg="2"][data-mode=dark] .mk-goo .mk-gs-b { stop-color: var(--c-box-bg); }
 
-/* owner 5 Dec: the three pills see through like the bars: a backdrop blur (the menu's 4) under the goo grounds, and the
+/* owner 5 Dec: the three pills see through like the bars: a backdrop blur (the menu's, now 10) under the goo grounds, and the
    grounds themselves at 80% so the blurred list shows through */
-.mk-gbl { position: absolute; z-index: 0; pointer-events: none; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.mk-gbl { position: absolute; z-index: 0; pointer-events: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .mk-goo .mk-gb { fill: var(--c-bar-bg); }
 .mk-goo .mk-gs-b { stop-color: var(--c-bar-bg); }
 /* keep the pills as light as the bar over a busy list: ground leans to the page colour, 86% (the bar's own tint share) */
@@ -7288,7 +7288,7 @@
 .mk-phone[data-hdr="2"] { --mk-blk-x: -2px; --mk-blk-ext: 400; }
 .mk-blk-cap { display: none; }
 .mk-phone[data-hdr="2"] .mk-blk-cap { display: block; position: absolute; z-index: 0; left: 0; right: 0; top: -400px; height: 400px; pointer-events: none;
-  background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
 /* owner 5 Dec: a highlighter-pen stroke behind the search hint. It starts under the Hot bolt and stretches with each
    typed letter (eased), sitting on the lower part of the line like a real marker, slightly slanted, ragged ends. */
@@ -10422,7 +10422,7 @@ window.__ntBlock = (scope, blk, rimG) => {
   // owner 4 Dec round 15: "nhoè blur chung cả tab". One native backdrop blur over the whole bar, the bent copy included
   // (the same blur the frosted bar already runs on the owner's iPad; an SVG blur did not show there)
   const frost = document.createElement('div'); frost.className = 'lg-frost'; mirror.appendChild(frost);
-  { const v = 'blur(' + cssPx('--tab-bar-liquid-blur', 4) + 'px)'; frost.style.backdropFilter = v; frost.style.webkitBackdropFilter = v; }
+  { const v = 'blur(' + cssPx('--tab-bar-liquid-blur', 10) + 'px)'; frost.style.backdropFilter = v; frost.style.webkitBackdropFilter = v; }
   glass.insertBefore(mirror, glass.firstChild);
   glass.setAttribute('data-fixed', '');            // the shells re-mode every [data-mode]:not([data-fixed]); adapt() owns this one
   const sh = host.attachShadow({ mode: 'open' });
