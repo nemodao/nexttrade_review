@@ -1,0 +1,180 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><title>Position Account Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: four phone-width wireframes side by side (wrap to one column on a phone), each a News tab of Product details.
+   Greyscale on purpose: only structure and hierarchy are under review; the one accent marks the chosen tab. */
+:root {
+  --bg: #F3F4F6; --fg: #15171A; --muted: #6B7078; --faint: #9AA0A8;
+  --phone: #FFFFFF; --block: #E7E9ED; --fill: #DADDE2; --line: #E3E5E9; --accent: #00718A;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0F11; --fg: #F1F2F4; --muted: #9DA3AB; --faint: #6E747C;
+  --phone: #17181B; --block: #222428; --fill: #2E3136; --line: #26282C; --accent: #2AC4DE; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E0F11; --fg: #F1F2F4; --muted: #9DA3AB; --faint: #6E747C;
+  --phone: #17181B; --block: #222428; --fill: #2E3136; --line: #26282C; --accent: #2AC4DE; color-scheme: dark }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+header.top { max-width: 1560px; margin: 0 auto 24px; }
+header.top h1 { margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 600; text-wrap: balance; }
+header.top p { margin: 0; color: var(--muted); max-width: 70ch; }
+.grid { max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 20px; align-items: start; }
+.opt { min-width: 0; }
+.opt h2 { margin: 0 0 4px; font-size: 16px; line-height: 22px; font-weight: 600; }
+.opt h2 span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 12px; }
+.opt .why { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 19px; min-height: 57px; }
+
+/* phone */
+.ph { width: 100%; max-width: 340px; aspect-ratio: 360 / 740; margin: 0 auto; border-radius: 34px; background: var(--phone); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+.hd { flex: none; background: var(--block); border-radius: 0 0 20px 20px; padding: 34px 14px 10px; }
+.hd .row { display: flex; align-items: center; justify-content: space-between; }
+.hd .rnd { width: 30px; height: 30px; border-radius: 50%; background: var(--fill); }
+.hd .ttl { font-weight: 600; font-size: 15px; } .hd .ttl b { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.hd .ohlc { text-align: center; font-size: 10px; color: var(--faint); margin-top: 2px; }
+.tabs { flex: none; display: flex; gap: 14px; padding: 8px 14px 6px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.tabs .on { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.body { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 6px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.foot { flex: none; padding: 8px 14px 14px; display: grid; gap: 6px; }
+.foot .sb { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; } .foot .sb i, .foot .ac i { display: block; height: 34px; border-radius: 12px; background: var(--fill); }
+.foot .ac { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 5px; } .foot .ac i { height: 24px; border-radius: 999px; }
+
+/* wireframe parts */
+.img { background: var(--fill); border-radius: 10px; position: relative; flex: none; overflow: hidden; }
+.img::before, .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)); }
+.img::after { background: linear-gradient(to top left, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)); }
+.tag { display: inline-block; font-size: 9.5px; line-height: 13px; padding: 1px 6px; border-radius: 999px; background: var(--block); color: var(--muted); font-weight: 600; }
+.t { font-size: 12.5px; line-height: 17px; font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.t2 { -webkit-line-clamp: 2; } .t3 { -webkit-line-clamp: 3; }
+.meta { font-size: 10px; line-height: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sum { font-size: 11px; line-height: 15px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.src { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+.src small { font-weight: 500; font-size: 9.5px; color: var(--muted); background: var(--block); padding: 2px 7px; border-radius: 999px; }
+
+/* A hero + compact list */
+.a-hero { display: grid; gap: 5px; }
+.a-hero .img { aspect-ratio: 16 / 9; border-radius: 14px; }
+.a-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.a-row .img { width: 52px; height: 52px; }
+/* B timeline */
+.b-day { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
+.b-row { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.b-row .meta { padding-top: 2px; }
+/* C two columns */
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
+.c-card { display: grid; gap: 4px; min-width: 0; }
+.c-card .img { aspect-ratio: 4 / 3; }
+/* D summary */
+.d-card { display: grid; gap: 4px; padding: 10px; border-radius: 14px; background: var(--block); }
+.d-top { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: start; }
+.d-top .img { width: 44px; height: 44px; }
+.d-card .tag { background: var(--fill); }
+.note { max-width: 1560px; margin: 28px auto 0; color: var(--muted); font-size: 13px; }
+</style>
+
+<style>
+.scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--phone); border-radius: 24px 24px 34px 34px; padding: 6px 14px 18px; display: grid; gap: 8px; }
+.grip { display: flex; justify-content: center; gap: 3px; padding: 2px 0 4px; } .grip i { width: 4px; height: 4px; border-radius: 50%; background: var(--fill); }
+.acc { display: flex; align-items: center; gap: 6px; font-size: 12.5px; } .acc small { color: var(--muted); font-size: 10px; } .sp { flex: 1; }
+.pillb { font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--block); }
+.hero { display: grid; justify-items: center; gap: 2px; padding: 6px 0; } .hero small, .card2 small { color: var(--muted); font-size: 10.5px; }
+.big { font-size: 24px; line-height: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: var(--block); color: var(--muted); }
+.chip.up, .upt { color: var(--fg); }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; } .row3 div, .g2 div { display: grid; gap: 1px; padding: 7px 8px; border-radius: 10px; background: var(--block); }
+.row3 small, .g2 small { font-size: 9.5px; color: var(--muted); } .row3 b, .g2 b { font-size: 12px; font-variant-numeric: tabular-nums; }
+.mlbar { height: 6px; border-radius: 3px; background: var(--block); overflow: hidden; } .mlbar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; } .tile { display: grid; justify-items: center; gap: 4px; font-size: 9px; text-align: center; color: var(--muted); line-height: 11px; }
+.ti { width: 38px; height: 38px; border-radius: 12px; background: var(--block); }
+.sh { font-size: 12px; font-weight: 600; }
+.ar { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 12px; background: var(--block); }
+.ar.on { box-shadow: inset 0 0 0 1.5px var(--accent); } .ar b { font-size: 12px; display: block; } .ar small { font-size: 9.5px; color: var(--muted); }
+.rad { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--faint); } .ar.on .rad { box-shadow: inset 0 0 0 4px var(--accent); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.btn2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .btn { display: grid; place-items: center; height: 30px; border-radius: 999px; background: var(--block); font-style: normal; font-size: 11px; font-weight: 600; }
+.btn.pri { background: var(--fg); color: var(--phone); }
+.lr { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding: 6px 2px; border-top: 1px solid var(--line); } .lr span:last-child { color: var(--faint); }
+.hot { font-size: 8.5px; font-weight: 700; padding: 1px 5px; border-radius: 999px; background: var(--fg); color: var(--phone); margin-right: auto; margin-left: 6px; }
+.card2 { display: grid; gap: 2px; padding: 12px; border-radius: 16px; background: var(--block); } .card2 .acc { margin-bottom: 6px; } .card2 .pillb { background: var(--fill); }
+.lr2 { display: flex; justify-content: space-between; font-size: 11.5px; padding: 6px 2px; border-top: 1px solid var(--line); } .lr2 span { color: var(--muted); } .lr2 b { font-variant-numeric: tabular-nums; }
+.links { display: flex; justify-content: center; gap: 18px; font-size: 10.5px; color: var(--muted); text-decoration: underline; }
+.gauge { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 12px; align-items: center; }
+.ring { width: 116px; height: 116px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) 0 310deg, var(--block) 310deg 360deg); }
+.ring > div { width: 92px; height: 92px; border-radius: 50%; background: var(--phone); display: grid; place-content: center; text-align: center; } .ring b { font-size: 16px; } .ring small { font-size: 9px; color: var(--muted); }
+.side { display: grid; gap: 6px; } .side div { display: flex; justify-content: space-between; font-size: 11px; } .side small { color: var(--muted); font-size: 10px; } .side b { font-variant-numeric: tabular-nums; }
+.opt h2 span { width: auto; min-width: 24px; padding: 0 6px; border-radius: 12px; }
+</style><style>
+.pbody { flex: 1; min-height: 0; overflow: hidden; padding: 38px 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.acard { display: grid; gap: 7px; padding: 11px; border-radius: 18px; background: var(--block); }
+.acard .acc { font-size: 12px; } .acard .pillb { background: var(--fill); }
+.arow { display: flex; align-items: flex-end; justify-content: space-between; } .arow small, .bl small, .crow small, .g2 small { font-size: 9.5px; color: var(--muted); }
+.big { font-size: 20px; line-height: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mline { font-size: 10px; color: var(--muted); } .mline b { color: var(--fg); font-weight: 600; }
+.ichips { display: flex; gap: 5px; } .ichips span { flex: 1; text-align: center; font-size: 9.5px; padding: 5px 0; border-radius: 999px; background: var(--fill); }
+.bz { display: grid; grid-template-columns: minmax(0, 1fr) 86px; gap: 8px; align-items: center; } .bl { display: grid; gap: 1px; } .bl small b { color: var(--fg); }
+.ring.sm { width: 86px; height: 86px; } .ring.sm > div { width: 68px; height: 68px; } .ring.sm b { font-size: 12px; }
+.acard .tiles { padding-top: 0; } .acard .ti { width: 32px; height: 32px; border-radius: 10px; background: var(--fill); }
+.cv { font-size: 14px; color: var(--muted); padding: 0 4px; }
+.crow { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; } .crow div { display: grid; } .crow b { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.note2 { font-size: 9.5px; color: var(--muted); padding: 0 4px; }
+.acard .g2 div { background: var(--phone); }
+.ptabs { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: var(--block); font-size: 10.5px; color: var(--muted); }
+.ptabs span { flex: 1; text-align: center; padding: 6px 0; border-radius: 999px; } .ptabs span.on { background: var(--phone); color: var(--fg); font-weight: 600; }
+.ptabs .cus { width: 26px; height: 26px; border-radius: 50%; background: var(--fill); flex: none; }
+.pcard { display: grid; gap: 6px; padding: 10px; border-radius: 16px; background: var(--block); }
+.pc1 { display: flex; align-items: center; gap: 5px; font-size: 11.5px; } .pc1 small { font-size: 9.5px; color: var(--muted); } .pi { width: 22px; height: 22px; border-radius: 7px; background: var(--fill); }
+.pr { margin-left: auto; } .pbox { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); padding: 6px 8px; border-radius: 10px; background: var(--phone); }
+.pact { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .pact .btn { height: 24px; font-size: 10px; }
+.tb { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 44px; border-radius: 22px; background: var(--block); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; justify-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.tb i { width: 22px; height: 22px; border-radius: 7px; background: var(--fill); } .tb i.on { background: var(--accent); }
+</style><header class="top">
+  <h1>Thẻ tài khoản trang Position: 4 bố cục wireframe</h1>
+  <p>Chỉ dùng trường API trả về (AccountAsset: equity, floating = Profit, margin, marginfree, marginlevel, balance, marginleverage = đòn bẩy) và lối tắt từ CMS như hiện tại. Không có mốc margin call / stop out. Số liệu là tài khoản test của app (Balance 12,360.40). Đòn bẩy 1:500 ở D là ví dụ, lấy từ marginleverage thật. Chỉ duyệt bố cục.</p>
+</header>
+
+<div class="grid">
+  <section class="opt">
+    <h2><span>A</span>Gọn một khối</h2>
+    <p class="why">Equity to bên trái, Profit thành chip bên phải; Margin, Free Margin, Margin Level gộp thành một dòng chữ nhỏ; lối tắt thành 4 chip chữ một hàng; Switch thành nút tròn. Thẻ thấp hẳn, nhường chỗ cho danh sách lệnh.</p>
+    <div class="ph"><div class="pbody"><div class="acard"><div class="acc"><span class="tag">Real</span><b>#7100231</b><small>USD</small><i class="sp"></i><span class="pillb">⇄</span></div>
+<div class="arow"><div><small>Equity</small><div class="big">12,384.50</div></div><span class="chip up">Profit +24.10</span></div>
+<div class="mline">Margin <b>476.90</b> · Free <b>11,907.60</b> · Level <b>2,597%</b></div>
+<div class="ichips"><span>History</span><span>Deposit</span><span>Withdraw</span><span>Loyalty</span></div></div><div class="ptabs"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>XAUUSD</b><span class="tag">Buy</span><small>0.10 lot</small><b class="pr">+43.50</b></div><div class="pbox"><span>OPEN 2380.15</span><span>→</span><span>CURRENT 2384.50</span></div><div class="pact"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i></div></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>EURUSD</b><span class="tag">Sell</span><small>1.00 lot</small><b class="pr">−29.00</b></div><div class="pbox"><span>OPEN 1.08391</span><span>→</span><span>CURRENT 1.08420</span></div></div></div><div class="tb"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="opt">
+    <h2><span>B</span>Vòng ký quỹ như sheet</h2>
+    <p class="why">Cùng ngôn ngữ với sheet tài khoản (bố cục D đã chốt): bên trái Equity, Profit, Free Margin; bên phải vòng nhỏ Margin Level (Margin đang dùng + Free Margin = Equity). Lối tắt 4 ô như cũ.</p>
+    <div class="ph"><div class="pbody"><div class="acard"><div class="acc"><span class="tag">Real</span><b>#7100231</b><small>USD</small><i class="sp"></i><span class="pillb">⇄ Switch</span></div>
+<div class="bz"><div class="bl"><small>Equity</small><div class="big">12,384.50</div><small>Profit <b class="upt">+24.10</b></small><small>Free Margin <b>11,907.60</b></small></div>
+<div class="ring sm"><div><b>2,597%</b><small>Level</small></div></div></div><div class="tiles"><div class="tile"><i class="ti"></i><span>Transaction History</span></div><div class="tile"><i class="ti"></i><span>Deposit</span></div><div class="tile"><i class="ti"></i><span>Withdrawal</span></div><div class="tile"><i class="ti"></i><span>Loyalty</span></div></div></div><div class="ptabs"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>XAUUSD</b><span class="tag">Buy</span><small>0.10 lot</small><b class="pr">+43.50</b></div><div class="pbox"><span>OPEN 2380.15</span><span>→</span><span>CURRENT 2384.50</span></div><div class="pact"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i></div></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>EURUSD</b><span class="tag">Sell</span><small>1.00 lot</small><b class="pr">−29.00</b></div><div class="pbox"><span>OPEN 1.08391</span><span>→</span><span>CURRENT 1.08420</span></div></div></div><div class="tb"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="opt">
+    <h2><span>C</span>Thu gọn được</h2>
+    <p class="why">Mặc định chỉ một hàng: Real #7100231, Equity, Profit, Margin Level. Chạm mũi tên để mở phần còn lại (Margin, Free Margin, Balance, Leverage, Switch, lối tắt). Danh sách lệnh lên cao nhất.</p>
+    <div class="ph"><div class="pbody"><div class="acard col"><div class="acc"><span class="tag">Real</span><b>#7100231</b><i class="sp"></i><span class="cv">⌄</span></div>
+<div class="crow"><div><small>Equity</small><b>12,384.50</b></div><div><small>Profit</small><b class="upt">+24.10</b></div><div><small>Margin Level</small><b>2,597%</b></div></div></div>
+<div class="note2">Thu gọn mặc định: 1 thẻ thấp. Chạm ⌄ để mở ra Margin, Free Margin, Balance, Leverage, Switch và 4 lối tắt.</div><div class="ptabs"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>XAUUSD</b><span class="tag">Buy</span><small>0.10 lot</small><b class="pr">+43.50</b></div><div class="pbox"><span>OPEN 2380.15</span><span>→</span><span>CURRENT 2384.50</span></div><div class="pact"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i></div></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>EURUSD</b><span class="tag">Sell</span><small>1.00 lot</small><b class="pr">−29.00</b></div><div class="pbox"><span>OPEN 1.08391</span><span>→</span><span>CURRENT 1.08420</span></div></div></div><div class="tb"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  </section>
+  <section class="opt">
+    <h2><span>D</span>Lưới số liệu + 2 nút</h2>
+    <p class="why">4 ô: Equity, Profit, Balance, Free Margin; dòng Margin · Margin Level; đòn bẩy 1:500 cạnh số TK. Deposit / Withdrawal thành 2 nút chính; Transaction History, Loyalty chuyển vào sheet / trang khác.</p>
+    <div class="ph"><div class="pbody"><div class="acard"><div class="acc"><span class="tag">Real</span><b>#7100231</b><small>USD · 1:500</small><i class="sp"></i><span class="pillb">⇄ Switch</span></div>
+<div class="g2"><div><small>Equity</small><b>12,384.50</b></div><div><small>Profit</small><b>+24.10</b></div><div><small>Balance</small><b>12,360.40</b></div><div><small>Free Margin</small><b>11,907.60</b></div></div>
+<div class="mline">Margin <b>476.90</b> · Margin Level <b>2,597%</b></div>
+<div class="btn2"><i class="btn pri">Deposit</i><i class="btn">Withdrawal</i></div></div><div class="ptabs"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>XAUUSD</b><span class="tag">Buy</span><small>0.10 lot</small><b class="pr">+43.50</b></div><div class="pbox"><span>OPEN 2380.15</span><span>→</span><span>CURRENT 2384.50</span></div><div class="pact"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i></div></div>
+<div class="pcard"><div class="pc1"><i class="pi"></i><b>EURUSD</b><span class="tag">Sell</span><small>1.00 lot</small><b class="pr">−29.00</b></div><div class="pbox"><span>OPEN 1.08391</span><span>→</span><span>CURRENT 1.08420</span></div></div></div><div class="tb"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  </section>
+</div>
+<p class="note">Bản hiện tại (như HSB): số TK + USD + Real + Switch; Equity và Profit hai bên (có ?); ô chìm Margin | Free Margin | Margin Level; 4 lối tắt có nhãn.</p>
+</body></html>
