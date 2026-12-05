@@ -10073,10 +10073,10 @@ window.__ntBlock = (scope, blk, rimG) => {
     window.__poFit && window.__poFit(); };
   const mb = document.getElementById('pombox'); if (mb) mb.addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMbox(b.dataset.m); });
   setMbox(new URLSearchParams(location.search).get('mbox') === 'box' ? 'box' : 'flat');
-  // owner 5 Dec, option: the trade cards in a white tone (light) (review switch "Màu thẻ"; ?cardc=grey)
+  // owner 5 Dec, option: the trade cards in a white tone (light) (review switch "Màu thẻ")
   const setCc = v => { po.dataset.cardc = v; document.querySelectorAll('#pocardc button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === v)); };
   const cc0 = document.getElementById('pocardc'); if (cc0) cc0.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) setCc(b.dataset.k); });
-  setCc(new URLSearchParams(location.search).get('cardc') === 'grey' ? 'grey' : 'white');
+  setCc(new URLSearchParams(location.search).get('cardc') === 'white' ? 'white' : 'grey');   // owner 5 Dec: back to grey cards (white stays as an option, ?cardc=white)
   // owner 5 Dec, option: the quick actions without their tiles (review switch "Quick action"; ?qat=tile)
   const setQat = v => { po.dataset.qat = v; document.querySelectorAll('#poqat button').forEach(b => b.setAttribute('aria-pressed', b.dataset.q === v)); };
   const qt = document.getElementById('poqat'); if (qt) qt.addEventListener('click', e => { const b = e.target.closest('button[data-q]'); if (b) setQat(b.dataset.q); });
