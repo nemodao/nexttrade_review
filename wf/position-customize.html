@@ -1,0 +1,170 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"></head><body><title>Position Customize Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: four phone-width wireframes side by side (wrap to one column on a phone), each a News tab of Product details.
+   Greyscale on purpose: only structure and hierarchy are under review; the one accent marks the chosen tab. */
+:root {
+  --bg: #F3F4F6; --fg: #15171A; --muted: #6B7078; --faint: #9AA0A8;
+  --phone: #FFFFFF; --block: #E7E9ED; --fill: #DADDE2; --line: #E3E5E9; --accent: #00718A;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0F11; --fg: #F1F2F4; --muted: #9DA3AB; --faint: #6E747C;
+  --phone: #17181B; --block: #222428; --fill: #2E3136; --line: #26282C; --accent: #2AC4DE; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E0F11; --fg: #F1F2F4; --muted: #9DA3AB; --faint: #6E747C;
+  --phone: #17181B; --block: #222428; --fill: #2E3136; --line: #26282C; --accent: #2AC4DE; color-scheme: dark }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/1.45 var(--font);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+header.top { max-width: 1560px; margin: 0 auto 24px; }
+header.top h1 { margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 600; text-wrap: balance; }
+header.top p { margin: 0; color: var(--muted); max-width: 70ch; }
+.grid { max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px 20px; align-items: start; }
+.opt { min-width: 0; }
+.opt h2 { margin: 0 0 4px; font-size: 16px; line-height: 22px; font-weight: 600; }
+.opt h2 span { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 12px; }
+.opt .why { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 19px; min-height: 57px; }
+
+/* phone */
+.ph { width: 100%; max-width: 340px; aspect-ratio: 360 / 740; margin: 0 auto; border-radius: 34px; background: var(--phone); overflow: hidden; position: relative;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+.hd { flex: none; background: var(--block); border-radius: 0 0 20px 20px; padding: 34px 14px 10px; }
+.hd .row { display: flex; align-items: center; justify-content: space-between; }
+.hd .rnd { width: 30px; height: 30px; border-radius: 50%; background: var(--fill); }
+.hd .ttl { font-weight: 600; font-size: 15px; } .hd .ttl b { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.hd .ohlc { text-align: center; font-size: 10px; color: var(--faint); margin-top: 2px; }
+.tabs { flex: none; display: flex; gap: 14px; padding: 8px 14px 6px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.tabs .on { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.body { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 6px 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.foot { flex: none; padding: 8px 14px 14px; display: grid; gap: 6px; }
+.foot .sb { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; } .foot .sb i, .foot .ac i { display: block; height: 34px; border-radius: 12px; background: var(--fill); }
+.foot .ac { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 5px; } .foot .ac i { height: 24px; border-radius: 999px; }
+
+/* wireframe parts */
+.img { background: var(--fill); border-radius: 10px; position: relative; flex: none; overflow: hidden; }
+.img::before, .img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)); }
+.img::after { background: linear-gradient(to top left, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)); }
+.tag { display: inline-block; font-size: 9.5px; line-height: 13px; padding: 1px 6px; border-radius: 999px; background: var(--block); color: var(--muted); font-weight: 600; }
+.t { font-size: 12.5px; line-height: 17px; font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.t2 { -webkit-line-clamp: 2; } .t3 { -webkit-line-clamp: 3; }
+.meta { font-size: 10px; line-height: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sum { font-size: 11px; line-height: 15px; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.src { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; }
+.src small { font-weight: 500; font-size: 9.5px; color: var(--muted); background: var(--block); padding: 2px 7px; border-radius: 999px; }
+
+/* A hero + compact list */
+.a-hero { display: grid; gap: 5px; }
+.a-hero .img { aspect-ratio: 16 / 9; border-radius: 14px; }
+.a-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.a-row .img { width: 52px; height: 52px; }
+/* B timeline */
+.b-day { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; margin-top: 4px; }
+.b-row { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.b-row .meta { padding-top: 2px; }
+/* C two columns */
+.c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 8px; }
+.c-card { display: grid; gap: 4px; min-width: 0; }
+.c-card .img { aspect-ratio: 4 / 3; }
+/* D summary */
+.d-card { display: grid; gap: 4px; padding: 10px; border-radius: 14px; background: var(--block); }
+.d-top { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; align-items: start; }
+.d-top .img { width: 44px; height: 44px; }
+.d-card .tag { background: var(--fill); }
+.note { max-width: 1560px; margin: 28px auto 0; color: var(--muted); font-size: 13px; }
+</style>
+
+<style>
+.grp { max-width: 1560px; margin: 0 auto 36px; } .grp h2 { margin: 0 0 4px; font-size: 18px; } .gd { margin: 0 0 14px; color: var(--muted); max-width: 80ch; }
+.grp .grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.opt h3 { margin: 0 0 4px; font-size: 14px; font-weight: 600; } .opt h3 span { display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 5px; margin-right: 8px; border-radius: 11px; background: var(--fg); color: var(--bg); font-size: 11px; }
+.opt h3 em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--accent); margin-left: 6px; }
+.opt .why { min-height: 38px; font-size: 12.5px; }
+.ph2 { max-width: 320px; margin: 0 auto; border-radius: 24px; background: var(--phone); box-shadow: 0 0 0 1px var(--line); overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 0 0 12px; }
+.blk { background: var(--block); border-radius: 0 0 20px 20px; padding: 26px 12px 10px; display: grid; gap: 7px; }
+.blk.focus { border-radius: 0 0 12px 12px; box-shadow: none; }
+.r1 { display: flex; align-items: center; gap: 6px; font-size: 11.5px; } .tg { font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 999px; background: var(--fill); }
+.rb { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; background: var(--phone); } .rb.s { width: 22px; height: 22px; }
+.r2 { display: flex; justify-content: space-between; } .r2 small, .m3 small { display: block; font-size: 9px; color: var(--muted); } .bg { font-size: 17px; }
+.m3 { display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px 8px; border-radius: 10px; background: var(--phone); font-size: 10.5px; } .m3 .c { text-align: center; } .rt { text-align: right; }
+.m3.flat { background: none; padding: 0; } .m3.flat b { font-size: 12px; }
+.t4 { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; gap: 6px; } .t4 i { width: 34px; height: 34px; border-radius: 11px; background: var(--phone); }
+.t4.s { grid-template-columns: repeat(4, 26px); } .t4.s i { width: 26px; height: 26px; border-radius: 8px; }
+.r4 { display: flex; justify-content: space-between; align-items: end; } .stk { display: grid; text-align: right; } .stk small { font-size: 9px; color: var(--muted); }
+.plate { display: flex; gap: 5px; padding: 6px 8px; border-radius: 0 12px 0 0; background: var(--phone); margin: 0 0 -10px -12px; } .plate i { width: 18px; height: 18px; border-radius: 6px; background: var(--fill); }
+.tabs { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); padding: 0 12px; } .tabs span { padding: 6px 8px; } .tabs .cus { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--block); }
+.tabs.hang { margin-top: -8px; } .tabs.hang span.on { background: var(--block); border-radius: 0 0 12px 12px; color: var(--fg); font-weight: 600; }
+.tw { display: flex; align-items: center; gap: 6px; padding: 0 12px; } .tabs.cap { flex: 1; padding: 3px; border-radius: 999px; background: var(--block); } .tabs.cap span { flex: 1; text-align: center; border-radius: 999px; } .tabs.cap span.on { background: var(--phone); color: var(--fg); font-weight: 600; }
+.cus.out { width: 26px; height: 26px; border-radius: 50%; background: var(--block); flex: none; }
+.cd { margin: 0 12px; display: grid; gap: 7px; padding: 10px; border-radius: 16px; background: var(--block); box-shadow: inset 0 0 0 1px var(--fill); }
+.cd.focus { border-radius: 12px; box-shadow: none; }
+.h { display: flex; align-items: center; gap: 5px; font-size: 11.5px; } .h small { font-size: 9px; color: var(--muted); } .ic { width: 20px; height: 20px; border-radius: 7px; background: var(--fill); }
+.tag { font-size: 9px; font-weight: 600; padding: 1px 6px; border-radius: 999px; background: var(--fill); color: var(--muted); } .tag.up { background: var(--fg); color: var(--phone); } .tag.dn { box-shadow: inset 0 0 0 1px var(--fg); color: var(--fg); }
+.pl { margin-left: auto; } .bx { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--phone); font-size: 10.5px; } .bx small { display: block; font-size: 8.5px; color: var(--muted); }
+.ln { font-size: 10px; color: var(--muted); } .ln small { font-size: 8.5px; }
+.ac { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; } .ac .btn { height: 24px; font-size: 10px; } .lk { font-size: 10px; font-weight: 600; color: var(--accent); }
+.btn.gl { background: var(--phone); box-shadow: inset 0 0 0 1px var(--fill); } .btn.bw { background: var(--fg); color: var(--phone); } .btn.pri { background: var(--accent); color: var(--phone); }
+.cd.mn { gap: 3px; padding: 9px 10px; }
+.btn { display: grid; place-items: center; font-style: normal; font-weight: 600; border-radius: 999px; background: var(--fill); color: var(--fg); }
+.tabs .on { box-shadow: none; } .ph2 { height: auto !important; min-height: 0; padding-bottom: 14px; }
+.tabs.hang span.on { box-shadow: none; } .tabs.cap span.on { box-shadow: 0 0 0 1px var(--line); }
+</style><header class="top">
+  <h1>Customize trang Position: các lựa chọn và wireframe</h1>
+  <p>Theo trang Customize đã duyệt của HSB (spec position.md mục 6): 6 nhóm lựa chọn, lưu theo máy. Mỗi nhóm vẽ lại các lựa chọn cho NextTrade (tab đã treo dưới header). Ô có chữ <b>đang dùng</b> là bản hiện trên trang Position. Chỉ duyệt bố cục.</p>
+</header>
+<div class="grp"><h2>1. Style</h2><p class="gd">Một giá trị chung cho Position, Order ticket, Close, Edit SL/TP. Modern = kính, viền sáng, bóng; Focus = hai màu phẳng, không viền, không hiệu ứng (tab bar của app không đổi).</p><div class="grid"><section class="opt"><h3><span>1A</span>Modern <em>đang dùng</em></h3><p class="why">Khối header kính, thẻ có viền sáng quét, nút Close màu brand.</p><div class="ph2" style="height:520px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb"></i></div>
+<div class="r2"><div><small>Equity</small><b class="bg">12,384.50</b></div><div class="rt"><small>Profit</small><b class="bg">+24.10</b></div></div>
+<div class="m3"><div><small>Margin</small><b>476.90</b></div><div class="c"><small>Free</small><b>11,907.60</b></div><div class="rt"><small>Level</small><b>2,597%</b></div></div>
+<div class="t4"><i></i><i></i><i></i><i></i></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>1B</span>Focus</h3><p class="why">Header và thẻ phẳng 2 màu (khung màu ô, bên trong màu trang), bo 16, không viền / bóng / nhoè; Close đen-trắng.</p><div class="ph2" style="height:520px"><div class="blk focus"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb"></i></div>
+<div class="r2"><div><small>Equity</small><b class="bg">12,384.50</b></div><div class="rt"><small>Profit</small><b class="bg">+24.10</b></div></div>
+<div class="m3"><div><small>Margin</small><b>476.90</b></div><div class="c"><small>Free</small><b>11,907.60</b></div><div class="rt"><small>Level</small><b>2,597%</b></div></div>
+<div class="t4"><i></i><i></i><i></i><i></i></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div><div class="cd focus"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn bw">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd focus"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn bw">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section></div></div><div class="grp"><h2>2. Account (header)</h2><p class="gd">Vì thẻ tài khoản giờ là khối header, 3 kiểu cũ của HSB được vẽ lại thành 3 độ cao của header.</p><div class="grid"><section class="opt"><h3><span>2A</span>Standard <em>đang dùng</em></h3><p class="why">Như hiện tại: Equity / Profit to, ô 3 chỉ số, 4 quick action có nhãn.</p><div class="ph2" style="height:300px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb"></i></div>
+<div class="r2"><div><small>Equity</small><b class="bg">12,384.50</b></div><div class="rt"><small>Profit</small><b class="bg">+24.10</b></div></div>
+<div class="m3"><div><small>Margin</small><b>476.90</b></div><div class="c"><small>Free</small><b>11,907.60</b></div><div class="rt"><small>Level</small><b>2,597%</b></div></div>
+<div class="t4"><i></i><i></i><i></i><i></i></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div></div></section><section class="opt"><h3><span>2B</span>Minimal 1</h3><p class="why">Một hàng Equity | Margin | Profit; quick action nhỏ (36) không đè chỗ, Free Margin và Margin Level xếp chồng bên phải. Header thấp hơn ~70.</p><div class="ph2" style="height:300px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb s"></i></div>
+<div class="m3 flat"><div><small>Equity</small><b>12,384.50</b></div><div class="c"><small>Margin</small><b>476.90</b></div><div class="rt"><small>Profit</small><b>+24.10</b></div></div>
+<div class="r4"><div class="t4 s"><i></i><i></i><i></i><i></i></div><div class="stk"><small>Free 11,907.60</small><small>Level 2,597%</small></div></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div></div></section><section class="opt"><h3><span>2C</span>Minimal 2</h3><p class="why">Như Minimal 1 nhưng quick action gom vào một tấm ở góc trái dưới. Header thấp nhất.</p><div class="ph2" style="height:300px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb s"></i></div>
+<div class="m3 flat"><div><small>Equity</small><b>12,384.50</b></div><div class="c"><small>Margin</small><b>476.90</b></div><div class="rt"><small>Profit</small><b>+24.10</b></div></div>
+<div class="r4"><div class="plate"><i></i><i></i><i></i><i></i></div><div class="stk"><small>Free 11,907.60</small><small>Level 2,597%</small></div></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div></div></section></div></div><div class="grp"><h2>3. Cards</h2><p class="gd">Kiểu thẻ lệnh. HSB mặc định Compact (owner 10/11).</p><div class="grid"><section class="opt"><h3><span>3A</span>Full <em>đang dùng</em></h3><p class="why">Ô chìm OPEN → CURRENT riêng, rồi hàng nút.</p><div class="ph2" style="height:330px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>3B</span>Compact</h3><p class="why">Giá trên một dòng chữ nhỏ OPEN → CURRENT, không ô chìm; thẻ thấp hơn ~40.</p><div class="ph2" style="height:330px"><div class="cd cp"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="ln"><small>OPEN</small> 2380.15 → <small>CURRENT</small> 2384.50</div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd cp"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="ln"><small>OPEN</small> 2380.15 → <small>CURRENT</small> 2384.50</div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd cp"><div class="h"><i class="ic"></i><b>US100</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+8.45</b></div>
+<div class="ln"><small>OPEN</small> 2380.15 → <small>CURRENT</small> 2384.50</div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>3C</span>Minimal</h3><p class="why">Mỗi lệnh một hàng; chạm để mở nút Close / Edit / Detail ngay dưới (một hàng mở một lúc). Thấy nhiều lệnh nhất.</p><div class="ph2" style="height:330px"><div class="cd mn"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><b class="pl">+43.50</b></div><div class="ln">2380.15 → 2384.50 · 0.10 lot</div></div><div class="cd mn"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><b class="pl">−29.00</b></div><div class="ln">2380.15 → 2384.50 · 0.10 lot</div></div><div class="cd mn"><div class="h"><i class="ic"></i><b>US100</b><span class="tag ">Buy</span><b class="pl">+8.45</b></div><div class="ln">2380.15 → 2384.50 · 0.10 lot</div></div><div class="cd mn"><div class="h"><i class="ic"></i><b>USOIL</b><span class="tag ">Buy</span><b class="pl">+12.00</b></div><div class="ln">2380.15 → 2384.50 · 0.10 lot</div></div></div></section></div></div><div class="grp"><h2>4. Tabs</h2><p class="gd">HSB có lựa chọn nền tab (trên ô / trên trang). Giờ tab treo dưới header nên lựa chọn đó không còn ý nghĩa; đề xuất thay bằng vị trí tab.</p><div class="grid"><section class="opt"><h3><span>4A</span>Treo dưới header <em>đang dùng</em></h3><p class="why">Tab đang chọn mọc ra từ chân khối header (như Markets).</p><div class="ph2" style="height:330px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb"></i></div>
+<div class="r2"><div><small>Equity</small><b class="bg">12,384.50</b></div><div class="rt"><small>Profit</small><b class="bg">+24.10</b></div></div>
+<div class="m3"><div><small>Margin</small><b>476.90</b></div><div class="c"><small>Free</small><b>11,907.60</b></div><div class="rt"><small>Level</small><b>2,597%</b></div></div>
+<div class="t4"><i></i><i></i><i></i><i></i></div></div><div class="tabs hang"><span class="on">Position 3</span><span>Pending 2</span><span>History</span><i class="cus"></i></div></div></section><section class="opt"><h3><span>4B</span>Thanh capsule riêng</h3><p class="why">Header đóng kín; 3 tab nằm trong một thanh capsule riêng bên dưới, nút Customize cạnh nó (như HSB).</p><div class="ph2" style="height:340px"><div class="blk"><div class="r1"><span class="tg">Real</span><b>#7100231</b><i class="rb"></i></div>
+<div class="r2"><div><small>Equity</small><b class="bg">12,384.50</b></div><div class="rt"><small>Profit</small><b class="bg">+24.10</b></div></div>
+<div class="m3"><div><small>Margin</small><b>476.90</b></div><div class="c"><small>Free</small><b>11,907.60</b></div><div class="rt"><small>Level</small><b>2,597%</b></div></div>
+<div class="t4"><i></i><i></i><i></i><i></i></div></div><div class="tw"><div class="tabs cap"><span class="on">Position 3</span><span>Pending 2</span><span>History</span></div><i class="cus out"></i></div></div></section></div></div><div class="grp"><h2>5. Label</h2><p class="gd">Màu tag hướng lệnh trên thẻ.</p><div class="grid"><section class="opt"><h3><span>5A</span>Trung tính <em>đang dùng</em></h3><p class="why">Buy / Sell cùng tag xám; màu chỉ dành cho lãi lỗ.</p><div class="ph2" style="height:330px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag ">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>5B</span>Xanh / Đỏ</h3><p class="why">Buy tag xanh, Sell tag đỏ (nền nhạt, chữ đậm).</p><div class="ph2" style="height:330px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag up">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div><div class="cd"><div class="h"><i class="ic"></i><b>EURUSD</b><span class="tag dn">Sell</span><small>0.10 lot</small><b class="pl">−29.00</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section></div></div><div class="grp"><h2>6. Close</h2><p class="gd">Kiểu nút Close trên thẻ (Modern). Trong Focus chỉ còn Đen-trắng / Thường.</p><div class="grid"><section class="opt"><h3><span>6A</span>Brand <em>đang dùng</em></h3><p class="why">Nút màu brand (cyan).</p><div class="ph2" style="height:170px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn pri">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>6B</span>Kính</h3><p class="why">Nút kính trung tính như Edit SL/TP.</p><div class="ph2" style="height:170px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn gl">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>6C</span>Đen / Trắng</h3><p class="why">Nút đen (sáng) / trắng (tối).</p><div class="ph2" style="height:170px"><div class="cd"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn bw">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section><section class="opt"><h3><span>6D</span>Thường (Focus)</h3><p class="why">Chỉ ở Focus: nút nền ô, chữ t1.</p><div class="ph2" style="height:170px"><div class="cd focus"><div class="h"><i class="ic"></i><b>XAUUSD</b><span class="tag ">Buy</span><small>0.10 lot</small><b class="pl">+43.50</b></div>
+<div class="bx"><span><small>OPEN</small>2380.15</span><span>→</span><span class="rt"><small>CURRENT</small>2384.50</span></div>
+<div class="ac"><i class="btn">Close</i><i class="btn">Edit SL/TP</i><span class="lk">Detail ›</span></div></div></div></section></div></div><p class="note">Theo HSB: mặc định Modern, Standard, Compact, nền tab trên ô, nhãn trung tính, Close brand. Customize mở từ nút sliders cuối hàng tab; xem trước trên dữ liệu mẫu, bấm ✓ mới lưu. Cài đặt áp cho cả tab Position / Order trong Product details.</p>
+</body></html>
