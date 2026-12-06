@@ -8258,6 +8258,10 @@
    (circles ~43, waist ~27), centred on the field's height */
 .ox { --stpw: 92px; --stph: 48px; --stpm: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='92' height='48' viewBox='0 0 92 48'><path d='M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z'/></svg>"); }
 .ox[data-stp=narrow] { --stpw: 82px; --stph: 42.8px; }
+/* Option Theo ô (data-stp=field, owner 6 Dec): the field's own language: a rounded rectangle, r16 like the field, 48 high
+   like it, 84 wide; the waist is a soft dip in the middle of the top and bottom edges (3.5 deep over 28, smooth curves, no corners) */
+.ox[data-stp=field] { --stpw: 84px; --stph: 48px; --stpm: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='84' height='48' viewBox='0 0 84 48'><path d='M16 0H28.0C35.0 0 35.0 3.5 42.0 3.5C49.0 3.5 49.0 0 56.0 0H68A16 16 0 0 1 84 16V32A16 16 0 0 1 68 48H56.0C49.0 48 49.0 44.5 42.0 44.5C35.0 44.5 35.0 48 28.0 48H16A16 16 0 0 1 0 32V16A16 16 0 0 1 16 0Z'/></svg>"); }
+.ox[data-stp=field] .ox-st { width: 42px; border-radius: 16px; }
 .ox-stp { position: relative; flex: none; align-self: center; width: var(--stpw); height: var(--stph); background: var(--oxff, var(--field-fill-on-box));
   -webkit-mask: var(--stpm) no-repeat center / 100% 100%; mask: var(--stpm) no-repeat center / 100% 100%; }
 .ox-st { position: absolute; top: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
@@ -10751,7 +10755,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // owner 6 Dec, option: the − / + button narrower (?stp=narrow); review switch
   const setStp = v => { ox.dataset.stp = v; document.querySelectorAll('#oxopt-stp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); if (S.tp) sync(); };
   document.getElementById('oxopt-stp')?.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) setStp(b.dataset.v); });
-  setStp(new URLSearchParams(location.search).get('stp') === 'narrow' ? 'narrow' : 'base');
+  { const v = new URLSearchParams(location.search).get('stp'); setStp(v === 'narrow' || v === 'field' ? v : 'base'); }   // Theo ô: ?stp=field
   setTpsl(new URLSearchParams(location.search).get('tpsl') === 'field' ? 'field' : 'tick');
   const st = new URLSearchParams(location.search).get('ox') || window.__OX_START;
   if (st) open(st === 'sell' ? 'sell' : 'buy');
