@@ -8190,7 +8190,8 @@
 .sd[data-tab=position] .sd-tblur, .sd[data-tab=order] .sd-tblur { display: none; }
 .sd-pin::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--sd-pin-gap, 0px); background: var(--c-bg); }
 /* ===== Order ticket (owner 6 Dec: "dựng giống HSB"): HSB order ticket, default layout (hsb_app_flutter_home
-   docs/redesign/specs/order.md), on the NextTrade kit and tokens (named-order-*, step field, option switch).
+   docs/redesign/specs/order.md), on the NextTrade kit and tokens (named-order-*, step field, option tick), with the
+   owner's picks of 6 Dec locked (Lot / TP / SL on the page, buttons beside the fields, units in the fields, glass tick).
    Header: the NextTrade block (shared block.js), Market / Pending as its tab row, the chosen pill joins the page. ===== */
 .ox { position: absolute; inset: 0; z-index: 38; background: var(--c-bg); color: var(--c-t1); overflow-y: auto; overflow-x: hidden; scrollbar-width: none;
   display: flex; flex-direction: column;
@@ -8240,16 +8241,19 @@
 .ox-ch { display: flex; align-items: center; justify-content: space-between; min-height: 24px; }
 .ox-ch b { font-size: 16px; line-height: 22px; font-weight: 500; }
 .ox-type { height: 22px; padding: 0 8px; border-radius: 999px; display: grid; place-items: center; font-size: 11px; line-height: 14px; background: var(--field-fill-on-box); color: var(--c-t2); }
-/* §5 fields: Modern 48, r16; label left 14/20 t2; the figure in the field's true centre, Medium 500; − and + 36 at the end */
-.ox-fg { display: grid; gap: 6px; }
-.ox-f { position: relative; height: 48px; border-radius: 16px; background: var(--oxff, var(--field-fill-on-box)); display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 0 var(--named-order-field-pad-end) 0 16px; }
+/* §5 fields (owner 6 Dec, locked): [label | figure] then − and + as round buttons of their own, 48 (the field's height),
+   8 apart. Label 14/20 t2 at the start; the figure in the field's true centre, Medium 500. --oxff: the field fill by
+   ground (on a card: field-fill-on-box; on the page: field-fill-on-page), the buttons take it too */
+.ox-fg { position: relative; display: grid; gap: 6px; }
+.ox-fr { display: flex; gap: 8px; }
+.ox-f { position: relative; flex: 1; min-width: 0; height: 48px; border-radius: 16px; background: var(--oxff, var(--field-fill-on-box)); }
 .ox-f.is-on { box-shadow: inset 0 0 0 1.5px var(--c-focus-ring); }
 .ox-f.is-err { box-shadow: inset 0 0 0 1.5px var(--c-down); }
-.ox-fl { position: absolute; left: 16px; top: 0; bottom: 0; display: flex; align-items: center; font: var(--step-field-label); color: var(--c-t2); pointer-events: none; }
-.ox-v { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; border: 0; outline: 0; background: none; text-align: center; padding: 0 92px;
+.ox-fl { position: absolute; z-index: 1; left: 16px; top: 0; bottom: 0; display: flex; align-items: center; font: var(--step-field-label); color: var(--c-t2); pointer-events: none; }
+.ox-v { position: absolute; inset: 0; width: 100%; border: 0; outline: 0; background: none; text-align: center; padding: 0 56px;
   font: 500 16px/22px 'Plus Jakarta Sans', sans-serif; font-weight: var(--named-order-field-value-weight); color: var(--c-t1); font-variant-numeric: tabular-nums; }
-.ox-st { position: relative; z-index: 1; width: var(--named-order-field-step); height: var(--named-order-field-step); border-radius: 50%; display: grid; place-items: center;
-  background: var(--oxsf, var(--c-box-bg)); color: var(--c-t1); cursor: pointer; --k-swell: var(--step-field-step-swell); }
+.ox-st { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--oxff, var(--field-fill-on-box)); color: var(--c-t1); cursor: pointer; --k-swell: var(--step-field-step-swell); }
 .ox-st svg { width: 18px; height: 18px; }
 .ox-st.is-off { opacity: var(--step-field-step-limit-opacity); pointer-events: none; }
 .ox-note { margin: 0 4px; font-size: 12px; line-height: 16px; }
@@ -8257,7 +8261,7 @@
 /* O-41 chips: equal widths, 28 high (hit 44 by padding), the chosen one ringed */
 .ox-chips { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
 .ox-chip { position: relative; height: var(--named-order-chip-height); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 4px;
-  background: var(--field-fill-on-box); cursor: pointer; white-space: nowrap; --k-swell: .05; }
+  background: var(--oxff, var(--field-fill-on-box)); cursor: pointer; white-space: nowrap; --k-swell: .05; }
 .ox-chip::after { content: ""; position: absolute; inset: -8px 0; }
 .ox-chip b { font-size: 13px; line-height: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ox-chip small { font-size: 12px; line-height: 16px; color: var(--c-t2); }
@@ -8276,20 +8280,17 @@
 .ox-use.safe { --ub: var(--c-up); } .ox-use.warn { --ub: var(--c-warn); } .ox-use.risk { --ub: var(--c-down); }
 .ox-use b { color: var(--ub); }
 .ox-use.safe b { color: var(--c-up-text); } .ox-use.warn b { color: var(--c-warn-text); } .ox-use.risk b { color: var(--c-down-text); }
-/* O-50: Risk Management's title row on the page, % / Price beside it */
-.ox-rh { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px 0; }
-.ox-rt { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 0 1 auto; overflow: hidden; white-space: nowrap; font: var(--type-h-sec); letter-spacing: var(--type-h-sec-ls); }   /* fit: shrinks to stay on one line (order.js) */
-.ox-rt .ox-q { flex: none; }
-.ox-unit { flex: none; }
-.ox-unit { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: var(--named-order-risk-unit-width); height: 40px; padding: 4px; border-radius: 999px; background: var(--c-box-bg); box-sizing: border-box; }
-.ox-unit > span { position: relative; z-index: 1; display: grid; place-items: center; font-size: 13px; line-height: 18px; color: var(--c-t2); cursor: pointer; border-radius: 999px; }
-.ox-upill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--c-glass-sel); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-[data-mode=dark] .ox-upill { background: var(--c-pill-sel-dark); }
-.ox-unit[data-on=price] .ox-upill { left: 50%; }
-.ox-unit[data-on=pct] > [data-unit=pct], .ox-unit[data-on=price] > [data-unit=price] { color: var(--c-t1); font-weight: 500; }
-/* O-51 / O-52: Take Profit and Stop Loss as two cards; name 15/20 in gain / loss colour, switch right */
-.ox-leg { gap: 0; }
+/* Lot, Take Profit and Stop Loss straight on the page (owner 6 Dec, locked): no box; fields, chips and buttons in the
+   on-page fill so they stand out from the page */
+.ox-lot, .ox-leg { display: grid; padding: 4px 0; --oxff: var(--field-fill-on-page); --oxsf: var(--c-bg); }
+.ox-lot { gap: 10px; }
+/* the separators under Lot and between TP and SL: Position's (0.5px line2, the ends fading), 18 above and below (12 + 6);
+   drawn 1px at scale .5 so it paints at any y (a .5px box on a half pixel paints nothing) */
+.ox-sep { display: block; height: 1px; margin: 5.5px 0; transform: scaleY(.5);
+  background: linear-gradient(90deg, transparent 0%, var(--c-line2) 22%, var(--c-line2) 78%, transparent 100%); }
+/* O-52: the row: the glass tick, then the name 15/20 in gain / loss colour, 10 apart (Expiry keeps its date right) */
 .ox-lr { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.ox-leg .ox-lr { justify-content: flex-start; gap: 10px; }
 .ox-ln { font-size: 15px; line-height: 20px; font-weight: 500; }
 .ox-leg.tp .ox-ln { color: var(--c-up-text); } .ox-leg.sl .ox-ln { color: var(--c-down-text); }
 .ox-lin { display: grid; gap: 10px; padding-top: 10px; }
@@ -8333,69 +8334,25 @@
 .ox-acc { position: absolute; left: var(--named-order-button-tag-inset); top: 50%; transform: translateY(-50%); height: 22px; padding: 0 8px; border-radius: 999px; display: grid; place-items: center;
   font-size: 11px; line-height: 14px; background: color-mix(in srgb, currentColor calc(var(--named-order-button-tag-alpha) * 100%), transparent); }
 
-/* ===== owner 6 Dec, option 1 (data-lotc=flat): the Lot card loses its box and sits straight on the page; its field and
-   chips take the on-page fill so they stand out from the page, the − / + inside the field the page colour ===== */
-.ox[data-lotc=flat] .ox-lotc { background: none; box-shadow: none; padding: 4px 0; --k-surf: var(--c-bg); }
-.ox[data-lotc=flat] .ox-lotc.k-rim::after, .ox[data-lotc=flat] .ox-lotc.k-rim::before { display: none; }
-.ox[data-lotc=flat] .ox-lotc { --oxff: var(--field-fill-on-page); --oxsf: var(--c-bg); }
-.ox[data-lotc=flat] .ox-lotc .ox-chip { background: var(--field-fill-on-page); }
-
-/* ===== owner 6 Dec, option 2 (data-riskc=flat): Take Profit and Stop Loss the same way: no box, straight on the page,
-   field and chips in the on-page fill, − / + in the page colour ===== */
-.ox[data-riskc=flat] .ox-leg { background: none; box-shadow: none; padding: 4px 0; --k-surf: var(--c-bg); }
-.ox[data-riskc=flat] .ox-leg.k-rim::after, .ox[data-riskc=flat] .ox-leg.k-rim::before { display: none; }
-.ox[data-riskc=flat] .ox-leg { --oxff: var(--field-fill-on-page); --oxsf: var(--c-bg); }
-.ox[data-riskc=flat] .ox-leg .ox-chip { background: var(--field-fill-on-page); }
-
-/* ===== owner 6 Dec, option 3 (data-steps=out): − and + leave the field: two round buttons of their own (48, the field's
-   height), 8 apart, right of the field, in the field's fill. The field ends 8 before them; the figure stays in its centre ===== */
-.ox[data-steps=out] .ox-f { background: none; box-shadow: none; padding-right: 0; }
-.ox[data-steps=out] .ox-f::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; right: calc(2 * 48px + 16px); border-radius: 16px; background: var(--oxff, var(--field-fill-on-box)); }
-.ox[data-steps=out] .ox-f.is-on::before { box-shadow: inset 0 0 0 1.5px var(--c-focus-ring); }
-.ox[data-steps=out] .ox-f.is-err::before { box-shadow: inset 0 0 0 1.5px var(--c-down); }
-.ox[data-steps=out] .ox-fl { z-index: 1; }
-.ox[data-steps=out] .ox-v { right: calc(2 * 48px + 16px); width: auto; padding: 0 56px; z-index: 1; }
-.ox[data-steps=out] .ox-st { width: 48px; height: 48px; background: var(--oxff, var(--field-fill-on-box)); }
-/* ===== owner 6 Dec, option 4 (data-unitb=field): no % / Price by the title; each TP / SL field picks its own: a pill at
-   the field's start (32 high, unit + chevron 14), a §7.19 menu under it (% or Price, a check on the chosen one) ===== */
-.ox-fl.ox-usel { pointer-events: auto; z-index: 2; left: 8px; top: 8px; bottom: 8px; display: inline-flex; gap: 4px; align-items: center;
-  height: var(--named-order-unit-pill-height); padding: 0 8px 0 10px; border-radius: 999px; background: var(--oxsf, var(--c-box-bg)); color: var(--c-t1); cursor: pointer; --k-swell: .05; }
+/* % / Price inside each TP / SL field (owner 6 Dec, locked; HSB O-54): a pill at the field's start (32 high, unit +
+   chevron 14), a §7.19 menu under it (% or Price, a check on the chosen one) */
+.ox-usel { position: absolute; z-index: 2; left: 8px; top: 8px; display: inline-flex; gap: 4px; align-items: center;
+  height: var(--named-order-unit-pill-height); padding: 0 8px 0 10px; border-radius: 999px; background: var(--oxsf, var(--c-box-bg)); color: var(--c-t1); font: var(--step-field-label); cursor: pointer; --k-swell: .05; }
 .ox-usel svg { width: var(--named-order-unit-pill-icon); height: var(--named-order-unit-pill-icon); color: var(--c-t2); transition: transform .2s; }
 .ox-usel.is-open svg { transform: rotate(180deg); }
-.ox-fg { position: relative; }
 .ox-um { position: absolute; z-index: 6; left: 0; top: 54px; min-width: var(--named-order-unit-menu-min-width); padding: 4px; border-radius: 16px; background: var(--c-toast-fill);
   box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 0 .5px var(--c-line2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .ox-umi { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 14px; line-height: 20px; cursor: pointer; }
 .ox-umi svg { color: var(--c-accent-text); visibility: hidden; } .ox-umi.is-on svg { visibility: visible; }
 .ox-umd { display: block; height: .5px; margin: 0 12px; background: var(--c-line2); }
-/* ===== owner 6 Dec, option 5 (data-lsep=on): a separator under the Lot area: Position's (0.5px line2, the ends fading),
-   18 above and below (the grid's 12 + 6) ===== */
-.ox-lsep { display: none; height: 1px; margin: 5.5px 0; transform: scaleY(.5);   /* a 0.5px line at any y (a .5px box on a half pixel paints nothing) */
-  background: linear-gradient(90deg, transparent 0%, var(--c-line2) 22%, var(--c-line2) 78%, transparent 100%); }
-.ox[data-lsep=on] .ox-lsep:not(.ox-tsep) { display: block; }
-
-/* ===== owner 6 Dec, option 6 (data-tsep=on): the same separator between Take Profit and Stop Loss ===== */
-.ox[data-tsep=on] .ox-tsep { display: block; }
-/* ===== owner 6 Dec, option 7 (data-rtitle=off): no Risk Management title; with % / Price in the fields the row goes ===== */
-.ox[data-rtitle=off] .ox-rt { display: none; }
-.ox[data-rtitle=off] .ox-rh { justify-content: flex-end; }
-.ox[data-rtitle=off][data-unitb=field] .ox-rh { display: none; }
-
-/* ===== owner 6 Dec, option 8 (data-swpos=left): the Take Profit / Stop Loss switch before its name, 10 apart ===== */
-.ox[data-swpos=left] .ox-leg .ox-lr { flex-direction: row-reverse; justify-content: flex-end; gap: 10px; }
-
-/* ===== owner 6 Dec, option 9 (data-ctl=tick): the kit's tick (f-check: brand fill + white tick when on) in place of the
-   TP / SL switch; hit area 44 ===== */
-.ox-chk { position: relative; display: grid; place-items: center; cursor: pointer; }
-.ox-chk::before { content: ""; position: absolute; inset: -10px; }   /* hit area 44 (::after is the glass rim) */
-.ox-chk svg { width: var(--option-checkbox-tick-size); height: var(--option-checkbox-tick-size); color: var(--option-radio-tick); stroke-width: var(--option-checkbox-tick-stroke); }
-
-/* owner 6 Dec: the tick as glass: a filled box with a glass rim (the primary rim's two lit corners, 1px). Off: frosted
-   white glass, a lit top edge and a soft drop; on: the brand fill, the same rim in the primary rim colour, a lit top
-   edge and a faint brand glow */
-.ox-chk { width: 24px; height: 24px; border: 0; border-radius: 7px; --k-rim-c: var(--c-glass-edge); --k-ring-w: 1px;
+/* the TP / SL tick (owner 6 Dec, locked), glass: a filled box with a glass rim (the primary rim's two lit corners, 1px).
+   Off: frosted white glass, a lit top edge, a soft drop; on: the brand fill, the rim in the primary rim colour, a faint
+   brand glow. Kit f-check underneath; 24, r7; hit area 44 on ::before (::after is the rim) */
+.ox-chk { position: relative; display: grid; place-items: center; cursor: pointer; width: 24px; height: 24px; border: 0; border-radius: 7px; --k-rim-c: var(--c-glass-edge); --k-ring-w: 1px;
   background: linear-gradient(165deg, var(--c-glass-sel), color-mix(in srgb, var(--c-glass-sel) 62%, transparent));
   box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 70%, transparent), 0 1px 3px rgba(0,0,0,.10); transition: background .18s, box-shadow .18s; }
+.ox-chk::before { content: ""; position: absolute; inset: -10px; }
+.ox-chk svg { width: var(--option-checkbox-tick-size); height: var(--option-checkbox-tick-size); color: var(--option-radio-tick); stroke-width: var(--option-checkbox-tick-stroke); }
 [data-mode=dark] .ox-chk { background: linear-gradient(165deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 3px rgba(0,0,0,.4); --k-rim-c: rgba(255,255,255,.55); }
 .ox-chk.is-on, [data-mode=dark] .ox-chk.is-on { background: var(--g-brand); --k-rim-c: var(--c-primary-rim);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 8px color-mix(in srgb, var(--c-accent) 35%, transparent); }
@@ -10504,8 +10461,11 @@ window.__OXY = {"sym": "XAUUSD", "dp": 2, "bid": 2384.5, "ask": 2384.75, "contra
 window.__OXA = {"free": 11907.6, "lev": 200, "tag": "Real"};
 window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />"};
 // ---- Order ticket (owner 6 Dec: "dựng giống HSB"). The figures are the HSB review's port of order_math.dart and
-// order_v2_controller.dart (hsb_app/docs/redesign/tools/order/order.js + risk.js), line for line, on the default layout
-// (specs/order.md §3). Opens from Product details' Sell / Buy; ?ox=buy|sell or window.__OX_START opens on it.
+// order_v2_controller.dart (hsb_app/docs/redesign/tools/order/order.js + risk.js), line for line. Layout: HSB's default,
+// then the owner's picks of 6 Dec, all locked ("chốt hết bật hết"): Lot and TP / SL straight on the page (on-page field
+// fill), − and + as buttons of their own beside each field, % / Price picked inside each TP / SL field, separators under
+// Lot and between TP and SL, no Risk Management title, a glass tick before the TP / SL name.
+// Opens from Product details' Sell / Buy; ?ox=buy|sell or window.__OX_START opens on it.
 (() => {
   const ox = document.getElementById('ox'), scr = document.getElementById('scr');
   if (!ox) return;
@@ -10543,9 +10503,8 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const cfg = (u, tp) => { const p = Math.round(u * 100), t = tp ? TPL : SLL; return p < 30 ? t[0] : p <= 50 ? t[1] : t[2]; };
   const use = () => { const r = margin(lotNow()), f = A.free; return r <= 0 ? 0 : f <= 0 ? 1 : Math.min(1, r / f); };
   const L = tp => tp ? S.tp : S.sl;
-  // owner 6 Dec option: % / Price chosen inside each TP / SL field, each on its own (HSB O-54 "In the field"); else one for both
-  const inField = () => ox.dataset.unitb === 'field';
-  const U = tp => inField() ? L(tp).unit : S.unit;
+  // % / Price is picked inside each TP / SL field, each on its own (HSB O-54 "In the field")
+  const U = tp => L(tp).unit;
   const presets = tp => { const e = entry(), dp = Y.dp;
     if (U(tp) === 'price') { const t = tp ? [.0025, .005, .01] : [.001, .0025, .005], up = tp !== sell(); return t.map(x => fix(up ? e + x * e : e - x * e, dp)); }
     const w = pctWin(tp); if (!w || !scale()) return [0, 0, 0];
@@ -10577,10 +10536,11 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const setTab = tab => { S.tab = tab; if (pending() && !(parseFloat(S.tgt) > 0)) S.tgt = nearest().toFixed(Y.dp); anchor(); };
 
   // ---- drawing ----
-  const field = (key, label, value, err, off = {}) => `<div class="ox-fg"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}"><span class="ox-fl">${label}</span>`
-    + `<input class="ox-v" data-k="${key}" type="text" inputmode="decimal" autocomplete="off" aria-label="${label}" value="${value}">`
-    + `<span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" data-k="${key}" data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
-    + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" data-k="${key}" data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></div>`
+  // a field: [label | figure in its centre] then − and + as round buttons of their own; `at` = data-k or data-leg
+  const steps = (at, off = {}) => `<span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
+    + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" ${at} data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span>`;
+  const field = (key, label, value, err, off = {}) => `<div class="ox-fg"><div class="ox-fr"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}"><span class="ox-fl">${label}</span>`
+    + `<input class="ox-v" data-k="${key}" type="text" inputmode="decimal" autocomplete="off" aria-label="${label}" value="${value}"></div>${steps(`data-k="${key}"`, off)}</div>`
     + (err ? `<p class="ox-note is-err">${err}</p>` : '') + '</div>';
   const cells = () => { const q = quote(), c = (k, lb, v) => `<span class="ox-side ${k}${S.side === k ? ' is-on k-ring' : ''} k-bubble k-press-neutral" data-side="${k}" role="button">`
       + `<small>${lb}</small><b>${v.toFixed(Y.dp)}</b></span>`;
@@ -10601,7 +10561,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const set0 = [.01, .02, .1, .2, 1].filter(v => v >= Y.vmin && v <= Y.vmax), chips = set0.length ? set0 : [Y.vmin];
     const u = use(), pct = Math.round(u * 100), bd = band(u);
     const help = `<i class="ox-q">${ico('circle-help', 12)}</i>`;
-    return `<div class="k-box k-rim ox-card ox-lotc">${field('lot', 'Lots', S.lotText, err, { lo: lot <= Y.vmin, hi: lot >= Y.vmax })}`
+    return `<div class="ox-lot">${field('lot', 'Lots', S.lotText, err, { lo: lot <= Y.vmin, hi: lot >= Y.vmax })}`
       + `<div class="ox-chips" style="--n:${chips.length}">${chips.map(c => `<span class="ox-chip k-bubble k-press-neutral${Math.abs(c - lot) < 1e-9 ? ' is-on' : ''}" data-lot="${c}" role="button"><b>${c.toFixed(2)}</b></span>`).join('')}</div>`
       + `<div class="ox-met"><span class="ox-m"><small>Free Margin${help}</small><b>${(A.free < 0 ? '−' : '') + money(A.free)}</b></span><i class="ox-vs"></i>`
       + `<span class="ox-m"><small>Required${help}</small><b>${money(margin(lot))}</b></span><i class="ox-vs"></i>`
@@ -10621,15 +10581,15 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
         + `<div class="ox-ticks">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button"><small>${n}</small><b>${p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
     const foot = e == null && !(pct && !isNaN(x)) ? '' : `<div class="ox-est">${estH}${pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : ''}</div>`;
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn ? `<p class="ox-note is-warn">${warn}</p>` : '';
-    return `<div class="k-box k-rim ox-card ox-leg ${key}${l.on ? ' is-open' : ''}"><div class="ox-lr"><span class="ox-ln">${tp ? 'Take Profit' : 'Stop Loss'}</span>`
-      + (ox.dataset.ctl === 'tick' ? `<span class="f-check ox-chk k-rim-primary${l.on ? ' is-on' : ''}" role="checkbox" aria-checked="${l.on}" aria-label="${tp ? 'Take Profit' : 'Stop Loss'}" data-leg="${key}">${l.on ? ico('check', 14) : ''}</span>`
-        : `<span class="f-switch is-tight${l.on ? ' is-on' : ''}" role="switch" aria-checked="${l.on}" data-leg="${key}"><span class="f-sw-track"><i></i></span><span class="f-sw-thumb"></span></span>`) + '</div>'
-      + (l.on ? `<div class="ox-lin"><div class="ox-fg"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">`
-        + (inField() ? `<span class="ox-fl ox-usel k-bubble${S.menu === key ? ' is-open' : ''}" data-leg="${key}" role="button" aria-haspopup="menu">${pct ? '%' : 'Price'}${ico('chevron-down', 14)}</span>` : `<span class="ox-fl">${pct ? '%' : 'Price'}</span>`)
-        + (inField() && S.menu === key ? `<div class="ox-um" role="menu">${[['pct', '%'], ['price', 'Price']].map(([u, n]) => `<div class="ox-umi${U(tp) === u ? ' is-on' : ''}" role="menuitemradio" data-leg="${key}" data-u="${u}"><span>${n}</span>${ico('check', 16)}</div>`).join('<i class="ox-umd"></i>')}</div>` : '')
-        + `<input class="ox-v" data-leg="${key}" type="text" inputmode="${pct ? 'numeric' : 'decimal'}" autocomplete="off" aria-label="${tp ? 'Take Profit' : 'Stop Loss'}" value="${t}">`
-        + `<span class="ox-st k-bubble k-press-neutral" data-leg="${key}" data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
-        + `<span class="ox-st k-bubble k-press-neutral" data-leg="${key}" data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></div>${note}</div>${sug}${foot}</div>` : '')
+    // the glass tick, then the name; open: the field (its unit pill + menu at the start), the chips or slider, Est.
+    return `<div class="ox-leg ${key}${l.on ? ' is-open' : ''}"><div class="ox-lr">`
+      + `<span class="f-check ox-chk k-rim-primary${l.on ? ' is-on' : ''}" role="checkbox" aria-checked="${l.on}" aria-label="${tp ? 'Take Profit' : 'Stop Loss'}" data-leg="${key}">${l.on ? ico('check', 14) : ''}</span>`
+      + `<span class="ox-ln">${tp ? 'Take Profit' : 'Stop Loss'}</span></div>`
+      + (l.on ? `<div class="ox-lin"><div class="ox-fg"><div class="ox-fr"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">`
+        + `<span class="ox-usel k-bubble${S.menu === key ? ' is-open' : ''}" data-leg="${key}" role="button" aria-haspopup="menu">${pct ? '%' : 'Price'}${ico('chevron-down', 14)}</span>`
+        + `<input class="ox-v" data-leg="${key}" type="text" inputmode="${pct ? 'numeric' : 'decimal'}" autocomplete="off" aria-label="${tp ? 'Take Profit' : 'Stop Loss'}" value="${t}"></div>${steps(`data-leg="${key}"`)}</div>`
+        + (S.menu === key ? `<div class="ox-um" role="menu">${[['pct', '%'], ['price', 'Price']].map(([u, n]) => `<div class="ox-umi${U(tp) === u ? ' is-on' : ''}" role="menuitemradio" data-leg="${key}" data-u="${u}"><span>${n}</span>${ico('check', 16)}</div>`).join('<i class="ox-umd"></i>')}</div>` : '')
+        + `${note}</div>${sug}${foot}</div>` : '')
       + '</div>';
   };
   // ticks evenly spaced although the prices are not (risk.js rkFraction)
@@ -10644,9 +10604,8 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     return `<div class="k-box k-rim ox-card ox-exp"><div class="ox-lr"><span class="ox-ln">Expiry</span><span class="ox-ext">Expires ${p(t.getDate())}-${p(t.getMonth() + 1)}-${t.getFullYear()} 23:59:59</span></div>`
       + `<div class="ox-chips" style="--n:2">${[['today', 'Today'], ['week', 'This Week']].map(([k, n]) => `<span class="ox-chip k-bubble k-press-neutral${S.exp === k ? ' is-on' : ''}" data-exp="${k}" role="button"><b>${n}</b></span>`).join('')}</div></div>`;
   };
-  const risk = () => `<div class="ox-rh"><span class="ox-rt">Risk Management<i class="ox-q">${ico('circle-help', 14)}</i></span>`
-    + (inField() ? '' : `<span class="ox-unit" data-on="${S.unit}"><i class="ox-upill"></i><span class="k-bubble" data-unit="pct" role="button">%</span><span class="k-bubble" data-unit="price" role="button">Price</span></span>`) + '</div>'
-    + leg(true) + '<i class="ox-lsep ox-tsep" aria-hidden="true"></i>' + leg(false) + expiry();
+  const SEP = '<i class="ox-sep" aria-hidden="true"></i>';
+  const risk = () => leg(true) + SEP + leg(false) + expiry();
   const dock = () => { const ok = can(), lab = `${sell() ? 'Sell' : 'Buy'} · ${lotNow().toFixed(2)} Lots`;
     return `<a class="b-btn k-ring k-bubble k-press-neutral ox-go ${S.side}${ok ? '' : ' is-off'}" role="button" aria-disabled="${!ok}"><span class="ox-acc">${A.tag}</span><span class="b-label">${lab}</span></a>`; };
 
@@ -10662,12 +10621,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   }
   const morph = (el, html) => { const t = document.createElement('div'); t.innerHTML = html; same(el, Object.assign(t, { className: el.className, id: el.id })); };
   const main = document.getElementById('oxmain'), bs = document.getElementById('oxbs'), dk = document.getElementById('oxdock');
-  const sync = () => { morph(main, target() + volume() + '<i class="ox-lsep" aria-hidden="true"></i>' + risk()); morph(bs, cells()); morph(dk, dock()); fitMet(); };
+  const sync = () => { morph(main, target() + volume() + SEP + risk()); morph(bs, cells()); morph(dk, dock()); fitMet(); };
   // Estimation: label and figure share a line when every figure fits, else all stack (O-43)
-  // the Risk Management title shrinks before it would wrap (fit rules: labels shrink first)
-  const fitRt = () => { const r = main.querySelector('.ox-rt'); if (!r) return; r.style.fontSize = ''; let f = parseFloat(getComputedStyle(r).fontSize);
-    while (r.scrollWidth > r.clientWidth + .5 && f > 14) { f -= .5; r.style.fontSize = f + 'px'; } };
-  const fitMet = () => { fitRt(); const m = main.querySelector('.ox-met'); if (!m) return; m.classList.remove('inline');
+  const fitMet = () => { const m = main.querySelector('.ox-met'); if (!m) return; m.classList.remove('inline');
     const rg = document.createRange(), w = e => { rg.selectNodeContents(e); return rg.getBoundingClientRect().width; };
     m.classList.toggle('inline', [...m.querySelectorAll('.ox-m')].every(c => w(c.querySelector('small')) + w(c.querySelector('b')) + 6 + (c.querySelector('.ox-bar') ? 30 : 0) <= c.clientWidth - 12)); };
 
@@ -10679,12 +10635,11 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const ch = t.closest('.ox-chip[data-lot]'); if (ch) { document.activeElement?.blur?.(); lotSet(+ch.dataset.lot); sync(); return; }
     const ex = t.closest('.ox-chip[data-exp]'); if (ex) { S.exp = ex.dataset.exp; sync(); return; }
     const pr = t.closest('.ox-chip[data-leg], .ox-tick[data-leg]'); if (pr) { document.activeElement?.blur?.(); const tp = pr.dataset.leg === 'tp'; set(tp, +pr.dataset.val); if (U(tp) === 'price') commitLeg(tp); sync(); return; }
-    const sw = t.closest('.f-switch[data-leg], .ox-chk[data-leg]'); if (sw) { const l = L(sw.dataset.leg === 'tp'); l.on = !l.on; sync(); return; }
+    const sw = t.closest('.ox-chk[data-leg]'); if (sw) { const l = L(sw.dataset.leg === 'tp'); l.on = !l.on; sync(); return; }
     const ui = t.closest('.ox-umi'); if (ui) { const tp = ui.dataset.leg === 'tp', l = L(tp), u = ui.dataset.u; S.menu = null;
       if (u !== l.unit) { l.unit = u; if (u === 'pct') l.pct = fromPrice(tp); } sync(); return; }
     const us = t.closest('.ox-usel'); if (us) { document.activeElement?.blur?.(); S.menu = S.menu === us.dataset.leg ? null : us.dataset.leg; sync(); return; }
     if (S.menu) { S.menu = null; sync(); }
-    const un = t.closest('.ox-unit [data-unit]'); if (un) { const u = un.dataset.unit; if (u !== S.unit) { S.unit = S.tp.unit = S.sl.unit = u; if (u === 'pct') { S.tp.pct = fromPrice(true); S.sl.pct = fromPrice(false); } sync(); } return; }
     const st = t.closest('.ox-st'); if (st && !st.classList.contains('is-off')) {
       const d = +st.dataset.d;
       if (st.dataset.leg) { const tp = st.dataset.leg === 'tp', l = L(tp);
@@ -10723,7 +10678,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const blk = document.getElementById('oxblk'), tabs = [...ox.querySelectorAll('.ox-tabs .r-cb-item')];
   const eng = window.__ntBlock(ox, blk, document.getElementById('ox-blk-rim'));
   const reset = side => {
-    S = { side, tab: 'Market', unit: 'pct', exp: 'today', fld: null, lotText: Y.vstep.toFixed(lotDp()), tgt: '',
+    S = { side, tab: 'Market', exp: 'today', fld: null, lotText: Y.vstep.toFixed(lotDp()), tgt: '',
       tp: { on: false, price: '', pct: null, seed: true, unit: 'pct' }, sl: { on: false, price: '', pct: null, seed: true, unit: 'pct' }, menu: null };
     const mid = ((Y.bid + Y.ask) / 2).toFixed(Y.dp); S.tp.price = S.sl.price = mid; S.tgt = nearest().toFixed(Y.dp); anchor();
     tabs.forEach(x => x.classList.toggle('is-on', x.dataset.x === 'Market'));
@@ -10733,27 +10688,6 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   window.__oxOpen = open;
   document.addEventListener('click', e => { const b = e.target.closest('.sd-btn.sell, .sd-btn.buy'); if (b && scr.classList.contains('is-sd')) open(b.classList.contains('sell') ? 'sell' : 'buy'); });
   addEventListener('resize', () => scr.classList.contains('is-ox') && sync());
-  // ---- owner 6 Dec, options to play with (review switches; URL params too) ----
-  // 1. the Lot card without its box, straight on the page, its field and chips in the on-page fill (?lotc=flat)
-  const opt = (k, v) => { if (k === 'unitb' && S.tp) { S.menu = null; S.tp.unit = S.sl.unit = S.unit; S.tp.pct = fromPrice(true); S.sl.pct = fromPrice(false); }
-    ox.dataset[k] = v; if ((k === 'unitb' || k === 'ctl') && S.tp) sync(); document.querySelectorAll('#oxopt-' + k + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); requestAnimationFrame(fitMet); };
-  document.querySelectorAll('[id^=oxopt-]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) opt(g.id.slice(6), b.dataset.v); }));
-  // 2. Take Profit / Stop Loss the same way (?riskc=flat)
-  { const q = new URLSearchParams(location.search); opt('lotc', q.get('lotc') === 'flat' ? 'flat' : 'box'); opt('riskc', q.get('riskc') === 'flat' ? 'flat' : 'box');
-    // 3. − and + out of the field (?steps=out); 4. % / Price inside each TP / SL field (?unitb=field; owner 6 Dec: the two-button try dropped)
-    opt('steps', q.get('steps') === 'out' ? 'out' : 'in'); opt('unitb', q.get('unitb') === 'field' ? 'field' : 'head');
-    // 5. a separator under the Lot area (?lsep=on)
-    opt('lsep', q.get('lsep') === 'on' ? 'on' : 'off');
-    // 6. a separator between Take Profit and Stop Loss (?tsep=on); 7. no Risk Management title (?rtitle=off)
-    opt('tsep', q.get('tsep') === 'on' ? 'on' : 'off'); opt('rtitle', q.get('rtitle') === 'off' ? 'off' : 'on');
-    // 8. the TP / SL switch before its name (?swpos=left)
-    opt('swpos', q.get('swpos') === 'left' ? 'left' : 'right');
-    // 9. a tick in place of the TP / SL switch (?ctl=tick)
-    opt('ctl', q.get('ctl') === 'tick' ? 'tick' : 'switch'); }
-  // review: every option at once (Gốc = all off, Thử = all on)
-  const ALL = { lotc: ['box', 'flat'], riskc: ['box', 'flat'], steps: ['in', 'out'], unitb: ['head', 'field'], lsep: ['off', 'on'], tsep: ['off', 'on'], rtitle: ['on', 'off'], swpos: ['right', 'left'], ctl: ['switch', 'tick'] };
-  document.getElementById('oxopt-all')?.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return;
-    for (const k in ALL) opt(k, ALL[k][b.dataset.v === 'on' ? 1 : 0]); });
   const st = new URLSearchParams(location.search).get('ox') || window.__OX_START;
   if (st) open(st === 'sell' ? 'sell' : 'buy');
 })();
