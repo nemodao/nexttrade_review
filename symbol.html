@@ -10701,7 +10701,11 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     // owner 6 Dec: as Lot / TP / SL: no box, on the page; the title as the Risk Management label (14/20 500), the order type
     // tag right; the slider as the tube: Min / Market / Max inside, their prices under (a tap goes there), then At
     const dp = Y.dp, r = span(), m = mkt(), p = parseFloat(S.tgt), t = TYPES[type()], bad = tgtBad(), vals = [r.min, m, r.max];
-    const f = r.max <= r.min ? .5 : frac3(vals, isNaN(p) ? m : p);
+    // owner 6 Dec: the thumb starts on the word Market: the no-go band round the market (stops level) folds into the tube's
+    // middle, so the nearest valid price on either side (Limit / Stop) sits right on Market; left of it one side, right the other
+    const w1 = limit(), w2 = stop(), lo = Math.max(...[w1, w2].filter(w => w.max <= m).map(w => w.max), r.min), hi = Math.min(...[w1, w2].filter(w => w.min >= m).map(w => w.min), r.max);
+    const tf = v => v <= lo ? .5 * (v - r.min) / ((lo - r.min) || 1) : v >= hi ? .5 + .5 * (v - hi) / ((r.max - hi) || 1) : .5;
+    const f = r.max <= r.min ? .5 : Math.min(1, Math.max(0, tf(isNaN(p) ? m : p)));
     const err = bad ? `Enter a target price between ${r.min.toFixed(dp)} and ${r.max.toFixed(dp)}` : '';
     const figs = ['Min', 'Market', 'Max'].map((n, i) => `<span class="ox-tick" data-tgv="${vals[i].toFixed(dp)}" role="button" aria-label="${n}"><b>${vals[i].toFixed(dp)}</b></span>`).join('');
     // owner 6 Dec: no title row; the field says Target, the order type tag sits at its right (where TP / SL keep the unit)
@@ -10709,7 +10713,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       // owner 6 Dec: the field (labelled Target Price, was At) first, the tube under it
       + field('tgt', 'Target', S.tgt, err, {}, true, t ? `<span class="ox-type">${t}</span>` : '')
       // owner 6 Dec: its fill starts at Market and runs out to either side (data-bi)
-      + tube('id="oxtgt" data-bi', ['Min', 'Market', 'Max'], vals, f, true, figs) + '</div>';
+      + tube('id="oxtgt" data-bi', ['Min', 'Market', 'Max'], [r.min, lo, hi, r.max], f, true, figs) + '</div>';
   };
   const band = u => u >= .8 ? 'risk' : u >= .6 ? 'warn' : 'safe';
   const volume = () => {
@@ -10901,7 +10905,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     if (!el.classList.contains('ox-tube')) return (x - r.left - 11) / (r.width - 22);
     const tl = +el.dataset.tl || 25, tr = +el.dataset.tr || 25, W = r.width, p = x - r.left;   // the inverse of fitMs' two runs
     return p <= W / 2 ? .5 * (p - tl) / (W / 2 - tl) : .5 + .5 * (p - W / 2) / (W / 2 - tr); };   // the tube: the thumb's centre runs 17 in from each end
-  const pick = x => { if (drag.tg) { S.tgt = valueAt(JSON.parse(drag.el.dataset.p), fx(drag.el, x), Y.dp).toFixed(Y.dp); anchor(); }
+  // the target: [min, the last valid price under the market, the first over it, max]: two runs meeting at Market
+  const pick = x => { if (drag.tg) { const q = JSON.parse(drag.el.dataset.p), g = Math.min(1, Math.max(0, fx(drag.el, x)));
+      S.tgt = (g <= .5 ? q[0] + (q[1] - q[0]) * g * 2 : q[2] + (q[3] - q[2]) * (g - .5) * 2).toFixed(Y.dp); anchor(); }
     else set(drag.tp, valueAt(drag.p, fx(drag.el, x), U(drag.tp) === 'pct' ? 0 : Y.dp)); sync(); };   // % in whole steps
   ox.addEventListener('pointerdown', e => { const s = e.target.closest('.ox-sl'); if (!s) return; document.activeElement?.blur?.();
     drag = s.id === 'oxtgt' ? { el: s, tg: true } : { el: s, tp: s.dataset.leg === 'tp', p: JSON.parse(s.dataset.p) }; e.preventDefault(); pick(e.clientX); });
