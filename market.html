@@ -8278,10 +8278,10 @@
    token; each half taps */
 .ox { --stpw: 82px; --stph: 42.8px; --stpm: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='92' height='48' viewBox='0 0 92 48'><path d='M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z'/></svg>"); }
 .ox-stp { position: relative; flex: none; align-self: center; width: var(--stpw); height: var(--stph); }
-.ox-stp-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; fill: var(--oxff, var(--field-fill-on-box)); }   /* the shape, drawn (was a mask) */
+.ox-stp-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }   /* the shape, drawn (was a mask) */
 .ox-st { position: absolute; top: 0; width: var(--stph); height: var(--stph); border-radius: 50%; display: grid; place-items: center;
   color: var(--c-t1); cursor: pointer; --k-swell: var(--step-field-step-swell); }
-.ox-st:first-child { left: 0; } .ox-st:last-child { right: 0; }
+.ox-st[data-d="-1"] { left: 0; } .ox-st[data-d="1"] { right: 0; }   /* (the SVG is the first child now) */
 .ox-st svg { width: 17px; height: 17px; }
 .ox-st.is-off { opacity: var(--step-field-step-limit-opacity); pointer-events: none; }
 .ox-note { margin: 0 4px; font-size: 12px; line-height: 16px; }
@@ -8502,18 +8502,25 @@
 .ox .ox-um.ox-um-l { left: 0; right: auto; }
 .ox .ox-um.up { top: auto; bottom: 54px; }   /* no room under the field: it opens upward */
 
-/* owner 6 Dec: the half being pressed lights up and grows: a disc over it (the field fill, a soft light from its centre,
-   a lit rim), scaled 1.08, in at once, out over .35s; the other half stays. Light: a white core, a faint brand halo, a
-   brand-tinted rim; dark: a soft white light, a white rim */
-.ox-st::before { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(1);
-  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1);
-  background: radial-gradient(closest-side, #fff 0%, #fff 38%, color-mix(in srgb, var(--c-accent) 20%, #fff) 62%, color-mix(in srgb, var(--c-accent) 6%, var(--oxff, var(--field-fill-on-box))) 100%);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-accent) 55%, #fff), 0 2px 8px color-mix(in srgb, var(--c-accent) 22%, transparent); }
-[data-mode=dark] .ox-st::before { background: radial-gradient(closest-side, color-mix(in srgb, #fff 26%, var(--oxff, var(--field-fill-on-box))), color-mix(in srgb, #fff 12%, var(--oxff, var(--field-fill-on-box))) 45%, var(--oxff, var(--field-fill-on-box)));
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), 0 2px 10px rgba(0,0,0,.5); }
-.ox-st.is-press::before, .ox-st:active::before { opacity: 1; transform: scale(1.08); transition-duration: .06s, .12s; }
+/* owner 6 Dec (redone): pressing a half lights the button itself, in neutral, inside its SVG: a light rising from the
+   pressed end across the shape (not a disc) and the shape's own outline lit, strongest at that end, fading toward the
+   other; the button grows a little toward the pressed end (the other end stays put). In at once, out over .35s */
+.ox-stp { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.ox-stp-bg .ox-sh { fill: var(--oxff, var(--field-fill-on-box)); }
+.ox-stp-bg .ox-gl, .ox-stp-bg .ox-rm { opacity: 0; transition: opacity .35s ease; }
+.ox-stp.is-l .ox-gl-l, .ox-stp.is-l .ox-rm-l, .ox-stp.is-r .ox-gl-r, .ox-stp.is-r .ox-rm-r { opacity: 1; transition-duration: .06s; }
+.ox-g0 { stop-color: #fff; stop-opacity: 1; } .ox-g1 { stop-color: #fff; stop-opacity: .8; } .ox-g2 { stop-color: #fff; stop-opacity: 0; }
+.ox-r0 { stop-color: #0A0B0C; stop-opacity: .26; } .ox-r1 { stop-color: #0A0B0C; stop-opacity: .14; } .ox-r2 { stop-color: #0A0B0C; stop-opacity: .04; }
+[data-mode=dark] .ox-g0 { stop-opacity: .22; } [data-mode=dark] .ox-g1 { stop-opacity: .1; }
+[data-mode=dark] .ox-r0 { stop-color: #fff; stop-opacity: .62; } [data-mode=dark] .ox-r1 { stop-color: #fff; stop-opacity: .22; } [data-mode=dark] .ox-r2 { stop-color: #fff; stop-opacity: .05; }
+.ox-stp.is-l { transform: scale(1.04); transform-origin: 100% 50%; }
+.ox-stp.is-r { transform: scale(1.04); transform-origin: 0% 50%; }
+.ox-stp.is-l, .ox-stp.is-r { transition-duration: .12s; }
+.ox-stp-bg { z-index: 0; } .ox-st { z-index: 1; }   /* the shape (with its light and rim), then − / + */
+.ox-stp-bg { transition: filter .35s ease; }
+.ox-stp.is-l .ox-stp-bg, .ox-stp.is-r .ox-stp-bg { filter: drop-shadow(0 2px 6px rgba(10,11,12,.10)); transition-duration: .12s; }   /* a soft lift, along the real shape */
+[data-mode=dark] .ox-stp.is-l .ox-stp-bg, [data-mode=dark] .ox-stp.is-r .ox-stp-bg { filter: drop-shadow(0 2px 8px rgba(0,0,0,.45)); }
 .ox-st svg { position: relative; z-index: 1; }
-.ox-st.is-press, .ox-st:active { z-index: 2; }
 
 /* owner 6 Dec: the chosen tab's glow (Market / Pending) hugs its word: no drawn patch (.mk-tglow off on this page); the
    label itself glows (a layered brand text-shadow following the letters) */
@@ -10741,9 +10748,17 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // ---- drawing ----
   // a field: [label | figure in its centre] then − and + as one waisted button (two circles joined, owner 6 Dec); each half
   // its own tap; `at` = data-k or data-leg
-  // the waisted shape drawn as an SVG under the halves (owner 6 Dec: no mask, so a pressed half can grow past it)
-  const STPBG = '<svg class="ox-stp-bg" viewBox="0 0 92 48" preserveAspectRatio="none" aria-hidden="true"><path d="M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z"/></svg>';
-  const steps = (at, off = {}) => `<span class="ox-stp">${STPBG}<span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
+  // the waisted shape drawn as an SVG under the halves (owner 6 Dec); it also carries the press light: a neutral light from
+  // the pressed end across the shape and the shape's own rim lit from that end (two of each, left / right, shown by
+  // .is-l / .is-r on the button); ids per button (u)
+  const STP_D = 'M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z';
+  const stpBg = u => `<svg class="ox-stp-bg" viewBox="0 0 92 48" preserveAspectRatio="none" aria-hidden="true"><defs>`
+    + ['l', 'r'].map(k => `<linearGradient id="${u}g${k}" x1="${k === 'l' ? 0 : 1}" x2="${k === 'l' ? 1 : 0}" y1="0" y2="0"><stop offset="0" class="ox-g0"/><stop offset=".28" class="ox-g1"/><stop offset=".72" class="ox-g2"/></linearGradient>`
+      + `<linearGradient id="${u}r${k}" x1="${k === 'l' ? 0 : 1}" x2="${k === 'l' ? 1 : 0}" y1="0" y2="0"><stop offset="0" class="ox-r0"/><stop offset=".4" class="ox-r1"/><stop offset="1" class="ox-r2"/></linearGradient>`).join('')
+    + `<clipPath id="${u}c"><path d="${STP_D}"/></clipPath></defs><path class="ox-sh" d="${STP_D}"/>`
+    + ['l', 'r'].map(k => `<path class="ox-gl ox-gl-${k}" d="${STP_D}" fill="url(#${u}g${k})"/>`).join('')
+    + ['l', 'r'].map(k => `<path class="ox-rm ox-rm-${k}" d="${STP_D}" fill="none" stroke="url(#${u}r${k})" stroke-width="3" clip-path="url(#${u}c)"/>`).join('') + '</svg>';
+  const steps = (at, off = {}) => `<span class="ox-stp">${stpBg('oxs' + (at.match(/"([^"]+)"/) || [, 'x'])[1])}<span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
     + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" ${at} data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></span>`;
   // `row`: a long label (Target Price) sits as the TP / SL fields do: the label left, the figure in the room after it
   const field = (key, label, value, err, off = {}, row = false, tail = '') => `<div class="ox-fg"><div class="ox-fr"><div class="ox-f${row ? ' ox-f2' : ''}${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">${row ? `<span class="ox-fn">${label}</span>` : `<span class="ox-fl">${label}</span>`}`
@@ -10945,8 +10960,10 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     if (f.dataset.k === 'lot') S.lotText = v; else S.tgt = v; anchor(); sync();
   });
   // the pressed half of − / + glows while held (owner 6 Dec)
-  ox.addEventListener('pointerdown', e => { const st = e.target.closest('.ox-st'); if (st && !st.classList.contains('is-off')) st.classList.add('is-press'); });
-  for (const k of ['pointerup', 'pointercancel', 'pointerleave']) ox.addEventListener(k, () => ox.querySelectorAll('.ox-st.is-press').forEach(x => x.classList.remove('is-press')));
+  // (redone 6 Dec): the button lights from the pressed end: .is-l (−) / .is-r (+) on the button while held
+  ox.addEventListener('pointerdown', e => { const st = e.target.closest('.ox-st'); if (!st || st.classList.contains('is-off')) return;
+    st.parentElement.classList.add(st === st.parentElement.querySelector('.ox-st') ? 'is-l' : 'is-r'); });
+  for (const k of ['pointerup', 'pointercancel', 'pointerleave']) ox.addEventListener(k, () => ox.querySelectorAll('.ox-stp.is-l, .ox-stp.is-r').forEach(x => x.classList.remove('is-l', 'is-r')));
   ox.addEventListener('pointerdown', e => { const k = e.target.closest('.ox-key'); if (!k) return; e.preventDefault();
     const f = document.activeElement?.closest?.('.ox-v') || ox.querySelector('.ox-v[data-' + (S.fld === 'tp' || S.fld === 'sl' ? 'leg' : 'k') + '="' + S.fld + '"]'); if (!f) return;
     const v = k.dataset.key; if (v === '.' && f.dataset.im === 'numeric') return;
