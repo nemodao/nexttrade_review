@@ -8390,6 +8390,14 @@
 .ox { container-type: inline-size; container-name: ox; }
 @container ox (max-width: 379.98px) {
   .ox-usel { background: none; padding: 0 2px 0 4px; }
+  /* owner 6 Dec: the tick becomes the start of the field: the field's full height, 36 wide (a little more than the field's
+     16 padding plus its own room), the field's r16 on the left, square on the right; the name and figure follow it.
+     Inside the focus / error ring (inset 1.5) so the ring stays whole */
+  .ox-f2:not(.ox-f0) { padding-left: 44px; }
+  .ox-f2 .f-check.ox-chk { position: absolute; left: 0; top: 0; bottom: 0; width: 36px; height: auto; border-radius: 16px 0 0 16px; box-shadow: inset -1px 0 0 rgba(255,255,255,.18); }
+  .ox-f2.is-on .f-check.ox-chk, .ox-f2.is-err .f-check.ox-chk { left: 1.5px; top: 1.5px; bottom: 1.5px; border-radius: 14.5px 0 0 14.5px; }
+  .ox-f2 .ox-chk::before { inset: 0 -4px 0 0; }
+  .ox-f2 .ox-chk svg { width: 14px; height: 14px; }
 }
 /* the preselected figure: a light brand wash, not the browser's grey block */
 .ox-v::selection { background: color-mix(in srgb, var(--c-accent) 26%, transparent); color: var(--c-t1); }
