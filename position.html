@@ -8252,8 +8252,13 @@
 .ox-fl { position: absolute; z-index: 1; left: 16px; top: 0; bottom: 0; display: flex; align-items: center; font: var(--step-field-label); color: var(--c-t2); pointer-events: none; }
 .ox-v { position: absolute; inset: 0; width: 100%; border: 0; outline: 0; background: none; text-align: center; padding: 0 56px;
   font: 500 16px/22px 'Plus Jakarta Sans', sans-serif; font-weight: var(--named-order-field-value-weight); color: var(--c-t1); font-variant-numeric: tabular-nums; }
-.ox-st { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--oxff, var(--field-fill-on-box)); color: var(--c-t1); cursor: pointer; --k-swell: var(--step-field-step-swell); }
+/* − and + (owner 6 Dec): one button, two 48 circles 44 apart joined by a soft waist (30 high at the middle; concave
+   fillets r7.39 tangent to both circles), 92 wide; the shape is a mask so the fill stays the field's token; each half taps */
+.ox-stp { position: relative; flex: none; width: 92px; height: 48px; background: var(--oxff, var(--field-fill-on-box));
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='92' height='48' viewBox='0 0 92 48'><path d='M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z'/></svg>") no-repeat center / 100% 100%; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='92' height='48' viewBox='0 0 92 48'><path d='M40.82 6.88A7.39 7.39 0 0 0 51.18 6.88A24.0 24.0 0 1 1 51.18 41.12A7.39 7.39 0 0 0 40.82 41.12A24.0 24.0 0 1 1 40.82 6.88Z'/></svg>") no-repeat center / 100% 100%; }
+.ox-st { position: absolute; top: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--c-t1); cursor: pointer; --k-swell: var(--step-field-step-swell); }
+.ox-st:first-child { left: 0; } .ox-st:last-child { right: 0; }
 .ox-st svg { width: 18px; height: 18px; }
 .ox-st.is-off { opacity: var(--step-field-step-limit-opacity); pointer-events: none; }
 .ox-note { margin: 0 4px; font-size: 12px; line-height: 16px; }
@@ -8364,7 +8369,7 @@
 .ox-u0 { position: absolute; left: 16px; top: 0; bottom: 0; display: flex; align-items: center; font: var(--step-field-label); color: var(--c-t2); }
 .ox-ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 56px; font: 400 16px/22px 'Plus Jakarta Sans', sans-serif; color: var(--c-t3); white-space: nowrap; }
 .ox[data-tpsl=field] .ox-leg .ox-ln { color: var(--c-t1); }
-.ox-st0 { flex: none; width: 48px; height: 48px; }   /* the room − / + take once open */
+.ox-st0 { flex: none; width: 92px; height: 48px; }   /* the room the − / + button takes once open */
 .ox[data-tpsl=field] .ox-leg.is-open .ox-st, .ox[data-tpsl=field] .ox-leg.is-open .ox-chips, .ox[data-tpsl=field] .ox-leg.is-open .ox-sl,
 .ox[data-tpsl=field] .ox-leg.is-open .ox-ticks, .ox[data-tpsl=field] .ox-leg.is-open .ox-est { animation: ox-in .22s ease both; }
 @keyframes ox-in { from { opacity: 0; } to { opacity: 1; } }
@@ -8374,7 +8379,7 @@
 .ox-fn { flex: none; font: var(--step-field-label); color: var(--c-t2); white-space: nowrap; }
 .ox-f2 .ox-v { position: static; flex: 1; min-width: 0; height: 100%; padding: 0; text-align: center; }
 .ox-f2 .ox-usel { position: static; flex: none; }
-.ox[data-tpsl=field] .ox-um { left: auto; right: calc(2 * 48px + 16px); }
+.ox[data-tpsl=field] .ox-um { left: auto; right: 100px; }
 /* not typing yet (owner 6 Dec): the name inside left, the unit plain on the right, centred under where the pill's text sits */
 .ox-f0.ox-f2 .ox-mid { flex: 1; }
 .ox-f0.ox-f2 .ox-u0 { position: static; flex: none; padding: 0 22px 0 10px; }   /* the pill's text inset: 10 left, chevron 14 + 4 + 8 right */
@@ -10555,9 +10560,10 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const setTab = tab => { S.tab = tab; if (pending() && !(parseFloat(S.tgt) > 0)) S.tgt = nearest().toFixed(Y.dp); anchor(); };
 
   // ---- drawing ----
-  // a field: [label | figure in its centre] then − and + as round buttons of their own; `at` = data-k or data-leg
-  const steps = (at, off = {}) => `<span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
-    + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" ${at} data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span>`;
+  // a field: [label | figure in its centre] then − and + as one waisted button (two circles joined, owner 6 Dec); each half
+  // its own tap; `at` = data-k or data-leg
+  const steps = (at, off = {}) => `<span class="ox-stp"><span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
+    + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" ${at} data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></span>`;
   const field = (key, label, value, err, off = {}) => `<div class="ox-fg"><div class="ox-fr"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}"><span class="ox-fl">${label}</span>`
     + `<input class="ox-v" data-k="${key}" type="text" inputmode="decimal" autocomplete="off" aria-label="${label}" value="${value}"></div>${steps(`data-k="${key}"`, off)}</div>`
     + (err ? `<p class="ox-note is-err">${err}</p>` : '') + '</div>';
@@ -10609,7 +10615,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     // (where the pill comes), the middle empty; the same field and places as the full one
     if (fstyle && !l.on) return `<div class="ox-leg ${key} is-empty"><div class="ox-lin"><div class="ox-fr">`
       + `<div class="ox-f ox-f2 ox-f0" data-open="${key}" role="button" aria-label="${name}"><span class="ox-fn">${name}</span><span class="ox-mid"></span><span class="ox-u0">${pct ? '%' : 'Price'}</span></div>`
-      + `<i class="ox-st0" aria-hidden="true"></i><i class="ox-st0" aria-hidden="true"></i></div></div></div>`;
+      + `<i class="ox-st0" aria-hidden="true"></i></div></div></div>`;
     // the glass tick, then the name; open: the field (its unit pill + menu at the start), the chips or slider, Est.
     // owner 6 Dec, "Ô trống" open (full): no title outside; inside the field the name on the left, the figure between,
     // the % / Price pill on the right
