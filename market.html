@@ -8324,7 +8324,9 @@
 .ox-lr { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
 .ox-ln { font-size: 15px; line-height: 20px; font-weight: 500; }
 .ox-lin { display: grid; gap: 10px; }
-.ox-est { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; color: var(--c-t2); padding: 0 4px; }
+.ox-est { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.34; color: var(--c-t2); padding: 0 4px; overflow: hidden; white-space: nowrap; }
+.ox-est > * { flex: none; }
+.ox-wn { color: var(--c-warn-text); }   /* the far-target warning on the estimate's line (Price) */
 .ox-est small { font-size: 1em; }
 .ox-est b { font-weight: 500; color: var(--c-t1); font-variant-numeric: tabular-nums; } .ox-est b.up { color: var(--c-up-text); } .ox-est b.down { color: var(--c-down-text); }
 .ox-px { font-variant-numeric: tabular-nums; }
@@ -10726,8 +10728,11 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       const nm = `<span class="ox-tn">${labels.map(n => `<em>${n}</em>`).join('')}</span>`;
       sug = `<div class="ox-sl ox-tube" data-leg="${key}" data-p="${JSON.stringify(p)}" style="--f:${fr.toFixed(4)}"><i class="ox-tb">${nm}</i><i class="ox-tf"><span class="ox-tfi">${nm}</span></i>${isNaN(v) ? '' : `<i class="ox-th"><span class="ox-thi">${nm}</span></i>`}</div>`
         + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
-    const foot = e == null && !(pct && !isNaN(x)) ? '' : `<div class="ox-est">${estH}${pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : ''}</div>`;
-    const note = err ? `<p class="ox-note is-err">${err}</p>` : warn ? `<p class="ox-note is-warn">${warn}</p>` : '';
+    // owner 6 Dec: on Price the warning ("Far target — …") sits on the estimate's line, at its right; the line is always one
+    // line, its words shrinking to fit (fitEst)
+    const wInLine = !pct && warn && !err, right = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : wInLine ? `<span class="ox-wn">${warn}</span>` : '';
+    const foot = e == null && !right ? '' : `<div class="ox-est">${estH || '<span></span>'}${right}</div>`;
+    const note = err ? `<p class="ox-note is-err">${err}</p>` : warn && !wInLine ? `<p class="ox-note is-warn">${warn}</p>` : '';
     const name = tp ? 'Take Profit' : 'Stop Loss';
     // owner 6 Dec (locked "Ô trống"): not set = an empty field: the name inside on the left, the unit as plain text on the
     // right (where the pill comes), − / + beside it. A tap on the field opens it; − / + open it and step.
@@ -10789,7 +10794,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     v.style.fontSize = ''; lab.forEach(e => e.style.fontSize = ''); let a = 14, f = 16;
     while (tight() && a > 11) { a -= .5; lab.forEach(e => e.style.fontSize = a + 'px'); }
     while (tight() && f > 11) { f -= .5; v.style.fontSize = f + 'px'; } });
-  const fitMet = () => { fitF2(); const m = main.querySelector('.ox-met'); if (!m) return; m.classList.remove('inline');
+  // the estimate line stays one line: its words shrink together (12 → 9) until it fits
+  const fitEst = () => main.querySelectorAll('.ox-est').forEach(l => { l.style.fontSize = ''; let f = 12; while (l.scrollWidth > l.clientWidth + .5 && f > 9) { f -= .5; l.style.fontSize = f + 'px'; } });
+  const fitMet = () => { fitF2(); fitEst(); const m = main.querySelector('.ox-met'); if (!m) return; m.classList.remove('inline');
     const rg = document.createRange(), w = e => { rg.selectNodeContents(e); return rg.getBoundingClientRect().width; };
     m.classList.toggle('inline', [...m.querySelectorAll('.ox-m')].every(c => w(c.querySelector('small')) + w(c.querySelector('b')) + 6 + (c.querySelector('.ox-bar') ? 30 : 0) <= c.clientWidth - 12)); };
 
