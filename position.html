@@ -8423,7 +8423,7 @@
   /* owner 6 Dec: the tick becomes the start of the field: the field's full height, 36 wide (a little more than the field's
      16 padding plus its own room; narrowed to 30 on 6 Dec), the field's r16 on the left, square on the right; the name and figure follow it.
      Inside the focus / error ring (inset 1.5) so the ring stays whole */
-  .ox-f2:not(.ox-f0) { padding-left: 38px; }
+  .ox-leg .ox-f2:not(.ox-f0) { padding-left: 38px; }   /* the TP / SL fields only (the target field has no x) */
   /* owner 6 Dec: a lighter fill in the same tone (t1 at 10% over the field, 14% dark), no glass rim; an x (t2) in place
      of the tick: a tap removes the TP / SL */
   .ox-f2 .f-check.ox-chk, [data-mode=dark] .ox-f2 .f-check.ox-chk { position: absolute; left: 0; top: 0; bottom: 0; width: 30px; height: auto; border-radius: 16px 0 0 16px;
@@ -10661,7 +10661,8 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // its own tap; `at` = data-k or data-leg
   const steps = (at, off = {}) => `<span class="ox-stp"><span class="ox-st k-bubble k-press-neutral${off.lo ? ' is-off' : ''}" ${at} data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
     + `<span class="ox-st k-bubble k-press-neutral${off.hi ? ' is-off' : ''}" ${at} data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></span>`;
-  const field = (key, label, value, err, off = {}) => `<div class="ox-fg"><div class="ox-fr"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}"><span class="ox-fl">${label}</span>`
+  // `row`: a long label (Target Price) sits as the TP / SL fields do: the label left, the figure in the room after it
+  const field = (key, label, value, err, off = {}, row = false) => `<div class="ox-fg"><div class="ox-fr"><div class="ox-f${row ? ' ox-f2' : ''}${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">${row ? `<span class="ox-fn">${label}</span>` : `<span class="ox-fl">${label}</span>`}`
     + `<input class="ox-v" data-k="${key}" type="text" inputmode="none" data-im="decimal" autocomplete="off" aria-label="${label}" value="${value}"></div>${steps(`data-k="${key}"`, off)}</div>`
     + (err ? `<p class="ox-note is-err">${err}</p>` : '') + '</div>';
   const cells = () => { const q = quote(), c = (k, lb, v) => `<span class="ox-side ${k}${S.side === k ? ' is-on k-ring' : ''} k-bubble k-press-neutral" data-side="${k}" role="button">`
@@ -10681,8 +10682,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const err = bad ? `Enter a target price between ${r.min.toFixed(dp)} and ${r.max.toFixed(dp)}` : '';
     const figs = ['Min', 'Market', 'Max'].map((n, i) => `<span class="ox-tick" data-tgv="${vals[i].toFixed(dp)}" role="button" aria-label="${n}"><b>${vals[i].toFixed(dp)}</b></span>`).join('');
     return `<div class="ox-tgt"><div class="ox-ch"><span class="ox-tt">Target Price</span>${t ? `<span class="ox-type">${t}</span>` : ''}</div>`
-      + tube('id="oxtgt"', ['Min', 'Market', 'Max'], vals, f, true, figs)
-      + field('tgt', 'At', S.tgt, err) + '</div>';
+      // owner 6 Dec: the field (labelled Target Price, was At) first, the tube under it
+      + field('tgt', 'Target Price', S.tgt, err, {}, true)
+      + tube('id="oxtgt"', ['Min', 'Market', 'Max'], vals, f, true, figs) + '</div>';
   };
   const band = u => u >= .8 ? 'risk' : u >= .6 ? 'warn' : 'safe';
   const volume = () => {
@@ -10775,7 +10777,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const sync = () => { morph(main, (pending() ? target() + SEP : '') + volume() + RSEP + risk()); morph(bs, cells()); morph(dk, dock()); fitMet(); };;
   // Estimation: label and figure share a line when every figure fits, else all stack (O-43)
   // fit rules: money is never cut; the labels (the name, the pill's unit) shrink first (14 → 11), then the figure (16 → 11)
-  const fitF2 = () => main.querySelectorAll('.ox-f2:not(.ox-f0)').forEach(fl => { const v = fl.querySelector('.ox-v'), lab = [fl.querySelector('.ox-fn'), fl.querySelector('.ox-usel')];
+  const fitF2 = () => main.querySelectorAll('.ox-f2:not(.ox-f0)').forEach(fl => { const v = fl.querySelector('.ox-v'), lab = [fl.querySelector('.ox-fn'), fl.querySelector('.ox-usel')].filter(Boolean);
     const tight = () => v.scrollWidth > v.clientWidth + .5 || v.clientWidth < 1;
     v.style.fontSize = ''; lab.forEach(e => e.style.fontSize = ''); let a = 14, f = 16;
     while (tight() && a > 11) { a -= .5; lab.forEach(e => e.style.fontSize = a + 'px'); }
