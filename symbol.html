@@ -8333,7 +8333,7 @@
 /* sliders: track 2, thumb 22, dots 8 (named-order-slider-*) */
 .ox-sl { position: relative; height: var(--named-order-slider-height); margin: 0 2px; cursor: pointer; touch-action: none; }
 .ox-tr { position: absolute; left: var(--named-order-slider-inset); right: var(--named-order-slider-inset); top: 50%; height: var(--named-order-slider-track); margin-top: -1px; border-radius: 1px;
-  background: color-mix(in srgb, var(--c-t3) calc(var(--named-order-slider-track-alpha) * 100%), transparent); }
+  background: var(--oxff, var(--field-fill-on-box)); }   /* owner 6 Dec: every slider's unfilled track = the field fill */
 .ox-fill { position: absolute; left: var(--named-order-slider-inset); top: 50%; height: var(--named-order-slider-track); margin-top: -1px; border-radius: 1px; width: calc((100% - 2 * var(--named-order-slider-inset)) * var(--f)); background: var(--c-accent); }
 .ox-tk, .ox-mk { position: absolute; top: 50%; width: var(--named-order-slider-dot); height: var(--named-order-slider-dot); margin: -4px 0 0 -4px; border-radius: 50%;
   left: calc(var(--named-order-slider-inset) + (100% - 2 * var(--named-order-slider-inset)) * var(--t)); background: color-mix(in srgb, var(--c-t3) calc(var(--named-order-slider-dot-alpha) * 100%), transparent); }
@@ -8446,7 +8446,7 @@
    the prices on one line under them, aligned the same; the thumb (20, white) kept for review */
 .ox-tube { height: 20px; margin: 0; container-type: inline-size; }   /* owner 6 Dec: 24 → 20; the 11/14 words keep 3 above and below */
 .ox-tb, .ox-tf { position: absolute; top: 0; bottom: 0; border-radius: 10px; overflow: hidden; }
-.ox-tb { left: 0; right: 0; background: color-mix(in srgb, var(--c-t3) 20%, transparent); }
+.ox-tb { left: 0; right: 0; background: var(--oxff, var(--field-fill-on-box)); }   /* owner 6 Dec: the unfilled tube = the field fill where it sits */
 .ox-tf { left: 0; width: calc(var(--x, 25px) + 17px); background: var(--c-accent); }   /* 2 past the thumb's right edge (the fill wraps it, owner 6 Dec); never narrower than 34, so its r10 never squashes */
 .ox-tfi { position: absolute; left: 0; top: 0; bottom: 0; width: 100cqw; }   /* the tube's full width, so the white words sit on the grey ones */
 .ox-tn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; pointer-events: none; }
@@ -10691,14 +10691,14 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const e = est(tp), x = parseFloat(l.price), labels = ['Near', 'Mid', 'Far'];
     const estH = e == null ? '' : `<span><small>${tp ? 'Est. profit' : 'Est. loss'}</small> <b class="${e > 0 ? 'up' : e < 0 ? 'down' : ''}">${e > 0 ? '+' : e < 0 ? '−' : ''}${money(e)}</b></span>`;
     let sug;
-    if (pct) sug = `<div class="ox-chips" style="--n:3">${labels.map((n, i) => `<span class="ox-chip k-bubble k-press-neutral${t !== '' && +t === p[i] ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button"><small>${n}</small><b>${p[i]}%</b></span>`).join('')}</div>`;
-    else { const fr = isNaN(v) ? 0 : frac3(p, v);
+    // owner 6 Dec: % uses the same tube as Price (the chips are gone); its stops in whole %
+    { const fr = isNaN(v) ? 0 : frac3(p, v);
       // owner 6 Dec: a tube (24 high) filling with the drag; Near / Mid / Far inside it (left / centre / right), t2 on the
       // track and white where the fill has passed (the fill carries its own copy, clipped); the prices on one line under them
       // (a tap goes there); the thumb sits under the words (owner 6 Dec): it carries a dark copy of them, clipped to the circle
       const nm = `<span class="ox-tn">${labels.map(n => `<em>${n}</em>`).join('')}</span>`;
       sug = `<div class="ox-sl ox-tube" data-leg="${key}" data-p="${JSON.stringify(p)}" style="--f:${fr.toFixed(4)}"><i class="ox-tb">${nm}</i><i class="ox-tf"><span class="ox-tfi">${nm}</span></i>${isNaN(v) ? '' : `<i class="ox-th"><span class="ox-thi">${nm}</span></i>`}</div>`
-        + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
+        + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${pct ? p[i] + '%' : p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
     // owner 6 Dec: on Price the warning ("Far target — …") sits on the estimate's line, at its right; the line is always one
     // line, its words shrinking to fit (fitEst)
     const wInLine = !pct && warn && !err, right = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : wInLine ? `<span class="ox-wn">${warn}</span>` : '';
@@ -10841,7 +10841,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const tl = +el.dataset.tl || 25, tr = +el.dataset.tr || 25, W = r.width, p = x - r.left;   // the inverse of fitMs' two runs
     return p <= W / 2 ? .5 * (p - tl) / (W / 2 - tl) : .5 + .5 * (p - W / 2) / (W / 2 - tr); };   // the tube: the thumb's centre runs 17 in from each end
   const pick = x => { if (drag.tg) { const r = span(); S.tgt = (r.min + (r.max - r.min) * Math.min(1, Math.max(0, fx(drag.el, x)))).toFixed(Y.dp); anchor(); }
-    else set(drag.tp, valueAt(drag.p, fx(drag.el, x), Y.dp)); sync(); };
+    else set(drag.tp, valueAt(drag.p, fx(drag.el, x), U(drag.tp) === 'pct' ? 0 : Y.dp)); sync(); };   // % in whole steps
   ox.addEventListener('pointerdown', e => { const s = e.target.closest('.ox-sl'); if (!s) return; document.activeElement?.blur?.();
     drag = s.id === 'oxtgt' ? { el: s, tg: true } : { el: s, tp: s.dataset.leg === 'tp', p: JSON.parse(s.dataset.p) }; e.preventDefault(); pick(e.clientX); });
   addEventListener('pointermove', e => { if (drag) { drag.el = drag.tg ? document.getElementById('oxtgt') : ox.querySelector('.ox-sl[data-leg=' + (drag.tp ? 'tp' : 'sl') + ']'); if (drag.el) pick(e.clientX); } });
