@@ -8314,11 +8314,12 @@
 .ox-lot { gap: 10px; padding: 8px 0 13px; }   /* owner 6 Dec: even air round the Lot cluster: 22 from the tab row's foot to the field, 22 from the figures to "Risk Management" */
 /* the separators under Lot and between TP and SL (owner 6 Dec): the same line as the hairlines between Free Margin /
    Required / Margin Usage: 1px, line2, solid; 18 above and below (12 + 6). The one under Lot carries "Risk Management"
-   on its left (13/18 500 t2), the line running on after it, 10 apart */
+   on its left (14/20 500 t1, HSB's (?) after it: 14 t3, 4 apart), the line running on after it, 10 apart */
 .ox-sep { display: block; height: 1px; margin: 5.5px 0; background: var(--c-line2); }
-.ox-sept { display: flex; align-items: center; gap: 10px; height: 18px; margin: -3px 0; background: none; }
-.ox-sept span { flex: none; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--c-t2); white-space: nowrap; }
-.ox-sept i { flex: 1; height: 1px; background: var(--c-line2); }
+.ox-sept { display: flex; align-items: center; gap: 10px; height: 20px; margin: -4px 0 0; background: none; }   /* 12 down to the TP field */
+.ox-sept .ox-rt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--c-t1); white-space: nowrap; cursor: pointer; }
+.ox-sept .ox-q svg { width: 14px; height: 14px; display: block; }
+.ox-sept .ox-ln2 { flex: 1; height: 1px; background: var(--c-line2); }
 /* Expiry's row: the name 15/20, the date right */
 .ox-lr { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
 .ox-ln { font-size: 15px; line-height: 20px; font-weight: 500; }
@@ -10751,7 +10752,8 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const morph = (el, html) => { const t = document.createElement('div'); t.innerHTML = html; same(el, Object.assign(t, { className: el.className, id: el.id })); };
   const main = document.getElementById('oxmain'), bs = document.getElementById('oxbs'), dk = document.getElementById('oxdock');
   // owner 6 Dec: the separator between Lot and TP carries "Risk Management" on its left, the line running on after it
-  const RSEP = '<div class="ox-sep ox-sept"><span>Risk Management</span><i aria-hidden="true"></i></div>';
+  // with HSB's (?) after the name (HSB rkHead qhelp), 14/20 500 t1 (owner 6 Dec: the label's size)
+  const RSEP = `<div class="ox-sep ox-sept"><span class="ox-rt" role="button" aria-label="Risk Management help">Risk Management<i class="ox-q">${ico('circle-help', 14)}</i></span><i class="ox-ln2" aria-hidden="true"></i></div>`;
   const sync = () => { morph(main, target() + volume() + RSEP + risk()); morph(bs, cells()); morph(dk, dock()); fitMet(); };
   // Estimation: label and figure share a line when every figure fits, else all stack (O-43)
   // fit rules: money is never cut; the labels (the name, the pill's unit) shrink first (14 → 11), then the figure (16 → 11)
