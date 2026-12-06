@@ -8451,6 +8451,11 @@
 .ox-tn em { font-style: normal; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--c-t2); }
 .ox-tf .ox-tn em { color: #fff; }
 .ox-tube .ox-th { width: 20px; height: 20px; margin: -10px 0 0 -10px; left: calc(12px + (100% - 24px) * var(--f)); }
+/* the thumb under the words (owner 6 Dec): the words over it in dark (a copy at the tube's place, clipped to the circle),
+   so they read grey on the track, white on the fill, dark on the thumb */
+.ox-tube .ox-th { overflow: hidden; }
+.ox-thi { position: absolute; top: -2px; height: 24px; width: 100cqw; left: calc(10px - 12px - (100cqw - 24px) * var(--f)); }
+.ox-thi .ox-tn em { color: #0A0A0B; }
 .ox-mls { margin-top: -6px; padding: 0 10px; }
 .ox-mls .ox-tick { display: block; font-size: 12px; line-height: 16px; white-space: nowrap; }
 
@@ -10716,9 +10721,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     else { const fr = isNaN(v) ? 0 : frac3(p, v);
       // owner 6 Dec: a tube (24 high) filling with the drag; Near / Mid / Far inside it (left / centre / right), t2 on the
       // track and white where the fill has passed (the fill carries its own copy, clipped); the prices on one line under them
-      // (a tap goes there); the thumb kept for now, its treatment to be decided
+      // (a tap goes there); the thumb sits under the words (owner 6 Dec): it carries a dark copy of them, clipped to the circle
       const nm = `<span class="ox-tn">${labels.map(n => `<em>${n}</em>`).join('')}</span>`;
-      sug = `<div class="ox-sl ox-tube" data-leg="${key}" data-p="${JSON.stringify(p)}" style="--f:${fr.toFixed(4)}"><i class="ox-tb">${nm}</i><i class="ox-tf"><span class="ox-tfi">${nm}</span></i>${isNaN(v) ? '' : '<i class="ox-th"></i>'}</div>`
+      sug = `<div class="ox-sl ox-tube" data-leg="${key}" data-p="${JSON.stringify(p)}" style="--f:${fr.toFixed(4)}"><i class="ox-tb">${nm}</i><i class="ox-tf"><span class="ox-tfi">${nm}</span></i>${isNaN(v) ? '' : `<i class="ox-th"><span class="ox-thi">${nm}</span></i>`}</div>`
         + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
     const foot = e == null && !(pct && !isNaN(x)) ? '' : `<div class="ox-est">${estH}${pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : ''}</div>`;
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn ? `<p class="ox-note is-warn">${warn}</p>` : '';
