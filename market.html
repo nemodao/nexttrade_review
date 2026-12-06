@@ -10687,7 +10687,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       + `<span class="ox-ln">${name}</span></div>`)
       + (l.on ? `<div class="ox-lin"><div class="ox-fg"><div class="ox-fr"><div class="ox-f${full ? ' ox-f2' : ''}${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">`
         // full: a neutral tick before the name inside the field; untick → back to the empty field
-        + (full ? `<span class="f-check ox-chk ox-chk-n k-rim-primary is-on" role="checkbox" aria-checked="true" aria-label="${name}" data-leg="${key}">${ico('check', 12)}</span><span class="ox-fn">${name}</span>${inp}${usel}` : usel + inp) + `</div>${steps(`data-leg="${key}"`)}</div>`
+        + (full ? `<span class="f-check ox-chk ox-chk-n k-rim-primary is-on" role="checkbox" aria-checked="true" aria-label="${name}" data-leg="${key}">${ico('check', 12)}</span><span class="ox-fn">${tp ? 'TP' : 'SL'}</span>${inp}${usel}` : usel + inp) + `</div>${steps(`data-leg="${key}"`)}</div>`
         + (S.menu === key ? `<div class="ox-um" role="menu">${[['pct', '%'], ['price', 'Price']].map(([u, n]) => `<div class="ox-umi${U(tp) === u ? ' is-on' : ''}" role="menuitemradio" data-leg="${key}" data-u="${u}"><span>${n}</span>${ico('check', 16)}</div>`).join('<i class="ox-umd"></i>')}</div>` : '')
         + `${note}</div>${sug}${foot}</div>` : '')
       + '</div>';
