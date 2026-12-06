@@ -8326,7 +8326,8 @@
 .ox-lin { display: grid; gap: 10px; }
 .ox-est { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.34; color: var(--c-t2); padding: 0 4px; overflow: hidden; white-space: nowrap; }
 .ox-est > * { flex: none; }
-.ox-wn { color: var(--c-warn-text); }   /* the far-target warning on the estimate's line (Price) */
+.ox-wn { color: var(--c-warn-text); }
+.ox-el { display: inline-flex; gap: 8px; }   /* the estimate, then the moved "Price …" */   /* the far-target warning on the estimate's line (Price) */
 .ox-est small { font-size: 1em; }
 .ox-est b { font-weight: 500; color: var(--c-t1); font-variant-numeric: tabular-nums; } .ox-est b.up { color: var(--c-up-text); } .ox-est b.down { color: var(--c-down-text); }
 .ox-px { font-variant-numeric: tabular-nums; }
@@ -10696,10 +10697,13 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       const nm = `<span class="ox-tn">${labels.map(n => `<em>${n}</em>`).join('')}</span>`;
       sug = `<div class="ox-sl ox-tube" data-leg="${key}" data-p="${JSON.stringify(p)}" style="--f:${fr.toFixed(4)}"><i class="ox-tb">${nm}</i><i class="ox-tf"><span class="ox-tfi">${nm}</span></i>${isNaN(v) ? '' : `<i class="ox-th"><span class="ox-thi">${nm}</span></i>`}</div>`
         + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${pct ? p[i] + '%' : p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
-    // owner 6 Dec: on Price the warning ("Far target — …") sits on the estimate's line, at its right; the line is always one
-    // line, its words shrinking to fit (fitEst)
-    const wInLine = !pct && warn && !err, right = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : wInLine ? `<span class="ox-wn">${warn}</span>` : '';
-    const foot = e == null && !right ? '' : `<div class="ox-est">${estH || '<span></span>'}${right}</div>`;
+    // the warning ("Far target — …") sits on the estimate's line, at its right; the line is always one line, its words
+    // shrinking to fit (fitEst)
+    // owner 6 Dec (2): in both modes the warning takes the line's right; on % the "Price …" it replaces moves left, right
+    // after the estimate
+    const wInLine = !!(warn && !err), px = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : '';
+    const right = wInLine ? `<span class="ox-wn">${warn}</span>` : px, left = wInLine && px ? `<span class="ox-el">${estH}${px}</span>` : estH;
+    const foot = e == null && !right ? '' : `<div class="ox-est">${left || '<span></span>'}${right}</div>`;
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn && !wInLine ? `<p class="ox-note is-warn">${warn}</p>` : '';
     const name = tp ? 'Take Profit' : 'Stop Loss';
     // owner 6 Dec (locked "Ô trống"): not set = an empty field: the name inside on the left, "Not set" on the right (owner
