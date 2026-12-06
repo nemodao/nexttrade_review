@@ -8375,7 +8375,7 @@
 .ox-f2 .ox-v { position: static; flex: 1; min-width: 0; height: 100%; padding: 0; text-align: center; }
 .ox-f0 { cursor: pointer; --k-swell: .015; }
 .ox-f0 .ox-mid { flex: 1; }
-.ox-u0 { flex: none; padding: 0 22px 0 10px; font: var(--step-field-label); color: var(--c-t2); }   /* the pill's text inset: 10 left, chevron 14 + 4 + 8 right */
+.ox-u0 { flex: none; padding: 0 8px 0 10px; font: var(--step-field-label); color: var(--c-t3); }   /* "Not set" (owner 6 Dec), t3, 16 from the field's right edge */
 .ox-leg.is-empty + .ox-leg.is-empty { margin-top: -4px; }   /* both TP and SL empty, no separator: 8 apart */
 .ox-leg.is-empty { padding: 0; }
 .ox-leg.is-open .ox-stp, .ox-leg.is-open .ox-chips, .ox-leg.is-open .ox-sl, .ox-leg.is-open .ox-ticks, .ox-leg.is-open .ox-est { animation: ox-in .22s ease both; }
@@ -10743,10 +10743,10 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const foot = e == null && !right ? '' : `<div class="ox-est">${estH || '<span></span>'}${right}</div>`;
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn && !wInLine ? `<p class="ox-note is-warn">${warn}</p>` : '';
     const name = tp ? 'Take Profit' : 'Stop Loss';
-    // owner 6 Dec (locked "Ô trống"): not set = an empty field: the name inside on the left, the unit as plain text on the
-    // right (where the pill comes), − / + beside it. A tap on the field opens it; − / + open it and step.
+    // owner 6 Dec (locked "Ô trống"): not set = an empty field: the name inside on the left, "Not set" on the right (owner
+    // 6 Dec: in place of the unit, so the user sees it isn't set), − / + beside it. A tap on the field opens it; − / + open it and step.
     if (!l.on) return `<div class="ox-leg ${key} is-empty"><div class="ox-lin"><div class="ox-fr">`
-      + `<div class="ox-f ox-f2 ox-f0" data-open="${key}" role="button" aria-label="${name}"><span class="ox-fn">${name}</span><span class="ox-mid"></span><span class="ox-u0">${pct ? '%' : 'Price'}</span></div>`
+      + `<div class="ox-f ox-f2 ox-f0" data-open="${key}" role="button" aria-label="${name}"><span class="ox-fn">${name}</span><span class="ox-mid"></span><span class="ox-u0">Not set</span></div>`
       + `${steps(`data-leg="${key}"`)}</div></div></div>`;
     // open (full), the same field in the same place: a neutral tick (untick closes it), TP / SL, the figure, the % / Price
     // pill + its menu; then the chips or slider and the estimate
