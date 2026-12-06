@@ -8374,7 +8374,7 @@
 .ox-f0 { cursor: pointer; --k-swell: .015; }
 .ox-f0 .ox-mid { flex: 1; }
 .ox-u0 { flex: none; padding: 0 22px 0 10px; font: var(--step-field-label); color: var(--c-t2); }   /* the pill's text inset: 10 left, chevron 14 + 4 + 8 right */
-.ox-sep.is-tight { margin: 0; }   /* both TP and SL empty: 12 a side, even (the empty legs drop their 4 padding; a grid won't take negative margins) */
+.ox-leg.is-empty + .ox-leg.is-empty { margin-top: -4px; }   /* both TP and SL empty, no separator: 8 apart */
 .ox-leg.is-empty { padding: 0; }
 .ox-leg.is-open .ox-stp, .ox-leg.is-open .ox-chips, .ox-leg.is-open .ox-sl, .ox-leg.is-open .ox-ticks, .ox-leg.is-open .ox-est { animation: ox-in .22s ease both; }
 @keyframes ox-in { from { opacity: 0; } to { opacity: 1; } }
@@ -10731,8 +10731,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       + `<div class="ox-chips" style="--n:2">${[['today', 'Today'], ['week', 'This Week']].map(([k, n]) => `<span class="ox-chip k-bubble k-press-neutral${S.exp === k ? ' is-on' : ''}" data-exp="${k}" role="button"><b>${n}</b></span>`).join('')}</div></div>`;
   };
   const SEP = '<i class="ox-sep" aria-hidden="true"></i>';
-  // the separator between TP and SL always shows (owner 6 Dec); while both are empty fields it sits tighter (10 a side)
-  const risk = () => leg(true) + (!S.tp.on && !S.sl.on ? SEP.replace('ox-sep', 'ox-sep is-tight') : SEP) + leg(false) + expiry();
+  // owner 6 Dec: while both TP and SL are empty fields there is no separator between them (they sit 8 apart); once one
+  // opens, it shows
+  const risk = () => leg(true) + (!S.tp.on && !S.sl.on ? '' : SEP) + leg(false) + expiry();
   // owner 6 Dec: a field that opens (or any field typed in) brings the keypad up at once; the order button rides above it.
   // The review's own keypad (HSB oxKeys: 1–9, ., 0, ⌫); "." only where decimals are allowed
   const keys = () => !S.fld ? '' : `<div class="ox-kb" aria-hidden="true">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(k => `<span class="ox-key${k === 'del' ? ' del' : ''}" data-key="${k}">${k === 'del' ? ico('delete', 22) : k}</span>`).join('')}</div>`;
