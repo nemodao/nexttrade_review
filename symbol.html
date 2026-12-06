@@ -8420,6 +8420,7 @@
 .ox { container-type: inline-size; container-name: ox; }
 @container ox (max-width: 379.98px) {
   .ox-usel { background: none; padding: 0 2px 0 4px; }
+  .ox .ox-dd .ox-ddv { background: none; padding: 0; margin-left: 0; }   /* owner 6 Dec: Today / This Week out of its pill on a small screen (beats the later base rule) */
   /* owner 6 Dec: the tick becomes the start of the field: the field's full height, 36 wide (a little more than the field's
      16 padding plus its own room; narrowed to 30 on 6 Dec), the field's r16 on the left, square on the right; the name and figure follow it.
      Inside the focus / error ring (inset 1.5) so the ring stays whole */
@@ -8492,7 +8493,8 @@
    the left (14/20 t1), the expiry time on the right (14/20 t2); the menu under it, from its left */
 .ox-exp { display: grid; padding: 0 0 4px; --oxff: var(--field-fill-on-page); --oxsf: var(--c-bg); }
 .ox-dd { cursor: pointer; padding-right: 16px; --k-swell: .015; }
-.ox-ddv { flex: none; display: inline-flex; align-items: center; gap: 4px; font: var(--step-field-label); color: var(--c-t1); }
+.ox-ddv { flex: none; display: inline-flex; align-items: center; gap: 4px; font: var(--step-field-label); color: var(--c-t1);
+  height: var(--named-order-unit-pill-height); padding: 0 8px 0 10px; margin-left: -8px; border-radius: 999px; background: var(--oxsf, var(--c-box-bg)); }   /* owner 6 Dec: in a pill (the unit pill's), 8 from the field's left */
 .ox-ddv svg { width: 14px; height: 14px; color: var(--c-t2); transition: transform .2s; }
 .ox-dd.is-open .ox-ddv svg { transform: rotate(180deg); }
 .ox-dd .ox-mid { flex: 1; }
