@@ -8392,19 +8392,19 @@
 @container ox (max-width: 379.98px) {
   .ox-usel { background: none; padding: 0 2px 0 4px; }
   /* owner 6 Dec: the tick becomes the start of the field: the field's full height, 36 wide (a little more than the field's
-     16 padding plus its own room), the field's r16 on the left, square on the right; the name and figure follow it.
+     16 padding plus its own room; narrowed to 30 on 6 Dec), the field's r16 on the left, square on the right; the name and figure follow it.
      Inside the focus / error ring (inset 1.5) so the ring stays whole */
-  .ox-f2:not(.ox-f0) { padding-left: 44px; }
+  .ox-f2:not(.ox-f0) { padding-left: 38px; }
   /* owner 6 Dec: a lighter fill in the same tone (t1 at 10% over the field, 14% dark), no glass rim; an x (t2) in place
      of the tick: a tap removes the TP / SL */
-  .ox-f2 .f-check.ox-chk, [data-mode=dark] .ox-f2 .f-check.ox-chk { position: absolute; left: 0; top: 0; bottom: 0; width: 36px; height: auto; border-radius: 16px 0 0 16px;
+  .ox-f2 .f-check.ox-chk, [data-mode=dark] .ox-f2 .f-check.ox-chk { position: absolute; left: 0; top: 0; bottom: 0; width: 30px; height: auto; border-radius: 16px 0 0 16px;
     background: color-mix(in srgb, var(--c-t1) 10%, transparent); box-shadow: none; --k-ring-img: none; }
   [data-mode=dark] .ox-f2 .f-check.ox-chk { background: color-mix(in srgb, var(--c-t1) 14%, transparent); }
   .ox-f2 .ox-chk svg:not(.ox-chk-x) { display: none; }
   .ox-f2 .ox-chk .ox-chk-x { display: block; color: var(--c-t2); }
   .ox-f2.is-on .f-check.ox-chk, .ox-f2.is-err .f-check.ox-chk { left: 1.5px; top: 1.5px; bottom: 1.5px; border-radius: 14.5px 0 0 14.5px; }
   .ox-f2 .ox-chk::before { inset: 0 -4px 0 0; }
-  .ox-f2 .ox-chk .ox-chk-x { width: 15px; height: 15px; stroke-width: 2; }
+  .ox-f2 .ox-chk .ox-chk-x { width: 13px; height: 13px; stroke-width: 2.2; margin-left: 1px; }   /* owner 6 Dec: 30 wide (was 36), the x 13 sits a hair right of centre, clear of the r16 curve */
 }
 /* the preselected figure: a light brand wash, not the browser's grey block */
 .ox-v::selection { background: color-mix(in srgb, var(--c-accent) 26%, transparent); color: var(--c-t1); }
