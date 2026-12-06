@@ -8356,13 +8356,18 @@
 .ox[data-steps=out] .ox-fl { z-index: 1; }
 .ox[data-steps=out] .ox-v { right: calc(2 * 48px + 16px); width: auto; padding: 0 56px; z-index: 1; }
 .ox[data-steps=out] .ox-st { width: 48px; height: 48px; background: var(--oxff, var(--field-fill-on-box)); }
-/* ===== owner 6 Dec, option 4 (data-unitb=split): % and Price as two buttons of their own, 8 apart; the chosen one ringed
-   (as the chips), the other off ===== */
-.ox[data-unitb=split] .ox-unit { display: flex; gap: 8px; width: auto; height: 36px; padding: 0; background: none; }
-.ox[data-unitb=split] .ox-upill { display: none; }
-.ox[data-unitb=split] .ox-unit > span { height: 36px; padding: 0 16px; min-width: 52px; box-sizing: border-box; background: var(--field-fill-on-page); --k-swell: .05; }
-.ox[data-unitb=split] .ox-unit[data-on=pct] > [data-unit=pct], .ox[data-unitb=split] .ox-unit[data-on=price] > [data-unit=price] { box-shadow: inset 0 0 0 1.5px var(--c-selected-rim); }
-
+/* ===== owner 6 Dec, option 4 (data-unitb=field): no % / Price by the title; each TP / SL field picks its own: a pill at
+   the field's start (32 high, unit + chevron 14), a §7.19 menu under it (% or Price, a check on the chosen one) ===== */
+.ox-fl.ox-usel { pointer-events: auto; z-index: 2; left: 8px; top: 8px; bottom: 8px; display: inline-flex; gap: 4px; align-items: center;
+  height: var(--named-order-unit-pill-height); padding: 0 8px 0 10px; border-radius: 999px; background: var(--oxsf, var(--c-box-bg)); color: var(--c-t1); cursor: pointer; --k-swell: .05; }
+.ox-usel svg { width: var(--named-order-unit-pill-icon); height: var(--named-order-unit-pill-icon); color: var(--c-t2); transition: transform .2s; }
+.ox-usel.is-open svg { transform: rotate(180deg); }
+.ox-fg { position: relative; }
+.ox-um { position: absolute; z-index: 6; left: 0; top: 54px; min-width: var(--named-order-unit-menu-min-width); padding: 4px; border-radius: 16px; background: var(--c-toast-fill);
+  box-shadow: 0 8px 24px rgba(0,0,0,.16), 0 0 0 .5px var(--c-line2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ox-umi { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 40px; padding: 0 12px; border-radius: 12px; font-size: 14px; line-height: 20px; cursor: pointer; }
+.ox-umi svg { color: var(--c-accent-text); visibility: hidden; } .ox-umi.is-on svg { visibility: visible; }
+.ox-umd { display: block; height: .5px; margin: 0 12px; background: var(--c-line2); }
 /* ===== owner 6 Dec, option 5 (data-lsep=on): a separator under the Lot area: Position's (0.5px line2, the ends fading),
    18 above and below (the grid's 12 + 6) ===== */
 .ox-lsep { display: none; height: .5px; margin: 6px 0; background: linear-gradient(90deg, transparent 0%, var(--c-line2) 22%, var(--c-line2) 78%, transparent 100%); }
@@ -10507,7 +10512,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
 
 window.__OXY = {"sym": "XAUUSD", "dp": 2, "bid": 2384.5, "ask": 2384.75, "contract": 100.0, "vmin": 0.01, "vmax": 30.0, "vstep": 0.01, "point": 0.01, "stops": 200.0, "cat": "METAL", "initial": 0.0, "ib": 1.0, "is": 1.0, "rp": 1.0, "rm": 1.0};
 window.__OXA = {"free": 11907.6, "lev": 200, "tag": "Real"};
-window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />"};
+window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /> <path d=\"M12 17h.01\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />"};
 // ---- Order ticket (owner 6 Dec: "dựng giống HSB"). The figures are the HSB review's port of order_math.dart and
 // order_v2_controller.dart (hsb_app/docs/redesign/tools/order/order.js + risk.js), line for line, on the default layout
 // (specs/order.md §3). Opens from Product details' Sell / Buy; ?ox=buy|sell or window.__OX_START opens on it.
@@ -10548,20 +10553,23 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const cfg = (u, tp) => { const p = Math.round(u * 100), t = tp ? TPL : SLL; return p < 30 ? t[0] : p <= 50 ? t[1] : t[2]; };
   const use = () => { const r = margin(lotNow()), f = A.free; return r <= 0 ? 0 : f <= 0 ? 1 : Math.min(1, r / f); };
   const L = tp => tp ? S.tp : S.sl;
+  // owner 6 Dec option: % / Price chosen inside each TP / SL field, each on its own (HSB O-54 "In the field"); else one for both
+  const inField = () => ox.dataset.unitb === 'field';
+  const U = tp => inField() ? L(tp).unit : S.unit;
   const presets = tp => { const e = entry(), dp = Y.dp;
-    if (S.unit === 'price') { const t = tp ? [.0025, .005, .01] : [.001, .0025, .005], up = tp !== sell(); return t.map(x => fix(up ? e + x * e : e - x * e, dp)); }
+    if (U(tp) === 'price') { const t = tp ? [.0025, .005, .01] : [.001, .0025, .005], up = tp !== sell(); return t.map(x => fix(up ? e + x * e : e - x * e, dp)); }
     const w = pctWin(tp); if (!w || !scale()) return [0, 0, 0];
     const lay = w.max < w.min ? (tp ? TPL[0] : SLL[0]) : cfg(use(), tp), base = (Math.floor(w.min / 5) + 1) * 5; return lay.map(o => base + o); };
-  const win = tp => { const b = bounds(tp); if (S.unit === 'price') return b.min <= 0 || b.max <= b.min ? null : b; const w = pctWin(tp); return !w || w.max <= w.min ? null : w; };
+  const win = tp => { const b = bounds(tp); if (U(tp) === 'price') return b.min <= 0 || b.max <= b.min ? null : b; const w = pctWin(tp); return !w || w.max <= w.min ? null : w; };
   const apply = tp => { const l = L(tp); if (l.pct == null || !scale()) return; l.price = priceAt(l.pct, tp).toFixed(Y.dp); };
-  const set = (tp, v) => { const l = L(tp); l.seed = false; if (S.unit === 'pct') { l.pct = v; apply(tp); return; } l.price = (+v).toFixed(Y.dp); };
-  const seed = () => { if (entry() <= 0) return; for (const tp of [true, false]) if (L(tp).seed && !(S.unit === 'pct' && !scale())) set(tp, presets(tp)[0]); };
+  const set = (tp, v) => { const l = L(tp); l.seed = false; if (U(tp) === 'pct') { l.pct = v; apply(tp); return; } l.price = (+v).toFixed(Y.dp); };
+  const seed = () => { if (entry() <= 0) return; for (const tp of [true, false]) if (L(tp).seed && !(U(tp) === 'pct' && !scale())) set(tp, presets(tp)[0]); };
   const fromPrice = tp => { const p = parseFloat(L(tp).price); return isNaN(p) || !scale() ? null : +pctOf(p).toFixed(0); };
-  const anchor = () => { seed(); if (S.unit !== 'pct') return; for (const tp of [true, false]) { const l = L(tp); if (l.pct == null && l.price !== '') l.pct = fromPrice(tp); apply(tp); } };
+  const anchor = () => { seed(); for (const tp of [true, false]) { if (U(tp) !== 'pct') continue; const l = L(tp); if (l.pct == null && l.price !== '') l.pct = fromPrice(tp); apply(tp); } };
   const commitLeg = tp => { const l = L(tp), c = parseFloat(l.price); if (isNaN(c)) return;
     const b = bounds(tp), v = b.min <= 0 || b.max <= 0 || b.max < b.min ? c : Math.min(b.max, Math.max(b.min, c));
-    l.price = v.toFixed(Y.dp); if (S.unit === 'pct' && v !== c) l.pct = fromPrice(tp); };
-  const text = tp => { const l = L(tp); return S.unit === 'pct' ? (l.pct == null ? '' : (+l.pct).toFixed(0)) : l.price; };
+    l.price = v.toFixed(Y.dp); if (U(tp) === 'pct' && v !== c) l.pct = fromPrice(tp); };
+  const text = tp => { const l = L(tp); return U(tp) === 'pct' ? (l.pct == null ? '' : (+l.pct).toFixed(0)) : l.price; };
   const legErr = tp => { const l = L(tp); if (!l.on) return false; const w = win(tp); if (!w) return false; const v = parseFloat(text(tp)); if (isNaN(v)) return false; return v < w.min || v > w.max; };
   const empty = () => scale() > 0 && ((S.tp.on && isNaN(parseFloat(S.tp.price))) || (S.sl.on && isNaN(parseFloat(S.sl.price))));
   const lotBad = () => { const l = lotNow(); return l < Y.vmin || l > Y.vmax; };
@@ -10610,7 +10618,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       + `<span class="ox-m ox-use ${bd}"><small>Margin Usage${help}</small><span class="ox-uv"><i class="ox-bar"><i${u > 0 ? ' class="on"' : ''} style="width:${pct}%"></i></i><b>${pct}%</b></span></span></div></div>`;
   };
   const leg = tp => {
-    const l = L(tp), key = tp ? 'tp' : 'sl', pct = S.unit === 'pct', dp = pct ? 0 : Y.dp, p = presets(tp), t = text(tp), v = parseFloat(t), w = win(tp);
+    const l = L(tp), key = tp ? 'tp' : 'sl', pct = U(tp) === 'pct', dp = pct ? 0 : Y.dp, p = presets(tp), t = text(tp), v = parseFloat(t), w = win(tp);
     let err = '', warn = '';
     if (w && !isNaN(v) && (v < w.min || v > w.max)) err = pct ? `Enter a percentage between ${w.min.toFixed(0)}% and ${w.max.toFixed(0)}%` : `Enter a price between ${w.min.toFixed(Y.dp)} and ${w.max.toFixed(Y.dp)}`;
     else if (tp && p && !isNaN(v) && p[0] !== p[2] && (p[2] > p[0] ? v >= p[2] : v <= p[2])) warn = 'Far target — may be harder to reach';
@@ -10625,7 +10633,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn ? `<p class="ox-note is-warn">${warn}</p>` : '';
     return `<div class="k-box k-rim ox-card ox-leg ${key}${l.on ? ' is-open' : ''}"><div class="ox-lr"><span class="ox-ln">${tp ? 'Take Profit' : 'Stop Loss'}</span>`
       + `<span class="f-switch is-tight${l.on ? ' is-on' : ''}" role="switch" aria-checked="${l.on}" data-leg="${key}"><span class="f-sw-track"><i></i></span><span class="f-sw-thumb"></span></span></div>`
-      + (l.on ? `<div class="ox-lin"><div class="ox-fg"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}"><span class="ox-fl">${pct ? '%' : 'Price'}</span>`
+      + (l.on ? `<div class="ox-lin"><div class="ox-fg"><div class="ox-f${S.fld === key ? ' is-on' : ''}${err ? ' is-err' : ''}">`
+        + (inField() ? `<span class="ox-fl ox-usel k-bubble${S.menu === key ? ' is-open' : ''}" data-leg="${key}" role="button" aria-haspopup="menu">${pct ? '%' : 'Price'}${ico('chevron-down', 14)}</span>` : `<span class="ox-fl">${pct ? '%' : 'Price'}</span>`)
+        + (inField() && S.menu === key ? `<div class="ox-um" role="menu">${[['pct', '%'], ['price', 'Price']].map(([u, n]) => `<div class="ox-umi${U(tp) === u ? ' is-on' : ''}" role="menuitemradio" data-leg="${key}" data-u="${u}"><span>${n}</span>${ico('check', 16)}</div>`).join('<i class="ox-umd"></i>')}</div>` : '')
         + `<input class="ox-v" data-leg="${key}" type="text" inputmode="${pct ? 'numeric' : 'decimal'}" autocomplete="off" aria-label="${tp ? 'Take Profit' : 'Stop Loss'}" value="${t}">`
         + `<span class="ox-st k-bubble k-press-neutral" data-leg="${key}" data-d="-1" role="button" aria-label="Less">${ico('minus', 20)}</span>`
         + `<span class="ox-st k-bubble k-press-neutral" data-leg="${key}" data-d="1" role="button" aria-label="More">${ico('plus', 20)}</span></div>${note}</div>${sug}${foot}</div>` : '')
@@ -10644,7 +10654,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
       + `<div class="ox-chips" style="--n:2">${[['today', 'Today'], ['week', 'This Week']].map(([k, n]) => `<span class="ox-chip k-bubble k-press-neutral${S.exp === k ? ' is-on' : ''}" data-exp="${k}" role="button"><b>${n}</b></span>`).join('')}</div></div>`;
   };
   const risk = () => `<div class="ox-rh"><span class="ox-rt">Risk Management<i class="ox-q">${ico('circle-help', 14)}</i></span>`
-    + `<span class="ox-unit" data-on="${S.unit}"><i class="ox-upill"></i><span class="k-bubble" data-unit="pct" role="button">%</span><span class="k-bubble" data-unit="price" role="button">Price</span></span></div>`
+    + (inField() ? '' : `<span class="ox-unit" data-on="${S.unit}"><i class="ox-upill"></i><span class="k-bubble" data-unit="pct" role="button">%</span><span class="k-bubble" data-unit="price" role="button">Price</span></span>`) + '</div>'
     + leg(true) + leg(false) + expiry();
   const dock = () => { const ok = can(), lab = `${sell() ? 'Sell' : 'Buy'} · ${lotNow().toFixed(2)} Lots`;
     return `<a class="b-btn k-ring k-bubble k-press-neutral ox-go ${S.side}${ok ? '' : ' is-off'}" role="button" aria-disabled="${!ok}"><span class="ox-acc">${A.tag}</span><span class="b-label">${lab}</span></a>`; };
@@ -10677,13 +10687,17 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
     const tb = t.closest('.ox-tabs .r-cb-item'); if (tb) { if (tb.dataset.x !== S.tab) { setTab(tb.dataset.x); tabs.forEach(x => x.classList.toggle('is-on', x === tb)); eng.moveTab(true); sync(); } return; }
     const ch = t.closest('.ox-chip[data-lot]'); if (ch) { document.activeElement?.blur?.(); lotSet(+ch.dataset.lot); sync(); return; }
     const ex = t.closest('.ox-chip[data-exp]'); if (ex) { S.exp = ex.dataset.exp; sync(); return; }
-    const pr = t.closest('.ox-chip[data-leg], .ox-tick[data-leg]'); if (pr) { document.activeElement?.blur?.(); const tp = pr.dataset.leg === 'tp'; set(tp, +pr.dataset.val); if (S.unit === 'price') commitLeg(tp); sync(); return; }
+    const pr = t.closest('.ox-chip[data-leg], .ox-tick[data-leg]'); if (pr) { document.activeElement?.blur?.(); const tp = pr.dataset.leg === 'tp'; set(tp, +pr.dataset.val); if (U(tp) === 'price') commitLeg(tp); sync(); return; }
     const sw = t.closest('.f-switch[data-leg]'); if (sw) { const l = L(sw.dataset.leg === 'tp'); l.on = !l.on; sync(); return; }
-    const un = t.closest('.ox-unit [data-unit]'); if (un) { const u = un.dataset.unit; if (u !== S.unit) { S.unit = u; if (u === 'pct') { S.tp.pct = fromPrice(true); S.sl.pct = fromPrice(false); } sync(); } return; }
+    const ui = t.closest('.ox-umi'); if (ui) { const tp = ui.dataset.leg === 'tp', l = L(tp), u = ui.dataset.u; S.menu = null;
+      if (u !== l.unit) { l.unit = u; if (u === 'pct') l.pct = fromPrice(tp); } sync(); return; }
+    const us = t.closest('.ox-usel'); if (us) { document.activeElement?.blur?.(); S.menu = S.menu === us.dataset.leg ? null : us.dataset.leg; sync(); return; }
+    if (S.menu) { S.menu = null; sync(); }
+    const un = t.closest('.ox-unit [data-unit]'); if (un) { const u = un.dataset.unit; if (u !== S.unit) { S.unit = S.tp.unit = S.sl.unit = u; if (u === 'pct') { S.tp.pct = fromPrice(true); S.sl.pct = fromPrice(false); } sync(); } return; }
     const st = t.closest('.ox-st'); if (st && !st.classList.contains('is-off')) {
       const d = +st.dataset.d;
       if (st.dataset.leg) { const tp = st.dataset.leg === 'tp', l = L(tp);
-        if (S.unit === 'pct') { const c = l.pct ?? fromPrice(tp) ?? 0; set(tp, Math.max(0, +(c + d).toFixed(0))); }
+        if (U(tp) === 'pct') { const c = l.pct ?? fromPrice(tp) ?? 0; set(tp, Math.max(0, +(c + d).toFixed(0))); }
         else { l.seed = false; const c = parseFloat(l.price); l.price = ((isNaN(c) ? entry() : c) + Y.point * d).toFixed(Y.dp); }
         commitLeg(tp); }
       else if (st.dataset.k === 'lot') lotSet(lotNow() + Y.vstep * d);
@@ -10693,7 +10707,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   });
   ox.addEventListener('input', e => {
     const f = e.target.closest('.ox-v'); if (!f) return;
-    if (f.dataset.leg) { const tp = f.dataset.leg === 'tp', l = L(tp), pct = S.unit === 'pct';
+    if (f.dataset.leg) { const tp = f.dataset.leg === 'tp', l = L(tp), pct = U(tp) === 'pct';
       const v = pct ? f.value.replace(/\D/g, '') : f.value.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d*).*$/, '$1'); if (v !== f.value) f.value = v;
       l.seed = false; if (!pct) l.price = v; else if (v === '') { l.pct = null; l.price = ''; } else set(tp, +v); sync(); return; }
     const v = f.value.replace(/[^\d.]/g, '').replace(/^(\d*\.?\d*).*$/, '$1'); if (v !== f.value) f.value = v;
@@ -10719,7 +10733,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const eng = window.__ntBlock(ox, blk, document.getElementById('ox-blk-rim'));
   const reset = side => {
     S = { side, tab: 'Market', unit: 'pct', exp: 'today', fld: null, lotText: Y.vstep.toFixed(lotDp()), tgt: '',
-      tp: { on: false, price: '', pct: null, seed: true }, sl: { on: false, price: '', pct: null, seed: true } };
+      tp: { on: false, price: '', pct: null, seed: true, unit: 'pct' }, sl: { on: false, price: '', pct: null, seed: true, unit: 'pct' }, menu: null };
     const mid = ((Y.bid + Y.ask) / 2).toFixed(Y.dp); S.tp.price = S.sl.price = mid; S.tgt = nearest().toFixed(Y.dp); anchor();
     tabs.forEach(x => x.classList.toggle('is-on', x.dataset.x === 'Market'));
   };
@@ -10730,16 +10744,17 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   addEventListener('resize', () => scr.classList.contains('is-ox') && sync());
   // ---- owner 6 Dec, options to play with (review switches; URL params too) ----
   // 1. the Lot card without its box, straight on the page, its field and chips in the on-page fill (?lotc=flat)
-  const opt = (k, v) => { ox.dataset[k] = v; document.querySelectorAll('#oxopt-' + k + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); requestAnimationFrame(fitMet); };
+  const opt = (k, v) => { if (k === 'unitb' && S.tp) { S.menu = null; S.tp.unit = S.sl.unit = S.unit; S.tp.pct = fromPrice(true); S.sl.pct = fromPrice(false); }
+    ox.dataset[k] = v; if (k === 'unitb' && S.tp) sync(); document.querySelectorAll('#oxopt-' + k + ' button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); requestAnimationFrame(fitMet); };
   document.querySelectorAll('[id^=oxopt-]').forEach(g => g.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) opt(g.id.slice(6), b.dataset.v); }));
   // 2. Take Profit / Stop Loss the same way (?riskc=flat)
   { const q = new URLSearchParams(location.search); opt('lotc', q.get('lotc') === 'flat' ? 'flat' : 'box'); opt('riskc', q.get('riskc') === 'flat' ? 'flat' : 'box');
-    // 3. − and + out of the field (?steps=out); 4. % and Price as two buttons (?unitb=split)
-    opt('steps', q.get('steps') === 'out' ? 'out' : 'in'); opt('unitb', q.get('unitb') === 'split' ? 'split' : 'cap');
+    // 3. − and + out of the field (?steps=out); 4. % / Price inside each TP / SL field (?unitb=field; owner 6 Dec: the two-button try dropped)
+    opt('steps', q.get('steps') === 'out' ? 'out' : 'in'); opt('unitb', q.get('unitb') === 'field' ? 'field' : 'head');
     // 5. a separator under the Lot area (?lsep=on)
     opt('lsep', q.get('lsep') === 'on' ? 'on' : 'off'); }
   // review: every option at once (Gốc = all off, Thử = all on)
-  const ALL = { lotc: ['box', 'flat'], riskc: ['box', 'flat'], steps: ['in', 'out'], unitb: ['cap', 'split'], lsep: ['off', 'on'] };
+  const ALL = { lotc: ['box', 'flat'], riskc: ['box', 'flat'], steps: ['in', 'out'], unitb: ['head', 'field'], lsep: ['off', 'on'] };
   document.getElementById('oxopt-all')?.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return;
     for (const k in ALL) opt(k, ALL[k][b.dataset.v === 'on' ? 1 : 0]); });
   const st = new URLSearchParams(location.search).get('ox') || window.__OX_START;
