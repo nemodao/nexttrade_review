@@ -8445,13 +8445,13 @@
 .ox-tube { height: 24px; margin: 0; container-type: inline-size; }
 .ox-tb, .ox-tf { position: absolute; top: 0; bottom: 0; border-radius: 12px; overflow: hidden; }
 .ox-tb { left: 0; right: 0; background: color-mix(in srgb, var(--c-t3) 20%, transparent); }
-.ox-tf { left: 0; width: calc(32px + (100% - 34px) * var(--f)); background: var(--c-accent); }   /* to the thumb's right edge: never narrower than 32, so its r12 never squashes */
+.ox-tf { left: 0; width: calc(34px + (100% - 34px) * var(--f)); background: var(--c-accent); }   /* 2 past the thumb's right edge (the fill wraps it, owner 6 Dec); never narrower than 34, so its r12 never squashes */
 .ox-tfi { position: absolute; left: 0; top: 0; bottom: 0; width: 100cqw; }   /* the tube's full width, so the white words sit on the grey ones */
 .ox-tn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; pointer-events: none; }
 .ox-tn em { font-style: normal; font-size: 11px; line-height: 14px; font-weight: 500; color: var(--c-t2); }
 .ox-tf .ox-tn em { color: #fff; }
-/* the thumb (owner 6 Dec): a rounded rectangle 30 × 20, r8, inside the tube 2 from its edges; its centre runs 17 in */
-.ox-tube .ox-th { width: 30px; height: 20px; margin: 0; top: 2px; border-radius: 8px; left: calc(2px + (100% - 34px) * var(--f)); }
+/* the thumb (owner 6 Dec): a rounded rectangle 30 × 20, r10 (the tube's corner, concentric), inside the tube 2 from its edges; its centre runs 17 in */
+.ox-tube .ox-th { width: 30px; height: 20px; margin: 0; top: 2px; border-radius: 10px; left: calc(2px + (100% - 34px) * var(--f)); }   /* r10: concentric with the tube's r12, 2 in */
 /* the thumb under the words (owner 6 Dec): the words over it in dark (a copy at the tube's place, clipped to the circle),
    so they read grey on the track, white on the fill, dark on the thumb */
 .ox-tube .ox-th { overflow: hidden; }
