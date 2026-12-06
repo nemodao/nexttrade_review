@@ -10699,9 +10699,9 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
         + `<div class="ox-ticks ox-mls">${labels.map((n, i) => `<span class="ox-tick${p[i] === v ? ' is-on' : ''}" data-leg="${key}" data-val="${p[i]}" role="button" aria-label="${n}"><b>${pct ? p[i] + '%' : p[i].toFixed(Y.dp)}</b></span>`).join('')}</div>`; }
     // the warning ("Far target — …") sits on the estimate's line, at its right; the line is always one line, its words
     // shrinking to fit (fitEst)
-    // owner 6 Dec (2): in both modes the warning takes the line's right; on % the "Price …" it replaces moves left, right
-    // after the estimate
-    const wInLine = !!(warn && !err), px = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : '';
+    // owner 6 Dec (3): only on %, the warning takes the line's right and the "Price …" it replaces moves left, right after
+    // the estimate; on Price the warning keeps its own line under the field
+    const wInLine = !!(pct && warn && !err), px = pct && !isNaN(x) ? `<span class="ox-px">Price ${x.toFixed(Y.dp)}</span>` : '';
     const right = wInLine ? `<span class="ox-wn">${warn}</span>` : px, left = wInLine && px ? `<span class="ox-el">${estH}${px}</span>` : estH;
     const foot = e == null && !right ? '' : `<div class="ox-est">${left || '<span></span>'}${right}</div>`;
     const note = err ? `<p class="ox-note is-err">${err}</p>` : warn && !wInLine ? `<p class="ox-note is-warn">${warn}</p>` : '';
