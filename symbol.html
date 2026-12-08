@@ -8232,6 +8232,8 @@
    left empty inside it: Sell / Buy 13 below the row, 10 above the tab row */
 .ox.mk-phone { padding: 0; }
 .ox.mk-phone[data-hdr] { --mk-blk-h: 165px; }
+/* owner 8 Dec: no block shadow on this page: the chosen tab and the form under it stay page-white, chart on or off (Markets keeps it) */
+.ox .mk-blk-shadow { display: none; }
 .ox .mk-blk-glass { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .ox.mk-phone .ox-body > .mk-blk { margin: -110px calc(-1 * var(--market-page-gutter)) 2px; }   /* beats Markets' data-hdr=2 margin; top at −4 as the old sticky block */
 .ox .mk-blk .ox-bs { position: absolute; z-index: 1; left: var(--market-page-gutter); right: var(--market-page-gutter); bottom: calc(var(--mk-tab-h) + 10px);
