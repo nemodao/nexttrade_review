@@ -8543,6 +8543,7 @@
 .ox-chw { display: none; position: sticky; top: 106px; z-index: 7; margin-bottom: -2px; }   /* under the header row (8), over the page */
 /* the header's own fade and blur step aside: the card's page colour is the ground behind the row once it is stuck */
 .ox[data-chart=on] .ox-top::before, .ox[data-chart=on] .ox-top::after { display: none; }
+.ox[data-chart=on] .ox-top { --p: 0 !important; }   /* owner 8 Dec: with the chart open the name stays as at rest on scroll, no pill */
 .ox[data-chart=on] .ox-chw { display: block; }
 .ox[data-chart=on] .ox-hr > .sd-round[aria-label=Chart] { display: none; }
 .ox-chw::before { content: ""; position: absolute; left: calc(-1 * var(--market-page-gutter)); right: calc(-1 * var(--market-page-gutter)); top: -140px; bottom: 0; z-index: -1;
