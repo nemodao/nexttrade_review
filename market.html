@@ -8629,8 +8629,10 @@
 .ox-sigm { position: absolute; inset: 0; z-index: 44; padding: 0 var(--market-page-gutter); box-sizing: border-box; background: var(--sheet-scrim);
   -webkit-backdrop-filter: blur(var(--sheet-scrim-blur)); backdrop-filter: blur(var(--sheet-scrim-blur)); animation: o-fade .2s ease both; }
 .ox-sigm[hidden], .ox-dlg[hidden] { display: none; }
-.ox-sigmc { margin-top: 114px; animation: ox-sgup .32s cubic-bezier(.3, 1.3, .5, 1) both; }   /* 8 under the header (106) */
-@keyframes ox-sgup { from { transform: translateY(-8px) scale(.96); opacity: 0; } }
+.ox-sigm > .ox-sigc { display: inline-flex; position: absolute; margin: 0; z-index: 1; }   /* the chip, pinned in its header spot above the scrim (set from JS) */
+.ox-sigc.is-up:not(.ox-sigm > *) { visibility: hidden; }
+.ox-sigmc { margin-top: 114px; animation: ox-sgup .3s cubic-bezier(.32, .72, 0, 1) both; }   /* 8 under the chip (set from JS) */
+@keyframes ox-sgup { from { transform: translateY(-10px) scale(.6, .4); opacity: 0; } 40% { opacity: 1; } }
 .ox-sigmc .sd-scard { filter: drop-shadow(0 20px 25px rgba(10,11,12,.18)); }
 [data-mode=dark] .ox-sigmc .sd-scard { filter: drop-shadow(0 24px 30px rgba(0,0,0,.55)); }
 .ox-dlg { position: absolute; inset: 0; z-index: 45; }
@@ -11258,8 +11260,15 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // ---- copy signal: the chip's card and the disclaimer ----
   const sigm = document.getElementById('oxsigm'), sigmc = document.getElementById('oxsigmc'), dl = document.getElementById('oxdlg'), chip = ox.querySelector('.ox-sigc');
   // the chip opens the signal's card (Product details' card, without its buttons) over the scrim; a tap anywhere closes it
+  // the chip stays lit in its header spot above the scrim and the card drops down from it, like a dropdown (owner 8 Dec)
   function sigMenu(on) { if (!sigm) return; chip.classList.toggle('is-up', !!on); if (!on) { sigm.hidden = true; return; }
-    sigmc.innerHTML = S.sig.html; sigm.hidden = false; }
+    sigmc.innerHTML = S.sig.html; sigm.hidden = false;
+    const R = ox.getBoundingClientRect(), c = chip.getBoundingClientRect(), k = R.width / ox.offsetWidth || 1;   // from the page, so a page still sliding in is fine
+    let pin = sigm.querySelector('.ox-sigc'); if (!pin) { pin = chip.cloneNode(true); pin.setAttribute('aria-hidden', 'true'); sigm.prepend(pin); }
+    pin.style.left = (c.left - R.left) / k + 'px'; pin.style.top = (c.top - R.top) / k + 'px';
+    sigmc.style.marginTop = (c.bottom - R.top) / k + 8 + 'px';
+    sigmc.style.transformOrigin = ((c.left + c.width / 2 - R.left) / k - sigmc.offsetLeft) + 'px 0';
+    sigmc.style.animation = 'none'; void sigmc.offsetWidth; sigmc.style.animation = ''; }
   // the disclaimer, every time the order button is pressed while copying a signal; a long body fades at its foot (O-91)
   function dlg(on) { if (!dl) return; dl.hidden = !on; if (!on) return;
     const b = dl.querySelector('.ox-dcb'), f = () => b.classList.toggle('is-more', b.scrollTop + b.clientHeight < b.scrollHeight - 1); b.scrollTop = 0; requestAnimationFrame(f); b.onscroll = f;
