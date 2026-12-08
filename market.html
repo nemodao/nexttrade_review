@@ -8770,60 +8770,50 @@
 .ohd { justify-content: center; }   /* a title wider than its room spills evenly both sides, so it stays centred while it is fitted */
 /* ===== Position layouts picked in Customize (owner 8 Dec: "giống hệt HSB, đủ menu, đủ item"; HSB specs/position.md P-12..P-16,
    P-30, P-50, P-51, §6b Focus). Set as attributes on the page root (#po), Product details' list (#sdbody) and the ticket (#ox,
-   sheets): data-acct std | m1 | m2, data-bar surface | page, data-tag mono | color, data-close brand | glass | bw,
+   sheets): data-acct std | min, data-tag mono | color, data-close brand | glass | bw,
    data-closef bw | plain, data-style modern | focus (the kit's [data-style=focus] and --focus-* tokens). ===== */
 
-/* ---- Account: Minimal 1 / Minimal 2 (P-12..P-17). The same account, laid out in three columns:
+/* ---- Account: Minimal (P-12..P-17; owner 8 Dec: HSB's Minimal 2, renamed; Minimal 1 dropped). The same account, laid out in three columns:
    Equity | Margin | Profit, then the shortcuts beside Free Margin and Margin Level stacked at the right ---- */
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in { grid-template-columns: 1.5fr 1fr 1.1fr; column-gap: 8px; row-gap: 10px;
+.po[data-acct=min] .po-acc-in { grid-template-columns: 1.5fr 1fr 1.1fr; column-gap: 8px; row-gap: 10px;
   grid-template-areas: "h h h" "eq mg pl" "qa qa fm" "qa qa ml"; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in :is(.po-acc-f, .po-acc-m3) { display: contents; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-h { grid-area: h; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-f > div:first-child { grid-area: eq; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-f > .r { grid-area: pl; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > div:first-child { grid-area: mg; justify-items: center; text-align: center; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > .c { grid-area: fm; justify-items: end; text-align: right; align-self: end; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > .r { grid-area: ml; align-self: start; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in :is(.po-acc-f, .po-acc-m3) > div { display: grid; gap: 0; min-width: 0; }
+.po[data-acct=min] .po-acc-in :is(.po-acc-f, .po-acc-m3) { display: contents; }
+.po[data-acct=min] .po-acc-h { grid-area: h; }
+.po[data-acct=min] .po-acc-f > div:first-child { grid-area: eq; }
+.po[data-acct=min] .po-acc-f > .r { grid-area: pl; }
+.po[data-acct=min] .po-acc-m3 > div:first-child { grid-area: mg; justify-items: center; text-align: center; }
+.po[data-acct=min] .po-acc-m3 > .c { grid-area: fm; justify-items: end; text-align: right; align-self: end; }
+.po[data-acct=min] .po-acc-m3 > .r { grid-area: ml; align-self: start; }
+.po[data-acct=min] .po-acc-in :is(.po-acc-f, .po-acc-m3) > div { display: grid; gap: 0; min-width: 0; }
 /* the three figures: label 12/16 t2, value 15/20, fit-shrink (never cut) */
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in .po-acc-f .po-hl,
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > div:first-child .po-hl { font: var(--type-small); white-space: nowrap; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in .po-acc-f .po-fv,
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > div:first-child b { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.po[data-acct=min] .po-acc-in .po-acc-f .po-hl,
+.po[data-acct=min] .po-acc-m3 > div:first-child .po-hl { font: var(--type-small); white-space: nowrap; }
+.po[data-acct=min] .po-acc-in .po-acc-f .po-fv,
+.po[data-acct=min] .po-acc-m3 > div:first-child b { font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
 /* Free Margin and Margin Level: label 11/14 t2, value 12/16, max 112 */
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > :is(.c, .r) { max-width: 112px; justify-self: end; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > :is(.c, .r) .po-hl { font-size: 11px; line-height: 14px; white-space: nowrap; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-m3 > :is(.c, .r) b { font-size: 12px; line-height: 16px; font-weight: 600; }
+.po[data-acct=min] .po-acc-m3 > :is(.c, .r) { max-width: 112px; justify-self: end; }
+.po[data-acct=min] .po-acc-m3 > :is(.c, .r) .po-hl { font-size: 11px; line-height: 14px; white-space: nowrap; }
+.po[data-acct=min] .po-acc-m3 > :is(.c, .r) b { font-size: 12px; line-height: 16px; font-weight: 600; }
 /* the shortcuts take the rest of the bottom rows; no separator line above them */
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in .po-acc-t { grid-area: qa; align-self: center; margin: 0; padding: 0; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-in .po-acc-t::before { display: none; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-t .n-qa-row { gap: 4px; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-t .n-qa { width: 100%; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-t .n-qa-label { width: 100%; height: auto; font-size: 10px; line-height: 11px; letter-spacing: 0; }
-.po:is([data-acct=m1], [data-acct=m2]) .po-acc-t .n-qa-foot { padding-top: 4px; }
-/* Minimal 1: tile 36, r12, art 24 (P-15) */
-.po[data-acct=m1] .po-acc-t .n-qa-tile { width: 36px; height: 36px; border-radius: 12px; }
-.po[data-acct=m1][data-qat=bare] .po-acc-t .n-qa-tile { background: var(--field-fill-on-box) !important; }
-.po[data-acct=m1] .po-acc-t .n-art-svg { width: 24px; height: 24px; }
-/* Minimal 2: no tiles; one plate in the account's bottom-left corner, its left and bottom edges dissolving,
+.po[data-acct=min] .po-acc-in .po-acc-t { grid-area: qa; align-self: center; margin: 0; padding: 0; }
+.po[data-acct=min] .po-acc-in .po-acc-t::before { display: none; }
+.po[data-acct=min] .po-acc-t .n-qa-row { gap: 4px; }
+.po[data-acct=min] .po-acc-t .n-qa { width: 100%; }
+.po[data-acct=min] .po-acc-t .n-qa-label { width: 100%; height: auto; font-size: 10px; line-height: 11px; letter-spacing: 0; }
+.po[data-acct=min] .po-acc-t .n-qa-foot { padding-top: 4px; }
+/* Minimal (HSB Minimal 2): no tiles; one plate in the account's bottom-left corner, its left and bottom edges dissolving,
    a separator 34 between the columns, every icon in a 34 frame (P-16) */
-.po[data-acct=m2] .po-acc-t { position: relative; margin: 0 0 -14px -16px; padding: 8px 4px 12px 8px; border-radius: 0 18px 0 0; }
-.po[data-acct=m2] .po-acc-t::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--field-fill-on-box);
+.po[data-acct=min] .po-acc-t { position: relative; margin: 0 0 -14px -16px; padding: 8px 4px 12px 8px; border-radius: 0 18px 0 0; }
+.po[data-acct=min] .po-acc-t::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--field-fill-on-box);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px), linear-gradient(0deg, transparent, #000 22px); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 28px), linear-gradient(0deg, transparent, #000 22px); mask-composite: intersect; }
-.po[data-acct=m2] .po-acc-t .n-qa-row { gap: 0; }
-.po[data-acct=m2] .po-acc-t .n-qa-cell { position: relative; padding: 0 4px; }
-.po[data-acct=m2] .po-acc-t .n-qa-cell + .n-qa-cell::before { content: ""; position: absolute; left: 0; top: 0; height: 34px; width: .5px; background: var(--c-line2); }
-.po[data-acct=m2] .po-acc-t .n-qa-tile { width: 34px; height: 34px; background: none !important; box-shadow: none !important; }
-.po[data-acct=m2] .po-acc-t .n-qa-tile::before, .po[data-acct=m2] .po-acc-t .n-qa-tile::after { display: none !important; }
-.po[data-acct=m2] .po-acc-t .n-art-svg { width: 30px; height: 30px; }
+.po[data-acct=min] .po-acc-t .n-qa-row { gap: 0; }
+.po[data-acct=min] .po-acc-t .n-qa-cell { position: relative; padding: 0 4px; }
+.po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { content: ""; position: absolute; left: 0; top: 0; height: 34px; width: .5px; background: var(--c-line2); }
+.po[data-acct=min] .po-acc-t .n-qa-tile { width: 34px; height: 34px; background: none !important; box-shadow: none !important; }
+.po[data-acct=min] .po-acc-t .n-qa-tile::before, .po[data-acct=min] .po-acc-t .n-qa-tile::after { display: none !important; }
+.po[data-acct=min] .po-acc-t .n-art-svg { width: 30px; height: 30px; }
 
-/* ---- Tabs: On the page (P-30 Bare). The block closes above them (block.js); the tabs sit on the page colour, the chosen
-   one a pill in the box colour; no glow. A strip of the page colour behind them, so the list never shows through once pinned ---- */
-.po[data-bar=page] .mk-tglow { display: none; }
-.po[data-bar=page] .po-tabs2 { isolation: isolate; }
-.po[data-bar=page] .po-tabs2::before { content: ""; position: absolute; z-index: -1; left: calc(-1 * var(--mk-blk-x, 20px)); right: calc(-1 * var(--mk-blk-x, 20px)); top: 0; bottom: 0; background: var(--c-bg); }
-.po[data-bar=page] .po-tabs2 .r-cb-item.is-on { background: var(--c-box-bg); box-shadow: none; border-radius: 999px; }
 
 /* ---- Label: Green / Red (P-50): Buy and Sell tags in up / down; neutral by default ---- */
 [data-tag=color] .po-tag[data-side=b] { background: var(--c-up-soft); color: var(--c-up-text); }
@@ -8971,8 +8961,8 @@
    colour (no frame tint, no frame colour rising over it) */
 .pc .po-mock :is(.po-top, .po-accs, .po-tabs2, .po-sort, .po-filt, .po-list > *) { transition: opacity .6s ease; }
 .pc-box.fx .po-mock :is(.po-top, .po-sort, .po-filt, .po-list > *) { opacity: .12; pointer-events: none; }
-.pc-box.fx:is([data-k=acct], [data-k=bar]) .po-mock .po-top { opacity: 1; pointer-events: auto; }
-.pc-box.fx[data-k=acct] .po-mock .po-tabs2, .pc-box.fx[data-k=bar] .po-mock .po-accs { opacity: .12; pointer-events: none; }
+.pc-box.fx[data-k=acct] .po-mock .po-top { opacity: 1; pointer-events: auto; }
+.pc-box.fx[data-k=acct] .po-mock .po-tabs2 { opacity: .12; pointer-events: none; }
 .pc-box.fx:is([data-k=card], [data-k=tag], [data-k=close]) .po-mock .po-pane[data-t=pos] .po-list > .po-pcard:nth-child(-n+2),
 .pc-box.fx:is([data-k=card], [data-k=tag], [data-k=close]) .po-mock[data-card=min] .po-pane[data-t=pos] .po-list > .po-pcard { opacity: 1; pointer-events: auto; }
 /* no zoom button on Style: it is the overview (C-18) */
@@ -10036,25 +10026,19 @@ window.__ntBlock = (scope, blk, rimG) => {
   };
   const drawBlk = () => {
     const W = blk.offsetWidth, x0 = pxv('--mk-blk-x', 20), B = pxv('--mk-blk-h', 58), T = pxv('--mk-tab-h', 38);
-    const ax = tabV.x - bsc.scrollLeft, page = scope.dataset.bar === 'page';
-    // owner 8 Dec (Position Customize, Tabs: On the page, HSB §8.3 Bare): the block closes above the tabs, which sit on the page
-    const rect = (x0, x1, B, Rt, R, yT) => { const n = v => Math.round(v * 100) / 100; foot = { x0, x1, rl: 0, rr: 0, W }; pillD = pillFill = '';
-      return ['M', n(x0 + Rt), yT, 'H', n(x1 - Rt), 'A', Rt, Rt, 0, 0, 1, n(x1), yT + Rt, 'V', n(B - R), 'A', n(R), n(R), 0, 0, 1, n(x1 - R), B,
-        'H', n(x0 + R), 'A', n(R), n(R), 0, 0, 1, n(x0), n(B - R), 'V', yT + Rt, 'A', Rt, Rt, 0, 0, 1, n(x0 + Rt), yT, 'Z'].join(' '); };
-    const d = page ? rect(x0, W - x0, B, pxv('--mk-blk-rt', B / 2), Math.min(26, pxv('--mk-blk-rb', B / 2)), -pxv('--mk-blk-ext', 0))
-      : (scope.dataset.pill === 'list' ? shapeUp : shape)(W, x0, W - x0, B, T, ax, ax + tabV.w, pxv('--mk-blk-rt', B / 2), pxv('--mk-blk-rb', B / 2), -pxv('--mk-blk-ext', 0));
+    const ax = tabV.x - bsc.scrollLeft, d = (scope.dataset.pill === 'list' ? shapeUp : shape)(W, x0, W - x0, B, T, ax, ax + tabV.w, pxv('--mk-blk-rt', B / 2), pxv('--mk-blk-rb', B / 2), -pxv('--mk-blk-ext', 0));
     bds.forEach(p => p.setAttribute('d', d));
     const Hh = Math.max(blk.offsetHeight, Math.ceil(B + T + pxv('--mk-blk-rb', B / 2) + 4)), svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + Hh + "' viewBox='0 0 " + W + " " + Hh + "'><path fill='%23000' d='" + d + "'/></svg>";
     bglass.style.clipPath = bglass.style.webkitClipPath = 'none';
     bglass.style.webkitMaskImage = bglass.style.maskImage = 'url("data:image/svg+xml;utf8,' + svg + '")';
-    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (page ? 'M0 0Z' : scope.dataset.pill === 'list' ? pillD : d) + "')";
-    if (pillEl) pillEl.setAttribute('d', !page && scope.dataset.pill === 'list' ? pillFill : '');
+    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (scope.dataset.pill === 'list' ? pillD : d) + "')";
+    if (pillEl) pillEl.setAttribute('d', scope.dataset.pill === 'list' ? pillFill : '');
     // the list's foot blur takes the list sheet's exact top: its round corners (the radii the block's foot just used)
-    if (fblur && foot) { const n = v => Math.round(v * 100) / 100, H2 = 80, list = !page && scope.dataset.pill === 'list';
+    if (fblur && foot) { const n = v => Math.round(v * 100) / 100, H2 = 80, list = scope.dataset.pill === 'list';
       const a = list ? foot.rl : 0, b = list ? foot.rr : 0, x0 = foot.x0, x1 = foot.x1;
       const fd = ['M', n(x0 + a), 0, 'H', n(x1 - b), 'A', n(b), n(b), 0, 0, 1, n(x1), n(b), 'V', H2, 'H', n(x0), 'V', n(a), 'A', n(a), n(a), 0, 0, 1, n(x0 + a), 0, 'Z'].join(' ');
       fblur.style.setProperty('--fb-shape', 'url("data:image/svg+xml;utf8,' + "<svg xmlns='http://www.w3.org/2000/svg' width='" + foot.W + "' height='" + H2 + "' viewBox='0 0 " + foot.W + " " + H2 + "'><path fill='%23000' d='" + fd + "'/></svg>" + '")'); }
-    if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (page || scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
+    if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
     tglow.style.setProperty('--gx', (ax + tabV.w / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gy', (B + T).toFixed(1) + 'px');
     tglow.style.setProperty('--gm', (B + T / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gt', B.toFixed(1) + 'px');
     tglow.style.setProperty('--gw', Math.max(20, tabV.w * .62).toFixed(1) + 'px');
@@ -10949,25 +10933,19 @@ window.__ntBlock = (scope, blk, rimG) => {
   };
   const drawBlk = () => {
     const W = blk.offsetWidth, x0 = pxv('--mk-blk-x', 20), B = pxv('--mk-blk-h', 58), T = pxv('--mk-tab-h', 38);
-    const ax = tabV.x - bsc.scrollLeft, page = scope.dataset.bar === 'page';
-    // owner 8 Dec (Position Customize, Tabs: On the page, HSB §8.3 Bare): the block closes above the tabs, which sit on the page
-    const rect = (x0, x1, B, Rt, R, yT) => { const n = v => Math.round(v * 100) / 100; foot = { x0, x1, rl: 0, rr: 0, W }; pillD = pillFill = '';
-      return ['M', n(x0 + Rt), yT, 'H', n(x1 - Rt), 'A', Rt, Rt, 0, 0, 1, n(x1), yT + Rt, 'V', n(B - R), 'A', n(R), n(R), 0, 0, 1, n(x1 - R), B,
-        'H', n(x0 + R), 'A', n(R), n(R), 0, 0, 1, n(x0), n(B - R), 'V', yT + Rt, 'A', Rt, Rt, 0, 0, 1, n(x0 + Rt), yT, 'Z'].join(' '); };
-    const d = page ? rect(x0, W - x0, B, pxv('--mk-blk-rt', B / 2), Math.min(26, pxv('--mk-blk-rb', B / 2)), -pxv('--mk-blk-ext', 0))
-      : (scope.dataset.pill === 'list' ? shapeUp : shape)(W, x0, W - x0, B, T, ax, ax + tabV.w, pxv('--mk-blk-rt', B / 2), pxv('--mk-blk-rb', B / 2), -pxv('--mk-blk-ext', 0));
+    const ax = tabV.x - bsc.scrollLeft, d = (scope.dataset.pill === 'list' ? shapeUp : shape)(W, x0, W - x0, B, T, ax, ax + tabV.w, pxv('--mk-blk-rt', B / 2), pxv('--mk-blk-rb', B / 2), -pxv('--mk-blk-ext', 0));
     bds.forEach(p => p.setAttribute('d', d));
     const Hh = Math.max(blk.offsetHeight, Math.ceil(B + T + pxv('--mk-blk-rb', B / 2) + 4)), svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + Hh + "' viewBox='0 0 " + W + " " + Hh + "'><path fill='%23000' d='" + d + "'/></svg>";
     bglass.style.clipPath = bglass.style.webkitClipPath = 'none';
     bglass.style.webkitMaskImage = bglass.style.maskImage = 'url("data:image/svg+xml;utf8,' + svg + '")';
-    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (page ? 'M0 0Z' : scope.dataset.pill === 'list' ? pillD : d) + "')";
-    if (pillEl) pillEl.setAttribute('d', !page && scope.dataset.pill === 'list' ? pillFill : '');
+    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (scope.dataset.pill === 'list' ? pillD : d) + "')";
+    if (pillEl) pillEl.setAttribute('d', scope.dataset.pill === 'list' ? pillFill : '');
     // the list's foot blur takes the list sheet's exact top: its round corners (the radii the block's foot just used)
-    if (fblur && foot) { const n = v => Math.round(v * 100) / 100, H2 = 80, list = !page && scope.dataset.pill === 'list';
+    if (fblur && foot) { const n = v => Math.round(v * 100) / 100, H2 = 80, list = scope.dataset.pill === 'list';
       const a = list ? foot.rl : 0, b = list ? foot.rr : 0, x0 = foot.x0, x1 = foot.x1;
       const fd = ['M', n(x0 + a), 0, 'H', n(x1 - b), 'A', n(b), n(b), 0, 0, 1, n(x1), n(b), 'V', H2, 'H', n(x0), 'V', n(a), 'A', n(a), n(a), 0, 0, 1, n(x0 + a), 0, 'Z'].join(' ');
       fblur.style.setProperty('--fb-shape', 'url("data:image/svg+xml;utf8,' + "<svg xmlns='http://www.w3.org/2000/svg' width='" + foot.W + "' height='" + H2 + "' viewBox='0 0 " + foot.W + " " + H2 + "'><path fill='%23000' d='" + fd + "'/></svg>" + '")'); }
-    if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (page || scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
+    if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
     tglow.style.setProperty('--gx', (ax + tabV.w / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gy', (B + T).toFixed(1) + 'px');
     tglow.style.setProperty('--gm', (B + T / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gt', B.toFixed(1) + 'px');
     tglow.style.setProperty('--gw', Math.max(20, tabV.w * .62).toFixed(1) + 'px');
@@ -11154,7 +11132,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
 
 // ---- Position Customize. Owner 8 Dec: "Apply phần customize giống hệt HSB (đủ menu, đủ item)": HSB specs/position.md §6 on
 // the engine of specs/order.md §7 (tools/order/customize.js + tools/position/customize/poc.js). Menu Style, Account, Cards,
-// Tabs, Label, Close; opens on Style, zoomed out. The Position page itself shrinks into a frame on made-up figures; what
+// Label, Close (owner 8 Dec: no Tabs, the tabs always sit on the surface; Account Standard / Minimal only); opens on Style, zoomed out. The Position page itself shrinks into a frame on made-up figures; what
 // changes is a draft until ✓ (saved on the device), ✕ drops it, Back just leaves. Hold the zoom button for the whole page;
 // the sun / moon button shows the preview light or dark (the page's own chrome keeps the user's mode).
 // Owner 8 Dec: the mock keeps its own background colour while a section is in focus (HSB C-15's tint is not used).
@@ -11163,8 +11141,8 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   if (!po || !pc) return;
   const KEY = 'nt.position.layout', STYLE = 'nt.style', OLD = 'nt.position.card', HINT = 'nt.position.customize.hint';
   // HSB defaults: Modern, Standard, Compact (owner 10 Nov), On a surface, Neutral, Brand; Focus's Close Black / White
-  const DEF = { style: 'modern', acct: 'std', card: 'compact', bar: 'surface', tag: 'mono', close: 'brand', closeF: 'bw' };
-  const OPT = { style: ['modern', 'focus'], acct: ['std', 'm1', 'm2'], card: ['full', 'compact', 'min'], bar: ['surface', 'page'], tag: ['mono', 'color'], close: ['brand', 'glass', 'bw'], closeF: ['bw', 'plain'] };
+  const DEF = { style: 'modern', acct: 'std', card: 'compact', tag: 'mono', close: 'brand', closeF: 'bw' };
+  const OPT = { style: ['modern', 'focus'], acct: ['std', 'min'], card: ['full', 'compact', 'min'], tag: ['mono', 'color'], close: ['brand', 'glass', 'bw'], closeF: ['bw', 'plain'] };
   const box = pc.querySelector('.pc-box'), view = pc.querySelector('.pc-view'), stage = pc.querySelector('.pc-stage'), shade = pc.querySelector('.pc-shade');
   const head = pc.querySelector('.pc-head'), menu = pc.querySelector('.pc-menu'), pill = pc.querySelector('.pc-pill'), opts = pc.querySelector('.pc-opts'), inn = pc.querySelector('.pc-in');
   const back = pc.querySelector('.pc-back'), tpl = document.getElementById('pcmock'), coach = document.getElementById('pccoach');
@@ -11180,18 +11158,19 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   // ---- the saved look: the page's layout and the one Style on the device (PC-01: shared with the ticket, Close and Edit)
   const saved = () => { let o = {}; try { o = JSON.parse(read(KEY) || '{}') || {}; } catch (e) {}
     if (!o.card && read(OLD)) o.card = read(OLD);
+    if (o.acct === 'm2') o.acct = 'min';   // the first build's Minimal 2 is now Minimal (Minimal 1 dropped, owner 8 Dec)
     o.style = read(STYLE) || o.style; return clean(o); };
   const ticket = () => [...document.querySelectorAll('#ox, .ox-dlg')];
   // what the page wears: #po, Product details' list (#sdbody: cards, label, close, style) and the ticket (style)
   const apply = L => {
     window.__ntSetCard(L.card);
-    Object.assign(po.dataset, { style: L.style, acct: L.acct, bar: L.style === 'focus' ? 'surface' : L.bar, tag: L.tag, close: L.close, closef: L.closeF });
+    Object.assign(po.dataset, { style: L.style, acct: L.acct, tag: L.tag, close: L.close, closef: L.closeF });
     const sdb = document.getElementById('sdbody'); if (sdb) Object.assign(sdb.dataset, { style: L.style, tag: L.tag, close: L.close, closef: L.closeF });
     ticket().forEach(el => { el.dataset.style = L.style; });
     requestAnimationFrame(() => { window.__poFit && window.__poFit(); window.__poBlk && window.__poBlk.moveTab(true); });
   };
   let LOOK = saved();
-  // review links may set any value (?style= ?acct= ?card= ?bar= ?tag= ?close= ?closef=)
+  // review links may set any value (?style= ?acct= ?card= ?tag= ?close= ?closef=)
   for (const k in DEF) { const v = q.get(k === 'closeF' ? 'closef' : k); if (v && OPT[k].includes(v)) LOOK[k] = v; }
   apply(LOOK);
 
@@ -11203,16 +11182,15 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   const setMode = m => modeEls().forEach(el => { el.dataset.mode = m; });
   const K = () => scr.getBoundingClientRect().width / scr.offsetWidth || 1;   // the review may scale the phone
 
-  // ---- menu and rows (C-05 / C-06; §5 copy). A setting that can't apply is hidden, never greyed: Tabs on Focus (one bar)
-  const NAMES = { style: 'Style', acct: 'Account', card: 'Cards', bar: 'Tabs', tag: 'Label', close: 'Close' };
-  const areas = () => ['style', 'acct', 'card', ...(F.d.style === 'focus' ? [] : ['bar']), 'tag', 'close'];
+  // ---- menu and rows (C-05 / C-06; §5 copy)
+  const NAMES = { style: 'Style', acct: 'Account', card: 'Cards', tag: 'Label', close: 'Close' };
+  const areas = () => ['style', 'acct', 'card', 'tag', 'close'];
   const seg = (label, key, opts) => `<div class="pc-row"><span class="pc-l">${label}</span><div class="pc-seg" role="radiogroup" aria-label="${label}" style="--n:${opts.length}">${opts.map(([v, t]) =>
     `<span class="pc-sb${F.d[key] === v ? ' is-on' : ''}" data-k="${key}" data-v="${v}" role="radio" aria-checked="${F.d[key] === v}">${t}</span>`).join('')}</div></div>`;
   const ROWS = {
     style: () => seg('Look', 'style', [['modern', 'Modern'], ['focus', 'Focus']]),
-    acct: () => seg('Layout', 'acct', [['std', 'Standard'], ['m1', 'Minimal 1'], ['m2', 'Minimal 2']]),
+    acct: () => seg('Layout', 'acct', [['std', 'Standard'], ['min', 'Minimal']]),
     card: () => seg('Layout', 'card', [['full', 'Full'], ['compact', 'Compact'], ['min', 'Minimal']]),
-    bar: () => seg('Background', 'bar', [['surface', 'On a surface'], ['page', 'On the page']]),
     tag: () => seg('Colour', 'tag', [['mono', 'Neutral'], ['color', 'Green / Red']]),
     close: () => F.d.style === 'focus' ? seg('Colour', 'closeF', [['bw', 'Black / White'], ['plain', 'Plain']]) : seg('Style', 'close', [['brand', 'Brand'], ['glass', 'Glass'], ['bw', 'Black / White']]),
   };
@@ -11249,7 +11227,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   // the draft on the mock, and the header block fitted to the account's height (as pos.js fits the real one)
   const wear = () => {
     if (!mock) return; const L = F.d;
-    Object.assign(mock.dataset, { style: L.style, acct: L.acct, bar: L.style === 'focus' ? 'surface' : L.bar, tag: L.tag, close: L.close, closef: L.closeF });
+    Object.assign(mock.dataset, { style: L.style, acct: L.acct, tag: L.tag, close: L.close, closef: L.closeF });
     F.cards.setCard(L.card);
     // PC-08: on Close with Minimal the first row stands open, as its button is under it
     const first = mock.querySelector('.po-pane[data-t="pos"] .po-list > .po-pcard');
@@ -11269,8 +11247,8 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
     e.stopPropagation(); e.preventDefault();
   }, true);
 
-  // ---- the section in view (PC-07): Account the account; Tabs the bar; Cards, Label, Close the first two cards or every Minimal row
-  const SEC = { acct: '.po-acc-in:not([hidden])', bar: '.po-tabs2' };
+  // ---- the section in view (PC-07): Account the account; Cards, Label, Close the first two cards or every Minimal row
+  const SEC = { acct: '.po-acc-in:not([hidden])' };
   const section = () => {
     if (F.whole || !mock || F.k === 'style') return null;
     let sel = SEC[F.k];
@@ -11356,7 +11334,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   };
   const set = (k, v) => {
     F.d[k] = v;
-    if (k === 'style') { drawMenu(); placePill(); }   // Focus has one tab bar: Tabs leaves the menu
+    if (k === 'style') { drawMenu(); placePill(); }   // Close's row follows the draft Style
     drawRows(); paint(); wear();
     requestAnimationFrame(() => requestAnimationFrame(() => fit()));
   };
@@ -11407,10 +11385,10 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   if (items[2]) items[2].addEventListener('click', maybeHint);
   if (scr.classList.contains('is-pos')) (document.fonts ? document.fonts.ready : Promise.resolve()).then(maybeHint);
 
-  // ---- review row "Customize" (?cust=style|focus|acct|card|bar|tag|close|closemin|dirty|whole|dark|hint)
+  // ---- review row "Customize" (?cust=style|focus|acct|card|tag|close|closemin|dirty|whole|dark|hint)
   const rv = document.getElementById('pcopt');
-  const RV = { style: {}, focus: { k: 'style', draft: { style: 'focus' } }, acct: { k: 'acct' }, card: { k: 'card' }, bar: { k: 'bar' }, tag: { k: 'tag' },
-    close: { k: 'close' }, closemin: { k: 'close', draft: { card: 'min' } }, dirty: { k: 'acct', draft: { acct: 'm1' } }, whole: { k: 'card' }, dark: { k: 'card' } };
+  const RV = { style: {}, focus: { k: 'style', draft: { style: 'focus' } }, acct: { k: 'acct' }, card: { k: 'card' }, tag: { k: 'tag' },
+    close: { k: 'close' }, closemin: { k: 'close', draft: { card: 'min' } }, dirty: { k: 'acct', draft: { acct: 'min' } }, whole: { k: 'card' }, dark: { k: 'card' } };
   const setOpt = v => {
     if (rv) rv.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
     closeHint(); F.lock = false; close(null, true);
