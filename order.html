@@ -8551,8 +8551,9 @@
   opacity: 0; background: linear-gradient(to bottom, var(--c-bg) calc(100% - 12px), color-mix(in srgb, var(--c-bg) 0%, transparent)); transition: opacity .16s ease; }
 .ox-chw.is-stuck::before, .ox-chw.is-stuck::after { opacity: 1; }
 .ox-ch { position: relative; box-sizing: border-box; height: var(--och); border-radius: 26px; overflow: hidden; display: grid; place-items: stretch; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  background: var(--c-box-bg); box-shadow: 0 2px 8px rgba(10,11,12,.04), 0 10px 24px rgba(10,11,12,.06); transition: height .24s cubic-bezier(.32, .72, 0, 1); }
-[data-mode=dark] .ox-ch { box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+  background: var(--c-glass-sel); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);   /* same fill as the Back button (owner 8 Dec) */
+  box-shadow: 0 2px 8px rgba(10,11,12,.04), 0 10px 24px rgba(10,11,12,.06); transition: height .24s cubic-bezier(.32, .72, 0, 1); }
+[data-mode=dark] .ox-ch { background: color-mix(in srgb, var(--c-box-bg) 82%, transparent); box-shadow: 0 10px 24px rgba(0,0,0,.4); }
 .ox-ch.is-sizing { transition: none; }
 .ox-ch.is-in { animation: ox-chin .32s cubic-bezier(.32, .72, 0, 1) both; }
 @keyframes ox-chin { from { height: 0; opacity: 0; } }
