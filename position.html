@@ -8769,9 +8769,8 @@
 .ox[data-ed] .ox-hrow { grid-template-columns: 40px minmax(0, 1fr) 40px; }
 .ohd { justify-content: center; }   /* a title wider than its room spills evenly both sides, so it stays centred while it is fitted */
 /* ===== Position layouts picked in Customize (owner 8 Dec: "giống hệt HSB, đủ menu, đủ item"; HSB specs/position.md P-12..P-16,
-   P-30, P-50, P-51, §6b Focus). Set as attributes on the page root (#po), Product details' list (#sdbody) and the ticket (#ox,
-   sheets): data-acct std | min, data-tag mono | color, data-close brand | glass | bw,
-   data-closef bw | plain, data-style modern | focus (the kit's [data-style=focus] and --focus-* tokens). ===== */
+   P-50, P-51). Modern only (owner 8 Dec: no Style, no Focus). Set as attributes on the page root (#po) and Product details'
+   list (#sdbody): data-acct std | min, data-tag mono | color, data-close brand | glass | bw. ===== */
 
 /* ---- Account: Minimal (P-12..P-17; owner 8 Dec: HSB's Minimal 2, renamed; Minimal 1 dropped). The same account, laid out in three columns:
    Equity | Margin | Profit, then the shortcuts beside Free Margin and Margin Level stacked at the right ---- */
@@ -8817,7 +8816,6 @@
    and run the plate's full height */
 .po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .5px;
   background: linear-gradient(color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent), color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent)) var(--c-bg); }
-[data-style=focus] .po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before, .po[data-style=focus][data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { background: var(--focus-frame); }
 .po[data-acct=min] .po-acc-t .n-qa-tile { width: 34px; height: 34px; background: none !important; box-shadow: none !important; }
 .po[data-acct=min] .po-acc-t .n-qa-tile::before, .po[data-acct=min] .po-acc-t .n-qa-tile::after { display: none !important; }
 .po[data-acct=min] .po-acc-t .n-art-svg { width: 30px; height: 30px; }
@@ -8831,60 +8829,6 @@
 [data-close=glass] .po-close { background: var(--field-fill-on-box); color: var(--c-t1); box-shadow: none; }
 [data-close=bw] .po-close { background: var(--focus-close-fill); color: var(--focus-close-text); box-shadow: none; }
 :is([data-close=glass], [data-close=bw]) .po-close.k-rim-primary::after { display: none; }
-
-/* ---- Focus (§6b, PF-01..PF-12): two flat colours that flip by ground: frames take the box colour, what sits in them the page
-   colour. No rim, glass, shadow, swell or motion; every brand colour neutral (black in light, white in dark); gain, loss and
-   warning keep theirs. The app's tab bar never changes (PF-07): it is outside these roots. ---- */
-[data-style=focus] { --c-accent: var(--focus-selected); --c-accent-text: var(--focus-selected); --g-brand: var(--focus-primary-fill); --button-primary-text: var(--focus-primary-text);
-  --shadow-primary: none; --c-accent-soft: color-mix(in srgb, var(--c-t3) 14%, transparent); --k-swell: 0; --c-focus-ring: var(--focus-selected); }
-[data-style=focus] .k-rim::after, [data-style=focus] .k-rim::before, [data-style=focus] .k-rim-primary::after, [data-style=focus] .k-rim-primary::before { display: none !important; }
-[data-style=focus] :is(.k-box, .b-btn, .po-rb, .po-sw, .po-cust, .r-cb-item) { box-shadow: none !important; --k-swell: 0; }
-/* PF-01 / PF-02: account block and trade cards = frame r16, padding 12, gap 8, 8 apart; Minimal r12; inside = page colour */
-[data-style=focus] .po-card { background: var(--focus-frame); border-radius: var(--focus-radius); padding: var(--focus-padding); gap: var(--focus-gap); --field-fill-on-box: var(--focus-in-frame); --k-surf: var(--focus-in-frame); }
-[data-style=focus][data-card=min] .po-card, [data-style=focus] [data-card=min] .po-card { border-radius: var(--focus-radius-minimal); }
-[data-style=focus] .po-list { gap: var(--focus-between); }
-[data-style=focus] :is(.po-chips span, .po-r5, .po-rb, .po-box) { background: var(--focus-in-frame); }
-/* the block: the frame colour, no glass, no rim, no glow (PF-08) */
-[data-style=focus] .mk-blk-glass { background: var(--focus-frame); -webkit-backdrop-filter: none; backdrop-filter: none; }
-[data-style=focus] .mk-blk-rim, [data-style=focus] .mk-tglow, [data-style=focus] .mk-blk-cap { display: none; }
-[data-style=focus] .mk-blk { --field-fill-on-box: var(--focus-in-frame); }
-[data-style=focus] .po-acc-in .po-acc-id, [data-style=focus] .po .mk-blk .po-acc-in .po-cust { background: var(--focus-in-frame); }
-/* PF-09: Real, Demo: neutral */
-[data-style=focus] .po-acc-id .m-tag { background: color-mix(in srgb, var(--c-t3) 14%, transparent); }
-[data-style=focus] .po-acc-id .m-tag .m-tag-l { color: var(--c-t2) !important; }
-/* PF-04: Close: Black / White (default) = t1 on bg; Plain = the page colour fill. Cancel, Edit: fill */
-[data-style=focus] .po-close { background: var(--focus-close-fill); color: var(--focus-close-text); }
-[data-style=focus][data-closef=plain] .po-close, [data-closef=plain] [data-style=focus] .po-close, [data-style=focus] [data-closef=plain] .po-close { background: var(--focus-in-frame); color: var(--c-t1); }
-[data-style=focus] .po-cancel { background: var(--focus-in-frame); color: var(--c-t1); }
-/* the tabs: the chosen one t1; the badges neutral */
-[data-style=focus] .po-tabs2 .r-badge { background: color-mix(in srgb, var(--c-t3) 14%, transparent); color: var(--c-t2); }
-[data-style=focus] .po-tabs2 .r-cb-item.is-on .r-badge { background: var(--focus-in-frame); color: var(--c-t1); }
-[data-style=focus] .po-sort span { --k-swell: 0; }
-/* the docked header has no blur either */
-[data-style=focus] .po-fblur, [data-style=focus] .po-fade { display: none; }
-/* the shortcut art is the CMS's picture, not a brand colour: it keeps its colours on Focus, as HSB's CMS images do */
-#scr { --nt-brand-a: var(--c-accent); --nt-brand-k: var(--c-accent-text); }
-[data-style=focus] .n-qa-tile { --qa-a: var(--nt-brand-a); --qa-b: color-mix(in srgb, var(--nt-brand-a) 34%, var(--c-box-bg)); --qa-k: var(--nt-brand-k); }
-
-/* ---- Focus on the ticket (HSB O-80 / O-81 / CH-09): Style is one value shared by Position, its Close sheet, Edit and the
-   ticket. Flat: frames in the box colour, no glass, sheen, rim or shadow; every brand colour neutral; gain, loss and warning
-   keep theirs. The ticket has no Customize of its own (owner 7 Dec), so its Focus button is the default, Black / White. ---- */
-[data-style=focus] { --c-selected-rim: var(--focus-selected); --option-selected-rim: var(--focus-selected); --choice-pill-selected-rim: var(--focus-selected); }
-/* CH-09: the chart card flat. It sits on the header's box-colour ground, so by the §4.0 flip it takes the page colour and its plate the box colour; r16 */
-[data-style=focus] .ox-ch { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: var(--focus-radius); }
-[data-style=focus] .ox-chp { background: var(--c-box-bg); }
-[data-style=focus] .ox-chtf.is-on { background: var(--c-box-bg); color: var(--c-t1); }
-/* Sell / Buy: direction colours stay, flat (no sheen, no rim) */
-[data-style=focus] .ox-side.is-on { background-image: none; --k-ring-img: none; }
-/* O-71: the order button Black / White; the account tag inside follows its ink */
-[data-style=focus] .ox-go:not(.is-off) { background: var(--focus-primary-fill); background-image: none; color: var(--focus-primary-text); --k-ring-img: none; box-shadow: none; }
-/* fields Lot, At, TP, SL: 44 high, r12 (HSB "Modern 48 r16; Focus 44 r12") */
-[data-style=focus] .ox-f { height: 44px; border-radius: var(--focus-radius-minimal); }
-/* the − / + shape: no light, rim or lift on press (no motion) */
-[data-style=focus] .ox-stp-bg .ox-gl, [data-style=focus] .ox-stp-bg .ox-rm { display: none; }
-[data-style=focus] .ox-stp .ox-stp-bg { filter: none !important; }
-/* O-61: the tick a flat r6 square, neutral */
-[data-style=focus] .f-check.ox-chk { box-shadow: none; }
 /* ===== Position Customize (owner 8 Dec): HSB specs/position.md §6 on specs/order.md §7 (tools/order/customize.css), cards only (owner 5 Dec).
    Back-to-front: header, preview, settings at the foot (no menu: one area). Colours from tokens: the page colour behind, the
    frame = the box colour (C-11), the selected segment = the page colour on the box track (C-06). ===== */
@@ -8925,6 +8869,7 @@
   color: var(--c-t2); cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; white-space: nowrap; transition: color .2s ease; }
 .pc-item.is-on { color: var(--c-accent-text); font-weight: 600; }
 .pc-opts { flex: none; padding: 16px 16px 0; }
+.pc-tip { margin: 0; min-height: 30px; display: grid; place-items: center; font-size: 13px; line-height: 18px; color: var(--c-t2); }   /* overview: no area chosen yet */
 .pc-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 30px; }
 .pc-l { font: var(--type-small); color: var(--c-t2); }
 .pc-seg { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 2px; height: 30px; padding: 2px; box-sizing: border-box; border-radius: 14px; background: var(--c-box-bg); }
@@ -8976,7 +8921,6 @@
 /* no zoom button on Style: it is the overview (C-18) */
 .pc-box.over .pc-zoom { opacity: 0; transform: scale(.8); pointer-events: none; }
 /* C-21: on Focus the page's own chrome is flat (no rims, no shadow); the brand stays on the menu, the selected segment and ✓ */
-.pc[data-look=focus] :is(.pc-back, .pc-rb, .pc-sb.is-on) { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .pc-box, .pc-view, .pc-stage, .pc-head, .pc-menu, .pc-opts, .pc-bg, .pc-shade, .pc-pill, .pc-tt span, .pc-back, .pc-back svg, .pc-save, .pc .po-mock * { transition: none !important; } }
 
 /* first visit: a hole in the scrim on the Customize button, a ring with two soft pulses, a card below it (C-41 / C-42) */
@@ -9032,7 +8976,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
   <div class="rv-row">
     <div class="rv-seg" id="states" role="group" aria-label="Tài khoản"><button data-s="real">Real</button><button data-s="demo">Demo</button><button data-s="guest">Chưa login</button></div>
     <div class="rv-seg" id="modes" role="group" aria-label="Chế độ"><button data-m="light">Sáng</button><button data-m="dark">Tối</button></div>
-  </div><div class="rv-row"><div class="rv-seg" id="pocards" role="group" aria-label="Thẻ lệnh"><span class="rv-k">Thẻ lệnh</span><button data-c="compact">Compact</button><button data-c="full">Full</button><button data-c="min">Minimal</button></div></div><div class="rv-row"><div class="rv-seg" id="edopt-open" role="group" aria-label="Mở nhanh"><span class="rv-k">Mở nhanh</span><button data-v="none">Không</button><button data-v="close">Close</button><button data-v="edit">Edit SL/TP</button><button data-v="cancel">Cancel lệnh chờ</button><button data-v="epend">Edit lệnh chờ</button><button data-v="dpos">Chi tiết lệnh</button><button data-v="dpend">Chi tiết lệnh chờ</button></div><div class="rv-seg" id="oxopt-scrn" role="group" aria-label="Màn"><span class="rv-k">Màn</span><button data-v="base">Thường 402 × 874</button><button data-v="small">Nhỏ 360 × 640</button></div><div class="rv-seg" id="edopt-q" role="group" aria-label="Giá"><span class="rv-k">Giá</span><button data-v="on">Có giá</button><button data-v="none">Mất giá</button></div><div class="rv-seg" id="edopt-lock" role="group" aria-label="Quyền"><span class="rv-k">Quyền</span><button data-v="off">Được thao tác</button><button data-v="on">Bị khoá</button></div><div class="rv-seg" id="edopt-res" role="group" aria-label="Kết quả"><span class="rv-k">Kết quả</span><button data-v="ok">Thành công</button><button data-v="closed">Chợ đóng</button></div></div><div class="rv-row"><div class="rv-seg" id="pcopt" role="group" aria-label="Customize"><span class="rv-k">Customize</span><button data-v="off">Đóng</button><button data-v="style">Style</button><button data-v="focus">Chọn Focus</button><button data-v="acct">Account</button><button data-v="card">Cards</button><button data-v="tag">Label</button><button data-v="close">Close</button><button data-v="closemin">Close + Minimal</button><button data-v="dirty">Đã đổi (chưa lưu)</button><button data-v="whole">Giữ nút xem cả trang</button><button data-v="dark">Xem trước nền tối</button><button data-v="hint">Gợi ý lần đầu</button></div></div><div hidden><div id="favs"></div><div id="pops"></div></div>
+  </div><div class="rv-row"><div class="rv-seg" id="pocards" role="group" aria-label="Thẻ lệnh"><span class="rv-k">Thẻ lệnh</span><button data-c="compact">Compact</button><button data-c="full">Full</button><button data-c="min">Minimal</button></div></div><div class="rv-row"><div class="rv-seg" id="edopt-open" role="group" aria-label="Mở nhanh"><span class="rv-k">Mở nhanh</span><button data-v="none">Không</button><button data-v="close">Close</button><button data-v="edit">Edit SL/TP</button><button data-v="cancel">Cancel lệnh chờ</button><button data-v="epend">Edit lệnh chờ</button><button data-v="dpos">Chi tiết lệnh</button><button data-v="dpend">Chi tiết lệnh chờ</button></div><div class="rv-seg" id="oxopt-scrn" role="group" aria-label="Màn"><span class="rv-k">Màn</span><button data-v="base">Thường 402 × 874</button><button data-v="small">Nhỏ 360 × 640</button></div><div class="rv-seg" id="edopt-q" role="group" aria-label="Giá"><span class="rv-k">Giá</span><button data-v="on">Có giá</button><button data-v="none">Mất giá</button></div><div class="rv-seg" id="edopt-lock" role="group" aria-label="Quyền"><span class="rv-k">Quyền</span><button data-v="off">Được thao tác</button><button data-v="on">Bị khoá</button></div><div class="rv-seg" id="edopt-res" role="group" aria-label="Kết quả"><span class="rv-k">Kết quả</span><button data-v="ok">Thành công</button><button data-v="closed">Chợ đóng</button></div></div><div class="rv-row"><div class="rv-seg" id="pcopt" role="group" aria-label="Customize"><span class="rv-k">Customize</span><button data-v="off">Đóng</button><button data-v="open">Mới mở</button><button data-v="acct">Account</button><button data-v="card">Cards</button><button data-v="tag">Label</button><button data-v="close">Close</button><button data-v="closemin">Close + Minimal</button><button data-v="dirty">Đã đổi (chưa lưu)</button><button data-v="whole">Giữ nút xem cả trang</button><button data-v="dark">Xem trước nền tối</button><button data-v="hint">Gợi ý lần đầu</button></div></div><div hidden><div id="favs"></div><div id="pops"></div></div>
 </div>
 <div id="root" data-mode="light">
 <!-- NextTrade Markets. Built from the HSB element kit on the intl brand (BRAND.md); layout after HSB Market (specs/market.md).
@@ -9203,20 +9147,18 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
       <tr><td>P-55</td><td>Position details (nút (!))</td><td><b>Owner 8/12.</b> Theo HSB D-01..D-11, là trang order ticket ở chế độ chi tiết. Header: back, "Position details" ở giữa, nút chart (chart card của ticket; đường Entry / SL / TP chỉ xem, không kéo). Thẻ tổng quan: icon, mã 16/22, "XAU / USD" (chỉ khi có đủ 2 đồng tiền), pill Buy / Sell bên phải; lãi lỗ thả nổi 30/36 ở giữa + USD + "Floating P/L"; ô chìm Order Price → Current Price (giá hiện tại màu trung tính); ô Volume | Margin | ROI. Thẻ Take Profit / Stop Loss: luôn đủ 2 hàng 52, chưa đặt là "—" t3, bút chì 16 trước số; chạm hàng nào mở Edit Position đúng ô đó (ô mở, chọn sẵn cả số, bàn phím lên). Thẻ thông tin: Position ID, Open Time, Account ID, Account Type. Chân: Close Position (mở sheet Close; đóng xong về Position). Mất giá: Current Price, lãi lỗ, Margin, ROI là "—".</td><td>HSB D-01..D-11, DC-01, DC-02, EF-01</td></tr>
       <tr><td>P-56</td><td>Pending Order Details (nút (!))</td><td>Theo HSB PN-01..PN-07. Tiêu đề "Pending Order Details". Thẻ đầu như P-55, pill loại lệnh; không có lãi lỗ; ô Order Price (bút chì, chạm mở Edit Pending đúng ô giá) → Current Price. Take Profit / Stop Loss như P-55, mở Edit Pending. Thông tin: Lot, Order ID, Expiration Time (GTC khi không hạn), Account ID, Account Type. Chân: Cancel Order (kính, không đỏ) + Edit, rộng bằng nhau. Sửa mở từ trang chi tiết: Back quay lại trang chi tiết; lưu xong thì về thẳng Position.</td><td>HSB PN-01..PN-07, EF-01</td></tr>
       <tr><td>P-57</td><td>Tiêu đề dài</td><td>Trang sửa / chi tiết chỉ có back và chart hai bên (cột 40), tiêu đề nằm giữa; nếu vẫn không đủ chỗ thì chữ thu nhỏ cho vừa, không cắt.</td><td>Fit rules</td></tr>
-      <tr><td>P-58</td><td>Trang Customize</td><td><b>Owner 8/12</b>: chép đủ menu, đủ mục như HSB (position.md §6 + order.md §7). Mở bằng nút Customize góc phải thẻ tài khoản, mở ở mục Style, đang thu nhỏ. Tiêu đề "Customize Position Page" bên trái cạnh Back. Menu 5 mục: Style, Account, Cards, Label, Close (owner 8/12: bỏ Tabs); pill nền box trượt theo mục chọn. Khung xem trước (màu box, bo 24) + hàng chọn ở chân.</td><td>C-01..C-11, PC-01</td></tr>
+      <tr><td>P-58</td><td>Trang Customize</td><td><b>Owner 8/12</b>: chép đủ menu, đủ mục như HSB (position.md §6 + order.md §7). Mở bằng nút Customize góc phải thẻ tài khoản, mới mở là cả trang thu nhỏ, chưa chọn mục nào (owner 8/12); hàng dưới ghi "Choose a section to customize"; chọn mục thì mới phóng vào. Tiêu đề "Customize Position Page" bên trái cạnh Back. Menu 4 mục: Account, Cards, Label, Close (owner 8/12: bỏ Tabs, bỏ Style, chỉ có Modern); pill nền box trượt theo mục chọn. Khung xem trước (màu box, bo 24) + hàng chọn ở chân.</td><td>C-01..C-11, PC-01</td></tr>
       <tr><td>P-59</td><td>Bản xem trước</td><td>Là chính trang Position, bỏ thanh trạng thái, không tab bar, cao đúng một màn. Số liệu giả, không phải của người dùng: 3 lệnh đều lãi, Balance 48,000, Margin 1,250, số tài khoản thay 4 số cuối. History chỉ còn lệnh lãi. Bấm tab và mở hàng Minimal được; Close, bút chì, chart, (!) và nút Switch không làm gì. Chọn Cards, Label hay Close thì bản xem trước tự về tab Position.</td><td>PC-02..PC-05, PC-09</td></tr>
-      <tr><td>P-60</td><td>Phóng / chìm</td><td>Style: xem cả trang. Mục khác phóng vào phần của mục: Account = thẻ tài khoản, Cards / Label / Close = hai thẻ đầu (Minimal: mọi hàng; Close + Minimal: mở sẵn hàng đầu). Phần còn lại chìm (mờ .12). <b>Nền trang xem trước giữ nguyên màu</b> (owner 8/12: bỏ lớp màu khung phủ lên màn và dải "tan" trên dưới của HSB C-15). Giữ nút kính lúp góc trái để xem cả trang, thả ra thì phóng lại. Nút mặt trăng / mặt trời đổi sáng / tối chỉ cho bản xem trước; tiêu đề, nút, hàng chọn giữ chế độ của người dùng. Không lưu.</td><td>C-13..C-19</td></tr>
+      <tr><td>P-60</td><td>Phóng / chìm</td><td>Chưa chọn mục: xem cả trang, không có nút kính lúp. Chọn mục thì phóng vào phần của mục: Account = thẻ tài khoản, Cards / Label / Close = hai thẻ đầu (Minimal: mọi hàng; Close + Minimal: mở sẵn hàng đầu). Phần còn lại chìm (mờ .12). <b>Nền trang xem trước giữ nguyên màu</b> (owner 8/12: bỏ lớp màu khung phủ lên màn và dải "tan" trên dưới của HSB C-15). Giữ nút kính lúp góc trái để xem cả trang, thả ra thì phóng lại. Nút mặt trăng / mặt trời đổi sáng / tối chỉ cho bản xem trước; tiêu đề, nút, hàng chọn giữ chế độ của người dùng. Không lưu.</td><td>C-13..C-19</td></tr>
       <tr><td>P-61</td><td>Nháp và lưu</td><td>Chưa đổi gì: chỉ có Back. Đổi rồi: ✓ màu brand thế chỗ Back, ✕ bên cạnh, tiêu đề lùi sang phải. ✓ lưu theo máy và hiện "New layout saved"; ✕ bỏ và hiện "Changes discarded" (toast trung tính, dấu x xám); Back chỉ thoát. Lưu xong trang Position và tab Position / Order ở Product details đổi theo.</td><td>C-02..C-04</td></tr>
       <tr><td>P-62</td><td>Chuyển động</td><td>Mở: trang thu từ toàn màn vào khung (lò xo 1.1s), phần khung, tiêu đề, hàng chọn hiện dần .32s. Đóng: ngược lại .56s. Giảm chuyển động: nhảy thẳng.</td><td>C-30, C-31</td></tr>
       <tr><td>P-63</td><td>Gợi ý lần đầu</td><td>Lần đầu vào Position trên máy: nền tối có lỗ tròn quanh nút Customize, vòng brand nháy 2 lần, thẻ "Customize this page" + "Got it". Chạm đâu cũng tắt; chạm đúng nút thì mở Customize. Hiện một lần, ghi nhận ngay lúc hiện.</td><td>C-40..C-43, PC-11</td></tr>
-      <tr><td>P-64</td><td>Style: Modern / Focus</td><td>Mặc định Modern. Focus (HSB §6b, O-80/O-81): phẳng, khung màu box, thứ nằm trong khung màu trang, lật theo nền; không viền, kính, bóng, phồng hay chuyển động; mọi màu brand thành trung tính (đen ở sáng, trắng ở tối); lãi, lỗ, cảnh báo giữ màu. Thẻ r16, đệm 12, cách 8 (Minimal r12). Khối tài khoản phẳng, tag Real / Demo trung tính. Thanh tab dưới cùng của app không đổi. Ảnh phím tắt giữ màu (là ảnh, như ảnh CMS bên HSB).</td><td>PC-01, PF-01..PF-12</td></tr>
-      <tr><td>P-65</td><td>Style dùng chung</td><td>Một giá trị cho Position, sheet Close, Edit Position, Position / Pending details và phiếu lệnh (HSB order.md §8). Phiếu lệnh không có Customize riêng (owner 7/12) nên nút đặt lệnh trên Focus là mặc định Black / White. Phiếu trên Focus: thẻ chart phẳng màu trang trên nền box, bo 16, vùng chart màu box; Sell / Buy giữ màu hướng, bỏ ánh và viền; ô nhập cao 44 bo 12; chip chọn viền trung tính; nút − / + không sáng khi bấm.</td><td>O-71, O-80, O-81, CH-09</td></tr>
       <tr><td>P-66</td><td>Account</td><td>Standard (mặc định) / Minimal (owner 8/12: chỉ giữ hai kiểu; Minimal là Minimal 2 của HSB đổi tên, bỏ Minimal 1). Minimal: số Equity, Margin, Profit một hàng; 3 phím tắt trên một tấm có vạch ngăn và mờ dần, ảnh 30, bên trái; Free Margin và Margin Level xếp dọc bên phải. Nút Customize và số tài khoản giữ chỗ.</td><td>PC-06</td></tr>
       <tr><td>P-67</td><td>Cards</td><td>Full / Compact (mặc định) / Minimal, như P-35..P-37.</td><td>PC-07</td></tr>
       <tr><td>P-69</td><td>Label</td><td>Màu nhãn Buy / Sell: Neutral (mặc định, xám) / Green / Red (Buy xanh, Sell đỏ). Áp cho Position, Pending, History.</td><td>PC-10</td></tr>
-      <tr><td>P-70</td><td>Close</td><td>Modern: Brand (mặc định) / Glass (nền ô nhập, chữ t1) / Black / White. Focus: Black / White (mặc định) / Plain (màu trang). Hàng chọn đổi theo Style của nháp.</td><td>PC-12, PF-04</td></tr>
-      <tr><td>P-71</td><td>Lưu trên máy</td><td>3 giá trị: layout (account, cards, label, close, closeF), Style (dùng chung) và đã xem gợi ý chưa. Key cũ chỉ có kiểu thẻ được đọc một lần rồi xoá khi lưu.</td><td>order.md §8</td></tr>
-      <tr><td>P-72</td><td>Gap so với HSB</td><td><b>Thêm:</b> Focus (NT chưa có, làm theo token --focus-* sẵn trong kit), Account Minimal, Label, Close. <b>Bỏ:</b> Account Minimal 1 và mục Tabs (owner 8/12: tab luôn On a surface, không cho chỉnh); nút Trade Guide (PC-13, NT không có Trade Guide); lớp màu khung và dải tan khi phóng (C-15, theo owner 8/12); nhãn HOT trên phím tắt (NT không có); số phím tắt 3–5 theo CMS (NT cố định 3).</td><td>Gap</td></tr>
+      <tr><td>P-70</td><td>Close</td><td>Brand (mặc định) / Glass (nền ô nhập, chữ t1) / Black / White.</td><td>PC-12</td></tr>
+      <tr><td>P-71</td><td>Lưu trên máy</td><td>2 giá trị: layout (account, cards, label, close) và đã xem gợi ý chưa. Giá trị Style của bản đầu được xoá khi lưu. Key cũ chỉ có kiểu thẻ được đọc một lần rồi xoá khi lưu.</td><td>order.md §8</td></tr>
+      <tr><td>P-72</td><td>Gap so với HSB</td><td><b>Thêm:</b> Account Minimal, Label, Close. <b>Bỏ:</b> mục Style và kiểu Focus (owner 8/12: chỉ Modern, phiếu lệnh và các màn sửa cũng chỉ Modern); Account Minimal 1 và mục Tabs (owner 8/12: tab luôn On a surface, không cho chỉnh); nút Trade Guide (PC-13, NT không có Trade Guide); lớp màu khung và dải tan khi phóng (C-15, theo owner 8/12); nhãn HOT trên phím tắt (NT không có); số phím tắt 3–5 theo CMS (NT cố định 3).</td><td>Gap</td></tr>
       <tr><td>P-34</td><td>Lọc History</td><td>2 ô: Time range (lịch) và Status (mũi tên), cao 48, bo 16, nhãn overline + giá trị.</td><td>HSB P-34</td></tr>
     </tbody>
   </table>
@@ -9224,7 +9166,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
   <p class="rv-spec-m"><b>Chưa có trong bản này:</b> dải tài khoản ghim khi cuộn (P-04), menu Status, bảng chọn ngày, các trạng thái trống / đang tải / lỗi / chưa có giá.</p>
 </section>
 
-<div class="rv-note"><b>Ghi chú.</b> Bấm thử: Position / Pending / History, nút Customize, sắp xếp; đổi kiểu thẻ ở nút Thẻ lệnh phía trên; bấm nút chart trên thẻ để mở chart trong thẻ (kéo ngang để xem nến cũ), ở Minimal chạm vào lệnh để mở; bấm Market ở thanh menu dưới để về Markets, bấm Position để vào lại. Close, nút bút chì (Edit SL/TP), Cancel và bút chì ở lệnh chờ mở các màn sửa / đóng; hàng Mở nhanh mở thẳng từng màn. Nút Customize (góc phải thẻ tài khoản) mở trang Customize 5 mục (Style, Account, Cards, Label, Close); hàng Customize phía trên mở thẳng từng mục. Chọn Focus rồi ✓ thì cả trang Position, các màn sửa / chi tiết và phiếu lệnh đổi theo.</div>
+<div class="rv-note"><b>Ghi chú.</b> Bấm thử: Position / Pending / History, nút Customize, sắp xếp; đổi kiểu thẻ ở nút Thẻ lệnh phía trên; bấm nút chart trên thẻ để mở chart trong thẻ (kéo ngang để xem nến cũ), ở Minimal chạm vào lệnh để mở; bấm Market ở thanh menu dưới để về Markets, bấm Position để vào lại. Close, nút bút chì (Edit SL/TP), Cancel và bút chì ở lệnh chờ mở các màn sửa / đóng; hàng Mở nhanh mở thẳng từng màn. Nút Customize (góc phải thẻ tài khoản) mở trang Customize 4 mục (Account, Cards, Label, Close), mới mở là cả trang thu nhỏ, chọn mục thì phóng vào; hàng Customize phía trên mở thẳng từng mục.</div>
 </div>
 <script>
 /* Kit script: ground, sweep rims, springs, grain. Runs once the page is parsed
@@ -11120,8 +11062,9 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
 { const k = new URLSearchParams(location.search).get('card'); window.__ntSetCard(k === 'full' || k === 'min' ? k : 'compact'); }
 
 // ---- Position Customize. Owner 8 Dec: "Apply phần customize giống hệt HSB (đủ menu, đủ item)": HSB specs/position.md §6 on
-// the engine of specs/order.md §7 (tools/order/customize.js + tools/position/customize/poc.js). Menu Style, Account, Cards,
-// Label, Close (owner 8 Dec: no Tabs, the tabs always sit on the surface; Account Standard / Minimal only); opens on Style, zoomed out. The Position page itself shrinks into a frame on made-up figures; what
+// the engine of specs/order.md §7 (tools/order/customize.js + tools/position/customize/poc.js). Menu Account, Cards,
+// Label, Close (owner 8 Dec: no Tabs, the tabs always sit on the surface; Account Standard / Minimal only; no Style, Modern only).
+// Opens zoomed out on the whole page with no area chosen; picking an area zooms in (owner 8 Dec). The Position page itself shrinks into a frame on made-up figures; what
 // changes is a draft until ✓ (saved on the device), ✕ drops it, Back just leaves. Hold the zoom button for the whole page;
 // the sun / moon button shows the preview light or dark (the page's own chrome keeps the user's mode).
 // Owner 8 Dec: the mock keeps its own background colour while a section is in focus (HSB C-15's tint is not used).
@@ -11129,38 +11072,36 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   const scr = document.getElementById('scr'), phone = document.getElementById('phone'), po = document.getElementById('po'), pc = document.getElementById('pc');
   if (!po || !pc) return;
   const KEY = 'nt.position.layout', STYLE = 'nt.style', OLD = 'nt.position.card', HINT = 'nt.position.customize.hint';
-  // HSB defaults: Modern, Standard, Compact (owner 10 Nov), On a surface, Neutral, Brand; Focus's Close Black / White
-  const DEF = { style: 'modern', acct: 'std', card: 'compact', tag: 'mono', close: 'brand', closeF: 'bw' };
-  const OPT = { style: ['modern', 'focus'], acct: ['std', 'min'], card: ['full', 'compact', 'min'], tag: ['mono', 'color'], close: ['brand', 'glass', 'bw'], closeF: ['bw', 'plain'] };
+  // HSB defaults: Standard, Compact (owner 10 Nov), Neutral, Brand
+  const DEF = { acct: 'std', card: 'compact', tag: 'mono', close: 'brand' };
+  const OPT = { acct: ['std', 'min'], card: ['full', 'compact', 'min'], tag: ['mono', 'color'], close: ['brand', 'glass', 'bw'] };
   const box = pc.querySelector('.pc-box'), view = pc.querySelector('.pc-view'), stage = pc.querySelector('.pc-stage'), shade = pc.querySelector('.pc-shade');
   const head = pc.querySelector('.pc-head'), menu = pc.querySelector('.pc-menu'), pill = pc.querySelector('.pc-pill'), opts = pc.querySelector('.pc-opts'), inn = pc.querySelector('.pc-in');
   const back = pc.querySelector('.pc-back'), tpl = document.getElementById('pcmock'), coach = document.getElementById('pccoach');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const PAD = 18;       // the frame round the screen (C-11)
   const CROP = 54;      // no status bar in the mock (PC-05): the page less its status bar, so the account row sits 12 from the top (C-11)
-  const F = { on: false, base: null, d: null, k: 'style', whole: false, lock: false, pan: 0, max: 0, ui: 'light', mock: null, busy: 0, cards: null, blk: null };
+  const F = { on: false, base: null, d: null, k: null, whole: false, lock: false, pan: 0, max: 0, ui: 'light', mock: null, busy: 0, cards: null, blk: null };
   const q = new URLSearchParams(location.search);
   const store = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const clean = o => { const r = {}; for (const k in DEF) r[k] = OPT[k].includes(o && o[k]) ? o[k] : DEF[k]; return r; };
 
-  // ---- the saved look: the page's layout and the one Style on the device (PC-01: shared with the ticket, Close and Edit)
+  // ---- the saved look: the page's layout on the device
   const saved = () => { let o = {}; try { o = JSON.parse(read(KEY) || '{}') || {}; } catch (e) {}
     if (!o.card && read(OLD)) o.card = read(OLD);
     if (o.acct === 'm2') o.acct = 'min';   // the first build's Minimal 2 is now Minimal (Minimal 1 dropped, owner 8 Dec)
-    o.style = read(STYLE) || o.style; return clean(o); };
-  const ticket = () => [...document.querySelectorAll('#ox, .ox-dlg')];
-  // what the page wears: #po, Product details' list (#sdbody: cards, label, close, style) and the ticket (style)
+    return clean(o); };
+  // what the page wears: #po and Product details' list (#sdbody: cards, label, close)
   const apply = L => {
     window.__ntSetCard(L.card);
-    Object.assign(po.dataset, { style: L.style, acct: L.acct, tag: L.tag, close: L.close, closef: L.closeF });
-    const sdb = document.getElementById('sdbody'); if (sdb) Object.assign(sdb.dataset, { style: L.style, tag: L.tag, close: L.close, closef: L.closeF });
-    ticket().forEach(el => { el.dataset.style = L.style; });
+    Object.assign(po.dataset, { acct: L.acct, tag: L.tag, close: L.close });
+    const sdb = document.getElementById('sdbody'); if (sdb) Object.assign(sdb.dataset, { tag: L.tag, close: L.close });
     requestAnimationFrame(() => { window.__poFit && window.__poFit(); window.__poBlk && window.__poBlk.moveTab(true); });
   };
   let LOOK = saved();
-  // review links may set any value (?style= ?acct= ?card= ?tag= ?close= ?closef=)
-  for (const k in DEF) { const v = q.get(k === 'closeF' ? 'closef' : k); if (v && OPT[k].includes(v)) LOOK[k] = v; }
+  // review links may set any value (?acct= ?card= ?tag= ?close=)
+  for (const k in DEF) { const v = q.get(k); if (v && OPT[k].includes(v)) LOOK[k] = v; }
   apply(LOOK);
 
   // the page's own background, in the user's mode (the frame and the mock follow the preview's mode, C-19)
@@ -11172,16 +11113,15 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   const K = () => scr.getBoundingClientRect().width / scr.offsetWidth || 1;   // the review may scale the phone
 
   // ---- menu and rows (C-05 / C-06; §5 copy)
-  const NAMES = { style: 'Style', acct: 'Account', card: 'Cards', tag: 'Label', close: 'Close' };
-  const areas = () => ['style', 'acct', 'card', 'tag', 'close'];
+  const NAMES = { acct: 'Account', card: 'Cards', tag: 'Label', close: 'Close' };
+  const areas = () => ['acct', 'card', 'tag', 'close'];
   const seg = (label, key, opts) => `<div class="pc-row"><span class="pc-l">${label}</span><div class="pc-seg" role="radiogroup" aria-label="${label}" style="--n:${opts.length}">${opts.map(([v, t]) =>
     `<span class="pc-sb${F.d[key] === v ? ' is-on' : ''}" data-k="${key}" data-v="${v}" role="radio" aria-checked="${F.d[key] === v}">${t}</span>`).join('')}</div></div>`;
   const ROWS = {
-    style: () => seg('Look', 'style', [['modern', 'Modern'], ['focus', 'Focus']]),
     acct: () => seg('Layout', 'acct', [['std', 'Standard'], ['min', 'Minimal']]),
     card: () => seg('Layout', 'card', [['full', 'Full'], ['compact', 'Compact'], ['min', 'Minimal']]),
     tag: () => seg('Colour', 'tag', [['mono', 'Neutral'], ['color', 'Green / Red']]),
-    close: () => F.d.style === 'focus' ? seg('Colour', 'closeF', [['bw', 'Black / White'], ['plain', 'Plain']]) : seg('Style', 'close', [['brand', 'Brand'], ['glass', 'Glass'], ['bw', 'Black / White']]),
+    close: () => seg('Style', 'close', [['brand', 'Brand'], ['glass', 'Glass'], ['bw', 'Black / White']]),
   };
   const drawMenu = () => { menu.querySelectorAll('.pc-item').forEach(e => e.remove());
     menu.insertAdjacentHTML('beforeend', areas().map(k => `<span class="pc-item k-bubble${F.k === k ? ' is-on' : ''}" data-a="${k}" role="tab" aria-selected="${F.k === k}">${NAMES[k]}</span>`).join('')); };
@@ -11190,7 +11130,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   const placePill = instant => { const on = menu.querySelector('.pc-item.is-on'); if (instant) pill.style.transition = 'none';
     pill.hidden = !on; if (on) { pill.style.width = on.offsetWidth + 'px'; pill.style.transform = `translateX(${on.offsetLeft}px)`; }
     if (instant) { pill.offsetHeight; pill.style.transition = ''; } };
-  const drawRows = () => { inn.innerHTML = ROWS[F.k](); fitSeg(); };
+  const drawRows = () => { inn.innerHTML = F.k ? ROWS[F.k]() : '<p class="pc-tip">Choose a section to customize</p>'; fitSeg(); };
 
   // ---- the mock: the Position page cloned, on made-up figures (PC-02 / PC-03); tabs, sort and Minimal rows work, the rest does nothing (PC-09)
   let mock = null;
@@ -11216,7 +11156,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   // the draft on the mock, and the header block fitted to the account's height (as pos.js fits the real one)
   const wear = () => {
     if (!mock) return; const L = F.d;
-    Object.assign(mock.dataset, { style: L.style, acct: L.acct, tag: L.tag, close: L.close, closef: L.closeF });
+    Object.assign(mock.dataset, { acct: L.acct, tag: L.tag, close: L.close });
     F.cards.setCard(L.card);
     // PC-08: on Close with Minimal the first row stands open, as its button is under it
     const first = mock.querySelector('.po-pane[data-t="pos"] .po-list > .po-pcard');
@@ -11239,7 +11179,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   // ---- the section in view (PC-07): Account the account; Cards, Label, Close the first two cards or every Minimal row
   const SEC = { acct: '.po-acc-in:not([hidden])' };
   const section = () => {
-    if (F.whole || !mock || F.k === 'style') return null;
+    if (F.whole || !mock || !F.k) return null;
     let sel = SEC[F.k];
     if (!sel) { if (mock.dataset.t !== 'pos') return null;
       sel = mock.dataset.card === 'min' ? '.po-pane[data-t="pos"] .po-list > .po-pcard' : '.po-pane[data-t="pos"] .po-list > .po-pcard:nth-child(-n+2)'; }
@@ -11247,14 +11187,14 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
     const sr = stage.getBoundingClientRect(), sc = sr.width / stage.offsetWidth, y = v => (v - sr.top) / sc, r = els.map(e => e.getBoundingClientRect());
     return { top: y(Math.min(...r.map(b => b.top))), bottom: y(Math.max(...r.map(b => b.bottom))) };
   };
-  // C-13 / C-14 / PC-04 / PC-06, as customize.js ocFit: zoomed out on Style; zoomed in one width, 36 from the frame; the top stays
+  // C-13 / C-14 / PC-04 / PC-06, as customize.js ocFit: zoomed out until an area is chosen; zoomed in one width, 36 from the frame; the top stays
   // pinned and moves up only to bring the section into view (44 below the view's top, 12 above its foot), panning if it can't fit
   const fit = instant => {
     if (!F.on || !mock) return;
     const W = scr.clientWidth, H = scr.clientHeight - CROP;
     stage.style.width = W + 'px'; stage.style.height = H + 'px';
     const bw = view.clientWidth, bh = view.clientHeight, r = section(), M = PAD, top = 44, over = 38;
-    box.classList.toggle('fx', !!r); box.classList.toggle('over', F.k === 'style');
+    box.classList.toggle('fx', !!r); box.classList.toggle('over', !F.k);
     let s, x, y; F.max = 0;
     if (!r) { s = Math.min((bw - 2 * Math.max(M, over)) / W, bh / H); x = (bw - W * s) / 2; y = Math.max(0, (bh - H * s) / 2); }
     else {
@@ -11283,13 +11223,13 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   const dirty = () => JSON.stringify(F.d) !== JSON.stringify(F.base);
   const paint = () => {
     const d = dirty(); pc.classList.toggle('dirty', d); back.setAttribute('aria-label', d ? 'Discard changes' : 'Back');
-    pc.dataset.pv = F.mock || F.ui; pc.dataset.look = F.d.style; box.dataset.k = F.k;
+    pc.dataset.pv = F.mock || F.ui; box.dataset.k = F.k || '';
   };
   const open = (o = {}) => {
     if (F.on) return;
     closeHint();
     F.on = true; F.ui = phone.dataset.mode || 'light'; F.mock = null; F.base = { ...LOOK }; F.d = { ...LOOK, ...(o.draft || {}) };
-    F.k = o.k || 'style'; F.whole = false; F.pan = 0;
+    F.k = o.k || null; F.whole = false; F.pan = 0;
     pc.dataset.ui = F.ui; chrome.forEach(el => { el.dataset.mode = F.ui; el.setAttribute('data-fixed', ''); });
     bars.forEach(b => { b.dataset.mode = F.ui; b.setAttribute('data-fixed', ''); });
     pc.hidden = false; pc.classList.add('pc-full'); drawMenu(); drawRows(); build(); paint(); placePill(true);
@@ -11311,7 +11251,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   };
   const toast = (k, t) => window.__oxToast && window.__oxToast(k, t);
   // ✓ saves, leaves, "New layout saved"; ✕ drops, leaves, "Changes discarded" (neutral); Back just leaves (C-02 / C-03)
-  const save = () => { LOOK = { ...F.d }; const { style, ...rest } = LOOK; store(KEY, JSON.stringify(rest)); store(STYLE, style); store(OLD, null);
+  const save = () => { LOOK = { ...F.d }; store(KEY, JSON.stringify(LOOK)); store(STYLE, null); store(OLD, null);   // nt.style: the first build's Style, gone
     apply(LOOK); close(() => toast('ok', 'New layout saved')); };
   const leave = () => { if (!dirty()) return close(); close(() => toast('neu', 'Changes discarded')); };
   // choosing an area (C-05, PC-08): Cards, Label and Close bring the mock back to its Position tab
@@ -11323,7 +11263,6 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   };
   const set = (k, v) => {
     F.d[k] = v;
-    if (k === 'style') { drawMenu(); placePill(); }   // Close's row follows the draft Style
     drawRows(); paint(); wear();
     requestAnimationFrame(() => requestAnimationFrame(() => fit()));
   };
@@ -11340,7 +11279,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
     const it = t.closest('.pc-item'); if (it) { if (it.dataset.a !== F.k) pick(it.dataset.a); return; }
     const b = t.closest('.pc-sb'); if (b && F.d[b.dataset.k] !== b.dataset.v) set(b.dataset.k, b.dataset.v);
   });
-  // hold for the whole page, let go to zoom back (C-18); none on Style, which is zoomed out already
+  // hold for the whole page, let go to zoom back (C-18); none on the overview, which is zoomed out already
   const zoom = pc.querySelector('.pc-zoom');
   zoom.addEventListener('pointerdown', e => { F.whole = true; zoom.classList.add('is-on'); e.preventDefault(); fit(); });
   for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { if (F.whole && !F.lock) { F.whole = false; zoom.classList.remove('is-on'); fit(); } });
@@ -11374,9 +11313,9 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
   if (items[2]) items[2].addEventListener('click', maybeHint);
   if (scr.classList.contains('is-pos')) (document.fonts ? document.fonts.ready : Promise.resolve()).then(maybeHint);
 
-  // ---- review row "Customize" (?cust=style|focus|acct|card|tag|close|closemin|dirty|whole|dark|hint)
+  // ---- review row "Customize" (?cust=open|acct|card|tag|close|closemin|dirty|whole|dark|hint)
   const rv = document.getElementById('pcopt');
-  const RV = { style: {}, focus: { k: 'style', draft: { style: 'focus' } }, acct: { k: 'acct' }, card: { k: 'card' }, tag: { k: 'tag' },
+  const RV = { open: {}, acct: { k: 'acct' }, card: { k: 'card' }, tag: { k: 'tag' },
     close: { k: 'close' }, closemin: { k: 'close', draft: { card: 'min' } }, dirty: { k: 'acct', draft: { acct: 'min' } }, whole: { k: 'card' }, dark: { k: 'card' } };
   const setOpt = v => {
     if (rv) rv.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
@@ -11388,7 +11327,7 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
     if (v === 'dark') pc.querySelector('.pc-mode').click();
   };
   if (rv) rv.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { if (!scr.classList.contains('is-pos')) items[2] && items[2].click(); setOpt(b.dataset.v); } });
-  { const v = q.get('cust') === 'open' ? 'style' : q.get('cust'); if (rv) rv.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (v || 'off')));
+  { const v = q.get('cust') === 'style' ? 'open' : q.get('cust'); if (rv) rv.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === (v || 'off')));
     if (v && v !== 'off') (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => setOpt(v), 60)); }
   window.__pcOpen = open; window.__pcHint = showHint; window.__ntLook = () => ({ ...LOOK });
 })();
