@@ -6667,6 +6667,9 @@
 .mk-blk-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .mk-blk-shadow { fill: var(--c-bg); filter: drop-shadow(0 10px 30px rgba(10, 11, 12, .12)) drop-shadow(0 2px 8px rgba(10, 11, 12, .04)); }   /* the tab bar shadow, turned to fall down */
 [data-mode=dark] .mk-blk-shadow { filter: drop-shadow(0 16px 40px rgba(0, 0, 0, .5)); }
+/* owner 8 Dec: the Order ticket is the standard: the chosen tab and what is under it take the symbol list's colour, the
+   block above takes the header's; the block's shadow tinted the list grey under the tabs, so no block casts one (every page) */
+.mk-blk-shadow { display: none; }
 .mk-blk-rim { fill: none; stroke-width: 2; }   /* 2 wide, clipped to the shape: 1px inside, as the bar's k-ring */
 .mk-r0 { stop-color: var(--c-glass-edge); }
 .mk-r1 { stop-color: color-mix(in srgb, var(--c-glass-edge) 75%, var(--c-glass-hi)); }
