@@ -8778,6 +8778,10 @@
 .po[data-acct=min] .po-acc-in { grid-template-columns: 1.5fr 1fr 1.1fr; column-gap: 8px; row-gap: 10px;
   grid-template-areas: "h h h" "eq mg pl" "qa qa fm" "qa qa ml"; }
 .po[data-acct=min] .po-acc-in :is(.po-acc-f, .po-acc-m3) { display: contents; }
+/* owner 8 Dec: a display: contents box takes no opacity, so the docked header's fade (pos.css --pa) goes on the figures themselves;
+   otherwise Free Margin and Margin Level stay under the docked Equity / Profit */
+.po[data-acct=min] .po-acc-in :is(.po-acc-f, .po-acc-m3) > * { opacity: var(--pa, 1); transition: opacity .12s linear; }
+.po.is-mini[data-acct=min] .po-acc-in :is(.po-acc-f, .po-acc-m3) > * { pointer-events: none; }
 .po[data-acct=min] .po-acc-h { grid-area: h; }
 .po[data-acct=min] .po-acc-f > div:first-child { grid-area: eq; }
 .po[data-acct=min] .po-acc-f > .r { grid-area: pl; }
@@ -8809,7 +8813,11 @@
   mask-image: linear-gradient(90deg, transparent, #000 28px), linear-gradient(0deg, transparent, #000 22px); mask-composite: intersect; }
 .po[data-acct=min] .po-acc-t .n-qa-row { gap: 0; }
 .po[data-acct=min] .po-acc-t .n-qa-cell { position: relative; padding: 0 4px; }
-.po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { content: ""; position: absolute; left: 0; top: 0; height: 34px; width: .5px; background: var(--c-line2); }
+/* owner 8 Dec: the separators take the account card's own colour (its glass over the page, so they read as cuts in the plate)
+   and run the plate's full height */
+.po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .5px;
+  background: linear-gradient(color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent), color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent)) var(--c-bg); }
+[data-style=focus] .po[data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before, .po[data-style=focus][data-acct=min] .po-acc-t .n-qa-cell + .n-qa-cell::before { background: var(--focus-frame); }
 .po[data-acct=min] .po-acc-t .n-qa-tile { width: 34px; height: 34px; background: none !important; box-shadow: none !important; }
 .po[data-acct=min] .po-acc-t .n-qa-tile::before, .po[data-acct=min] .po-acc-t .n-qa-tile::after { display: none !important; }
 .po[data-acct=min] .po-acc-t .n-art-svg { width: 30px; height: 30px; }
