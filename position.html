@@ -11433,7 +11433,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // ---- the account sheets (HSB oxSheet): no trading account / never funded; Back closes ----
   const sh = document.getElementById('oxsheet'), shc = document.getElementById('oxsheetc');
   const sheet = k => { if (!k) { sh.hidden = true; return; } const none = k === 'none';
-    shc.innerHTML = `<div class="o-col"><div class="o-grip">${'<i></i>'.repeat(10)}</div><div class="o-hero"><div class="k-box k-rim o-hero-ic">${ico(none ? 'circle-alert' : 'wallet', 32)}</div>`
+    shc.innerHTML = `<div class="o-col"><div class="o-grip">${'<i></i>'.repeat(5)}</div><div class="o-hero"><div class="k-box k-rim o-hero-ic">${ico(none ? 'circle-alert' : 'wallet', 32)}</div>`
       + `<div class="o-title">${none ? 'No trading account' : 'This account has not been funded'}</div>`
       + `<div class="o-hero-t">${none ? 'You don’t have any activated trading accounts. Please create a New Trading Account to continue' : 'This account has never been funded. Please make your first deposit to activate your trading balance.'}</div></div>`
       + `<div class="b-pair"><div class="b-cell${none ? ' b-own' : ''}"><div class="b-btn b-lg b-glass k-bubble k-press-neutral k-rim b-expand ox-shno" role="button"><span class="b-label">Back</span></div></div>`
@@ -11483,7 +11483,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   // sheets' kit: grip, title, the trade's head and box; Close: the ticket's Lot field (its − / + button) and Close Out, the
   // keypad under it (HSB K-01); Cancel: its line, Back + Confirm (never red, HSB CX-04). Blocked: the warning card + Back ----
   let CL = null;
-  const grip = `<div class="o-grip">${'<i></i>'.repeat(10)}</div>`;
+  const grip = `<div class="o-grip">${'<i></i>'.repeat(5)}</div>`;
   const shBack = `<div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim ox-shback" role="button"><span class="b-label">Back</span></div>`;
   const KB = `<div class="ox-kb ox-shkb" aria-hidden="true">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(k => `<span class="ox-key${k === 'del' ? ' del' : ''}" data-key="${k}">${k === 'del' ? ico('delete', 22) : k}</span>`).join('')}</div>`;
   const clRange = () => { const b = OXS[CL.t.sym] || Y0; return { min: b.vmin, max: +CL.t.lot, step: b.vstep }; };
@@ -11494,7 +11494,7 @@ window.__OXI = {"minus": "<path d=\"M5 12h14\" />", "plus": "<path d=\"M5 12h14\
   const clHtml = () => { const t = CL.t, top = `${grip}<div class="o-title ox-sht">Close Position</div><div class="ox-shhd">${tradeHead(t, true)}</div>`;
     if (R.lock) return `<div class="o-col ox-shc">${top}${warnCard('Close Position is disabled for this account.')}${shBack}</div>`;
     const err = clErr(), v = parseFloat(CL.text), r = clRange();
-    const fl = field('cl', 'Lot', CL.text, err, { lo: !(v > r.min), hi: !(v < r.max) }).replace('class="ox-f', 'class="ox-f' + (CL.focus ? ' is-on' : ''));
+    const fl = field('cl', 'Lot', CL.text, err, { lo: !(v > r.min), hi: !(v < r.max) }).replace(/class="ox-f(?=[ "])/, 'class="ox-f' + (CL.focus ? ' is-on' : ''));   // the field itself, never its wrapper (.ox-fg)
     return `<div class="o-col ox-shc">${top}${fl}<div class="b-btn b-lg b-expand ${err ? 'b-disabled is-off' : 'b-primary k-bubble k-press-brand k-held-drift k-rim-primary'} ox-clgo" role="button" aria-disabled="${!!err}"><span class="b-label">Close Out</span></div>${KB}</div>`; };
   const cxHtml = t => { const top = `${grip}<div class="o-title ox-sht">Cancel Pending Order</div><p class="ox-shl">Confirm to cancel this Order</p><div class="ox-shhd">${tradeHead(t, true)}</div>`;
     if (R.lock) return `<div class="o-col ox-shc">${top}${warnCard('Cancel Pending Order is disabled for this account.')}${shBack}</div>`;
