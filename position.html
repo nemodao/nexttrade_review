@@ -6454,6 +6454,9 @@
     color-mix(in srgb, var(--c-bg) 18%, transparent) 60%, color-mix(in srgb, var(--c-bg) 45%, transparent) 78%,
     color-mix(in srgb, var(--c-bg) 75%, transparent) 92%, color-mix(in srgb, var(--c-bg) 88%, transparent) 100%); }
 
+/* owner 9 Dec: Demo = violet everywhere (as Markets / Position), no amber */
+.hm-phone.hm-flat .hm-acc-demo .hm-tab-k { color: var(--c-tier-vip-text); }
+
 .n-qa-tile { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
   --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
 .n-art-svg { width: var(--quick-action-tile-art); height: var(--quick-action-tile-art); display: block; flex: none; }
@@ -7468,6 +7471,14 @@
 .mk-phone[data-hdr][data-pill=list] .mk-top::before { top: 0; bottom: auto; height: calc(var(--mk-blk-top) + var(--mk-blk-h) + var(--mk-tab-h)); box-shadow: none; }
 .mk-phone[data-hdr][data-pill=list] .mk-top::after { display: block; top: calc(var(--mk-blk-top) + var(--mk-blk-h) + var(--mk-tab-h)); bottom: 0;
   background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+
+/* owner 9 Dec: Real / Demo the same everywhere: Real = brand (accent text on accent soft), Demo = violet (the --dm above).
+   Covers the account sheet head, the strip tag, the Position card and the alt strip words (no more green / amber). */
+.m-tag-up:is(.mk-tag, .mk-sh-head .m-tag, .po-acc-id .m-tag), .mk-sh-head .m-tag-up, .po-acc-id .m-tag-up { --m-ink: var(--c-accent-text); --m-fill: var(--c-accent-soft); }
+.mk-sh-head .m-tag-up .m-tag-l, .mk-tag.m-tag-up .m-tag-l { color: var(--c-accent-text); }
+.mk-sh-head .m-tag-warn .m-tag-l, .mk-tag.m-tag-warn .m-tag-l, .po-acc-id .m-tag-warn .m-tag-l { color: var(--dm-text, var(--c-tier-vip-text)); }
+.mk-a-pill.up, .mk-a-pill .mk-a-tag.up { color: var(--c-accent-text); }
+.mk-a-pill.warn, .mk-a-pill .mk-a-tag.warn { color: var(--dm-text, var(--c-tier-vip-text)); }
 /* ===== Product details (Symbol Detail), owner 5 Dec: "dựng lại bản HSB, áp màu brand mới".
    Layout = HSB Symbol Detail (hsb_app_flutter_home lib/presentation/modules/symbol_detail, docs/redesign/specs/symbol.md),
    sizes from the symbol-page tokens (tokens/Gd: the Flutter token set on the NextTrade brand). Opens over Markets
