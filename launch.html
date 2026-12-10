@@ -67,7 +67,7 @@ body { padding: 0 16px 48px; }
   <h2>Spec Launch (LA)</h2>
   <table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
   <tr><td>LA-01</td><td>Màn tĩnh của hệ điều hành</td><td>Nền phẳng một màu, logo (2 thanh) rộng 96, căn giữa <b>cả màn hình</b> (không theo vùng an toàn). iOS và Android không chạy được chuyển động ở màn này, nên khung đầu tiên của Flutter phải trùng từng điểm ảnh với nó (vẽ từ cùng một ảnh).</td></tr>
-  <tr><td>LA-02</td><td>Nền</td><td><b>A</b>: Cyan #00A8C6, logo màu chữ-trên-brand #00181C, cả máy sáng và tối. <b>B</b>: #00181C (màu nền banner Home), logo 2 tông cyan bản tối. <b>C</b>: màu nền trang theo máy (#F8F8FA / #0E0E10), logo 2 tông cyan bản sáng / tối.</td></tr>
+  <tr><td>LA-02</td><td>Nền</td><td><b>A</b>: Cyan #00A8C6, logo 2 tông tối (thanh ngắn #005463, thanh dài #00181C) đúng như màn chờ trong app, cả máy sáng và tối. <b>B</b>: #00181C (màu nền banner Home), logo 2 tông cyan bản tối. <b>C</b>: màu nền trang theo máy (#F8F8FA / #0E0E10), logo 2 tông cyan bản sáng / tối.</td></tr>
   <tr><td>LA-03</td><td>Chuyển động</td><td><b>ĐÃ DUYỆT 10/12: Hai thanh nhô</b>: thanh ngắn nhô lên 10% chiều cao logo và phồng 4% rồi hạ (40–520 ms), thanh dài theo sau (260–740 ms); dưới thanh đang nhô có một quầng sáng mềm. <b>Quét sáng</b> (không dùng): một dải sáng chạy dọc thanh ngắn (60–560 ms) rồi thanh dài (320–820 ms), như HSB. Không xoay, không vòng hào quang.</td></tr>
   <tr><td>LA-04</td><td>Tan vào Home</td><td>Cả lớp mờ dần từ 820 đến 1200 ms; Home đã nằm sẵn bên dưới, không có gì khác chuyển động. Chạm bất kỳ đâu: tan trong 140 ms.</td></tr>
   <tr><td>LA-05</td><td>Thanh trạng thái</td><td>Trong suốt, icon tối trên A và C-sáng, icon trắng trên B và C-tối. Thanh điều hướng Android cùng màu nền.</td></tr>
@@ -97,7 +97,7 @@ body { padding: 0 16px 48px; }
   // the mark (Icons/nexttrade-logo/final/nexttrade-mark.svg): short bar A, tall bar B, unit box y -40..0
   const BAR_A = "M1.772 0L10.188 0A1.2 1.2 0 0 0 11.302 -0.754L20.022 -22.554A1.2 1.2 0 0 0 18.908 -24.2L10.492 -24.2A1.2 1.2 0 0 0 9.378 -23.446L0.658 -1.646A1.2 1.2 0 0 0 1.772 0Z";
   const BAR_B = "M17.272 0L25.688 0A1.2 1.2 0 0 0 26.802 -0.754L41.842 -38.354A1.2 1.2 0 0 0 40.728 -40L32.312 -40A1.2 1.2 0 0 0 31.198 -39.246L16.158 -1.646A1.2 1.2 0 0 0 17.272 0Z";
-  const BOX = { x: 0.6, y: -40, w: 41.3, h: 40 };
+  const BOX = { x: 0, y: -40, w: 42.5, h: 40 };   // the native splash box (launch-ink.png): 42.5 x 40 drawn 96 wide
   const FOOT = [[6, 0], [21.5, 0]];          // each bar's foot centre: it scales from here
   const MID = [[10.3, -12.1], [29, -20]];     // each bar's middle: its light sits here
   const RUN = [[0.6, 0, 20, -24.2], [16.1, 0, 41.9, -40]];   // each bar's own slant, foot to tip: its light band runs along it
@@ -111,7 +111,7 @@ body { padding: 0 16px 48px; }
   // grounds. 'device' follows the phone's light / dark. Colours are NextTrade tokens (BRAND.md, intl/tokens):
   // brand #00A8C6 / #2AC4DE, brand ink (text on brand) #00181C, page bg #F8F8FA / #0E0E10, mark files light / dark.
   const GROUNDS = {
-    cyan:  { light: { bg: "#00A8C6", bars: ["#00181C", "#00181C"], lobe: "150,236,248", lobeA: .55, band: "235,253,255", bandA: .55, ink: "dark" } },
+    cyan:  { light: { bg: "#00A8C6", bars: ["#005463", "#00181C"], lobe: "150,236,248", lobeA: .55, band: "235,253,255", bandA: .55, ink: "dark" } },
     night: { light: { bg: "#00181C", bars: ["#1A93A8", "#2AC4DE"], lobe: "42,196,222", lobeA: .26, band: "205,248,255", bandA: .9, ink: "light" } },
     device: {
       light: { bg: "#F8F8FA", bars: ["#00A8C6", "#00839A"], lobe: "0,168,198", lobeA: .14, band: "255,255,255", bandA: .8, ink: "dark" },
