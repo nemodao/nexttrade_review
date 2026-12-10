@@ -6743,4 +6743,29 @@ document.addEventListener('click', e => {
   apply();
 })();
 </script>
+<!--rvfit--><style>
+/* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+@media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
+  .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
+</style><script>
+(() => {
+  if (self !== top) return;   // a page shown inside another review page (Buka Akun's frames) keeps its size
+  const sel = '.dev, .rv-ph, .mo-cell';
+  const fit = () => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, touch = matchMedia('(pointer: coarse)').matches;
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.parentElement.closest(sel)) return;
+      el.style.zoom = '';
+      const r = el.getBoundingClientRect(), ring = el.classList.contains('rv-ph') ? 22 : 0;
+      let z = Math.min(1, (vw - 20) / (r.width + ring));
+      if (touch) z = Math.min(z, (vh - 24) / (r.height + ring));
+      if (z < 1) el.style.zoom = String(Math.max(.5, Math.floor(z * 100) / 100));
+    });
+  };
+  let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', later); addEventListener('orientationchange', later);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', fit); else fit();
+  addEventListener('load', fit);
+})();
+</script><!--/rvfit-->
 </body></html>
