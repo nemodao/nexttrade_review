@@ -6457,6 +6457,11 @@
 /* owner 9 Dec: Demo = violet everywhere (as Markets / Position), no amber */
 .hm-phone.hm-flat .hm-acc-demo .hm-tab-k { color: var(--c-tier-vip-text); }
 
+/* owner 10 Dec: the scrolled header's bottom hairline read dirty. Light: the glass edge (white, the bars' own rim) so it
+   lifts toward light; dark: the quieter line token (a touch darker than line2), a very small step. */
+.hm-head.is-scrolled { box-shadow: 0 .5px 0 var(--c-glass-edge); }
+[data-mode=dark] .hm-head.is-scrolled { box-shadow: 0 .5px 0 var(--c-line); }
+
 .n-qa-tile { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
   --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
 .n-art-svg { width: var(--quick-action-tile-art); height: var(--quick-action-tile-art); display: block; flex: none; }
