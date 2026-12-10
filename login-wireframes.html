@@ -1,31 +1,16 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NextTrade · Log In wireframes</title>
+<title>NextTrade · Log In · bố cục</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* review chrome (rv-*) */
 html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/20px 'Plus Jakarta Sans', sans-serif; }
 body { padding: 0 16px 56px; }
-.rv-top { position: sticky; top: 0; z-index: 60; padding: max(12px, env(safe-area-inset-top, 0px)) 0 12px; margin: 0 -16px 8px; background: #101012; text-align: center; border-bottom: 1px solid #222225; }
+.rv-top { padding: max(14px, env(safe-area-inset-top, 0px)) 0 14px; margin: 0 -16px 28px; text-align: center; border-bottom: 1px solid #222225; }
 .rv-title { font-weight: 600; color: #fff; }
 .rv-sub { color: #A6A6AB; font-size: 13px; margin-top: 2px; }
-.rv-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-.rv-jump a { color: #E4E4E7; text-decoration: none; background: #1C1C1F; border-radius: 999px; padding: 7px 12px; font-size: 13px; }
-.op { max-width: 1320px; margin: 40px auto 0; }
-.op h2 { margin: 0; font-size: 22px; line-height: 28px; color: #fff; }
-.op h2 small { font-size: 14px; color: #7FD7E6; font-weight: 500; margin-left: 8px; }
-.op .why { margin: 6px 0 18px; max-width: 760px; color: #C9C9CE; font-size: 14px; line-height: 21px; }
-.op-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-.rv-ph { display: grid; gap: 10px; justify-items: center; margin: 0; }
-.rv-ph figcaption { color: #A6A6AB; font-size: 12px; max-width: 402px; text-align: center; }
-.pts { flex: 1 1 280px; max-width: 420px; margin: 0; padding: 18px 20px; border-radius: 18px; background: #1C1C1F; list-style: none; display: grid; gap: 10px; font-size: 13px; line-height: 19px; }
-.pts b { color: #fff; font-weight: 600; }
-.pts .pro::before { content: "+ "; color: #6FD39A; font-weight: 700; }
-.pts .con::before { content: "− "; color: #F08A8A; font-weight: 700; }
-.pts .ask::before { content: "? "; color: #F2C14E; font-weight: 700; }
-.rv-note { max-width: 860px; margin: 26px auto 0; font-size: 13px; line-height: 19px; color: #A6A6AB; }
-.rv-note b { color: #fff; }
-
+.rv-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 28px; }
+.rv-ph { display: grid; gap: 12px; justify-items: center; margin: 0; }
+.rv-ph figcaption { color: #fff; font-size: 14px; }
 /* ---- wireframe language: greys only, real copy, hatched boxes = pictures, black = primary ---- */
 .wf { position: relative; width: 402px; height: 874px; border-radius: 52px; overflow: hidden; background: #FFFFFF; color: #141416;
   box-shadow: 0 0 0 10px #000, 0 0 0 11px #333; font: 400 15px/22px 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column; }
@@ -90,216 +75,11 @@ body { padding: 0 16px 56px; }
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: #141416; border-radius: 28px 28px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.25); display: flex; flex-direction: column; }
 .grab { width: 40px; height: 5px; border-radius: 3px; background: #D0D0D5; margin: 8px auto 0; }
 .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+
 </style></head><body>
-<div class="rv-top">
-  <div class="rv-title">NextTrade · Log In · 4 phương án wireframe</div>
-  <div class="rv-sub">Bản nháp bố cục, chưa lên màu và chi tiết. Ô gạch chéo = chỗ đặt hình. Nút đen = nút chính.</div>
-  <div class="rv-jump"><a href="#a">A · Từng bước</a><a href="#b">B · Chào người quen</a><a href="#c">C · Thị trường sống</a><a href="#d">D · Sheet trên thương hiệu</a></div>
-</div>
-
-<!-- ============ A ============ -->
-<section class="op" id="a">
-  <h2>A · Từng bước <small>một việc một màn</small></h2>
-  <p class="why">Không có vùng hình, không có tab. Màn đầu chỉ hỏi một thứ (số điện thoại), bàn phím mở sẵn, nút Tiếp tục nằm ngay trên bàn phím cho ngón cái. Màn hai mới hỏi mật khẩu. Đổi sang Email / MT5 là một dòng link nhỏ dưới ô.</p>
-  <div class="op-row">
-    <figure class="rv-ph"><div class="wf">
-      <i class="isl"></i><div class="sb"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:52px"><span class="rb">‹</span><span class="grow"></span><span class="sm mu">No account? <span class="lnk" style="color:#141416">Sign Up</span></span></div>
-      <div class="pad col" style="gap:8px;margin-top:22px"><div class="t1">Log in</div><div class="mu">Enter the phone number you signed up with</div></div>
-      <div class="pad" style="margin-top:28px"><div class="fld on"><span class="ic r"></span><span class="v">+62</span><span class="sep"></span><span class="v">812 3456 78<span class="caret"></span></span></div></div>
-      <div class="pad row sm" style="margin-top:14px;gap:14px"><span class="lnk">Use email instead</span><span class="mu">·</span><span class="lnk">Use MT5</span></div>
-      <span class="ann" style="left:262px;top:292px">1</span>
-      <div class="grow"></div>
-      <div class="pad" style="padding-bottom:12px"><div class="btn">Continue</div></div>
-      <span class="ann" style="left:372px;top:522px">2</span>
-      <div class="kb num"><div class="kr"><i></i><i></i><i></i></div><div class="kr"><i></i><i></i><i></i></div><div class="kr"><i></i><i></i><i></i></div><div class="kr"><i class="n"></i><i></i><i class="n"></i></div></div>
-    </div><figcaption>A1 · Nhập số điện thoại (bàn phím số mở sẵn)</figcaption></figure>
-    <figure class="rv-ph"><div class="wf">
-      <i class="isl"></i><div class="sb"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:52px"><span class="rb">‹</span></div>
-      <div class="pad col" style="gap:8px;margin-top:22px"><div class="t1">Enter your password</div><div class="row mu" style="gap:8px">+62 812 3456 7890 <span class="lnk sm" style="color:#141416">Change</span></div></div>
-      <div class="pad" style="margin-top:28px"><div class="fld on"><span class="ic"></span><span class="v grow">••••••••<span class="caret"></span></span><span class="ic r"></span></div></div>
-      <div class="pad sm" style="margin-top:14px"><span class="lnk">Forgot password?</span></div>
-      <div class="grow"></div>
-      <div class="pad row" style="padding-bottom:12px;gap:10px"><div class="btn grow">Log In</div><div class="sq">☺</div></div>
-      <span class="ann" style="left:290px;top:552px">3</span>
-      <div class="kb"><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></div><div class="kr"><i class="w"></i><i class="sp"></i><i class="ret"></i></div></div>
-    </div><figcaption>A2 · Mật khẩu (sinh trắc là nút vuông cạnh Log In)</figcaption></figure>
-    <ul class="pts">
-      <li><b>1</b> Chọn cách đăng nhập bằng link chữ, không có tab. Email / MT5 đổi ô nhập tại chỗ (MT5 thì hiện thêm ghi chú MT5).</li>
-      <li><b>2</b> Nút luôn nằm trên bàn phím, không phải kéo xuống tìm.</li>
-      <li><b>3</b> Máy đã bật sinh trắc: nút Face ID / vân tay vuông cạnh nút Log In.</li>
-      <li class="pro">Gọn nhất, chữ to, nhìn hiện đại (kiểu app ngân hàng số). Hợp màn 360 vì mỗi màn rất ít thứ.</li>
-      <li class="con">Thêm một bước bấm. Thương hiệu chỉ còn ở màu nút và chữ, không có hình.</li>
-      <li class="ask">Cần dev tách màn hiện tại làm 2 bước (logic gọi đăng nhập giữ nguyên).</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ B ============ -->
-<section class="op" id="b">
-  <h2>B · Chào người quen <small>người cũ vào bằng một chạm</small></h2>
-  <p class="why">Phần lớn lượt đăng nhập là người đã từng vào. Máy đã lưu tài khoản (đã bật sinh trắc) thì màn Log In là lời chào + một nút Face ID to ở giữa; form chỉ hiện khi bấm "Log in with password" hoặc là người mới. Form của người mới để thẳng trên nền trắng, cách đăng nhập chọn ngay trong ô (Phone ▾).</p>
-  <div class="op-row">
-    <figure class="rv-ph"><div class="wf">
-      <i class="isl"></i><div class="sb"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:52px;justify-content:center"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div>
-      <div class="grow"></div>
-      <div class="col" style="align-items:center;gap:10px;text-align:center">
-        <div style="width:84px;height:84px;border-radius:50%;background:#E6E6EA;display:grid;place-items:center;font-weight:600;font-size:26px;color:#6A6A70">RP</div>
-        <div class="t2" style="margin-top:6px">Welcome back, Rina</div>
-        <div class="mu">+62 812 •••• 7890</div>
-      </div>
-      <div class="col" style="align-items:center;gap:12px;margin-top:44px">
-        <div style="width:104px;height:104px;border-radius:50%;background:#141416;color:#fff;display:grid;place-items:center;font-size:40px">☺</div>
-        <div class="sm mu">Tap to log in with Face ID</div>
-      </div>
-      <span class="ann" style="left:262px;top:520px">1</span>
-      <div class="grow"></div>
-      <div class="pad col" style="gap:14px;padding-bottom:44px;align-items:center">
-        <div class="btn gh" style="align-self:stretch">Log in with password</div>
-        <div class="sm mu">Not you? <span class="lnk" style="color:#141416">Use another account</span></div>
-      </div>
-      <span class="ann" style="left:300px;top:790px">2</span>
-      <i class="hi"></i>
-    </div><figcaption>B1 · Người đã lưu tài khoản (có sinh trắc)</figcaption></figure>
-    <figure class="rv-ph"><div class="wf">
-      <i class="isl"></i><div class="sb"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:52px"><span class="rb">‹</span></div>
-      <div class="pad col" style="gap:8px;margin-top:18px"><div class="t1">Log in to<br>NextTrade</div></div>
-      <div class="pad col" style="gap:12px;margin-top:28px">
-        <div class="fld"><span class="pick"><span class="ic r"></span>Phone ▾</span><span class="sep"></span><span>+62 &nbsp;Phone number</span></div>
-        <div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div>
-      </div>
-      <span class="ann" style="left:120px;top:228px">3</span>
-      <div class="pad row sm" style="margin-top:14px;justify-content:flex-end"><span class="lnk">Forgot password?</span></div>
-      <div class="pad" style="margin-top:24px"><div class="btn">Log In</div></div>
-      <div class="pad sm mu" style="margin-top:18px;text-align:center">Don't have an account? <span class="lnk" style="color:#141416">Sign Up</span></div>
-      <div class="grow"></div>
-      <div class="img legal" style="margin-bottom:44px">dải logo cơ quan quản lý (nếu giữ)</div>
-      <i class="hi"></i>
-    </div><figcaption>B2 · Người mới / "Use another account"</figcaption></figure>
-    <ul class="pts">
-      <li><b>1</b> Mở trang là hỏi Face ID luôn; bấm vòng tròn để hỏi lại.</li>
-      <li><b>2</b> Đổi tài khoản → B2. "Log in with password" → B2 đã điền sẵn số.</li>
-      <li><b>3</b> Bấm "Phone ▾" mở menu nhỏ Phone / Email / MT5, ô đổi theo. Không có tab.</li>
-      <li class="pro">Người dùng cũ vào nhanh nhất; màn đầu rất khác mọi trang login khác.</li>
-      <li class="con">Có 2 bố cục phải làm; người mới không thấy hình thương hiệu.</li>
-      <li class="ask">B1 cần app có lưu tên hiển thị và số đã đăng nhập. Nếu không có tên thì chỉ hiện số đã che.</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ C ============ -->
-<section class="op" id="c">
-  <h2>C · Thị trường sống <small>thương hiệu bằng dữ liệu</small></h2>
-  <p class="why">Thay hình trang trí bằng thứ app thật sự có: giá đang chạy. Nửa trên là khối tối với giá XAUUSD lớn, đường giá và dải mã chạy ngang. Khi gõ (bàn phím lên), khối này thu lại thành một dải giá mảnh dưới thanh trạng thái.</p>
-  <div class="op-row">
-    <figure class="rv-ph"><div class="wf">
-      <div class="mk" style="height:372px;display:flex;flex-direction:column">
-        <i class="isl"></i><div class="sb" style="color:#fff"><span>9:41</span><i></i></div>
-        <div class="pad row" style="height:44px"><span class="logo" style="color:#fff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div>
-        <div class="pad col" style="gap:2px;margin-top:14px"><div class="sm mu">XAUUSD · Gold</div><div class="row" style="gap:10px;align-items:baseline"><span style="font-size:34px;line-height:40px;font-weight:600">2,384.50</span><span class="up sm">↑ 0.92%</span></div></div>
-        <svg viewBox="0 0 402 110" style="display:block;margin-top:8px" preserveAspectRatio="none" height="110"><polyline fill="none" stroke="#8E8E93" stroke-width="2" points="0,90 30,84 60,88 90,70 120,74 150,60 180,66 210,48 240,54 270,40 300,46 330,30 360,34 402,18"/><polyline fill="none" stroke="#3A3A3F" stroke-width="1" stroke-dasharray="3 4" points="0,60 402,60"/></svg>
-        <div class="grow"></div>
-        <div class="tick pad" style="padding-bottom:40px"><span><b>EURUSD</b>1.0842 <span class="dn">↓</span></span><span><b>USOIL</b>78.64 <span class="up">↑</span></span><span><b>USDJPY</b>151.84 <span class="dn">↓</span></span><span><b>XAGUSD</b>28.41</span></div>
-      </div>
-      <span class="ann" style="left:360px;top:190px">1</span>
-      <div style="margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;position:relative;flex:1;display:flex;flex-direction:column">
-        <div class="pad" style="margin-top:22px"><div class="t2">Log In</div></div>
-        <div class="pad" style="margin-top:12px"><div class="tabs-u"><span class="on">Phone Number</span><span>Email</span><span>MT5</span></div></div>
-        <div class="pad col" style="gap:12px;margin-top:18px">
-          <div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone number</span></div>
-          <div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div>
-        </div>
-        <div class="pad row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div>
-        <div class="pad" style="margin-top:18px"><div class="btn">Log In</div></div>
-        <div class="pad sm mu" style="margin-top:16px;text-align:center">New here? <span class="lnk" style="color:#141416">Sign Up</span></div>
-      </div>
-      <i class="hi"></i>
-    </div><figcaption>C1 · Mở trang</figcaption></figure>
-    <figure class="rv-ph"><div class="wf">
-      <div class="mk" style="flex:none">
-        <i class="isl"></i><div class="sb" style="color:#fff"><span>9:41</span><i></i></div>
-        <div class="pad row" style="height:44px;gap:10px;font-size:14px"><b>XAUUSD</b><span>2,384.50</span><span class="up sm">↑ 0.92%</span><span class="grow"></span><svg viewBox="0 0 80 20" width="80" height="20"><polyline fill="none" stroke="#8E8E93" stroke-width="1.6" points="0,16 10,14 20,15 30,10 40,11 50,7 60,9 70,4 80,3"/></svg></div>
-      </div>
-      <span class="ann" style="left:360px;top:66px">2</span>
-      <div style="background:#fff;flex:1;display:flex;flex-direction:column">
-        <div class="pad row" style="margin-top:14px;gap:12px"><span class="rb">‹</span><span class="t2">Log In</span></div>
-        <div class="pad" style="margin-top:8px"><div class="tabs-u"><span>Phone Number</span><span class="on">Email</span><span>MT5</span></div></div>
-        <div class="pad col" style="gap:12px;margin-top:16px">
-          <div class="fld"><span class="ic"></span><span class="v">rina.pratama@gmail.com</span></div>
-          <div class="fld on"><span class="ic"></span><span class="v grow">•••••<span class="caret"></span></span><span class="ic r"></span></div>
-        </div>
-        <div class="grow"></div>
-        <div class="pad" style="padding-bottom:12px"><div class="btn">Log In</div></div>
-      </div>
-      <div class="kb"><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></div><div class="kr"><i class="w"></i><i class="sp"></i><i class="ret"></i></div></div>
-    </div><figcaption>C2 · Đang gõ (khối giá thu thành dải mảnh)</figcaption></figure>
-    <ul class="pts">
-      <li><b>1</b> Giá thật từ dữ liệu app đang có (không phải hình). Chưa có giá thì hiện khung xám chờ.</li>
-      <li><b>2</b> Bàn phím lên: khối giá thu còn 44, form và nút Log In nằm trên bàn phím.</li>
-      <li class="pro">Nói đúng "đây là app giao dịch", khác hẳn mọi login khác; đẹp ở chế độ tối.</li>
-      <li class="con">Nặng nhất: cần lấy giá trước khi đăng nhập; màn 360 chật nếu không thu khối giá.</li>
-      <li class="ask">Cần xác nhận app có giá trước khi đăng nhập (Markets khi chưa login có hiện giá).</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ D ============ -->
-<section class="op" id="d">
-  <h2>D · Sheet trên thương hiệu <small>login là một tấm kéo lên</small></h2>
-  <p class="why">Cả màn là nền thương hiệu (cyan, hai thanh logo lớn và một câu chào); form là sheet kéo lên từ đáy như các sheet khác trong app. Cách đăng nhập là thanh chia đôi trong sheet; sinh trắc là nút tròn cạnh nút Log In. Vuốt sheet xuống là về màn trước.</p>
-  <div class="op-row">
-    <figure class="rv-ph"><div class="wf dark">
-      <i class="isl"></i><div class="sb" style="color:#fff"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:44px"><span class="logo" style="color:#fff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div>
-      <div class="img" style="margin:14px 20px 0;height:150px">nền cyan + hai thanh logo lớn<br>(như màn mở app)</div>
-      <div class="pad t2" style="margin-top:18px;color:#fff">Good to see you again</div>
-      <div class="sheet" style="height:494px">
-        <div class="grab"></div>
-        <div class="pad row" style="margin-top:12px"><span class="t2 grow">Log In</span><span class="rb">×</span></div>
-        <div class="pad" style="margin-top:14px"><div class="seg"><span class="on">Phone</span><span>Email</span><span>MT5</span></div></div>
-        <div class="pad col" style="gap:12px;margin-top:16px">
-          <div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone number</span></div>
-          <div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div>
-        </div>
-        <div class="pad row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div>
-        <div class="pad row" style="margin-top:18px;gap:10px"><div class="btn grow">Log In</div><div class="sq" style="background:#141416;color:#fff">☺</div></div>
-        <div class="pad sm mu" style="margin-top:16px;text-align:center">Don't have an account? <span class="lnk" style="color:#141416">Sign Up</span></div>
-      </div>
-      <span class="ann" style="left:380px;top:702px">1</span>
-      <i class="hi"></i>
-    </div><figcaption>D1 · Mở trang (sheet cao ~60%)</figcaption></figure>
-    <figure class="rv-ph"><div class="wf dark">
-      <i class="isl"></i><div class="sb" style="color:#fff"><span>9:41</span><i></i></div>
-      <div class="pad row" style="height:44px"><span class="logo" style="color:#fff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div>
-      <div class="sheet" style="top:120px;bottom:0">
-        <div class="grab"></div>
-        <div class="pad row" style="margin-top:12px"><span class="t2 grow">Log In</span><span class="rb">×</span></div>
-        <div class="pad" style="margin-top:14px"><div class="seg"><span>Phone</span><span>Email</span><span class="on">MT5</span></div></div>
-        <div class="pad col" style="gap:12px;margin-top:16px">
-          <div class="fld on"><span class="ic"></span><span class="v">5012 3456<span class="caret"></span></span></div>
-          <div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div>
-          <div class="sm mu" style="background:#F4F4F6;border-radius:12px;padding:10px 12px">Only selected users can log in with MT5. This MT5 login can be used once only…</div>
-        </div>
-        <div class="grow"></div>
-        <div class="pad" style="padding-bottom:12px"><div class="btn">Log In</div></div>
-        <div class="kb"><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="kr"><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></div><div class="kr"><i class="w"></i><i class="sp"></i><i class="ret"></i></div></div>
-      </div>
-      <span class="ann" style="left:360px;top:130px">2</span>
-    </div><figcaption>D2 · Đang gõ (sheet lên gần hết màn)</figcaption></figure>
-    <ul class="pts">
-      <li><b>1</b> Sinh trắc: nút tròn cạnh Log In (chỉ hiện khi máy đã bật). Ẩn thì Log In rộng hết.</li>
-      <li><b>2</b> Bàn phím lên: sheet kéo lên gần đỉnh, nền thương hiệu chỉ còn dải logo.</li>
-      <li class="pro">Giữ được hình thương hiệu lớn mà form vẫn rõ; quen tay vì app dùng sheet nhiều.</li>
-      <li class="con">Gần với khung hiện tại nhất (vẫn là hình trên, form dưới) dù cảm giác khác.</li>
-      <li class="ask">"Good to see you again" là chữ mới, cần thêm key 3 ngôn ngữ.</li>
-    </ul>
-  </div>
-</section>
-
-<p class="rv-note"><b>Bạn chọn 1 phương án (hoặc ghép: vd màn đầu của B + form của A)</b>, mình sẽ lên màu, chi tiết, trạng thái lỗi, tiếng Indonesia và màn 360 cho phương án đó. Mọi phương án giữ đủ chức năng hiện có: Phone / Email / MT5, mật khẩu, quên mật khẩu, sinh trắc, đăng ký. Logic đăng nhập không đổi.</p>
+<div class="rv-top"><div class="rv-title">NextTrade · Log In · 4 bố cục</div>
+<div class="rv-sub">Cùng nội dung trang Log In hiện có, chỉ đổi cách xếp. Bản xám để chọn bố cục; chọn xong mới lên màu.</div></div>
+<div class="rv-grid"><figure class="rv-ph"><div class="wf"><i class="isl"></i><div class="sb"><span>9:41</span><i></i></div><div class="pad row" style="height:52px"><span class="rb">‹</span></div><div class="pad" style="margin-top:20px"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div><div class="pad t1" style="margin-top:14px">Log In</div><div class="pad" style="margin-top:18px"><div class="tabs-u"><span class="on">Phone Number</span><span>Email</span><span>MT5</span></div></div><div class="pad" style="margin-top:20px"><div class="col" style="gap:12px"><div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone Number</span></div><div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div></div><div class="row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div></div><div class="pad" style="margin-top:24px"><div class="btn">Log In</div></div><div class="grow"></div><div class="pad" style="margin-bottom:18px"><div class="sm mu" style="text-align:center">Don't have an account yet? <span class="lnk" style="color:#141416">Sign Up</span></div></div><div class="img legal" style="margin:0 20px 40px">dải logo cơ quan quản lý</div><i class="hi"></i></div><figcaption><b>A · Căn trái, không vùng hình</b></figcaption></figure><figure class="rv-ph"><div class="wf"><i class="isl"></i><div class="sb"><span>9:41</span><i></i></div><div class="pad row" style="height:52px"><span class="rb">‹</span></div><div class="col" style="align-items:center;gap:14px;margin-top:26px"><span class="logo" style="font-size:24px;gap:10px"><svg style="height:30px" xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span><span class="t2">Log In</span></div><div class="pad" style="margin-top:24px"><div class="seg"><span class="on">Phone Number</span><span>Email</span><span>MT5</span></div></div><div class="pad" style="margin-top:16px"><div class="col" style="gap:12px"><div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone Number</span></div><div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div></div><div class="row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div></div><div class="pad" style="margin-top:22px"><div class="btn">Log In</div><div class="row sm mu" style="gap:12px;margin-top:22px"><span class="grow" style="height:1px;background:#E2E2E6"></span>Don't have an account yet?<span class="grow" style="height:1px;background:#E2E2E6"></span></div><div class="btn gh" style="margin-top:14px">Sign Up</div></div><div class="grow"></div><div class="img legal" style="margin:0 20px 40px">dải logo cơ quan quản lý</div><i class="hi"></i></div><figcaption><b>B · Căn giữa</b></figcaption></figure><figure class="rv-ph"><div class="wf"><i class="isl"></i><div class="sb"><span>9:41</span><i></i></div><div class="pad row" style="height:52px;gap:12px"><span class="rb">‹</span><span class="t2 grow">Log In</span><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div><div class="pad" style="margin-top:22px"><div class="seg"><span class="on">Phone Number</span><span>Email</span><span>MT5</span></div></div><div class="pad" style="margin-top:16px"><div class="col" style="gap:12px"><div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone Number</span></div><div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div></div><div class="row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div></div><div class="grow"></div><div class="pad col" style="gap:12px;margin-bottom:18px"><div class="btn">Log In</div><div class="btn gh">Sign Up</div></div><div class="img legal" style="margin:0 20px 40px">dải logo cơ quan quản lý</div><i class="hi"></i></div><figcaption><b>C · Nút dồn xuống đáy (tầm ngón cái)</b></figcaption></figure><figure class="rv-ph"><div class="wf dark"><i class="isl"></i><div class="sb" style="color:#fff"><span>9:41</span><i></i></div><div class="pad row" style="height:52px;gap:12px"><span class="rb" style="background:rgba(255,255,255,.14);color:#fff">‹</span><span class="logo" style="color:#fff"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.000 -45.000 52.500 50.000" aria-hidden="true" aria-label="NextTrade"><g transform="translate(0.000 0.000) scale(1.00000)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="currentColor"/><path d="M17.272 0.000L25.688 0.000A1.200 1.200 0 0 0 26.802 -0.754L41.842 -38.354A1.200 1.200 0 0 0 40.728 -40.000L32.312 -40.000A1.200 1.200 0 0 0 31.198 -39.246L16.158 -1.646A1.200 1.200 0 0 0 17.272 0.000Z" fill="currentColor"/></g></svg>NextTrade</span></div><div class="grow"></div><div style="margin:0 16px;background:#fff;color:#141416;border-radius:28px;padding:22px 18px 20px"><div class="t2">Log In</div><div style="margin-top:16px"><div class="seg"><span class="on">Phone Number</span><span>Email</span><span>MT5</span></div></div><div style="margin-top:14px"><div class="col" style="gap:12px"><div class="fld"><span class="ic r"></span><span>+62</span><span class="sep"></span><span>Phone Number</span></div><div class="fld"><span class="ic"></span><span class="grow">Password</span><span class="ic r"></span></div></div><div class="row sm" style="margin-top:12px;justify-content:flex-end"><span class="lnk">Forgot Password</span></div></div><div style="margin-top:20px"><div class="btn">Log In</div></div></div><div style="margin-top:18px"><div class="sm mu" style="text-align:center">Don't have an account yet? <span class="lnk" style="color:#fff">Sign Up</span></div></div><div class="grow"></div><div class="img legal" style="margin:0 20px 40px">dải logo cơ quan quản lý</div><i class="hi"></i></div><figcaption><b>D · Thẻ form giữa màn, nền thương hiệu</b></figcaption></figure></div>
 <!--rvfit--><style>
 /* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
 @media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
