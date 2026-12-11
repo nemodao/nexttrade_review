@@ -141,6 +141,7 @@
 .pf .pa-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
 .pf .pa-ic svg { width: 18px; height: 18px; color: inherit !important; }
 .pf[data-opt=a] .s-gr-in { gap: 12px; }
+.pf-body.pa-flat { padding-top: 62px; }   /* as the guest page: 8 under the status bar */
 /* A on scroll (owner 11 Dec, after the Order ticket header): the title "Profile" keeps its place at the top of the page,
    in the block, and scrolls away with it (no pill, nothing sticky); only a narrow page-colour fade with blur 10 covers the
    device status bar (solid to 54, gone by 78), fading in over the first 12px of scroll, as the Order ticket's fade does. */
@@ -8214,8 +8215,8 @@ window.__ntBlock = (scope, blk, rimG) => {
   const card = (h, inner) => '<div class="pf-grp">' + (h ? '<div class="s-gc-out k-type-overline">' + h + '</div>' : '') + '<div class="k-box k-rim k-clip s-gc">' + inner + '</div></div>';
   // ---- A: member card ----
   const bars = '<svg class="pa-bars" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(26 120) skewX(-21.8)" style="fill:var(--c-accent)"><rect x="0" y="-74" width="26" height="74" rx="3" opacity=".16"/><rect x="34" y="-112" width="26" height="112" rx="3" opacity=".26"/></g></svg>';
-  const optA = c => blockShell('<div class="pa-hd"><h1 class="pf-hi">' + c.profile + '</h1></div>') +
-    '<div class="pf-body"><div class="pa-card" data-mode="dark" data-fixed><div class="pa-glow"></div>' + bars +
+  const optA = c =>   // owner 11 Dec: no title, no header block, no sheet: everything straight on the page ground (c-bg)
+    '<div class="pf-body pa-flat"><div class="pa-card" data-mode="dark" data-fixed><div class="pa-glow"></div>' + bars +
       '<div class="pa-top"><span class="pa-av">' + ic('user') + '</span><span class="pa-id"><small>' + c.hello + '</small><b>' + c.name + '</b></span></div>' +
       '<div class="pa-foot">' + kycTag(c) + uid() + '</div></div>' +
       (isGR() ? goReal(c) : '') +
@@ -8270,7 +8271,8 @@ window.__ntBlock = (scope, blk, rimG) => {
   const ptScroll = () => { const f = Math.min(1, Math.max(0, phone.scrollTop) / 12); if (f !== hf) { hf = f; ptop.style.setProperty('--f', f.toFixed(3)); } };
   phone.addEventListener('scroll', () => requestAnimationFrame(ptScroll), { passive: true });
   const bar = c => {   // option A: the Order ticket header replaces the status glass
-    const on = S.opt === 'a'; ptop.classList.toggle('is-on', on); ptop.classList.toggle('is-guest', S.st === 'guest'); sbg.style.display = on ? 'none' : '';
+    const on = S.opt === 'a'; ptop.classList.remove('is-on');   // owner 11 Dec: no fade at the top on scroll either
+    ptop.classList.toggle('is-guest', S.st === 'guest'); sbg.style.display = on ? 'none' : '';
     hf = -1; ptScroll();
   };
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); hsbKit.fits && hsbKit.fits(); } };
