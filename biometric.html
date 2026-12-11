@@ -10,15 +10,12 @@
 /* the popup: NextTrade popup as the approved language popup (scrim, card in the gutter, head left, two buttons) */
 .bp { position: absolute; inset: 0; z-index: 38; display: flex; align-items: center; padding: 0 var(--space-gutter); background: var(--c-scrim); }
 .bp[hidden] { display: none; }
-.bp-card { width: 100%; box-sizing: border-box; display: grid; gap: 8px; animation: bpIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
-@keyframes bpIn { from { transform: scale(.94); opacity: 0; } }
+.bp-card { width: 100%; box-sizing: border-box; }
 @media (prefers-reduced-motion: reduce) { .bp-card { animation: none; } }
-.bp-h { display: flex; align-items: center; gap: 8px; }
-.bp-h svg { width: 24px; height: 24px; flex: none; color: var(--c-accent-text); }
-.bp-h .o-title { min-width: 0; }
-.bp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.bp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; width: 100%; }
 .bp-btns .b-btn { width: 100%; }
 .bp .ic-and { display: none; } .bp-and .bp .ic-ios { display: none; } .bp-and .bp .ic-and { display: block; }
+.bp .nt-disc svg { width: 36px; height: 36px; stroke-width: 1.75; }
 </style><title>NextTrade · Biometric</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -5796,6 +5793,35 @@
 .o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
 .o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
 .o-hero-c .o-hero-t b { white-space: nowrap; }
+/* NextTrade popup hero (owner 11 Dec): a big icon centred on top of the popup — the success badge and the biometric prompt.
+   .nt-pop centres the card; .nt-hero holds a 72 disc; .is-ok = brand disc with a white check and the "rise" effect. */
+.o-card.nt-pop { align-items: center; text-align: center; gap: 8px; animation: ntIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ntIn { from { transform: scale(.94); opacity: 0; } }
+.nt-pop .o-body { text-wrap: balance; }
+.nt-hero { position: relative; width: 72px; height: 72px; margin: 4px 0 8px; flex: none; }
+.nt-disc { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.nt-disc .k-icon, .nt-disc > svg { width: 36px; height: 36px; --k-icon: 36px; --k-icon-stroke: 1.75; }
+.nt-hero::before { content: ""; position: absolute; left: -44px; top: -44px; width: 160px; height: 160px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 22%, transparent) 0%, transparent 62%); }
+.nt-badge { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--g-brand); box-shadow: var(--shadow-primary);
+  animation: ntPop .5s cubic-bezier(.2,.9,.3,1.35) .08s both; }
+.nt-badge svg { width: 34px; height: 34px; fill: none; stroke: var(--button-primary-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: ntDraw .36s cubic-bezier(.3,0,.2,1) .28s forwards; }
+@keyframes ntPop { from { transform: scale(.6); opacity: 0; } }
+@keyframes ntDraw { to { stroke-dashoffset: 0; } }
+.nt-hero.is-ok::before { opacity: 0; animation: ntGlow 1.4s ease .2s forwards; }
+@keyframes ntGlow { 30% { opacity: 1; } 100% { opacity: .7; } }
+.nt-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.nt-fx i { position: absolute; display: block; }
+.nt-ring { left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-accent); opacity: 0; animation: ntRing .9s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+.nt-ring.r2 { animation-delay: .48s; }
+@keyframes ntRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.nt-st { left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 1.5px; background: var(--c); opacity: 0;
+  transform: translate(var(--x), var(--y)) skewX(-21.8deg); animation: ntSt var(--u) cubic-bezier(.15,.7,.3,1) var(--t) forwards; }
+@keyframes ntSt { 0% { opacity: 0; transform: translate(var(--x), var(--y)) skewX(-21.8deg) scaleY(.3); }
+  20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) skewX(-21.8deg) scaleY(1); } }
+.rm .nt-fx, .rm .nt-hero.is-ok::before { display: none; }
+.rm .nt-badge, .rm .o-card.nt-pop { animation: none; }
+.rm .nt-badge svg { animation: none; stroke-dashoffset: 0; }
 
 /* ---- Liquid glass tab bar (owner 4 Dec: "transparent, liquid glass; what passes under it is liquified a little").
    Proposal values: they move to tokens.json (tab-bar-liquid-*) once the owner approves.
@@ -6585,8 +6611,8 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 <!-- NextTrade Home. Built from the HSB element kit (sections/*.html) on the intl brand (BRAND.md).
      Icons: i elements with data-lu (name) and data-s (size) become Lucide SVGs at build time.
      Section 1 switches by data-state on .hm-phone: guest | demo | kyc | ftd | reward | real1 | real2 | demosel. -->
-<div class="dev"><div class="scr" id="scr"><div class="bp" id="bp"><div class="bp-card o-card k-rim" data-ground="box">
-<div class="bp-h"><svg class="ic-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
+<div class="dev"><div class="scr" id="scr"><div class="bp" id="bp"><div class="bp-card o-card k-rim nt-pop" data-ground="box">
+<div class="nt-hero"><div class="nt-disc k-rim"><svg class="ic-ios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
@@ -6600,7 +6626,8 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
   <path d="M21.8 16c.2-2 .131-5.354 0-6" />
   <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
   <path d="M8.65 22c.21-.66.45-1.32.57-2" />
-  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg><div class="o-title" data-k="t"></div></div>
+  <path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg></div></div>
+<div class="o-title" data-k="t"></div>
 <div class="o-body" data-k="d"></div>
 <div class="bp-btns"><div class="b-btn b-lg b-glass k-bubble k-press-neutral k-rim" role="button" data-close><span class="b-label" data-k="no"></span></div>
 <div class="b-btn b-lg b-primary k-bubble k-press-brand k-held-drift k-rim-primary" role="button" data-close><span class="b-label" data-k="yes"></span></div></div>
@@ -6831,10 +6858,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 
 <div class="rv-note"><b>Bật sinh trắc — chờ duyệt.</b> Popup app hỏi một lần sau khi đăng nhập bằng mật khẩu, nằm trên Home thật của NextTrade. Kiểu popup NextTrade như popup ngôn ngữ đã duyệt; chữ và nút giữ nguyên như app. Bấm nút để đóng, "Hiện lại popup" để xem lại.</div><section class="rv-spec"><h2>Spec bật sinh trắc (BI)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
 <tr><td>BI-01</td><td>Khi nào hiện</td><td>Như app: hỏi một lần cho mỗi tài khoản, sau khi đăng nhập bằng mật khẩu (kể cả lần tự đăng nhập sau khi đăng ký), lúc người dùng đã vào trong app (trên Home). Không bấm scrim để đóng, phải chọn một nút.</td></tr>
-<tr><td>BI-02</td><td>Popup</td><td><b>Popup NextTrade, như popup ngôn ngữ đã duyệt:</b> scrim, thẻ trong lề 16, nền box có viền, bo 26, đệm 20. Thay cho thẻ kiểu HSB (icon combo 80 ở giữa, chữ căn giữa).</td></tr>
-<tr><td>BI-03</td><td>Đầu popup</td><td>Căn trái: icon 24 màu accent-text, cách 8, tiêu đề "Enable biometric login?" (sheet-title) cùng hàng. Icon theo máy, như nút sinh trắc ở Log In (LG-08): iPhone dùng scan-face, Android dùng fingerprint.</td></tr>
-<tr><td>BI-04</td><td>Mô tả</td><td>Dưới 8: "Log in faster next time with your fingerprint or Face ID instead of your password." body t2, căn trái.</td></tr>
-<tr><td>BI-05</td><td>Nút</td><td>Cách 16, hai nút lg chia đôi, cách 8: kính "Not now" bên trái, chính "Enable" bên phải (như app: HsbButtonPair, chữ dài quá thì xếp dọc, Enable ở trên). Enable thì bật sinh trắc như app, Not now thì đóng.</td></tr>
+<tr><td>BI-02</td><td>Popup</td><td><b>Popup NextTrade, icon to ở giữa phía trên cho nổi (owner 11/12):</b> scrim, thẻ trong lề 16, nền box có viền, bo 26, đệm 20, mọi thứ căn giữa. Thay cho thẻ kiểu HSB.</td></tr><tr><td>BI-03</td><td>Icon</td><td>Đĩa tròn 72 nền accent-soft có viền, icon 36 nét 1.75 màu accent-text, quầng sáng accent mờ quanh đĩa (như huy hiệu thành công nhưng nhạt). Icon theo máy, như nút sinh trắc ở Log In (LG-08): iPhone scan-face, Android fingerprint.</td></tr><tr><td>BI-04</td><td>Chữ</td><td>Dưới 16: tiêu đề "Enable biometric login?" (sheet-title); dưới 8: "Log in faster next time with your fingerprint or Face ID instead of your password." body t2. Căn giữa.</td></tr><tr><td>BI-05</td><td>Nút</td><td>Cách 16, rộng hết thẻ, hai nút lg chia đôi, cách 8: kính "Not now" bên trái, chính "Enable" bên phải (như app: HsbButtonPair, chữ dài quá thì xếp dọc, Enable ở trên). Enable thì bật sinh trắc như app, Not now thì đóng.</td></tr>
 <tr><td>BI-06</td><td>Chữ</td><td>Key có sẵn: enableBiometricLoginTitle, enableBiometricLoginDesc, notNow, enable.</td></tr>
 </table></section>
 </div>

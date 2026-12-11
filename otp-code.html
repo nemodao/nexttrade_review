@@ -5775,6 +5775,35 @@
 .o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
 .o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
 .o-hero-c .o-hero-t b { white-space: nowrap; }
+/* NextTrade popup hero (owner 11 Dec): a big icon centred on top of the popup — the success badge and the biometric prompt.
+   .nt-pop centres the card; .nt-hero holds a 72 disc; .is-ok = brand disc with a white check and the "rise" effect. */
+.o-card.nt-pop { align-items: center; text-align: center; gap: 8px; animation: ntIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ntIn { from { transform: scale(.94); opacity: 0; } }
+.nt-pop .o-body { text-wrap: balance; }
+.nt-hero { position: relative; width: 72px; height: 72px; margin: 4px 0 8px; flex: none; }
+.nt-disc { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.nt-disc .k-icon, .nt-disc > svg { width: 36px; height: 36px; --k-icon: 36px; --k-icon-stroke: 1.75; }
+.nt-hero::before { content: ""; position: absolute; left: -44px; top: -44px; width: 160px; height: 160px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 22%, transparent) 0%, transparent 62%); }
+.nt-badge { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--g-brand); box-shadow: var(--shadow-primary);
+  animation: ntPop .5s cubic-bezier(.2,.9,.3,1.35) .08s both; }
+.nt-badge svg { width: 34px; height: 34px; fill: none; stroke: var(--button-primary-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: ntDraw .36s cubic-bezier(.3,0,.2,1) .28s forwards; }
+@keyframes ntPop { from { transform: scale(.6); opacity: 0; } }
+@keyframes ntDraw { to { stroke-dashoffset: 0; } }
+.nt-hero.is-ok::before { opacity: 0; animation: ntGlow 1.4s ease .2s forwards; }
+@keyframes ntGlow { 30% { opacity: 1; } 100% { opacity: .7; } }
+.nt-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.nt-fx i { position: absolute; display: block; }
+.nt-ring { left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-accent); opacity: 0; animation: ntRing .9s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+.nt-ring.r2 { animation-delay: .48s; }
+@keyframes ntRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.nt-st { left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 1.5px; background: var(--c); opacity: 0;
+  transform: translate(var(--x), var(--y)) skewX(-21.8deg); animation: ntSt var(--u) cubic-bezier(.15,.7,.3,1) var(--t) forwards; }
+@keyframes ntSt { 0% { opacity: 0; transform: translate(var(--x), var(--y)) skewX(-21.8deg) scaleY(.3); }
+  20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) skewX(-21.8deg) scaleY(1); } }
+.rm .nt-fx, .rm .nt-hero.is-ok::before { display: none; }
+.rm .nt-badge, .rm .o-card.nt-pop { animation: none; }
+.rm .nt-badge svg { animation: none; stroke-dashoffset: 0; }
 </style>
 <style>
 /* review chrome: fixed dark literals (rv-*), never tokens; only the phones show the design */
@@ -5917,7 +5946,7 @@ body { padding: 0 16px 48px; }
 <tr><td>OC-05</td><td>Đếm ngược</td><td>"You can try again after" t2 + "42s" t1, căn giữa, đếm từng giây từ 60. Về 0: "Resend with" và 2 dòng WhatsApp / SMS như bước 1 (dòng nào hiện là do máy chủ). Bấm là gửi lại và đếm lại từ 60.</td></tr>
 <tr><td>OC-06</td><td>Không nhận được mã</td><td>"Didn't receive the OTP?" t2 + link "Contact CS" cyan có mũi tên 14, mở trang CS như app. Rồi vạch ngăn và nút kính lg "Back" đóng sheet.</td></tr>
 <tr><td>OC-07</td><td>Đúng mã</td><td>Phần dưới 6 ô đổi thành icon circle-check 16 + "Congrats! Your account is created!" màu up-text, căn giữa (như app).</td></tr>
-<tr><td>OC-08</td><td>Đăng ký thành công</td><td><b>Popup NextTrade (như popup ngôn ngữ đã duyệt):</b> scrim, thẻ trong lề 16, nền box có viền, bo 26, đệm 20. Đầu căn trái: dấu check 24 màu up tự vẽ (vòng 0.5s, dấu tick 0.3s từ 0.32s), cách 8, "Successful" (sheet-title) cùng hàng; dưới 8 là "Congrats! Your account is created!" body t2. Không có nút: app tự đăng nhập sau 2s như hiện tại. Pháo giấy bắn từ sau thẻ lúc 480ms, màu cyan của app (HsbConfetti đã có trong app). Giảm chuyển động: không pháo giấy, dấu check hiện luôn.</td></tr>
+<tr><td>OC-08</td><td>Đăng ký thành công</td><td><b>Popup NextTrade, icon to ở giữa phía trên (owner 11/12: không giống HSB):</b> scrim, thẻ trong lề 16, nền box có viền, bo 26, đệm 20, mọi thứ căn giữa. Huy hiệu tròn 72 màu brand (g-brand, như nút chính, viền primary) với dấu check trắng 34 tự vẽ. Dưới 16: "Successful" (sheet-title); dưới 8: "Congrats! Your account is created!" body t2. Không có nút: app tự đăng nhập sau 2s như hiện tại.</td></tr><tr><td>OC-08b</td><td>Hiệu ứng "vút lên"</td><td><b>Thay pháo giấy của HSB.</b> Lấy từ logo NextTrade (2 thanh nghiêng vút lên): 0.08s huy hiệu nảy vào (0.6→1); 0.28s dấu check vẽ trong 0.36s; 0.2s quầng sáng accent mở ra sau huy hiệu và giữ lại nhẹ; 0.3s và 0.48s hai vòng accent lan ra (1→1.9, mờ dần, 0.9s); 0.34–0.56s 14 vệt cắt nghiêng đúng góc thanh logo (21.8°, rộng 3–5.5, dài 10–26, màu accent / accent-text / accent nhạt) bay vút lên theo hướng nghiêng 46–104 px rồi tắt, 0.6–0.9s. Xong trong khoảng 1.4s, trước lúc app đăng nhập. Vị trí vệt cố định (hạt giống 11) nên lần nào cũng như bản duyệt. Giảm chuyển động: không vệt, không vòng, huy hiệu và dấu check hiện luôn. Thay HsbConfetti trong app bằng hiệu ứng này.</td></tr>
 <tr><td>OC-09</td><td>Chữ</td><td>Key có sẵn: K_49, K_50, signupOtpNoticePhone, K_51, K_52, K_53, CONTACT_CS, BACK, K_54, SUCCESSFUL. Dòng lỗi sai mã là chữ máy chủ trả (trang review chỉ ghi ví dụ). Bàn phím số là của hệ điều hành, vẽ để thấy chỗ sheet nằm.</td></tr>
 </table></section>
 <script>
@@ -6816,216 +6845,25 @@ window.SU_OV = {
       foot + (kb ? '' : '<div class="ot-foot"></div>') + '</div></div>' + kb + '</div>';
     if (st !== 'success') return sheet;
     // the account is made: the popup lands over the sheet, the app signs in 2 s later
-    return sheet + '<div class="ot-pop"><div class="ot-paper"></div><div class="ot-card o-card k-rim" data-ground="box">' +
-      '<div class="ot-ph"><svg class="ot-chk" viewBox="0 0 24 24"><path class="c" d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path class="t" d="M8.5 12.2l2.4 2.4l4.6 -4.8"/></svg><div class="o-title">' + o.ok + '</div></div>' +
-      '<div class="o-body">' + o.made + '</div></div></div>';
+    return sheet + '<div class="ot-pop"><div class="ot-card o-card k-rim nt-pop" data-ground="box">' +
+      '<div class="nt-hero is-ok">' + NTFX() + '<div class="nt-badge k-rim-primary"><svg viewBox="0 0 24 24"><path d="M6.5 12.4l3.6 3.6l7.4 -7.6"/></svg></div></div>' +
+      '<div class="o-title">' + o.ok + '</div><div class="o-body">' + o.made + '</div></div></div>';
   },
   click: (e, S, paint) => { if (S.ov === 'success' && e.target.closest('.ot-card')) paint(); },
-  after: (phones, S) => {
-    if (S.ov !== 'success' || !window.HsbConfetti) return;
-    phones.forEach(p => { const pop = p.querySelector('.ot-pop'); if (pop) HsbConfetti.play(pop.querySelector('.ot-paper'), { from: pop.querySelector('.ot-card'), delay: 480 }); });
-  },
 };
 const OTPC = {"en": {"verify": "Verify your phone number", "sent": "OTP is being sent to", "note": "If this number is not registered yet, we will send a verification code to it.", "after": "You can try again after", "resend": "Resend with", "wa": "WhatsApp", "sms": "SMS", "nores": "Didn't receive the OTP?", "cs": "Contact CS", "back": "Back", "wrong": "Invalid OTP code.", "made": "Congrats! Your account is created!", "ok": "Successful"}, "id": {"verify": "Verifikasi nomor ponsel Anda", "sent": "Kode OTP sedang dikirim ke", "note": "Jika nomor ini belum terdaftar, kami akan mengirimkan kode verifikasi ke nomor tersebut.", "after": "Anda dapat mencoba lagi setelah", "resend": "Kirim Ulang Dengan", "wa": "WhatsApp", "sms": "SMS", "nores": "Belum menerima OTP?", "cs": "Hubungi CS", "back": "Kembali", "wrong": "Kode OTP tidak valid.", "made": "Selamat! Akun Anda berhasil dibuat!", "ok": "Berhasil"}};
-</script>
-<script>
-/* HSB confetti: paper pieces that burst out from behind a card and fly off.
-   Every piece is a closed-form function of time, so the burst is the same at any frame rate.
-
-   HsbConfetti.play(layer, { from, delay, speed, seed })
-     layer  a positioned, full-screen element, above the scrim and below the card
-     from   the card element, or nothing to burst from the middle of the layer
-     delay  ms before the burst
-   HsbConfetti.stop(layer)      clears it at once. It also clears itself when it ends.
-   HsbConfetti.seek(layer, t)   draws one still frame at t seconds, for tests.
-   Reduced motion: play does nothing. */
-(function (root) {
-  'use strict';
-
-  var T = {
-    seed: 7,
-    count: 30,
-    stripEvery: 5,       // every 5th piece is a thin strip
-    size: [7, 9.5, 11, 15], // width and height ranges
-    strip: [3.4, 4.2, 18, 24],
-    slant: Math.tan(12 * Math.PI / 180), // cut like the legs of the logo H
-    inset: 10,           // pieces start this far inside the card edge, out of sight
-    upBias: 1.3,         // over 1 gathers the pieces toward straight up
-    upSpeed: 1.12, downSpeed: .84,
-    jitter: .24,         // radians off the outward line
-    stagger: .06,        // s, spread of launch times
-    speed: [430, 1500],  // px/s at launch, weighted to the slow end by speedPow
-    speedPow: 1.7,
-    drag: [3.4, 4.8],    // 1/s
-    drift: [80, 165],    // px/s kept after the drag, so nothing hangs in the air
-    gravity: 70,         // px/s², a light arc and no rain
-    sway: [5, 15],       // px, side to side as the paper slows
-    swayW: [7, 11],      // rad/s
-    spin: [7, 12],       // rad/s tumble once slowed
-    spinBurst: [17, 27], // rad/s tumble at launch
-    dwell: .35,          // paper hangs flat, then flips past edge-on quickly
-    depth: [.78, 1.28],  // near pieces are bigger and faster
-    life: [.95, 1.36],   // s
-    fade: .36,           // the last share of a life fades out
-    recede: .2,         // shrinks by this share over its life
-    shade: .2,           // a piece seen at an angle is this much darker, flat fill
-    // front and back of the paper, repeated in this ratio
-    colors: [
-      ['#2AC4DE', '#1A93A8'], ['#2AC4DE', '#1A93A8'], ['#75D9EA', '#47C0D6'],
-      ['#00A8C6', '#00839A'], ['#2AC4DE', '#1A93A8'], ['#F4F4F5', '#C8CACD'],
-    ],
-  };
-
-  var live = new WeakMap();
-
-  function reduced() {
-    return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// NextTrade rise (owner 11 Dec: not HSB's paper): two rings, a glow, and 14 streaks cut like the mark's bars rising along its slant
+function NTFX() {
+  let a = 11; const r = () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const ux = Math.sin(21.8 * Math.PI / 180), uy = -Math.cos(21.8 * Math.PI / 180), cols = ['var(--c-accent)', 'var(--c-accent)', 'var(--c-accent-text)', 'color-mix(in srgb, var(--c-accent) 55%, #fff)'];
+  let h = '<i class="nt-glow"></i><i class="nt-ring"></i><i class="nt-ring r2"></i>';
+  for (let i = 0; i < 14; i++) {
+    const ang = (i / 14) * Math.PI * 2 + r() * .35, rad = 34 + r() * 26;
+    const x = Math.cos(ang) * rad * 1.25, y = Math.sin(ang) * rad * .8 + 6, d = 46 + r() * 58;
+    h += '<i class="nt-st" style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--dx:' + (ux * d).toFixed(1) + 'px;--dy:' + (uy * d).toFixed(1) + 'px;--w:' + (3 + r() * 2.5).toFixed(1) + 'px;--h:' + (10 + r() * 16).toFixed(0) + 'px;--c:' + cols[i % 4] + ';--t:' + (.34 + r() * .22).toFixed(2) + 's;--u:' + (.62 + r() * .3).toFixed(2) + 's"></i>';
   }
-
-  // mulberry32: seeded, so the burst the user approves is the burst that ships
-  function rng(seed) {
-    var a = seed >>> 0;
-    return function () {
-      a = (a + 0x6D2B79F5) >>> 0;
-      var t = a;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
-  function rgb(hex) {
-    var n = parseInt(hex.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255];
-  }
-
-  function spread(r, range) { return range[0] + (range[1] - range[0]) * r(); }
-
-  function cardBox(layer, from, W, H) {
-    if (!from) return { x: W / 2, y: H / 2, w: 300, h: 150 };
-    var r = layer.getBoundingClientRect(), c = from.getBoundingClientRect(), q = (r.width / W) || 1;
-    return { x: (c.left - r.left + c.width / 2) / q, y: (c.top - r.top + c.height / 2) / q, w: c.width / q, h: c.height / q };
-  }
-
-  function pieces(card, W, H, seed) {
-    var r = rng(seed), out = [], fit = Math.sqrt(W * H / (390 * 844));
-    var hx = Math.max(1, card.w / 2 - T.inset), hy = Math.max(1, card.h / 2 - T.inset);
-    for (var i = 0; i < T.count; i++) {
-      // one piece per slice of the circle, so no gaps and no clumps
-      var x = (i + r()) / T.count * 2 - 1;
-      var a = -Math.PI / 2 + Math.PI * (x < 0 ? -1 : 1) * Math.pow(Math.abs(x), T.upBias);
-      var ca = Math.cos(a), sa = Math.sin(a), reach = Math.min(hx / Math.max(Math.abs(ca), 1e-3), hy / Math.max(Math.abs(sa), 1e-3));
-      var d = a + (r() - .5) * 2 * T.jitter;
-      var z = spread(r, T.depth);
-      var dim = i % T.stripEvery === 0 ? T.strip : T.size;
-      var w = dim[0] + (dim[1] - dim[0]) * r(), h = dim[2] + (dim[3] - dim[2]) * r();
-      var ax = r() * 2 - 1, ay = r() * 2 - 1, az = (r() * 2 - 1) * .45, n = Math.hypot(ax, ay, az) || 1;
-      var pal = T.colors[Math.floor(r() * T.colors.length)];
-      out.push({
-        x: card.x + ca * reach, y: card.y + sa * reach, dx: Math.cos(d), dy: Math.sin(d),
-        at: r() * T.stagger, life: spread(r, T.life),
-        v: (T.speed[0] + (T.speed[1] - T.speed[0]) * Math.pow(r(), T.speedPow)) * z * fit * (Math.sin(d) < 0 ? T.upSpeed : T.downSpeed),
-        k: spread(r, T.drag), drift: spread(r, T.drift) * z * fit,
-        sway: spread(r, T.sway), swayW: spread(r, T.swayW), swayP: r() * Math.PI * 2,
-        ax: ax / n, ay: ay / n, az: az / n, th: r() * Math.PI * 2,
-        spin: spread(r, T.spin) * (r() < .5 ? -1 : 1), spin0: spread(r, T.spinBurst),
-        hw: w / 2, hh: h / 2, z: z, front: rgb(pal[0]), back: rgb(pal[1]),
-      });
-    }
-    return out;
-  }
-
-  function drawPiece(ctx, p, t) {
-    var u = t - p.at;
-    if (u <= 0 || u >= p.life) return;
-    var e = 1 - Math.exp(-p.k * u);
-    var s = p.drift * u + (p.v - p.drift) * e / p.k;
-    var side = p.sway * Math.sin(p.swayW * u + p.swayP) * e;
-    var x = p.x + p.dx * s - p.dy * side;
-    var y = p.y + p.dy * s + p.dx * side + T.gravity * u * u / 2;
-
-    // rotation about the piece's own axis; only the first two rows are needed for a flat piece
-    var th = p.th + p.spin * u + (p.spin0 * (p.spin < 0 ? -1 : 1) - p.spin) * e / p.k;
-    th -= T.dwell * Math.sin(2 * th);
-    var c = Math.cos(th), n = Math.sin(th), i = 1 - c;
-    var m00 = c + p.ax * p.ax * i, m01 = p.ax * p.ay * i - p.az * n;
-    var m10 = p.ay * p.ax * i + p.az * n, m11 = c + p.ay * p.ay * i;
-    var nz = c + p.az * p.az * i;
-
-    var f = u / p.life, q = Math.min(1, (1 - f) / T.fade);
-    var size = p.z * (1 - T.recede * f), lean = p.hh * T.slant;
-    var lx = [-p.hw + lean, p.hw + lean, p.hw - lean, -p.hw - lean];
-    var ly = [-p.hh, -p.hh, p.hh, p.hh];
-
-    var col = nz >= 0 ? p.front : p.back, tone = 1 - T.shade * (1 - Math.abs(nz));
-    ctx.globalAlpha = q * q * (3 - 2 * q);
-    ctx.fillStyle = 'rgb(' + Math.round(col[0] * tone) + ',' + Math.round(col[1] * tone) + ',' + Math.round(col[2] * tone) + ')';
-    ctx.beginPath();
-    for (var k = 0; k < 4; k++) {
-      var X = x + size * (m00 * lx[k] + m01 * ly[k]), Y = y + size * (m10 * lx[k] + m11 * ly[k]);
-      if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
-    }
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function paint(run, t) {
-    var ctx = run.ctx;
-    ctx.setTransform(run.dpr, 0, 0, run.dpr, 0, 0);
-    ctx.clearRect(0, 0, run.W, run.H);
-    for (var i = 0; i < run.ps.length; i++) drawPiece(ctx, run.ps[i], t);
-    ctx.globalAlpha = 1;
-  }
-
-  function open(layer, o) {
-    var W = layer.clientWidth, H = layer.clientHeight;
-    var dpr = Math.min(3, root.devicePixelRatio || 1);
-    var cv = root.document.createElement('canvas');
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
-    layer.appendChild(cv);
-    return { cv: cv, ctx: cv.getContext('2d'), W: W, H: H, dpr: dpr, ps: pieces(cardBox(layer, o.from, W, H), W, H, o.seed == null ? T.seed : o.seed) };
-  }
-
-  function stop(layer) {
-    var run = live.get(layer);
-    if (!run) return;
-    clearTimeout(run.timer);
-    if (run.raf) root.cancelAnimationFrame(run.raf);
-    if (run.cv) run.cv.remove();
-    live.delete(layer);
-  }
-
-  function play(layer, o) {
-    o = o || {};
-    stop(layer);
-    if (reduced()) return;
-    var rate = o.speed || 1, end = T.stagger + T.life[1];
-    var run = {};
-    live.set(layer, run);
-    run.timer = setTimeout(function () {
-      Object.assign(run, open(layer, o));
-      var t0 = 0;
-      run.raf = root.requestAnimationFrame(function frame(now) {
-        t0 = t0 || now;              // the clock starts on the first painted frame
-        var t = (now - t0) / 1000 * rate;
-        if (t >= end) { stop(layer); return; }
-        paint(run, t);
-        run.raf = root.requestAnimationFrame(frame);
-      });
-    }, (o.delay || 0) / rate);
-  }
-
-  function seek(layer, t, o) {
-    var run = live.get(layer);
-    if (!run || !run.cv) { stop(layer); run = open(layer, o || {}); live.set(layer, run); }
-    paint(run, t);
-  }
-
-  root.HsbConfetti = { play: play, stop: stop, seek: seek, T: T };
-})(window);
-
+  return '<span class="nt-fx" aria-hidden="true">' + h + '</span>';
+}
 </script>
 <style>
 .ph .ot-scrim { z-index: 6; }
@@ -7059,19 +6897,9 @@ const OTPC = {"en": {"verify": "Verify your phone number", "sent": "OTP is being
 [data-mode="dark"] .ot-kb i { background: #6B6B6E; box-shadow: 0 1px 0 #000; color: #FFF; }
 [data-mode="dark"] .ot-kb i.n { background: transparent; box-shadow: none; }
 .ph[data-w="360"] .ot-kb i { height: 42px; }
-/* the success popup: NextTrade popup (as the language popup): card in the gutter, head on the left */
+/* the success popup: NextTrade popup, centred hero on top (owner 11 Dec); the hero and its rise live in intl_override.css (nt-hero) */
 .ph .ot-pop { position: absolute; inset: 0; z-index: 9; display: flex; align-items: center; padding: 0 var(--space-gutter); background: var(--c-scrim); }
-.ot-paper { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.ot-card { position: relative; width: 100%; box-sizing: border-box; gap: 8px; animation: lpIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
-@keyframes lpIn { from { transform: scale(.94); opacity: 0; } }
-.ot-ph { display: flex; align-items: center; gap: 8px; }
-.ot-chk { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--c-up); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ot-chk path { stroke-dasharray: 60; stroke-dashoffset: 60; }
-.ot-chk .c { animation: otDraw .5s cubic-bezier(.3,0,.2,1) forwards; }
-.ot-chk .t { stroke-dasharray: 12; stroke-dashoffset: 12; animation: otDraw .3s cubic-bezier(.3,0,.2,1) .32s forwards; }
-@keyframes otDraw { to { stroke-dashoffset: 0; } }
-.rm .ot-chk path { animation: none; stroke-dashoffset: 0; }
-.rm .ot-card { animation: none; }
+.ot-card { position: relative; width: 100%; box-sizing: border-box; }
 </style><script>
 (() => {
   const COPY = {"en": {"title": "Sign Up", "phone": "Phone Number", "pwd": "Password", "rules": ["Have 8 to 12 characters", "Have at least 1 number", "Have at least 1 UPPERCASE letter", "Have at least 1 lowercase letter", "Have at least 1 special character (@#%...)", "Does not contain = \\ |"], "invite": "Invite Code (Optional)", "agree": "I have read and agree to the Privacy Policy.", "pp": "Privacy Policy", "have": "Already have an account?", "login": "Log In", "errreg": "Phone number is already registered"}, "id": {"title": "Daftar", "phone": "Nomor Telepon", "pwd": "Kata Sandi", "rules": ["Memiliki 8 hingga 12 karakter", "Memiliki setidaknya 1 angka", "Memiliki setidaknya 1 huruf BESAR", "Memiliki setidaknya 1 huruf kecil", "Memiliki setidaknya 1 karakter khusus (@#%...)", "Tidak mengandung karakter = \\ |"], "invite": "Kode Undangan (Opsional)", "agree": "Saya telah membaca dan menyetujui Kebijakan Privasi.", "pp": "Kebijakan Privasi", "have": "Sudah punya akun?", "login": "Masuk", "errreg": "Nomor telepon sudah terdaftar"}}, IC = {"lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "eye-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" />\n  <path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" />\n  <path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" />\n  <path d=\"m2 2 20 20\" /></svg>", "x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "circle": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "ticket": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\" />\n  <path d=\"M13 5v2\" />\n  <path d=\"M13 17v2\" />\n  <path d=\"M13 11v2\" /></svg>", "smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\" />\n  <path d=\"M12 18h.01\" /></svg>", "message-square-text": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\" />\n  <path d=\"M13 8H7\" />\n  <path d=\"M17 12H7\" /></svg>"}, FLAG = 'data:image/webp;base64,UklGRuIDAABXRUJQVlA4WAoAAAAQAAAAOwAAPAAAQUxQSCQBAAABgFZrb97mhWAIhhAIghAGNYOGQcwgZpAy2BgIQiAIgiBoH4nrSDv7HRETgL85z6XWWgtNzhJth1ovb+SGNrWBupMHYrtUYWaWMzPjchex3XrkO9Jmt6/jsphDyYMeai51HvI0t+uA1Ryvbz3N9eONyZxTVxZvknt2c88dxQIuF1kiaDrbLGQ9yRZT0681iNVfEkUBzBaWgD3ODkgcxWSBpxKptEiNI30ekUQjqf3LNZJKpOMjErdIrUQqU6QJGkeAV5wdoDgzAI0iAFCj1F9Jg+RfqDEaTpNGkHyGJULBNfvb0ZnFm+QekLcJ/cXXgnerp4r3q58FI2f1oQVjs3iQjOH1vpZwYz7uYcLNhTuEmVn0igkO6aVn/doIXqlxlx6NEoYCVlA4IJgCAADQEQCdASo8AD0APjESh0KiIQx9x2wQAYJZgDR9Xj+V/hntA3QN5E7AftHiKH2T8o90A/wG6A/W79gPf/6QD9busA9AD9APS39jn9qf2d9mLNJf4t9AHfEroFts5tvmz0WepL+wHsJ/rGYdEReQfFG8pb5K6YkYK6h9ELA2diHcTdcHL7/5b197FvLJBagQI1Jx7cLEsSIAAP75OXv9u2yfwcOKk22X/jE2/qIa2GtHPrvWYm6F/auf5n59aCcT5TyGx2m1II9FHAff7fU+doSPcRkUCozh3AaS+S3/2fjkfmA1UaDTXDS/MagPZchWt/fnzn8I3sG/THz8HgjRQA+vTmYjWCR9/fahf4dqz3wO7Ed9UKPDzXX8VM029m/beGv0okwjf0l83/pwPwdCDRPgethMKGtSomOCTxmeL3zdr/Acud7cBD4m8rufD6bvSM3rPj+swWkwKFNVxmrFkkbHVkdNfWep+aLNSPAMlykPD7PW/5vRrT8ksLmqy6/h1b87z6f/ZJczhPkyHVVYikqH2MemdGw1bOX+H8Rp4h5Ak2NAU5E4CQxkTXQd75mmJuBEmoalHifb7IFpOtmTZ2J49zRxL17gjb05tYZWADz3eANbtVizMGVXc+Hef9aDCyrBrTswcuItSN4AtVEWcG1nRB7aTfpP77ttBgwdksQGUHJrwPQm6anUVMbuVG7IO3d4NNA6OyWHpfDysZn4mHcerf2/vSEilb9qUSrk0yvKNH1GQCFkDXv9We5i7WoRMm71j5pDIpO9xrX38vgm+OCZws1DDnoibDnZCHP5i3r/HioWUu1zfQn/imVnmnPtT0N/mImmZzwxU47/3VdFaR55H1/+2QKOnXyADV/T1QD9/nAZb/OAgAAA';

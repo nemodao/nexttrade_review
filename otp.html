@@ -5775,6 +5775,35 @@
 .o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
 .o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
 .o-hero-c .o-hero-t b { white-space: nowrap; }
+/* NextTrade popup hero (owner 11 Dec): a big icon centred on top of the popup — the success badge and the biometric prompt.
+   .nt-pop centres the card; .nt-hero holds a 72 disc; .is-ok = brand disc with a white check and the "rise" effect. */
+.o-card.nt-pop { align-items: center; text-align: center; gap: 8px; animation: ntIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ntIn { from { transform: scale(.94); opacity: 0; } }
+.nt-pop .o-body { text-wrap: balance; }
+.nt-hero { position: relative; width: 72px; height: 72px; margin: 4px 0 8px; flex: none; }
+.nt-disc { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.nt-disc .k-icon, .nt-disc > svg { width: 36px; height: 36px; --k-icon: 36px; --k-icon-stroke: 1.75; }
+.nt-hero::before { content: ""; position: absolute; left: -44px; top: -44px; width: 160px; height: 160px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 22%, transparent) 0%, transparent 62%); }
+.nt-badge { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--g-brand); box-shadow: var(--shadow-primary);
+  animation: ntPop .5s cubic-bezier(.2,.9,.3,1.35) .08s both; }
+.nt-badge svg { width: 34px; height: 34px; fill: none; stroke: var(--button-primary-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: ntDraw .36s cubic-bezier(.3,0,.2,1) .28s forwards; }
+@keyframes ntPop { from { transform: scale(.6); opacity: 0; } }
+@keyframes ntDraw { to { stroke-dashoffset: 0; } }
+.nt-hero.is-ok::before { opacity: 0; animation: ntGlow 1.4s ease .2s forwards; }
+@keyframes ntGlow { 30% { opacity: 1; } 100% { opacity: .7; } }
+.nt-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.nt-fx i { position: absolute; display: block; }
+.nt-ring { left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-accent); opacity: 0; animation: ntRing .9s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+.nt-ring.r2 { animation-delay: .48s; }
+@keyframes ntRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.nt-st { left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 1.5px; background: var(--c); opacity: 0;
+  transform: translate(var(--x), var(--y)) skewX(-21.8deg); animation: ntSt var(--u) cubic-bezier(.15,.7,.3,1) var(--t) forwards; }
+@keyframes ntSt { 0% { opacity: 0; transform: translate(var(--x), var(--y)) skewX(-21.8deg) scaleY(.3); }
+  20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) skewX(-21.8deg) scaleY(1); } }
+.rm .nt-fx, .rm .nt-hero.is-ok::before { display: none; }
+.rm .nt-badge, .rm .o-card.nt-pop { animation: none; }
+.rm .nt-badge svg { animation: none; stroke-dashoffset: 0; }
 </style>
 <style>
 /* review chrome: fixed dark literals (rv-*), never tokens; only the phones show the design */
