@@ -5755,6 +5755,21 @@
 .sc-seg.in-sw button { padding: 6px 10px; }
 .in-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 
+/* ===== NextTrade bottom sheet, every sheet (owner 11 Dec: "áp chung", from the OTP channel sheet): Markets' account sheet
+   ground (box + glass-edge hairline on top), one row of 5 grip dots, and the head left-aligned as the Onboarding popup head:
+   the icon 24 in accent-text before the title on one row, the text under it. Replaces HSB's 2-row grip and centred 64 orb. ===== */
+.o-sheet { background: var(--c-box-bg); box-shadow: inset 0 .5px 0 var(--c-glass-edge); }
+.o-grip { display: flex; justify-content: center; align-items: center; height: 9px; }
+.o-grip i { background: var(--c-t3); }
+.o-grip i:nth-child(n+6) { display: none; }
+.o-hero { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; column-gap: 8px; row-gap: 8px; padding: 0; text-align: left; }
+.o-hero-ic { width: 24px; height: 24px; border-radius: 0; background: none !important; box-shadow: none; color: var(--c-accent-text); }
+.o-hero-ic::after, .o-hero-ic::before { display: none !important; }
+.o-hero-ic .k-icon { --k-icon: 24px !important; color: var(--c-accent-text) !important; --k-icon-stroke: 2 !important; }
+.o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
+.o-hero > .o-title:first-child { grid-column: 1 / -1; }
+.o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
+
 /* ---- Liquid glass tab bar (owner 4 Dec: "transparent, liquid glass; what passes under it is liquified a little").
    Proposal values: they move to tokens.json (tab-bar-liquid-*) once the owner approves.
    The bar keeps its rim, shadow and selected pill; its fill drops to a light tint and the blur to a trace,

@@ -5754,6 +5754,21 @@
 .sc-seg.in-sw { flex-wrap: wrap; justify-content: center; border-radius: 18px; max-width: 344px; }
 .sc-seg.in-sw button { padding: 6px 10px; }
 .in-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* ===== NextTrade bottom sheet, every sheet (owner 11 Dec: "áp chung", from the OTP channel sheet): Markets' account sheet
+   ground (box + glass-edge hairline on top), one row of 5 grip dots, and the head left-aligned as the Onboarding popup head:
+   the icon 24 in accent-text before the title on one row, the text under it. Replaces HSB's 2-row grip and centred 64 orb. ===== */
+.o-sheet { background: var(--c-box-bg); box-shadow: inset 0 .5px 0 var(--c-glass-edge); }
+.o-grip { display: flex; justify-content: center; align-items: center; height: 9px; }
+.o-grip i { background: var(--c-t3); }
+.o-grip i:nth-child(n+6) { display: none; }
+.o-hero { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; column-gap: 8px; row-gap: 8px; padding: 0; text-align: left; }
+.o-hero-ic { width: 24px; height: 24px; border-radius: 0; background: none !important; box-shadow: none; color: var(--c-accent-text); }
+.o-hero-ic::after, .o-hero-ic::before { display: none !important; }
+.o-hero-ic .k-icon { --k-icon: 24px !important; color: var(--c-accent-text) !important; --k-icon-stroke: 2 !important; }
+.o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
+.o-hero > .o-title:first-child { grid-column: 1 / -1; }
+.o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
 </style>
 <style>
 /* review chrome: fixed dark literals (rv-*), never tokens; only the phones show the design */
@@ -5874,7 +5889,7 @@ body { padding: 0 16px 48px; }
 .lg-reg .b-link { font-size: inherit; line-height: inherit; font-weight: 600; }
 </style></head><body>
 <div class="rv-top">
-  <div class="rv-title">NextTrade · OTP — chọn cách nhận</div>
+  <div class="rv-title">NextTrade · OTP — chọn cách nhận — ĐÃ DUYỆT 11/12, đã gửi Flutter</div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
     <div class="rv-seg" id="langs"><button data-v="en">English</button><button data-v="id">Indonesia</button></div>
@@ -5890,7 +5905,7 @@ body { padding: 0 16px 48px; }
 <p class="rv-note"><b>Bước 1 của OTP: chọn cách nhận mã.</b> Sheet nằm trên trang Sign Up đã duyệt. Đổi sang kiểu sheet NextTrade (owner 11/12: "vẫn bị theo HSB"): thanh kéo 1 hàng chấm và nền như sheet tài khoản ở Markets, đầu sheet căn trái có icon cyan như popup ngôn ngữ. Nội dung, chữ và thứ tự giữ nguyên như app.</p>
 <section class="rv-spec"><h2>Spec OTP · chọn cách nhận (OM)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
 <tr><td>OM-01</td><td>Khi nào hiện</td><td>Như app: bấm Sign Up với số điện thoại, sheet trượt lên trên trang Sign Up (showHsbSheet). Email thì bỏ qua sheet này, gửi OTP thẳng.</td></tr>
-<tr><td>OM-02</td><td>Sheet</td><td><b>Kiểu sheet NextTrade (owner 11/12), như sheet tài khoản ở Markets:</b> scrim + blur, bo trên sheet-radius-top, nền c-box-bg, đường viền mảnh 0.5 glass-edge ở mép trên; thanh kéo là 1 hàng 5 chấm (sheet-grip-dot, t3) thay cho lưới 2 hàng của HSB; lề 16, các khối cách 16. Kéo xuống hoặc bấm scrim để đóng, như app.</td></tr>
+<tr><td>OM-02</td><td>Sheet</td><td><b>Kiểu sheet NextTrade (owner 11/12, áp cho MỌI sheet), như sheet tài khoản ở Markets:</b> scrim + blur, bo trên sheet-radius-top, nền c-box-bg, đường viền mảnh 0.5 glass-edge ở mép trên; thanh kéo là 1 hàng 5 chấm (sheet-grip-dot, t3) thay cho lưới 2 hàng của HSB; lề 16, các khối cách 16. Kéo xuống hoặc bấm scrim để đóng, như app.</td></tr>
 <tr><td>OM-03</td><td>Đầu sheet</td><td><b>Căn trái, như đầu popup ngôn ngữ đã duyệt:</b> icon smartphone 24 màu accent-text, cách 8, tiêu đề "Verify your phone number" (sheet-title) cùng hàng; dưới 8 là dòng mô tả label t2 + số điện thoại t1. Bỏ ô tròn 64 ở giữa (kiểu HSB); số điện thoại luôn liền một khối, không ngắt giữa (cả dòng xuống hàng trước số nếu không đủ chỗ).</td></tr>
 <tr><td>OM-04</td><td>Cách nhận</td><td>Như app (HsbSheetRow): mỗi dòng cao 52, bo 18, logo WhatsApp hoặc icon tin nhắn 20, tên, mũi tên 16 t3; cách nhau 8. Bấm là gửi ngay (không có nút chọn). Dòng nào hiện là do máy chủ trả về: có máy chỉ có SMS.</td></tr>
 <tr><td>OM-05</td><td>Đổi số</td><td>Như app: vạch ngăn, rồi nút kính lg "Change Phone Number" đóng sheet về Sign Up.</td></tr>
@@ -6770,9 +6785,9 @@ window.SU_OV = {
     const row = (lead, label) => '<div class="f-sheet k-box k-rim k-bubble k-press-neutral" role="button"><span class="f-sr-lead">' + lead + '</span><span class="k-type-list-row f-t1 f-grow">' + label + '</span>' + chev + '</div>';
     const rows = (S.ov === 'sms' ? [] : [row('<img class="f-sr-img" src="' + WA + '" alt="">', o.wa)]).concat([row(ic('message-square-text', '--k-icon:20px;color:var(--c-t2)'), o.sms)]);
     return '<div class="o-scrim ot-scrim"></div><div class="o-sheet ot-sheet" data-ground="box"><div class="ot-col">' +
-      '<div class="ot-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
-      '<div class="ot-hd"><div class="ot-h">' + ic('smartphone') + '<div class="o-title">' + o.verify + '</div></div>' +
-      '<div class="ot-t">' + o.pick + ' <b>+62 812 3456 7890</b></div></div>' +
+      '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
+      '<div class="o-hero"><div class="k-box k-rim o-hero-ic">' + ic('smartphone') + '</div><div class="o-title">' + o.verify + '</div>' +
+      '<div class="o-hero-t">' + o.pick + ' <b>+62 812 3456 7890</b></div></div>' +
       '<div class="ot-rows">' + rows.join('') + '</div><i class="k-sep"></i>' +
       '<div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim" role="button"><span class="b-label">' + o.change + '</span></div>' +
       '<div class="ot-foot"></div></div></div>';
@@ -6784,17 +6799,9 @@ const OTPC = {"en": {"verify": "Verify your phone number", "pick": "Choose one o
 .ph .ot-scrim { z-index: 6; }
 .ph .ot-sheet { z-index: 7; }
 .ot-rows { display: grid; gap: 8px; }
-/* owner 11 Dec "bottom sheet vẫn bị theo HSB": the NextTrade sheet, as Markets' account sheet (.mk-sheet) and the
-   Onboarding popup head (.lp-h): box ground with the glass-edge hairline on top, one row of 5 grip dots, content left */
-.ph .ot-sheet { background: var(--c-box-bg); box-shadow: inset 0 .5px 0 var(--c-glass-edge); padding: 8px var(--space-gutter) 0; }
+/* the sheet look itself is NextTrade's shared rule (intl_override.css, owner 11 Dec "áp chung") */
+.ph .ot-sheet { padding: 8px var(--space-gutter) 0; }
 .ot-col { display: flex; flex-direction: column; gap: 16px; }
-.ot-grip { display: flex; justify-content: center; align-items: center; gap: var(--sheet-grip-gap); height: 9px; opacity: var(--sheet-grip-opacity); }
-.ot-grip i { width: var(--sheet-grip-dot); height: var(--sheet-grip-dot); border-radius: 50%; background: var(--c-t3); }
-.ot-hd { display: grid; gap: 8px; }
-.ot-h { display: flex; align-items: center; gap: 8px; }
-.ot-h svg { width: 24px; height: 24px; color: var(--c-accent-text); flex: none; }
-.ot-t { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
-.ot-t b { font-weight: inherit; color: var(--c-t1); white-space: nowrap; }   /* the number never breaks (fit rules) */
 .ot-foot { height: var(--foot); }
 </style><script>
 (() => {
