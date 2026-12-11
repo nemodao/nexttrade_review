@@ -5769,6 +5769,12 @@
 .o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
 .o-hero > .o-title:first-child { grid-column: 1 / -1; }
 .o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
+/* Centred hero (owner 11 Dec: "cách thiết kế cũ ok hơn", the verify-phone sheets): the kit's HsbSheetHero as before —
+   sunk orb 64 with the icon 32 in t2, then the title and the text centred. Separate class names so the left head above stays as it is. */
+.o-hero-c { padding: 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
+.o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
+.o-hero-c .o-hero-t b { white-space: nowrap; }
 </style>
 <style>
 /* review chrome: fixed dark literals (rv-*), never tokens; only the phones show the design */
@@ -5889,7 +5895,7 @@ body { padding: 0 16px 48px; }
 .lg-reg .b-link { font-size: inherit; line-height: inherit; font-weight: 600; }
 </style></head><body>
 <div class="rv-top">
-  <div class="rv-title">NextTrade · OTP — chọn cách nhận — ĐÃ DUYỆT 11/12, đã gửi Flutter</div>
+  <div class="rv-title">NextTrade · OTP — chọn cách nhận — đầu sheet căn giữa như bản cũ (owner 11/12) — chờ duyệt</div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
     <div class="rv-seg" id="langs"><button data-v="en">English</button><button data-v="id">Indonesia</button></div>
@@ -5902,11 +5908,11 @@ body { padding: 0 16px 48px; }
   <div class="rv-ph"><div class="ph lgp" data-w="402" data-pill="list"></div><small>402 × 874</small></div>
   <div class="rv-ph"><div class="ph lgp" data-w="360" data-pill="list"></div><small>360 × 780 (máy Android phổ thông)</small></div>
 </div>
-<p class="rv-note"><b>Bước 1 của OTP: chọn cách nhận mã.</b> Sheet nằm trên trang Sign Up đã duyệt. Đổi sang kiểu sheet NextTrade (owner 11/12: "vẫn bị theo HSB"): thanh kéo 1 hàng chấm và nền như sheet tài khoản ở Markets, đầu sheet căn trái có icon cyan như popup ngôn ngữ. Nội dung, chữ và thứ tự giữ nguyên như app.</p>
+<p class="rv-note"><b>Bước 1 của OTP: chọn cách nhận mã.</b> Sheet nằm trên trang Sign Up đã duyệt. Đổi sang kiểu sheet NextTrade (owner 11/12: "vẫn bị theo HSB"): thanh kéo 1 hàng chấm và nền như sheet tài khoản ở Markets, đầu sheet căn giữa như bản cũ (owner 11/12). Nội dung, chữ và thứ tự giữ nguyên như app.</p>
 <section class="rv-spec"><h2>Spec OTP · chọn cách nhận (OM)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
 <tr><td>OM-01</td><td>Khi nào hiện</td><td>Như app: bấm Sign Up với số điện thoại, sheet trượt lên trên trang Sign Up (showHsbSheet). Email thì bỏ qua sheet này, gửi OTP thẳng.</td></tr>
 <tr><td>OM-02</td><td>Sheet</td><td><b>Kiểu sheet NextTrade (owner 11/12, áp cho MỌI sheet), như sheet tài khoản ở Markets:</b> scrim + blur, bo trên sheet-radius-top, nền c-box-bg, đường viền mảnh 0.5 glass-edge ở mép trên; thanh kéo là 1 hàng 5 chấm (sheet-grip-dot, t3) thay cho lưới 2 hàng của HSB; lề 16, các khối cách 16. Kéo xuống hoặc bấm scrim để đóng, như app.</td></tr>
-<tr><td>OM-03</td><td>Đầu sheet</td><td><b>Căn trái, như đầu popup ngôn ngữ đã duyệt:</b> icon smartphone 24 màu accent-text, cách 8, tiêu đề "Verify your phone number" (sheet-title) cùng hàng; dưới 8 là dòng mô tả label t2 + số điện thoại t1. Bỏ ô tròn 64 ở giữa (kiểu HSB); số điện thoại luôn liền một khối, không ngắt giữa (cả dòng xuống hàng trước số nếu không đủ chỗ).</td></tr>
+<tr><td>OM-03</td><td>Đầu sheet</td><td><b>Căn giữa như bản cũ (owner 11/12: "cách thiết kế cũ ok hơn"):</b> ô tròn 64 lõm có icon smartphone 32 màu t2, dưới 8 là tiêu đề "Verify your phone number" (sheet-title) căn giữa, dưới 8 là dòng mô tả label t2 + số điện thoại t1, căn giữa, lề trong 16. Số điện thoại không ngắt giữa.</td></tr>
 <tr><td>OM-04</td><td>Cách nhận</td><td>Như app (HsbSheetRow): mỗi dòng cao 52, bo 18, logo WhatsApp hoặc icon tin nhắn 20, tên, mũi tên 16 t3; cách nhau 8. Bấm là gửi ngay (không có nút chọn). Dòng nào hiện là do máy chủ trả về: có máy chỉ có SMS.</td></tr>
 <tr><td>OM-05</td><td>Đổi số</td><td>Như app: vạch ngăn, rồi nút kính lg "Change Phone Number" đóng sheet về Sign Up.</td></tr>
 <tr><td>OM-06</td><td>Chữ</td><td>Key có sẵn: K_49, OTP_METHOD_DESC, WHATSAPP, CHANGE_PHONE_NUMBER; "SMS" viết cứng như app.</td></tr>
@@ -6786,7 +6792,7 @@ window.SU_OV = {
     const rows = (S.ov === 'sms' ? [] : [row('<img class="f-sr-img" src="' + WA + '" alt="">', o.wa)]).concat([row(ic('message-square-text', '--k-icon:20px;color:var(--c-t2)'), o.sms)]);
     return '<div class="o-scrim ot-scrim"></div><div class="o-sheet ot-sheet" data-ground="box"><div class="ot-col">' +
       '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
-      '<div class="o-hero"><div class="k-box k-rim o-hero-ic">' + ic('smartphone') + '</div><div class="o-title">' + o.verify + '</div>' +
+      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('smartphone') + '</div><div class="o-title">' + o.verify + '</div>' +
       '<div class="o-hero-t">' + o.pick + ' <b>+62 812 3456 7890</b></div></div>' +
       '<div class="ot-rows">' + rows.join('') + '</div><i class="k-sep"></i>' +
       '<div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim" role="button"><span class="b-label">' + o.change + '</span></div>' +

@@ -5769,6 +5769,12 @@
 .o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
 .o-hero > .o-title:first-child { grid-column: 1 / -1; }
 .o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
+/* Centred hero (owner 11 Dec: "cách thiết kế cũ ok hơn", the verify-phone sheets): the kit's HsbSheetHero as before —
+   sunk orb 64 with the icon 32 in t2, then the title and the text centred. Separate class names so the left head above stays as it is. */
+.o-hero-c { padding: 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
+.o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
+.o-hero-c .o-hero-t b { white-space: nowrap; }
 
 /* ---- Liquid glass tab bar (owner 4 Dec: "transparent, liquid glass; what passes under it is liquified a little").
    Proposal values: they move to tokens.json (tab-bar-liquid-*) once the owner approves.

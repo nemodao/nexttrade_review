@@ -5769,6 +5769,12 @@
 .o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
 .o-hero > .o-title:first-child { grid-column: 1 / -1; }
 .o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
+/* Centred hero (owner 11 Dec: "cách thiết kế cũ ok hơn", the verify-phone sheets): the kit's HsbSheetHero as before —
+   sunk orb 64 with the icon 32 in t2, then the title and the text centred. Separate class names so the left head above stays as it is. */
+.o-hero-c { padding: 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
+.o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
+.o-hero-c .o-hero-t b { white-space: nowrap; }
 </style>
 <style>
 /* review chrome: fixed dark literals (rv-*), never tokens; only the phones show the design */
@@ -5902,11 +5908,11 @@ body { padding: 0 16px 48px; }
   <div class="rv-ph"><div class="ph lgp" data-w="402" data-pill="list"></div><small>402 × 874</small></div>
   <div class="rv-ph"><div class="ph lgp" data-w="360" data-pill="list"></div><small>360 × 780 (máy Android phổ thông)</small></div>
 </div>
-<p class="rv-note"><b>Bước 2 của OTP: nhập mã, rồi đăng ký thành công.</b> Sheet nằm trên trang Sign Up đã duyệt, cùng kiểu sheet NextTrade đã duyệt (đầu căn trái, icon cyan); sheet này không có thanh kéo vì app không cho kéo đóng. Nội dung, chữ và thứ tự giữ nguyên như app. Popup thành công theo kiểu popup ngôn ngữ đã duyệt; bấm vào thẻ để xem lại pháo giấy.</p>
+<p class="rv-note"><b>Bước 2 của OTP: nhập mã, rồi đăng ký thành công.</b> Sheet nằm trên trang Sign Up đã duyệt, nền và thanh kéo kiểu NextTrade, đầu sheet căn giữa như bản cũ (owner 11/12); sheet này không có thanh kéo vì app không cho kéo đóng. Nội dung, chữ và thứ tự giữ nguyên như app. Popup thành công theo kiểu popup ngôn ngữ đã duyệt; bấm vào thẻ để xem lại pháo giấy.</p>
 <section class="rv-spec"><h2>Spec OTP · nhập mã + đăng ký thành công (OC)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
 <tr><td>OC-01</td><td>Khi nào hiện</td><td>Như app: sau khi chọn WhatsApp/SMS (bước 1) và mã đã gửi, sheet nhập mã trượt lên trên Sign Up. Email đi thẳng vào sheet này với tiêu đề "Verify your email address" và địa chỉ email.</td></tr>
 <tr><td>OC-02</td><td>Sheet</td><td>Kiểu sheet NextTrade (SH-01): nền box, viền mảnh glass-edge ở mép trên. <b>Không có thanh kéo</b> vì sheet này không kéo đi được, không bấm scrim để đóng, chỉ nút Back mới rời (như app); trên cùng 16. Nằm trên bàn phím; màn ngắn thì cuộn bên trong.</td></tr>
-<tr><td>OC-03</td><td>Đầu sheet</td><td>SH-03: icon smartphone 24 accent-text + "Verify your phone number" cùng hàng, căn trái. Dưới: "OTP is being sent to" t2 + số điện thoại t1 (không ngắt giữa số); rồi câu "If this number is not registered yet…" t2 (như app, cách 4).</td></tr>
+<tr><td>OC-03</td><td>Đầu sheet</td><td><b>Căn giữa như bản cũ (owner 11/12):</b> ô tròn 64 lõm có icon smartphone 32 màu t2, dưới 8 là "Verify your phone number" (sheet-title) căn giữa; dưới 8 là "OTP is being sent to" t2 + số điện thoại t1 (không ngắt giữa số); rồi câu "If this number is not registered yet…" t2 (cách 4). Tất cả căn giữa, lề trong 16.</td></tr>
 <tr><td>OC-04</td><td>6 ô mã</td><td>Như app: 6 ô cách 8, rộng bằng nhau, cao 56, bo 16, nền ô nhập theo nền box, số 20/26. Ô đang nhập: viền focus cyan + con trỏ. Sai mã: cả 6 ô viền đỏ (down) và dòng lỗi máy chủ trả về, small down-text, căn giữa, cách 4. Gõ lại là hết lỗi. Đúng mã: cả 6 ô viền xanh (up). Tự điền mã từ SMS giữ như app.</td></tr>
 <tr><td>OC-05</td><td>Đếm ngược</td><td>"You can try again after" t2 + "42s" t1, căn giữa, đếm từng giây từ 60. Về 0: "Resend with" và 2 dòng WhatsApp / SMS như bước 1 (dòng nào hiện là do máy chủ). Bấm là gửi lại và đếm lại từ 60.</td></tr>
 <tr><td>OC-06</td><td>Không nhận được mã</td><td>"Didn't receive the OTP?" t2 + link "Contact CS" cyan có mũi tên 14, mở trang CS như app. Rồi vạch ngăn và nút kính lg "Back" đóng sheet.</td></tr>
@@ -6804,7 +6810,7 @@ window.SU_OV = {
       '<i class="k-sep"></i><div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim" role="button"><span class="b-label">' + o.back + '</span></div>';
     const kb = st === 'typing' ? '<div class="ot-kb" aria-hidden="true">' + ['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k => '<i' + (k === '' ? ' class="n"' : k === '⌫' ? ' class="n del"' : '') + '>' + k + '</i>').join('') + '</div>' : '';
     const sheet = '<div class="o-scrim ot-scrim"></div><div class="ot-stack"><div class="o-sheet ot-sheet" data-ground="box"><div class="ot-col">' +
-      '<div class="o-hero"><div class="k-box k-rim o-hero-ic">' + ic('smartphone') + '</div><div class="o-title">' + o.verify + '</div>' +
+      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('smartphone') + '</div><div class="o-title">' + o.verify + '</div>' +
       '<div class="o-hero-t">' + o.sent + ' <b>+62 812 3456 7890</b></div><div class="o-hero-t ot-note">' + o.note + '</div></div>' +
       '<div class="ot-code"><div class="ot-boxes">' + boxes + '</div>' + (st === 'wrong' ? '<div class="ot-err">' + o.wrong + '</div>' : '') + '</div>' +
       foot + (kb ? '' : '<div class="ot-foot"></div>') + '</div></div>' + kb + '</div>';
@@ -7027,7 +7033,7 @@ const OTPC = {"en": {"verify": "Verify your phone number", "sent": "OTP is being
 .ph .ot-sheet { position: relative; left: auto; right: auto; bottom: auto; padding: 16px var(--space-gutter) 0; }   /* no grip: this sheet can't be dragged away, only Back leaves */
 .ot-col { display: flex; flex-direction: column; gap: 16px; }
 .ot-foot { height: var(--foot); }
-.o-hero .ot-note { margin-top: -4px; }
+.o-hero-c .ot-note { margin-top: -4px; }
 .ot-code { display: grid; gap: 4px; }
 .ot-boxes { display: grid; grid-template-columns: repeat(var(--field-otp-count), minmax(0, 1fr)); gap: var(--field-otp-gap); }
 .ot-box { position: relative; height: var(--field-otp-height); border-radius: var(--field-otp-radius); display: flex; align-items: center; justify-content: center;
