@@ -6878,6 +6878,7 @@ const OTPC = {"en": {"verify": "Verify your phone number", "pick": "Choose one o
       if (window.ResizeObserver) new ResizeObserver(() => drawFlat(p)).observe(p.querySelector('.lg-blk'));
     });
     marks(); kit();
+    if (OV && OV.after) OV.after(phones, S);
   };
   const refill = () => { const c = COPY[S.lang]; phones.forEach(p => { p.querySelector('.lg-page').innerHTML = form(c); }); kit(); };
   // in the phone: the invite row opens / closes, the box ticks
