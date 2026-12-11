@@ -5832,12 +5832,17 @@ body { padding: 0 16px 48px; }
 .lg-tabs .r-cb-item .r-cb-label { color: var(--c-t2); }
 .lg-tabs .r-cb-item.is-on .r-cb-label { color: var(--c-t1); }
 .lg-page { flex: 1 0 auto; display: flex; flex-direction: column; box-sizing: border-box; padding: 20px 16px calc(var(--foot) + 16px); }
-.lg-mark { margin-top: 14px; display: flex; }
+/* owner 11 Dec: the logo sits on the title's row, at the right end */
+.lg-mark { margin-left: auto; flex: none; display: flex; }
 .lg-logo { height: 22px; width: auto; display: block; }
-.ph[data-w="360"] .lg-mark { margin-top: 10px; } .ph[data-w="360"] .lg-logo { height: 20px; }
+.ph[data-w="360"] .lg-logo { height: 20px; }
 .lg-logo.dk { display: none; } [data-mode=dark] .lg-logo.lt { display: none; } [data-mode=dark] .lg-logo.dk { display: block; }
-.lg-blk-in > .lg-hd { margin-top: 14px; }
+.lg-blk-in > .lg-hd { margin-top: 4px; }
 .lg-hd { display: flex; align-items: center; gap: 12px; min-height: 40px; }
+/* owner 11 Dec: the back button is Product details' (sd-round): 40 round, field-fill-on-box, no rim, no shadow, chevron 20 t1 */
+.lg-back { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--c-t1); cursor: pointer;
+  background: var(--field-fill-on-box); --k-swell: var(--swell-round); }
+.lg-back svg { width: 20px; height: 20px; --k-icon: 20px; }
 .lg-t { margin: 0; font: var(--type-h-page); letter-spacing: var(--type-h-page-ls); color: var(--c-t1); min-width: 0; }
 .lg-form { display: grid; gap: 12px; }
 .lg-form .f-tf .k-icon { color: var(--c-t2); }
@@ -5867,8 +5872,8 @@ body { padding: 0 16px 48px; }
 </div>
 <p class="rv-note"><b>Bố cục A, sửa 11/12 theo owner.</b> Bỏ dải logo cơ quan quản lý, bỏ tab MT5. Tab Phone Number / Email là khối header của Markets: khối màu thanh menu ôm thanh trạng thái, logo, tiêu đề và hàng tab; tab đang chọn kéo màu nền trang từ dưới lên. Bấm tab trong máy để thấy pill trượt. Form, phần Sign Up và phần sinh trắc giữ nguyên.</p>
 <section class="rv-spec"><h2>Spec Log In (LG)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
-<tr><td>LG-01</td><td>Header khối</td><td>Như Markets (Option 2, NtBlock, pill nối xuống dưới): khối tràn viền từ mép trên màn hình, màu thanh menu (c-bar-bg, tint 86%) + blur 10, ôm thanh trạng thái, logo, đầu trang và hàng tab. Chân khối bo r26 cong xuống phần dưới; viền sáng (glass-edge, tối 42%). Không đổ bóng. Phần dưới khối là nền trang c-bg. Logo NextTrade màu (file sáng / tối), cao 22 (360: 20), lề trái 16, dưới thanh trạng thái 14 (360: 10).</td></tr>
-<tr><td>LG-02</td><td>Đầu trang</td><td>Trong khối, dưới logo 14: nút quay lại tròn 40 + "Log In" h-page bên phải nút (luật tiêu đề: nút một bên → tiêu đề trái). Cách hàng tab 10. Cả trang (khối + form) cuộn một khối khi màn thấp / bàn phím lên.</td></tr>
+<tr><td>LG-01</td><td>Header khối</td><td>Như Markets (Option 2, NtBlock, pill nối xuống dưới): khối tràn viền từ mép trên màn hình, màu thanh menu (c-bar-bg, tint 86%) + blur 10, ôm thanh trạng thái, logo, đầu trang và hàng tab. Chân khối bo r26 cong xuống phần dưới; viền sáng (glass-edge, tối 42%). Không đổ bóng. Phần dưới khối là nền trang c-bg. Logo NextTrade màu (file sáng / tối), cao 22 (360: 20), cùng hàng tiêu đề, sát lề phải 16 (owner 11/12).</td></tr>
+<tr><td>LG-02</td><td>Đầu trang</td><td>Trong khối, dưới thanh trạng thái 4: nút quay lại như Product details (tròn 40, nền field-fill-on-box, không viền, không bóng, chevron 20 t1) + "Log In" h-page bên phải nút, logo cuối hàng bên phải (luật tiêu đề: nút một bên → tiêu đề trái). Cách hàng tab 10. Cả trang (khối + form) cuộn một khối khi màn thấp / bàn phím lên.</td></tr>
 <tr><td>LG-03</td><td>Chuyển động</td><td>Chỉ có pill tab trượt khi đổi tab (lò xo, hệ số .22 mỗi khung, như Markets); đường viền và ánh cyan đi theo pill. Vào trang bằng chuyển trang mặc định của app.</td></tr>
 <tr><td>LG-04</td><td>Tab</td><td>Phone Number / Email (owner 11/12: bỏ MT5), hàng tab của khối cao 38, hai ô chia đều, chữ giữa; chưa chọn t2, đang chọn t1. Tab đang chọn khoét khỏi chân khối (bo trên r19, chỗ nối lõm 10) mang màu nền trang c-bg, nối liền với phần form. Ánh cyan "Quanh chữ" quanh nhãn tab đang chọn (như Markets).</td></tr>
 <tr><td>LG-05</td><td>Ô nhập</td><td>HsbTextField 48: Phone có cờ + "+62" (AuthPhonePrefix); Email icon mail. Mật khẩu icon lock, mắt ẩn/hiện bên phải. Cách nhau 12, ô đầu cách chân khối 20. Lỗi: viền đỏ + dòng lỗi dưới ô (đúng HsbTextField).</td></tr>
@@ -6841,8 +6846,9 @@ window.__ntBlock = (scope, blk, rimG) => {
     '<radialGradient id="lg-rim' + id + '" gradientUnits="userSpaceOnUse" cx="100" cy="150" r="190"><stop offset="0" class="mk-r0"/><stop offset=".18" class="mk-r0"/><stop offset=".5" class="mk-r1"/><stop offset="1" class="mk-r2"/></radialGradient>' +
     '<clipPath id="lg-in' + id + '"><path class="mk-blk-d"/></clipPath></defs>' +
     '<path class="mk-blk-d mk-blk-rim" clip-path="url(#lg-in' + id + ')" stroke="url(#lg-rim' + id + ')"/></svg>' +
-    '<div class="lg-blk-in"><div class="sb"><span>9:41</span>' + SB + '</div><div class="lg-mark">' + LOGO + '</div>' +
-    '<div class="lg-hd"><div class="b-round k-rim k-bubble k-press-neutral" role="button" aria-label="Back">' + ic('chevron-left') + '</div><h1 class="lg-t">' + c.login + '</h1></div></div>' +
+    '<div class="lg-blk-in"><div class="sb"><span>9:41</span>' + SB + '</div>' +
+    '<div class="lg-hd"><div class="lg-back k-bubble k-press-neutral" role="button" aria-label="Back">' + ic('chevron-left') + '</div><h1 class="lg-t">' + c.login + '</h1>' +
+    '<div class="lg-mark">' + LOGO + '</div></div></div>' +
     '<div class="r-cb r-k-bare mk-bar lg-tabs"><div class="r-cb-scroll"><div class="r-cb-row">' +
     [['phone', c.phone], ['email', c.email]].map(([k, t]) => '<div class="r-cb-item k-bubble k-press-neutral' + ((S.st === 'email') === (k === 'email') ? ' is-on' : '') +
       '" data-t="' + k + '" role="tab"><span class="r-cb-label">' + t + '</span></div>').join('') + '</div></div></div></div>';
