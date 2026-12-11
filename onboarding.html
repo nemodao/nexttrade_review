@@ -5863,7 +5863,7 @@ body { padding: 0 16px 48px; }
 <tr><td>OB-09</td><td>Popup giao diện</td><td>Cùng thẻ. "Choose your theme", rồi 2 ô cạnh nhau (cách 10): trên là ảnh xem trước Home thật của chế độ đó (cao 132, 112 ở 360, bo theo ô, viền line 1px, không có thanh trạng thái), dưới là radio + "Light Mode" / "Dark Mode" căn giữa. Ô đang chọn có viền chọn. Chọn là đổi giao diện ngay. Hai nút lớn chia đôi: Back (glass) về bước ngôn ngữ, Done (Primary) đóng popup. Ảnh xem trước: 2 file PNG/JPG sáng và tối, mình xuất khi duyệt.</td></tr>
 </table></section>
 
-<script><script>
+<script>
 /* Kit script: ground, sweep rims, springs, grain. Runs once the page is parsed
    and again when a mode or size changes. */
 (() => {
@@ -6608,7 +6608,7 @@ document.addEventListener('click', e => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   addEventListener('load', () => { lotties(); fitLabels(); badges(); });
 })();
-</script></script>
+</script>
 <script>// HsbBubble press, ported from Flutter lib/presentation/widgets/ds/bubble.dart (owner 3 Dec: "học từ Flutter").
 // Every .k-bubble on the phone gets it. Values come from the token CSS (spring, bubble, motion), not typed here.
 //  - Damped springs on the swell s and the finger follow x, y: acc = -w²(p - t) - 2zw·v, integrated per frame (dt <= 32ms).
