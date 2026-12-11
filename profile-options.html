@@ -52,7 +52,7 @@
 .pf-body { display: grid; gap: 20px; padding: 20px var(--space-gutter) 0; }
 .pf-grp .s-gr-in, .pf-grp .s-sr-in { box-sizing: border-box; }
 /* once the block has gone up, the status bar gets the menu's glass so the list never runs bare under the clock */
-.pf-sbg { position: absolute; z-index: 39; left: 0; right: 0; top: 0; height: 54px; pointer-events: none; opacity: 0; transition: opacity .15s linear;
+.pf-sbg { position: absolute; z-index: 39; left: 0; right: 0; top: 0; height: 78px; -webkit-mask-image: linear-gradient(#000 0 54px, transparent 78px); mask-image: linear-gradient(#000 0 54px, transparent 78px); pointer-events: none; opacity: 0; transition: opacity .15s linear;
   background: color-mix(in srgb, var(--c-bar-bg) var(--tab-bar-liquid-tint, 86%), transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .pf-sbg.is-on { opacity: 1; }
 /* Go Real, compact (PF-05): the Home card's brand fill and voice, one third the height */
