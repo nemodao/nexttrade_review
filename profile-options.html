@@ -140,6 +140,7 @@
 .pf .pa-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
 .pf .pa-ic svg { width: 18px; height: 18px; color: inherit !important; }
 .pf[data-opt=a] .s-gr-in { gap: 12px; }
+.pf[data-opt=a] .s-sr-in { padding-left: 60px; }   /* sub-row titles line up with the row titles after the 32 tile */
 /* B: centred in the block, shortcuts on its foot */
 .pb-in { position: relative; display: grid; justify-items: center; text-align: center; padding-top: 14px; }
 .pb-in .pf-theme { top: 4px; }
@@ -8278,7 +8279,7 @@ window.__ntBlock = (scope, blk, rimG) => {
     else if (e.target.closest('.pf-theme')) { S.mode = S.mode === 'dark' ? 'light' : 'dark'; const y = phone.scrollTop; paint(); requestAnimationFrame(() => requestAnimationFrame(() => { phone.scrollTop = y; sbOn(); })); }
     else if (e.target.closest('.s-switch')) e.target.closest('.s-switch').classList.toggle('is-on');
   });
-  const seg = (id, k, after) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (after) after(); paint(); });
+  const seg = (id, k, after) => document.getElementById(id) && document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (after) after(); paint(); });
   const stSet = () => { S.sec = S.st === 'sec'; S.tab = S.st === 'sec' ? 'settings' : 'client'; };
   seg('pf-opt', 'opt', stSet); seg('pf-st', 'st', stSet); seg('pf-os', 'os'); seg('pf-mode', 'mode'); seg('pf-lang', 'lang');
   stSet(); paint(); addEventListener('load', () => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } tab(); });

@@ -112,6 +112,73 @@
 .n-qa-tile { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
   --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
 .n-art-svg { width: var(--quick-action-tile-art); height: var(--quick-action-tile-art); display: block; flex: none; }
+</style><style>
+/* ---- the three layouts (opt a | b | c on .pf) ---- */
+/* A: member card */
+.pa-hd { display: flex; align-items: center; gap: 12px; min-height: 40px; margin-top: 4px; }
+.pa-card { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-section-card); padding: 16px 18px 14px; color: var(--hm-white);
+  background: color-mix(in srgb, var(--c-accent) 4%, var(--hm-black)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 26%, transparent); }
+.pa-glow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--c-accent) 26%, transparent), transparent 70%),
+  radial-gradient(45% 70% at 100% 0%, color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%); }
+.pa-bars { position: absolute; right: -6px; bottom: -4px; width: 120px; height: 120px; z-index: -1; }
+.pa-top { display: flex; align-items: center; gap: 14px; }
+.pa-av { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: color-mix(in srgb, var(--hm-white) 72%, transparent);
+  background: color-mix(in srgb, var(--hm-white) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hm-white) 16%, transparent); }
+.pa-av svg { width: 24px; height: 24px; }
+.pa-id { min-width: 0; display: grid; gap: 2px; }
+.pa-id small { font: var(--type-small); color: color-mix(in srgb, var(--hm-white) 60%, transparent); }
+.pa-id b { font: var(--type-h-page); letter-spacing: var(--type-h-page-ls); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pa-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.pa-foot .pf-uid { color: color-mix(in srgb, var(--hm-white) 70%, transparent); }
+.pa-foot .m-tag svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.pa-rail { border-radius: var(--radius-section-card); padding: 12px 4px 10px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+.pa-q { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 0 2px; cursor: pointer; text-align: center; }
+.pa-q, .pb-q { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
+  --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
+.pa-q .n-art-svg { width: 36px; height: 36px; }
+.pa-q span { font: var(--type-meta); color: var(--c-t1); overflow-wrap: normal; }
+.pf .pa-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.pf .pa-ic svg { width: 18px; height: 18px; color: inherit !important; }
+.pf[data-opt=a] .s-gr-in { gap: 12px; }
+.pf[data-opt=a] .s-sr-in { padding-left: 60px; }   /* sub-row titles line up with the row titles after the 32 tile */
+/* B: centred in the block, shortcuts on its foot */
+.pb-in { position: relative; display: grid; justify-items: center; text-align: center; padding-top: 14px; }
+.pb-in .pf-theme { top: 4px; }
+.pb-in .pf-theme { position: absolute; right: 0; }
+.pb-av { position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--field-fill-on-box); color: var(--c-t2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-t1) 14%, transparent); }
+.pb-av svg { width: 34px; height: 34px; }
+.pb-av.is-ver::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; padding: 2px; background: var(--g-brand);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.pb-hi { margin-top: 12px; font: var(--type-small); color: var(--c-t2); }
+.pb-name { margin: 0; font: var(--type-h-page); letter-spacing: var(--type-h-page-ls); color: var(--c-t1); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-st { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; min-height: 22px; }
+.pb-st .m-tag svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.pf[data-opt=b] .lg-blk-in { padding-bottom: 46px; }
+.pb-qa { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); margin: -30px 16px 0; }
+.pb-q { display: grid; justify-items: center; align-content: start; gap: 6px; cursor: pointer; text-align: center; }
+.pb-q i { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+.pb-q .n-art-svg { width: 32px; height: 32px; }
+.pb-q span { font: var(--type-meta); color: var(--c-t1); }
+.pf[data-opt=b] .pf-body { padding-top: 16px; }
+.pb-list { border-radius: var(--radius-section-card); padding: 4px 0; }
+.pb-h { padding: 14px 16px 6px; color: var(--c-t2); }
+.pb-out .s-gr-title, .pb-out svg { color: var(--c-down-text) !important; }
+/* C: Client Center | Settings as the block's tab row */
+.pf[data-opt=c] { --mk-tab-h: 38px; --mk-blk-x: -2px; --mk-blk-ext: 400; --mk-blk-rt: 0px; --mk-blk-rb: 26px; }
+.pf[data-opt=c] .lg-blk-in { padding-bottom: 10px; }
+.pc-hd { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.pc-id { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.pc-id h1 { margin: 0; font: var(--type-h-page); letter-spacing: var(--type-h-page-ls); color: var(--c-t1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-st { display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.pc-st .m-tag svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.pc-tabs { position: relative; z-index: 1; height: var(--mk-tab-h); margin: 0; }
+.pc-tabs .r-cb-scroll { position: absolute; inset: 0; padding: 0; overflow: hidden; }
+.pc-tabs .r-cb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; height: var(--mk-tab-h); padding: 0 16px; align-items: center; width: 100%; box-sizing: border-box; }
+.pc-tabs .r-cb-item { justify-content: center; height: var(--mk-tab-h); padding: 0 14px; background: none; box-shadow: none; cursor: pointer; }
+.pc-tabs .r-cb-item .r-cb-label { color: var(--c-t2); } .pc-tabs .r-cb-item.is-on .r-cb-label { color: var(--c-t1); }
+.lg-blk .po-pill-svg { z-index: 0; } .lg-blk .po-pill-d { fill: var(--c-bg); }
+.pc-del { justify-self: center; color: var(--c-down-text); font: var(--type-label); cursor: pointer; padding: 4px 8px; }
 </style><title>NextTrade · Profile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -6689,12 +6756,12 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 .spk-lab .hm-spark.spk-f { display: block; }
 </style>
 <div class="pf-top">
-<div class="pf-t">NextTrade · Tài khoản — chờ duyệt</div>
+<div class="pf-t">NextTrade · Tài khoản — phương án A (owner chọn 11/12)</div>
 <div class="rv-row"><div class="rv-seg" id="pf-st"><button data-v="ver">Đã xác minh</button><button data-v="unver">Chưa xác minh + Go Real</button><button data-v="rej">KYC bị từ chối</button><button data-v="sec">Mở Security</button><button data-v="end">Cuối trang</button><button data-v="copied">Sao chép UID</button><button data-v="guest">Chưa đăng nhập</button></div></div>
 <div class="rv-row"><div class="rv-seg" id="pf-os"><button data-v="ios">iPhone 402</button><button data-v="and">Android 360</button></div>
 <div class="rv-seg" id="pf-mode"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
 <div class="rv-seg" id="pf-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button></div>
-<div class="rv-seg" id="pf-jr"><button data-v="off">Ẩn thẻ HSB journey</button><button data-v="on">Hiện thẻ HSB journey</button></div></div>
+</div>
 </div><div class="rv-top" id="rvtop">
   <div class="rv-seg" id="states" role="group" aria-label="Section 1">
     <button data-s="guest">Chưa login</button><button data-s="demo">Chưa demo trade</button><button data-s="kyc">Chưa KYC</button>
@@ -6731,11 +6798,8 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 <!-- Press + hover map for the whole Home (owner, 3 Dec). Shown under the phone in every state. -->
 
 
-<div class="rv-note"><b>Tài khoản (tab Profile).</b> Nội dung, thứ tự và chữ giữ như app. Đầu trang theo luật NextTrade: khối header chung (như Sign Up / Đổi mật khẩu, chân phẳng, viền sáng) chứa avatar, "Hello tên", nút đổi sáng/tối và hàng trạng thái (KYC, UID); khối cuộn đi cùng trang như Position. Thẻ Go Real gọn mang màu và giọng của thẻ Welcome Bonus đã duyệt ở Home. Phím tắt dùng bộ icon NextTrade của Home (vẽ thêm Invite Friends, Help Center). Bấm Security để mở, bấm UID để sao chép, nút mặt trăng để đổi sáng/tối.<br><br>
-<b>Cần owner quyết (3 chỗ còn của HSB):</b><br>
-1. <b>Avatar mặc định</b> của app là tượng đội mũ len màu lime có chữ H của HSB. Ở đây tạm dùng đĩa tròn có icon người. Có cần Animation vẽ avatar riêng cho NextTrade không?<br>
-2. <b>Thẻ "Discover HSB's journey"</b> (2018 → 2026, mở trang hsb.co.id/milestone) là lịch sử của HSB. Đang ẩn mặc định, bấm "Hiện thẻ HSB journey" để xem. Đề xuất bỏ hẳn ở NextTrade.<br>
-3. <b>Logo Premium</b> cạnh thẻ KYC là chữ HSB + "Premium". Chưa đưa vào, để làm cùng trang Premium.</div><section class="rv-spec"><h2>Spec Tài khoản (PF)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr><tr><td>PF-01</td><td>Header</td><td>Khối header chung NextTrade (NtBlock phẳng như Sign Up SU-01): tràn viền từ mép trên, màu thanh menu + blur 10, chân phẳng bo r26 cong xuống, viền sáng. Trong khối, dưới thanh trạng thái 4: avatar 40 + "Hello tên" h-page (một dòng, ba chấm) + nút đổi giao diện tròn 40 (field-fill-on-box, moon khi sáng / sun khi tối, 20 t1). Khối cuộn đi cùng trang như Position (không thu thành viên kính).</td></tr><tr><td>PF-02</td><td>Avatar</td><td>Có ảnh: ảnh tròn 40. Chưa có ảnh: đĩa 40 field-fill-on-box, icon user 20 t2 (chờ owner: avatar NextTrade).</td></tr><tr><td>PF-03</td><td>Tên</td><td>"Hello" + tên; không có tên: Valued Customer, như app.</td></tr><tr><td>PF-04</td><td>Hàng trạng thái</td><td>10 dưới hàng tên, thẳng cột với chữ (lùi 52): thẻ KYC (Verified up-soft / up-text + check 12; Unverified, Rejected down-soft / down-text), bấm mở KYC như app; UID small t2 + copy 14, vùng bấm 44, bấm để sao chép. Chân khối 14 dưới hàng.</td></tr><tr><td>PF-05</td><td>Go Real gọn</td><td>Hiện như app (chưa nạp lần đầu, chiến dịch còn bật). Thẻ màu brand như thẻ Welcome Bonus ở Home, bo section-card, đệm 14/16: "UP TO" + số tiền 28 + "Welcome Bonus"; đồng hồ "Ends in" góc phải trên (hết hạn: mất đồng hồ, thẻ còn); thanh tiến độ 6 có sao ở bước hiện tại và quà ở cuối; dưới cùng "Step n / 4" + việc tiếp theo và nút tối nhỏ (36) với mũi tên. Bấm cả thẻ đi tiếp như app.</td></tr><tr><td>PF-06</td><td>Phím tắt</td><td>Như lưới Home (§7.5, luật hàng như Home), icon NextTrade. Mẫu: Deposit, Transaction History, Invite Friends, Documents, Help Center (thật sự lấy từ máy chủ Profile_Features). Đối tác pure: ẩn.</td></tr><tr><td>PF-07</td><td>Hành trình HSB</td><td>Chờ owner, đề xuất bỏ ở NextTrade.</td></tr><tr><td>PF-08</td><td>Nhóm thẻ</td><td>Như kit HsbGroupCard, tiêu đề ngoài thẻ (overline t2). Client Center: Your Information, Your Documents (ẩn với đối tác pure), Your Bank Accounts, Customer Support (dòng phụ kênh hỗ trợ), Follow Us on Social Media (tag NEW). Settings: Security, Language (giá trị bên phải), Home screen shortcuts (chỉ khi máy hỗ trợ ghim, như app).</td></tr><tr><td>PF-09</td><td>Dòng</td><td>Như kit HsbGroupRow: tối thiểu 52, icon 20 t2, chữ menu-row, chevron 16 t3, vạch giữa các dòng.</td></tr><tr><td>PF-10</td><td>Security</td><td>Bấm mở .2s, chevron quay. Fingerprint Login + công tắc (chỉ khi máy có sinh trắc và đã lưu đăng nhập), Change Password (trang đã duyệt), Delete Account chữ đỏ (ẩn với đối tác pure).</td></tr><tr><td>PF-11</td><td>Xoá tài khoản</td><td>Như app: loader NextTrade khi kiểm tra lệnh; còn lệnh thì popup cảnh báo; không còn thì mở trang web.</td></tr><tr><td>PF-12</td><td>Log Out</td><td>Nút kính lg rộng hết, icon log-out 20 + chữ màu down-text, 20 dưới nhóm Settings. Không hỏi lại, như app.</td></tr><tr><td>PF-13</td><td>Chưa đăng nhập</td><td>Như app: không có khối header. Thẻ đăng nhập (ô 44 r12 icon log-in 24 accent-text, "You haven’t logged in" + dòng mô tả, Sign Up chính + Log In kính chia đôi) rồi nhóm App Settings với Language.</td></tr><tr><td>PF-14</td><td>Toast</td><td>Sao chép UID: toast thành công "Copied" (HsbToast) dưới thanh trạng thái. Lỗi sinh trắc: toast lỗi có Contact CS, như app.</td></tr></table></section>
+<div class="rv-note"><b>Tài khoản (tab Profile) · phương án A "Thẻ thành viên"</b>, owner chọn 11/12, bỏ thẻ HSB journey. Nội dung, thứ tự và chữ giữ như app. Khối header chung mỏng: chữ "Profile" và nút sáng/tối. Người dùng là thẻ thành viên nền tối NextTrade (luôn tối, cả ở giao diện sáng). Phím tắt gom một thanh. Dòng menu có icon trong ô brand nhạt. Bấm Security để mở, bấm UID để sao chép, nút mặt trăng để đổi sáng/tối.<br><br>
+<b>Còn chờ owner:</b> avatar mặc định (app đang dùng tượng mũ len chữ H của HSB; ở đây tạm đĩa tròn icon người). Logo Premium (chữ HSB) để làm cùng trang Premium.</div><section class="rv-spec"><h2>Spec Tài khoản (PF) · phương án A</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr><tr><td>PF-01</td><td>Header</td><td>Khối header chung NextTrade (NtBlock phẳng như Sign Up SU-01): tràn viền từ mép trên, màu thanh menu + blur 10, chân phẳng bo r26 cong xuống, viền sáng. Trong khối, 4 dưới thanh trạng thái, hàng cao tối thiểu 40: chữ "Profile" (khoá PROFILE: en Profile, id Profil) h-page t1 + nút đổi giao diện tròn 40 bên phải (field-fill-on-box, moon khi sáng / sun khi tối, 20 t1). Khối cuộn đi cùng trang. Khi trang đã cuộn: dải kính dưới thanh trạng thái.</td></tr><tr><td>PF-02</td><td>Thẻ thành viên</td><td>Ngay dưới khối (khoảng cách thân trang 20, lề 20). Luôn tối ở cả hai giao diện: nền accent 4% trộn hm-black, viền trong 1 accent 26%, bo section-card, đệm 16 / 18 / 14. Ánh sáng: radial 70%×90% ở góc trái dưới accent 26% → trong suốt 70%; radial 45%×70% ở góc phải trên accent 14%. Hai vạch logo NextTrade chìm ở góc phải dưới (ô 120, nghiêng −21.8°, vạch 26 rộng cao 74 / 112, bo 3, accent đục 16% / 26%), bị cắt theo thẻ. Chữ trắng (hm-white).</td></tr><tr><td>PF-03</td><td>Avatar</td><td>Có ảnh: ảnh tròn 46. Chưa có ảnh: đĩa 46 trắng 10% + viền trong 1 trắng 16%, icon user 24 trắng 72% (chờ owner: avatar NextTrade).</td></tr><tr><td>PF-04</td><td>Tên</td><td>14 cạnh avatar: "Hello" small trắng 60%, dưới là tên h-page đậm 600 trắng một dòng, ba chấm khi dài. Không có tên: Valued Customer, như app.</td></tr><tr><td>PF-05</td><td>Hàng trạng thái</td><td>12 dưới hàng avatar, cách nhau 10: thẻ KYC (Verified up-soft / up-text + check 12; Unverified, Rejected down-soft / down-text), bấm mở KYC như app; UID small trắng 70% + copy 14, vùng bấm 44, bấm để sao chép.</td></tr><tr><td>PF-06</td><td>Go Real gọn</td><td>Như bản đã làm (màu và giọng thẻ Welcome Bonus ở Home): hiện dưới thẻ thành viên khi app cho hiện (chưa nạp lần đầu, chiến dịch còn bật). "UP TO" + số tiền 28 + "Welcome Bonus"; đồng hồ "Ends in" góc phải trên; thanh tiến độ 6 có sao ở bước hiện tại, quà ở cuối; "Step n / 4" + việc tiếp theo (tối đa 2 dòng) và nút tối 36 có mũi tên. Bấm cả thẻ đi tiếp như app.</td></tr><tr><td>PF-07</td><td>Thanh phím tắt</td><td>Một hộp k-box viền rim, bo section-card, đệm 12 / 4 / 10, 5 cột bằng nhau; mỗi ô: icon NextTrade 36 (bộ của Home, có Invite Friends, Help Center) + chữ meta t1 giữa, cách 6, xuống tối đa 2 dòng. Hơn 5 mục: xuống hàng mới 5 cột, cách hàng 12. Mẫu: Deposit, Transaction History, Invite Friends, Documents, Help Center (thật lấy từ máy chủ Profile_Features). Đối tác pure: ẩn.</td></tr><tr><td>PF-08</td><td>Nhóm thẻ</td><td>Như kit HsbGroupCard, tiêu đề ngoài thẻ (overline t2, đệm 0 16 8). Client Center: Your Information, Your Documents (ẩn với đối tác pure), Your Bank Accounts, Customer Support (dòng phụ kênh hỗ trợ), Follow Us on Social Media (tag NEW). Settings: Security, Language (giá trị bên phải), Home screen shortcuts (chỉ khi máy hỗ trợ ghim, như app). Không còn thẻ HSB journey (owner bỏ 11/12).</td></tr><tr><td>PF-09</td><td>Dòng</td><td>Như kit HsbGroupRow: tối thiểu 52, chữ menu-row, chevron 16 t3, vạch giữa các dòng. Icon nằm trong ô 32 bo 10 nền accent-soft, icon 18 accent-text; ô cách chữ 12.</td></tr><tr><td>PF-10</td><td>Security</td><td>Bấm mở .2s, chevron quay. Fingerprint Login + công tắc (chỉ khi máy có sinh trắc và đã lưu đăng nhập), Change Password (trang đã duyệt), Delete Account chữ đỏ (ẩn với đối tác pure). Dòng con không có ô icon, chữ thẳng cột với chữ của dòng chính (lùi 60).</td></tr><tr><td>PF-11</td><td>Xoá tài khoản</td><td>Như app: loader NextTrade khi kiểm tra lệnh; còn lệnh thì popup cảnh báo; không còn thì mở trang web.</td></tr><tr><td>PF-12</td><td>Log Out</td><td>Nút kính lg rộng hết, icon log-out 20 + chữ màu down-text, 20 dưới nhóm Settings. Không hỏi lại, như app.</td></tr><tr><td>PF-13</td><td>Chưa đăng nhập</td><td>Như app: không có khối header, không thẻ thành viên. Thẻ đăng nhập (ô 44 r12 icon log-in 24 accent-text, "You haven’t logged in" + dòng mô tả, Sign Up chính + Log In kính chia đôi) rồi nhóm App Settings với Language.</td></tr><tr><td>PF-14</td><td>Toast</td><td>Sao chép UID: toast thành công "Copied" (HsbToast) dưới thanh trạng thái. Lỗi sinh trắc: toast lỗi có Contact CS, như app.</td></tr></table></section>
 </div>
 <script>
 /* Kit script: ground, sweep rims, springs, grain. Runs once the page is parsed
@@ -8021,29 +8085,104 @@ document.addEventListener('click', e => {
   addEventListener('load', fit);
 })();
 </script><!--/rvfit-->
-<script>
+<script>// ---- the header block engine (owner 5 Dec), shared: one path = the block body + the chosen tab under it, joined by
+// concave fillets; the glass is cut by a MASK (a clip-path does not hold a backdrop blur in); the brand glow sits round the
+// chosen tab's label; the rim's light follows the tab. Same geometry as Markets (shell.html) and Product details (sd.js).
+window.__ntBlock = (scope, blk, rimG) => {
+  const bglass = blk.querySelector('.mk-blk-glass'), tglow = blk.querySelector('.mk-tglow'), bds = [...blk.querySelectorAll('.mk-blk-d')];
+  const bsc = blk.querySelector('.r-cb-scroll');
+  const STILL = new URLSearchParams(location.search).get('still') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pxv = (n, d) => { const v = parseFloat(getComputedStyle(scope).getPropertyValue(n)); return isNaN(v) ? d : v; };
+  let btab = null, tabV = { x: 0, w: 0 }, braf = 0;
+  const shape = (W, x0, x1, B, T, ax, bx, Rt, R, yT = 0) => {
+    const F = 10, rt = T / 2, n = v => Math.round(v * 100) / 100, L = ax, Rx = bx, cl = rt, cr = rt;
+    const room = (gap) => { const g = Math.max(0, gap); if (g >= F + R) return [F, R]; const f = g * F / (F + R); return [f, g - f]; };
+    const [fl, rl] = room(L - x0), [fr, rr] = room(x1 - Rx);
+    return ['M', n(x0 + Rt), yT, 'H', n(x1 - Rt), 'A', Rt, Rt, 0, 0, 1, n(x1), yT + Rt,
+      'V', n(B - rr), 'A', n(rr), n(rr), 0, 0, 1, n(x1 - rr), B, 'H', n(Rx + fr), 'A', n(fr), n(fr), 0, 0, 0, n(Rx), n(B + fr),
+      'V', n(B + T - cr), 'A', n(cr), n(cr), 0, 0, 1, n(Rx - cr), B + T, 'H', n(L + cl), 'A', n(cl), n(cl), 0, 0, 1, n(L), n(B + T - cl),
+      'V', n(B + fl), 'A', n(fl), n(fl), 0, 0, 0, n(L - fl), B, 'H', n(x0 + rl), 'A', n(rl), n(rl), 0, 0, 1, n(x0), n(B - rl),
+      'V', yT + Rt, 'A', Rt, Rt, 0, 0, 1, n(x0 + Rt), yT, 'Z'].join(' ');
+  };
+  // owner 5 Dec, big option (Position, data-pill="list"): the block takes the tab row in and closes round its foot; the
+  // chosen tab is cut out of that foot (pill top r = T/2, convex F at the foot), so the page / list colour rises into it.
+  // Owner 5 Dec: the block's outer foot corners curve DOWN into the list (the list reads as a sheet with round top corners)
+  let pillD = '', pillFill = '', foot = null;
+  const fblur = scope.querySelector('.po-fblur');
+  const pillEl = blk.querySelector('.po-pill-d');
+  const shapeUp = (W, x0, x1, B, T, ax, bx, Rt, R, yT = 0) => {
+    const F = 10, rt = T / 2, n = v => Math.round(v * 100) / 100, Y = B + T;
+    const room = (gap) => { const g = Math.max(0, gap); if (g >= F + R) return [F, R]; const f = g * F / (F + R); return [f, g - f]; };
+    const [fl, rl] = room(ax - x0), [fr, rr] = room(x1 - bx);
+    foot = { x0, x1, rl, rr, W };
+    // the pill itself (what the block leaves open), carried 24 on into the list: the label glow is clipped to it
+    pillFill = ['M', n(ax - fl), Y, 'A', n(fl), n(fl), 0, 0, 0, n(ax), n(Y - fl), 'V', n(B + rt), 'A', n(rt), n(rt), 0, 0, 1, n(ax + rt), B,
+      'H', n(bx - rt), 'A', n(rt), n(rt), 0, 0, 1, n(bx), n(B + rt), 'V', n(Y - fr), 'A', n(fr), n(fr), 0, 0, 0, n(bx + fr), Y, 'Z'].join(' ');
+    pillD = ['M', n(ax - fl), n(Y + 24), 'V', Y, 'A', n(fl), n(fl), 0, 0, 0, n(ax), n(Y - fl), 'V', n(B + rt), 'A', n(rt), n(rt), 0, 0, 1, n(ax + rt), B,
+      'H', n(bx - rt), 'A', n(rt), n(rt), 0, 0, 1, n(bx), n(B + rt), 'V', n(Y - fr), 'A', n(fr), n(fr), 0, 0, 0, n(bx + fr), Y, 'V', n(Y + 24), 'Z'].join(' ');
+    return ['M', n(x0 + Rt), yT, 'H', n(x1 - Rt), 'A', Rt, Rt, 0, 0, 1, n(x1), yT + Rt,
+      'V', n(Y + rr), 'A', n(rr), n(rr), 0, 0, 0, n(x1 - rr), Y, 'H', n(bx + fr), 'A', n(fr), n(fr), 0, 0, 1, n(bx), n(Y - fr),
+      'V', n(B + rt), 'A', n(rt), n(rt), 0, 0, 0, n(bx - rt), B, 'H', n(ax + rt), 'A', n(rt), n(rt), 0, 0, 0, n(ax), n(B + rt),
+      'V', n(Y - fl), 'A', n(fl), n(fl), 0, 0, 1, n(ax - fl), Y, 'H', n(x0 + rl), 'A', n(rl), n(rl), 0, 0, 0, n(x0), n(Y + rl),
+      'V', yT + Rt, 'A', Rt, Rt, 0, 0, 1, n(x0 + Rt), yT, 'Z'].join(' ');
+  };
+  const drawBlk = () => {
+    const W = blk.offsetWidth, x0 = pxv('--mk-blk-x', 20), B = pxv('--mk-blk-h', 58), T = pxv('--mk-tab-h', 38);
+    const ax = tabV.x - bsc.scrollLeft, d = (scope.dataset.pill === 'list' ? shapeUp : shape)(W, x0, W - x0, B, T, ax, ax + tabV.w, pxv('--mk-blk-rt', B / 2), pxv('--mk-blk-rb', B / 2), -pxv('--mk-blk-ext', 0));
+    bds.forEach(p => p.setAttribute('d', d));
+    const Hh = Math.max(blk.offsetHeight, Math.ceil(B + T + pxv('--mk-blk-rb', B / 2) + 4)), svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + Hh + "' viewBox='0 0 " + W + " " + Hh + "'><path fill='%23000' d='" + d + "'/></svg>";
+    bglass.style.clipPath = bglass.style.webkitClipPath = 'none';
+    bglass.style.webkitMaskImage = bglass.style.maskImage = 'url("data:image/svg+xml;utf8,' + svg + '")';
+    tglow.style.clipPath = tglow.style.webkitClipPath = "path('" + (scope.dataset.pill === 'list' ? pillD : d) + "')";
+    if (pillEl) pillEl.setAttribute('d', scope.dataset.pill === 'list' ? pillFill : '');
+    // the list's foot blur takes the list sheet's exact top: its round corners (the radii the block's foot just used)
+    if (fblur && foot) { const n = v => Math.round(v * 100) / 100, H2 = 80, list = scope.dataset.pill === 'list';
+      const a = list ? foot.rl : 0, b = list ? foot.rr : 0, x0 = foot.x0, x1 = foot.x1;
+      const fd = ['M', n(x0 + a), 0, 'H', n(x1 - b), 'A', n(b), n(b), 0, 0, 1, n(x1), n(b), 'V', H2, 'H', n(x0), 'V', n(a), 'A', n(a), n(a), 0, 0, 1, n(x0 + a), 0, 'Z'].join(' ');
+      fblur.style.setProperty('--fb-shape', 'url("data:image/svg+xml;utf8,' + "<svg xmlns='http://www.w3.org/2000/svg' width='" + foot.W + "' height='" + H2 + "' viewBox='0 0 " + foot.W + " " + H2 + "'><path fill='%23000' d='" + fd + "'/></svg>" + '")'); }
+    if (rimG) { rimG.setAttribute('cx', (ax + tabV.w / 2).toFixed(1)); rimG.setAttribute('cy', (scope.dataset.pill === 'list' ? B : B + T).toFixed(1)); }
+    tglow.style.setProperty('--gx', (ax + tabV.w / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gy', (B + T).toFixed(1) + 'px');
+    tglow.style.setProperty('--gm', (B + T / 2).toFixed(1) + 'px'); tglow.style.setProperty('--gt', B.toFixed(1) + 'px');
+    tglow.style.setProperty('--gw', Math.max(20, tabV.w * .62).toFixed(1) + 'px');
+    tglow.style.setProperty('--gtw', Math.max(10, (tabV.w - 28) / 2 + 12).toFixed(1) + 'px');
+  };
+  const btick = () => { braf = 0; if (!btab) return; const tx = btab.offsetLeft, tw = btab.offsetWidth;
+    if (STILL) tabV = { x: tx, w: tw };
+    else { tabV.x += (tx - tabV.x) * .22; tabV.w += (tw - tabV.w) * .22;
+      if (Math.abs(tx - tabV.x) > .3 || Math.abs(tw - tabV.w) > .3) braf = requestAnimationFrame(btick); else tabV = { x: tx, w: tw }; }
+    drawBlk(); };
+  const moveTab = (now) => { const on = blk.querySelector('.r-cb-item.is-on'); if (!on) return; const first = !btab; btab = on;
+    if (first || now) tabV = { x: on.offsetLeft, w: on.offsetWidth }; if (!braf) braf = requestAnimationFrame(btick); };
+  bsc.addEventListener('scroll', drawBlk, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(() => moveTab(true)).observe(blk);
+  new MutationObserver(() => moveTab(false)).observe(blk.querySelector('.r-cb-row'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+  document.fonts && document.fonts.ready.then(() => moveTab(true));
+  return { moveTab, drawBlk };
+};
+</script><script>
 (() => {
-  const COPY = {"en": {"hello": "Hello", "name": "Rina Pratama", "ver": "Verified", "unver": "Unverified", "rej": "Rejected", "feat": ["Deposit", "Transaction History", "Invite Friends", "Documents", "Help Center"], "journey": "Discover HSB's journey", "client": "Client Center", "info": "Your Information", "docs": "Your Documents", "bank": "Your Bank Accounts", "cs": "Customer Support", "csSub": "Phone · WhatsApp · Email · Live Chat", "social": "Follow Us on Social Media", "new": "NEW", "settings": "Settings", "security": "Security", "finger": "Fingerprint Login", "change": "Change Password", "delete": "Delete Account", "lang": "Language", "langV": "English", "shortcuts": "Home screen shortcuts", "logout": "Log Out", "copied": "Copied", "appSettings": "App Settings", "guestT": "You haven’t logged in", "guestD": "Sign in to trade and track your account.", "signup": "Sign Up", "login": "Log In", "upto": "up to", "bonus": "Welcome Bonus", "ends": "Ends in", "step": "Step 3 / 4", "task": "Verify your identity", "cta": "Verify identity"}, "id": {"hello": "Halo", "name": "Rina Pratama", "ver": "Terverifikasi", "unver": "Belum Terverifikasi", "rej": "Ditolak", "feat": ["Deposit", "Riwayat Transaksi", "Undang Teman", "Dokumen", "Pusat Bantuan"], "journey": "Jelajahi perjalanan HSB", "client": "Pusat Klien", "info": "Informasi Anda", "docs": "Dokumen Anda", "bank": "Rekening Bank Anda", "cs": "Layanan Pelanggan", "csSub": "Telepon · WhatsApp · Email · Live Chat", "social": "Ikuti Kami di Media Sosial", "new": "BARU", "settings": "Pengaturan", "security": "Keamanan", "finger": "Login Sidik Jari", "change": "Ganti Kata Sandi", "delete": "Hapus Akun", "lang": "Bahasa", "langV": "Bahasa Indonesia", "shortcuts": "Pintasan layar utama", "logout": "Keluar", "copied": "Disalin", "appSettings": "Pengaturan Aplikasi", "guestT": "Anda belum masuk", "guestD": "Masuk untuk trading dan memantau akun Anda.", "signup": "Daftar", "login": "Masuk", "upto": "Hingga", "bonus": "Bonus Selamat Datang", "ends": "Berakhir dalam", "step": "Langkah 3 / 4", "task": "Verifikasi identitas Anda", "cta": "Verifikasi"}}, IC = {"check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "copy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />\n  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" /></svg>", "moon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" /></svg>", "sun": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" />\n  <path d=\"M12 8v13\" />\n  <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" />\n  <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" /></svg>", "arrow-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" /></svg>", "activity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" /></svg>", "circle-user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n  <path d=\"M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662\" /></svg>", "file-text": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "headset": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" />\n  <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" /></svg>", "share-2": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\" />\n  <circle cx=\"6\" cy=\"12\" r=\"3\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" />\n  <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /></svg>", "shield-ellipsis": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"M8 12h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M16 12h.01\" /></svg>", "languages": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" /></svg>", "zap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" /></svg>", "log-out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />\n  <polyline points=\"16 17 21 12 16 7\" />\n  <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" /></svg>", "log-in": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />\n  <polyline points=\"10 17 15 12 10 7\" />\n  <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /></svg>"}, ART = ["<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"9.5\" y=\"12\" width=\"21\" height=\"7\" rx=\"3\" fill=\"var(--qa-b)\"/>\n      <rect x=\"7\" y=\"15.5\" width=\"28\" height=\"19\" rx=\"5.5\" fill=\"var(--qa-a)\"/>\n      <rect x=\"23.5\" y=\"21.5\" width=\"11.5\" height=\"7.5\" rx=\"3.75\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"28\" cy=\"25.25\" r=\"1.5\" fill=\"var(--qa-d)\"/>\n      <path d=\"M21 4.5v8.5M17.2 9.6 21 13.4l3.8-3.8\" fill=\"none\" stroke=\"var(--qa-k)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"11\" y=\"5.5\" width=\"20\" height=\"27\" rx=\"4.5\" fill=\"var(--qa-b)\"/>\n      <path d=\"M11.5 9.5h15a4.5 4.5 0 0 1 4.5 4.5v15.5a4.5 4.5 0 0 1-4.5 4.5h-15A4.5 4.5 0 0 1 7 29.5V14a4.5 4.5 0 0 1 4.5-4.5z\" fill=\"var(--qa-a)\"/>\n      <rect x=\"11.5\" y=\"15\" width=\"11\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.5\" y=\"20.5\" width=\"7.5\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <circle cx=\"29\" cy=\"29\" r=\"7.5\" fill=\"var(--qa-k)\"/>\n      <path d=\"M29 25.6V29l2.2 1.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <circle cx=\"17.5\" cy=\"14\" r=\"6.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M5.5 33.5a12 12 0 0 1 24 0v.5a2 2 0 0 1-2 2h-20a2 2 0 0 1-2-2z\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"30.5\" cy=\"24.5\" r=\"7\" fill=\"var(--qa-k)\"/>\n      <path d=\"M30.5 21.2v6.6M27.2 24.5h6.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"14\" y=\"6.5\" width=\"19\" height=\"24\" rx=\"4\" fill=\"var(--qa-b)\"/>\n      <path d=\"M12 11.5h9.5l6.5 6.5v13.5a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-16a4 4 0 0 1 4-4z\" fill=\"var(--qa-a)\"/>\n      <path d=\"M21.5 11.5V16a2 2 0 0 0 2 2H28z\" fill=\"var(--qa-b)\"/>\n      <rect x=\"11.8\" y=\"23\" width=\"12\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.8\" y=\"28\" width=\"8\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <path d=\"M21 6a14 14 0 1 1-12.1 21l-2 5.6a1 1 0 0 0 1.3 1.3l5.6-2A14 14 0 0 1 21 6z\" fill=\"var(--qa-b)\" transform=\"translate(42 0) scale(-1 1)\"/>\n      <circle cx=\"21\" cy=\"20\" r=\"10.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M17.6 17.4a3.6 3.6 0 0 1 7 1.1c0 2.4-3.6 3-3.6 4.6\" fill=\"none\" stroke=\"var(--qa-d)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <circle cx=\"21\" cy=\"26.2\" r=\"1.5\" fill=\"var(--qa-d)\"/></svg>"];
+  const COPY = {"en": {"hello": "Hello", "name": "Rina Pratama", "ver": "Verified", "unver": "Unverified", "rej": "Rejected", "feat": ["Deposit", "Transaction History", "Invite Friends", "Documents", "Help Center"], "journey": "Discover HSB's journey", "client": "Client Center", "info": "Your Information", "docs": "Your Documents", "bank": "Your Bank Accounts", "cs": "Customer Support", "csSub": "Phone · WhatsApp · Email · Live Chat", "social": "Follow Us on Social Media", "new": "NEW", "settings": "Settings", "security": "Security", "finger": "Fingerprint Login", "change": "Change Password", "delete": "Delete Account", "lang": "Language", "langV": "English", "shortcuts": "Home screen shortcuts", "logout": "Log Out", "copied": "Copied", "appSettings": "App Settings", "guestT": "You haven’t logged in", "guestD": "Sign in to trade and track your account.", "signup": "Sign Up", "login": "Log In", "upto": "up to", "bonus": "Welcome Bonus", "ends": "Ends in", "step": "Step 3 / 4", "task": "Verify your identity", "cta": "Verify identity", "profile": "Profile"}, "id": {"hello": "Halo", "name": "Rina Pratama", "ver": "Terverifikasi", "unver": "Belum Terverifikasi", "rej": "Ditolak", "feat": ["Deposit", "Riwayat Transaksi", "Undang Teman", "Dokumen", "Pusat Bantuan"], "journey": "Jelajahi perjalanan HSB", "client": "Pusat Klien", "info": "Informasi Anda", "docs": "Dokumen Anda", "bank": "Rekening Bank Anda", "cs": "Layanan Pelanggan", "csSub": "Telepon · WhatsApp · Email · Live Chat", "social": "Ikuti Kami di Media Sosial", "new": "BARU", "settings": "Pengaturan", "security": "Keamanan", "finger": "Login Sidik Jari", "change": "Ganti Kata Sandi", "delete": "Hapus Akun", "lang": "Bahasa", "langV": "Bahasa Indonesia", "shortcuts": "Pintasan layar utama", "logout": "Keluar", "copied": "Disalin", "appSettings": "Pengaturan Aplikasi", "guestT": "Anda belum masuk", "guestD": "Masuk untuk trading dan memantau akun Anda.", "signup": "Daftar", "login": "Masuk", "upto": "Hingga", "bonus": "Bonus Selamat Datang", "ends": "Berakhir dalam", "step": "Langkah 3 / 4", "task": "Verifikasi identitas Anda", "cta": "Verifikasi", "profile": "Profil"}}, IC = {"check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "copy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />\n  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" /></svg>", "moon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" /></svg>", "sun": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" />\n  <path d=\"M12 8v13\" />\n  <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" />\n  <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" /></svg>", "arrow-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" /></svg>", "circle-user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n  <path d=\"M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662\" /></svg>", "file-text": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "headset": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" />\n  <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" /></svg>", "share-2": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\" />\n  <circle cx=\"6\" cy=\"12\" r=\"3\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" />\n  <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /></svg>", "shield-ellipsis": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"M8 12h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M16 12h.01\" /></svg>", "languages": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" /></svg>", "zap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" /></svg>", "log-out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />\n  <polyline points=\"16 17 21 12 16 7\" />\n  <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" /></svg>", "log-in": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />\n  <polyline points=\"10 17 15 12 10 7\" />\n  <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /></svg>", "fingerprint": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4\" />\n  <path d=\"M14 13.12c0 2.38 0 6.38-1 8.88\" />\n  <path d=\"M17.29 21.02c.12-.6.43-2.3.5-3.02\" />\n  <path d=\"M2 12a10 10 0 0 1 18-6\" />\n  <path d=\"M2 16h.01\" />\n  <path d=\"M21.8 16c.2-2 .131-5.354 0-6\" />\n  <path d=\"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2\" />\n  <path d=\"M8.65 22c.21-.66.45-1.32.57-2\" />\n  <path d=\"M9 6.8a6 6 0 0 1 9 5.2v2\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>"}, ART = ["<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"9.5\" y=\"12\" width=\"21\" height=\"7\" rx=\"3\" fill=\"var(--qa-b)\"/>\n      <rect x=\"7\" y=\"15.5\" width=\"28\" height=\"19\" rx=\"5.5\" fill=\"var(--qa-a)\"/>\n      <rect x=\"23.5\" y=\"21.5\" width=\"11.5\" height=\"7.5\" rx=\"3.75\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"28\" cy=\"25.25\" r=\"1.5\" fill=\"var(--qa-d)\"/>\n      <path d=\"M21 4.5v8.5M17.2 9.6 21 13.4l3.8-3.8\" fill=\"none\" stroke=\"var(--qa-k)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"11\" y=\"5.5\" width=\"20\" height=\"27\" rx=\"4.5\" fill=\"var(--qa-b)\"/>\n      <path d=\"M11.5 9.5h15a4.5 4.5 0 0 1 4.5 4.5v15.5a4.5 4.5 0 0 1-4.5 4.5h-15A4.5 4.5 0 0 1 7 29.5V14a4.5 4.5 0 0 1 4.5-4.5z\" fill=\"var(--qa-a)\"/>\n      <rect x=\"11.5\" y=\"15\" width=\"11\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.5\" y=\"20.5\" width=\"7.5\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <circle cx=\"29\" cy=\"29\" r=\"7.5\" fill=\"var(--qa-k)\"/>\n      <path d=\"M29 25.6V29l2.2 1.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <circle cx=\"17.5\" cy=\"14\" r=\"6.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M5.5 33.5a12 12 0 0 1 24 0v.5a2 2 0 0 1-2 2h-20a2 2 0 0 1-2-2z\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"30.5\" cy=\"24.5\" r=\"7\" fill=\"var(--qa-k)\"/>\n      <path d=\"M30.5 21.2v6.6M27.2 24.5h6.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"14\" y=\"6.5\" width=\"19\" height=\"24\" rx=\"4\" fill=\"var(--qa-b)\"/>\n      <path d=\"M12 11.5h9.5l6.5 6.5v13.5a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-16a4 4 0 0 1 4-4z\" fill=\"var(--qa-a)\"/>\n      <path d=\"M21.5 11.5V16a2 2 0 0 0 2 2H28z\" fill=\"var(--qa-b)\"/>\n      <rect x=\"11.8\" y=\"23\" width=\"12\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.8\" y=\"28\" width=\"8\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <path d=\"M21 6a14 14 0 1 1-12.1 21l-2 5.6a1 1 0 0 0 1.3 1.3l5.6-2A14 14 0 0 1 21 6z\" fill=\"var(--qa-b)\" transform=\"translate(42 0) scale(-1 1)\"/>\n      <circle cx=\"21\" cy=\"20\" r=\"10.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M17.6 17.4a3.6 3.6 0 0 1 7 1.1c0 2.4-3.6 3-3.6 4.6\" fill=\"none\" stroke=\"var(--qa-d)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <circle cx=\"21\" cy=\"26.2\" r=\"1.5\" fill=\"var(--qa-d)\"/></svg>"];
   const q = new URLSearchParams(location.search);
-  const S = { st: q.get('st') || 'ver', os: q.get('os') === 'and' ? 'and' : 'ios', mode: q.get('mode') === 'dark' ? 'dark' : 'light',
-              lang: q.get('lang') === 'id' ? 'id' : 'en', jr: q.get('jr') === 'on' ? 'on' : 'off', sec: false };
+  const S = { opt: ['a', 'b', 'c'].includes(q.get('opt')) ? q.get('opt') : 'a', st: ['ver', 'unver', 'rej', 'sec', 'end', 'copied', 'guest'].includes(q.get('st')) ? q.get('st') : 'ver', os: q.get('os') === 'and' ? 'and' : 'ios',
+              mode: q.get('mode') === 'dark' ? 'dark' : 'light', lang: q.get('lang') === 'id' ? 'id' : 'en', sec: false, tab: 'client' };
   const dev = document.querySelector('.dev'), phone = document.getElementById('phone'), scr = document.getElementById('scr'), root = document.getElementById('root') || document.documentElement;
   const ic = (n, cls) => IC[n].replace('<svg ', '<svg ' + (cls ? 'class="' + cls + '" ' : ''));
   const chev = '<span class="s-chev">' + ic('chevron-right') + '</span>';
-  const row = (i, t, extra, first, cls) => '<div class="s-gr k-pressable' + (first ? '' : ' k-lined') + (cls ? ' ' + cls : '') + '"><div class="s-gr-in">' + ic(i) + '<span class="s-gr-mid">' + t + '</span>' + (extra || '') + chev + '</div></div>';
+  const lead = i => S.opt === 'a' ? '<span class="pa-ic">' + ic(i) + '</span>' : ic(i);
+  const row = (i, t, extra, first, cls, noChev) => '<div class="s-gr k-pressable' + (first ? '' : ' k-lined') + (cls ? ' ' + cls : '') + '"><div class="s-gr-in">' + lead(i) + '<span class="s-gr-mid">' + t + '</span>' + (extra || '') + (noChev ? '' : chev) + '</div></div>';
   const title = (t, sub) => '<span class="s-gr-title">' + t + '</span>' + (sub ? '<span class="s-gr-sub">' + sub + '</span>' : '');
   const sub = (t, trail, danger) => '<div class="s-sr k-lined k-pressable"><div class="s-sr-in"><span class="s-sr-title' + (danger ? ' is-danger' : '') + '">' + t + '</span>' + trail + '</div></div>';
   const sw = on => '<span class="s-switch' + (on ? ' is-on' : '') + '"><span class="s-switch-track"></span><span class="s-switch-thumb"></span></span>';
-  const block = c => {
-    const kyc = S.st === 'unver' ? ['m-tag-down', c.unver, ''] : S.st === 'rej' ? ['m-tag-down', c.rej, ''] : ['m-tag-up m-tag-ic', c.ver, ic('check')];
-    return '<div class="lg-blk" id="pfblk"><div class="mk-blk-cap" aria-hidden="true"></div><div class="mk-blk-glass" aria-hidden="true"></div>' +
-      '<svg class="mk-blk-svg" aria-hidden="true"><defs><radialGradient id="pf-rim" gradientUnits="userSpaceOnUse" cx="100" cy="150" r="190"><stop offset="0" class="mk-r0"/><stop offset=".18" class="mk-r0"/><stop offset=".5" class="mk-r1"/><stop offset="1" class="mk-r2"/></radialGradient>' +
-      '<clipPath id="pf-in"><path class="mk-blk-d"/></clipPath></defs><path class="mk-blk-d mk-blk-rim" clip-path="url(#pf-in)" stroke="url(#pf-rim)"/></svg>' +
-      '<div class="lg-blk-in"><div class="pf-hd"><span class="pf-av" aria-hidden="true">' + ic('user') + '</span><h1 class="pf-hi">' + c.hello + ' ' + c.name + '</h1>' +
-      '<span class="pf-theme k-bubble k-press-neutral" role="button" aria-label="Switch theme">' + ic(S.mode === 'dark' ? 'sun' : 'moon') + '</span></div>' +
-      '<div class="pf-st"><span class="m-tag ' + kyc[0] + '" role="button">' + kyc[2] + '<span class="m-tag-l">' + kyc[1] + '</span></span>' +
-      '<span class="pf-uid" role="button">UID:95012345' + ic('copy') + '</span></div></div></div>';
-  };
+  const kycTag = c => { const k = S.st === 'unver' ? ['m-tag-down', c.unver, ''] : S.st === 'rej' ? ['m-tag-down', c.rej, ''] : ['m-tag-up m-tag-ic', c.ver, ic('check')];
+    return '<span class="m-tag ' + k[0] + '" role="button">' + k[2] + '<span class="m-tag-l">' + k[1] + '</span></span>'; };
+  const uid = () => '<span class="pf-uid" role="button">UID:95012345' + ic('copy') + '</span>';
+  const theme = () => '<span class="pf-theme k-bubble k-press-neutral" role="button" aria-label="Switch theme">' + ic(S.mode === 'dark' ? 'sun' : 'moon') + '</span>';
+  const isGR = () => ['unver', 'rej'].includes(S.st);
+  const rim = '<svg class="mk-blk-svg" aria-hidden="true"><defs><radialGradient id="pf-rim" gradientUnits="userSpaceOnUse" cx="100" cy="150" r="190"><stop offset="0" class="mk-r0"/><stop offset=".18" class="mk-r0"/><stop offset=".5" class="mk-r1"/><stop offset="1" class="mk-r2"/></radialGradient>' +
+    '<clipPath id="pf-in"><path class="mk-blk-d"/></clipPath></defs><path class="mk-blk-d mk-blk-rim" clip-path="url(#pf-in)" stroke="url(#pf-rim)"/></svg>';
+  const blockShell = (inner, tabs) => '<div class="lg-blk" id="pfblk"><div class="mk-blk-cap" aria-hidden="true"></div><div class="mk-blk-glass" aria-hidden="true"></div>' +
+    (tabs ? '<svg class="mk-blk-svg po-pill-svg" aria-hidden="true"><path class="po-pill-d"/></svg><div class="mk-tglow" aria-hidden="true"></div>' : '') + rim +
+    '<div class="lg-blk-in">' + inner + '</div>' + (tabs || '') + '</div>';
   const goReal = c => '<div class="hm-gr pf-gr k-rim-primary k-bubble" role="button">' +
     '<div class="pf-gr-hero"><span class="hm-gr-upto">' + c.upto + '</span><span class="pf-gr-amt">$350</span><span class="pf-gr-lbl">' + c.bonus + '</span></div>' +
     '<div class="hm-gr-cd">' + ic('clock') + c.ends + ' <b>06d 14h 22m</b></div>' +
@@ -8052,25 +8191,44 @@ document.addEventListener('click', e => {
     '<span class="b-btn b-md k-bubble k-press-brand hm-gr-cta" role="button"><span class="b-label">' + c.cta + '</span>' + ic('arrow-right') + '</span></div></div>';
   const grid = c => '<div class="n-qa-grid" data-n-fit><div class="n-qa-row">' + c.feat.map((t, i) => '<div class="n-qa-cell n-c5"><div class="n-qa k-bubble k-press-neutral"><div class="n-qa-tile k-rim">' + ART[i] +
     '</div><div class="n-qa-foot"><div class="n-qa-label">' + t + '</div></div></div></div>').join('') + '</div></div>';
-  const journey = c => '<div class="k-box k-rim pf-jr k-bubble k-press-neutral" role="button"><div class="pf-jr-h">' + ic('activity') + '<span>' + c.journey + '</span>' + ic('chevron-right') + '</div>' +
-    '<div class="pf-jr-y"><span>2018</span><span>2019</span><span>2020</span><span class="on">2026</span></div></div>';
-  const groups = c => {
-    const and = S.os === 'and';
-    return '<div class="pf-grp"><div class="s-gc-out k-type-overline">' + c.client + '</div><div class="k-box k-rim k-clip s-gc">' +
-      row('circle-user', title(c.info), '', true) + row('file-text', title(c.docs)) + row('landmark', title(c.bank)) +
-      row('headset', title(c.cs, c.csSub)) + row('share-2', title(c.social), '<span class="s-tag">' + c.new + '</span>') + '</div></div>' +
-      '<div class="pf-grp"><div class="s-gc-out k-type-overline">' + c.settings + '</div><div class="k-box k-rim k-clip s-gc">' +
-      row('shield-ellipsis', title(c.security), '', true, 'pf-sec').replace('<span class="s-chev">', '<span class="s-chev' + (S.sec ? ' is-open' : '') + '">') +
-      '<div class="pf-sub' + (S.sec ? ' is-open' : '') + '"><div>' + sub(c.finger, sw(true)) + sub(c.change, chev) + sub(c.delete, chev, true) + '</div></div>' +
-      row('languages', title(c.lang), '<span class="s-gr-value">' + c.langV + '</span>') + (and ? row('zap', title(c.shortcuts)) : '') + '</div></div>' +
-      '<div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim pf-out" role="button">' + ic('log-out') + '<span class="b-label">' + c.logout + '</span></div>';
-  };
+  const client = (c, first) => row('circle-user', title(c.info), '', first !== false) + row('file-text', title(c.docs)) + row('landmark', title(c.bank)) +
+    row('headset', title(c.cs, c.csSub)) + row('share-2', title(c.social), '<span class="s-tag">' + c.new + '</span>');
+  const security = c => row('shield-ellipsis', title(c.security), '', true, 'pf-sec').replace('<span class="s-chev">', '<span class="s-chev' + (S.sec ? ' is-open' : '') + '">') +
+    '<div class="pf-sub' + (S.sec ? ' is-open' : '') + '"><div>' + sub(c.finger, sw(true)) + sub(c.change, chev) + sub(c.delete, chev, true) + '</div></div>';
+  const more = c => row('languages', title(c.lang), '<span class="s-gr-value">' + c.langV + '</span>') + (S.os === 'and' ? row('zap', title(c.shortcuts)) : '');
+  const logout = c => '<div class="b-btn b-lg b-glass b-expand k-bubble k-press-neutral k-rim pf-out" role="button">' + ic('log-out') + '<span class="b-label">' + c.logout + '</span></div>';
+  const card = (h, inner) => '<div class="pf-grp">' + (h ? '<div class="s-gc-out k-type-overline">' + h + '</div>' : '') + '<div class="k-box k-rim k-clip s-gc">' + inner + '</div></div>';
+  // ---- A: member card ----
+  const bars = '<svg class="pa-bars" viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(26 120) skewX(-21.8)" style="fill:var(--c-accent)"><rect x="0" y="-74" width="26" height="74" rx="3" opacity=".16"/><rect x="34" y="-112" width="26" height="112" rx="3" opacity=".26"/></g></svg>';
+  const optA = c => blockShell('<div class="pa-hd"><h1 class="pf-hi">' + c.profile + '</h1>' + theme() + '</div>') +
+    '<div class="pf-body"><div class="pa-card" data-mode="dark" data-fixed><div class="pa-glow"></div>' + bars +
+      '<div class="pa-top"><span class="pa-av">' + ic('user') + '</span><span class="pa-id"><small>' + c.hello + '</small><b>' + c.name + '</b></span></div>' +
+      '<div class="pa-foot">' + kycTag(c) + uid() + '</div></div>' +
+      (isGR() ? goReal(c) : '') +
+      '<div class="k-box k-rim pa-rail">' + c.feat.map((t, i) => '<div class="pa-q k-bubble k-press-neutral">' + ART[i] + '<span>' + t + '</span></div>').join('') + '</div>' +
+      card(c.client, client(c)) + card(c.settings, security(c) + more(c)) + logout(c) + '</div>';
+  // ---- B: centred in the block ----
+  const optB = c => blockShell('<div class="pb-in">' + theme() + '<span class="pb-av' + (S.st === 'ver' || S.st === 'sec' || S.st === 'end' || S.st === 'copied' ? ' is-ver' : '') + '">' + ic('user') + '</span>' +
+      '<span class="pb-hi">' + c.hello + '</span><h1 class="pb-name">' + c.name + '</h1><div class="pb-st">' + kycTag(c) + uid() + '</div></div>') +
+    '<div class="pb-qa">' + c.feat.map((t, i) => '<div class="pb-q k-bubble k-press-neutral"><i class="k-box k-rim">' + ART[i] + '</i><span>' + t + '</span></div>').join('') + '</div>' +
+    '<div class="pf-body">' + (isGR() ? goReal(c) : '') +
+      '<div class="pf-grp"><div class="k-box k-rim k-clip s-gc pb-list"><div class="pb-h k-type-overline">' + c.client + '</div>' + client(c) +
+      '<div class="pb-h k-type-overline k-lined">' + c.settings + '</div>' + security(c) + more(c) +
+      row('log-out', title(c.logout), '', false, 'pb-out', true) + '</div></div></div>';
+  // ---- C: two tabs ----
+  const tabsRow = c => '<div class="r-cb r-k-bare mk-bar pc-tabs"><div class="r-cb-scroll"><div class="r-cb-row">' +
+    [['client', c.client], ['settings', c.settings]].map(([k, t]) => '<div class="r-cb-item k-bubble k-press-neutral' + (S.tab === k ? ' is-on' : '') + '" data-t="' + k + '" role="tab"><span class="r-cb-label">' + t + '</span></div>').join('') + '</div></div></div>';
+  const bodyC = c => S.tab === 'client'
+    ? (isGR() ? goReal(c) : '') + grid(c) + card('', client(c))
+    : card('', row('fingerprint', title(c.finger), sw(true), true, '', true) + row('lock', title(c.change)) + more(c)) + logout(c) + '<span class="pc-del" role="button">' + c.delete + '</span>';
+  const optC = c => blockShell('<div class="pc-hd"><span class="pf-av" aria-hidden="true">' + ic('user') + '</span><div class="pc-id"><h1>' + c.hello + ' ' + c.name + '</h1><div class="pc-st">' + kycTag(c) + uid() + '</div></div>' + theme() + '</div>', tabsRow(c)) +
+    '<div class="pf-body" id="pcbody">' + bodyC(c) + '</div>';
   const guest = c => '<div class="pf-guest"><div class="k-box k-rim pf-gc"><div class="pf-gc-h"><span class="pf-gc-ic">' + ic('log-in') + '</span><span><b>' + c.guestT + '</b><small>' + c.guestD + '</small></span></div>' +
     '<div class="pf-gc-b"><div class="b-btn b-md b-primary k-bubble k-press-brand k-held-drift k-rim-primary b-expand" role="button"><span class="b-label">' + c.signup + '</span></div>' +
     '<div class="b-btn b-md b-glass k-bubble k-press-neutral k-rim b-expand" role="button"><span class="b-label">' + c.login + '</span></div></div></div>' +
-    '<div class="pf-grp"><div class="s-gc-out k-type-overline">' + c.appSettings + '</div><div class="k-box k-rim k-clip s-gc">' + row('languages', title(c.lang), '<span class="s-gr-value">' + c.langV + '</span>', true) + '</div></div></div>';
+    card(c.appSettings, row('languages', title(c.lang), '<span class="s-gr-value">' + c.langV + '</span>', true)) + '</div>';
   const drawFlat = () => {
-    const blk = document.getElementById('pfblk'); if (!blk) return;
+    const blk = document.getElementById('pfblk'); if (!blk || S.opt === 'c') return;
     const W = blk.offsetWidth, Y = blk.offsetHeight, x0 = -2, x1 = W + 2, r = 26, top = -400, n = v => Math.round(v * 100) / 100;
     const d = ['M', x0, top, 'H', x1, 'V', n(Y + r), 'A', r, r, 0, 0, 0, n(x1 - r), Y, 'H', n(x0 + r), 'A', r, r, 0, 0, 0, x0, n(Y + r), 'Z'].join(' ');
     blk.querySelectorAll('.mk-blk-d').forEach(e => e.setAttribute('d', d));
@@ -8078,45 +8236,49 @@ document.addEventListener('click', e => {
     const g = blk.querySelector('.mk-blk-glass'); g.style.webkitMaskImage = g.style.maskImage = 'url("data:image/svg+xml;utf8,' + svg + '")';
     const rg = blk.querySelector('radialGradient'); rg.setAttribute('cx', (W / 2).toFixed(1)); rg.setAttribute('cy', Y);
   };
-  // the tab bar on Profile: the lit item and its pill
-  const tab = () => { const items = [...document.querySelectorAll('.r-tb-item')], pill = document.querySelector('.r-tb-pill'); if (!items.length) return;
-    items.forEach((it, i) => it.classList.toggle('is-lit', i === items.length - 1) || it.classList.toggle('is-reg', i === items.length - 1));
-    items.forEach((it, i) => it.classList.toggle('is-reg', i === items.length - 1));
+  let eng = null;
+  const fitB = () => { const blk = document.getElementById('pfblk'); if (!blk) return; phone.style.setProperty('--mk-blk-h', (blk.offsetHeight - 38) + 'px'); };
+  const tab = () => { const items = [...document.querySelectorAll('.r-tb .r-tb-item')], pill = document.querySelector('.r-tb-pill'); if (!items.length) return;
+    items.forEach((it, i) => { it.classList.toggle('is-lit', i === items.length - 1); it.classList.toggle('is-reg', i === items.length - 1); });
     const on = items[items.length - 1]; if (pill) { pill.style.left = on.offsetLeft + 'px'; pill.style.width = on.offsetWidth + 'px'; } };
   let tT = 0;
   const toast = c => { clearTimeout(tT); scr.querySelectorAll('.pf-toast').forEach(t => t.remove());
     scr.insertAdjacentHTML('beforeend', '<div class="o-toast pf-toast" role="status"><div class="o-tmsg"><svg viewBox="0 0 24 24" fill="none" stroke="var(--toast-icon-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg><div class="o-tt">' + c.copied + '</div></div></div>');
     if (S.st !== 'copied') tT = setTimeout(() => scr.querySelectorAll('.pf-toast').forEach(t => t.remove()), 3200); };
-  const marks = () => [['pf-st', 'st'], ['pf-os', 'os'], ['pf-mode', 'mode'], ['pf-lang', 'lang'], ['pf-jr', 'jr']].forEach(([id, k]) =>
+  const marks = () => [['pf-opt', 'opt'], ['pf-st', 'st'], ['pf-os', 'os'], ['pf-mode', 'mode'], ['pf-lang', 'lang']].forEach(([id, k]) =>
     document.querySelectorAll('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[k]))));
+  scr.insertAdjacentHTML('beforeend', '<i class="pf-sbg" aria-hidden="true"></i>');
+  const sbg = scr.querySelector('.pf-sbg'), sbOn = () => sbg.classList.toggle('is-on', phone.scrollTop > 2);
+  phone.addEventListener('scroll', sbOn, { passive: true });
+  const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); hsbKit.fits && hsbKit.fits(); } };
   const paint = () => {
     const c = COPY[S.lang];
     dev.classList.toggle('pf-and', S.os === 'and');
     root.dataset.mode = S.mode; document.documentElement.dataset.mode = S.mode; phone.dataset.mode = S.mode;
-    phone.className = 'hm-phone pf'; phone.dataset.jr = S.jr; phone.removeAttribute('data-state');
-    if (S.st === 'guest') phone.innerHTML = guest(c);
-    else phone.innerHTML = block(c) + '<div class="pf-body">' + (['unver', 'rej'].includes(S.st) ? goReal(c) : '') + grid(c) + journey(c) + groups(c) + '</div>';
+    phone.className = 'hm-phone pf'; phone.dataset.opt = S.opt; phone.dataset.pill = 'list'; phone.removeAttribute('data-state');
+    phone.innerHTML = S.st === 'guest' ? guest(c) : ({ a: optA, b: optB, c: optC })[S.opt](c);
     scr.querySelectorAll('.pf-toast').forEach(t => t.remove());
     if (S.st === 'copied') toast(c);
-    drawFlat(); tab(); marks();
-    if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); hsbKit.fits && hsbKit.fits(); }
+    eng = null;
+    if (S.opt === 'c' && S.st !== 'guest') { fitB(); eng = window.__ntBlock(phone, document.getElementById('pfblk'), document.getElementById('pf-rim')); eng.moveTab(true); }
+    drawFlat(); tab(); marks(); kit();
     window.dispatchEvent(new Event('resize'));
-    requestAnimationFrame(() => { drawFlat(); tab(); phone.scrollTop = S.st === 'end' ? phone.scrollHeight : S.st === 'sec' ? 330 : 0; sbOn(); });
+    requestAnimationFrame(() => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } tab(); phone.scrollTop = S.st === 'end' ? phone.scrollHeight : S.st === 'sec' && S.opt !== 'c' ? 330 : 0; sbOn(); });
   };
-  if (window.ResizeObserver) new ResizeObserver(drawFlat).observe(phone);
-  scr.insertAdjacentHTML('beforeend', '<i class="pf-sbg" aria-hidden="true"></i>');
-  const sbg = scr.querySelector('.pf-sbg');
-  const sbOn = () => { const blk = document.getElementById('pfblk'); sbg.classList.toggle('is-on', phone.scrollTop > 2); };
-  phone.addEventListener('scroll', sbOn, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(() => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } }).observe(phone);
   phone.addEventListener('click', e => {
+    const t = e.target.closest('.pc-tabs .r-cb-item');
+    if (t) { if (t.dataset.t === S.tab) return; S.tab = t.dataset.t; const c = COPY[S.lang];
+      phone.querySelectorAll('.pc-tabs .r-cb-item').forEach(x => x.classList.toggle('is-on', x.dataset.t === S.tab));
+      document.getElementById('pcbody').innerHTML = bodyC(c); kit(); return; }
     if (e.target.closest('.pf-sec')) { S.sec = !S.sec; const s = phone.querySelector('.pf-sub'), ch = phone.querySelector('.pf-sec .s-chev'); s.classList.toggle('is-open', S.sec); ch.classList.toggle('is-open', S.sec); }
     else if (e.target.closest('.pf-uid')) toast(COPY[S.lang]);
-    else if (e.target.closest('.pf-theme')) { S.mode = S.mode === 'dark' ? 'light' : 'dark'; const y = phone.scrollTop; paint(); requestAnimationFrame(() => { phone.scrollTop = y; }); }
+    else if (e.target.closest('.pf-theme')) { S.mode = S.mode === 'dark' ? 'light' : 'dark'; const y = phone.scrollTop; paint(); requestAnimationFrame(() => requestAnimationFrame(() => { phone.scrollTop = y; sbOn(); })); }
     else if (e.target.closest('.s-switch')) e.target.closest('.s-switch').classList.toggle('is-on');
   });
-  const seg = (id, k, after) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (after) after(); paint(); });
-  seg('pf-st', 'st', () => { S.sec = S.st === 'sec'; }); seg('pf-os', 'os'); seg('pf-mode', 'mode'); seg('pf-lang', 'lang'); seg('pf-jr', 'jr');
-  S.sec = S.st === 'sec';
-  paint(); addEventListener('load', () => { drawFlat(); tab(); });
+  const seg = (id, k, after) => document.getElementById(id) && document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (after) after(); paint(); });
+  const stSet = () => { S.sec = S.st === 'sec'; S.tab = S.st === 'sec' ? 'settings' : 'client'; };
+  seg('pf-opt', 'opt', stSet); seg('pf-st', 'st', stSet); seg('pf-os', 'os'); seg('pf-mode', 'mode'); seg('pf-lang', 'lang');
+  stSet(); paint(); addEventListener('load', () => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } tab(); });
 })();
 </script>
