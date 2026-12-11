@@ -141,8 +141,28 @@
 .pf .pa-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
 .pf .pa-ic svg { width: 18px; height: 18px; color: inherit !important; }
 .pf[data-opt=a] .s-gr-in { gap: 12px; }
-/* A on scroll: Home's sticky head (.hm-head.is-scrolled) - the title stays put in the menu glass, hairline under it */
-.pf-sbg .pa-bar-t { position: absolute; left: var(--space-gutter); margin: 0; font: var(--type-h-page); letter-spacing: var(--type-h-page-ls); color: var(--c-t1); }
+/* A on scroll = the Order ticket header (order.css .ox-top, HSB TOKENS §7.26b, order O-05): the title row stays on top;
+   over the first 40px the title 20 -> 15 folds into a glass pill (left-aligned here: one side, header rule), and over the
+   first 12px a page-colour fade with blur 10 rises under the row (136 tall). The block's own title hides under it. */
+.pa-oxt { --p: 0; --f: 0; position: absolute; z-index: 39; left: 0; right: 0; top: 0; padding: 58px var(--space-gutter) 8px; pointer-events: none; display: none; }
+.pa-oxt.is-on { display: block; }
+.pa-oxt::before { content: ""; position: absolute; inset: 0 0 auto; height: 136px; z-index: -1; pointer-events: none; opacity: var(--f);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c-bg) 92%, transparent) 0%, color-mix(in srgb, var(--c-bg) 78%, transparent) 40%, color-mix(in srgb, var(--c-bg) 38%, transparent) 70%, transparent 100%); }
+.pa-oxt::after { content: ""; position: absolute; inset: 0 0 auto; height: 136px; z-index: -1; pointer-events: none; opacity: var(--f);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.pa-hrow { display: flex; align-items: center; height: 40px; }
+.pa-ph { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; min-width: 0; max-width: 100%;
+  transform: translateX(calc(-16px * (1 - var(--p)))); }   /* at rest the text sits on the block title's spot; folded, the pill starts at the gutter */
+.pa-pl { position: absolute; inset: 0; border-radius: inherit; opacity: var(--p); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: var(--c-glass-sel); box-shadow: 0 3px 12px rgba(10,11,12,.06), 0 1px 2px rgba(10,11,12,.04); }
+[data-mode=dark] .pa-pl { background: color-mix(in srgb, var(--c-box-bg) 82%, transparent); box-shadow: none; }
+.pa-pl::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(126deg, var(--c-glass-edge) 0%, color-mix(in srgb, var(--c-glass-edge) 75%, var(--c-glass-hi)) 22%, var(--c-glass-hi) 36%, var(--c-glass-hi) 64%, color-mix(in srgb, var(--c-glass-edge) 75%, var(--c-glass-hi)) 80%, color-mix(in srgb, var(--c-glass-edge) 85%, transparent) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pa-px { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: -.005em; color: var(--c-t1); white-space: nowrap;
+  transform: scale(calc(1 + .3333 * (1 - var(--p)))); transform-origin: left center; }
+.pa-oxt.is-guest .pa-ph { display: none; }
+.pf[data-opt=a] .pa-hd .pf-hi { visibility: hidden; }
 .pf[data-opt=a] .s-sr-in { padding-left: 60px; }   /* sub-row titles line up with the row titles after the 32 tile */
 /* B: centred in the block, shortcuts on its foot */
 .pb-in { position: relative; display: grid; justify-items: center; text-align: center; padding-top: 14px; }
@@ -8257,15 +8277,18 @@ window.__ntBlock = (scope, blk, rimG) => {
   scr.insertAdjacentHTML('beforeend', '<i class="pf-sbg" aria-hidden="true"></i>');
   const sbg = scr.querySelector('.pf-sbg'), sbOn = () => sbg.classList.toggle('is-on', phone.scrollTop > 4);
   phone.addEventListener('scroll', sbOn, { passive: true });
-  const bar = c => {   // option A: the status glass grows into Home's sticky head and carries the title at the block title's spot
-    const hd = S.opt === 'a' && S.st !== 'guest' && phone.querySelector('.pa-hd .pf-hi');
-    sbg.innerHTML = ''; sbg.style.height = '';
-    if (!hd) return;
-    const top = hd.getBoundingClientRect().top - scr.getBoundingClientRect().top + phone.scrollTop, row = hd.parentElement.getBoundingClientRect();
-    const rowTop = row.top - scr.getBoundingClientRect().top + phone.scrollTop;
-    sbg.style.height = Math.round(rowTop + row.height + 10) + 'px';
-    const left = hd.getBoundingClientRect().left - scr.getBoundingClientRect().left;
-    sbg.innerHTML = '<h1 class="pa-bar-t" style="top:' + Math.round(top) + 'px;left:' + Math.round(left) + 'px">' + c.profile + '</h1>';
+  scr.insertAdjacentHTML('beforeend', '<div class="pa-oxt" aria-hidden="true"><div class="pa-hrow"><span class="pa-ph"><i class="pa-pl"></i><b class="pa-px"></b></span></div></div>');
+  const ptop = scr.querySelector('.pa-oxt'), ptx = ptop.querySelector('.pa-px');
+  let hp = -1, hf = -1;
+  const ptScroll = () => { const y = Math.max(0, phone.scrollTop), p = Math.min(1, y / 40), f = Math.min(1, y / 12);
+    if (p !== hp) { hp = p; ptop.style.setProperty('--p', p.toFixed(3)); }
+    if (f !== hf) { hf = f; ptop.style.setProperty('--f', f.toFixed(3)); } };
+  phone.addEventListener('scroll', () => requestAnimationFrame(ptScroll), { passive: true });
+  const bar = c => {   // option A: the Order ticket header replaces the status glass
+    const on = S.opt === 'a'; ptop.classList.toggle('is-on', on); ptop.classList.toggle('is-guest', S.st === 'guest'); sbg.style.display = on ? 'none' : '';
+    ptx.textContent = c.profile; hp = hf = -1; ptScroll();
+    const hd = on && phone.querySelector('.pa-hd .pf-hi');   // the title's left edge at rest = the block title's
+    ptop.style.paddingLeft = hd ? Math.round(hd.getBoundingClientRect().left - scr.getBoundingClientRect().left) + 'px' : '';
   };
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); hsbKit.fits && hsbKit.fits(); } };
   const paint = () => {
@@ -8280,7 +8303,7 @@ window.__ntBlock = (scope, blk, rimG) => {
     if (S.opt === 'c' && S.st !== 'guest') { fitB(); eng = window.__ntBlock(phone, document.getElementById('pfblk'), document.getElementById('pf-rim')); eng.moveTab(true); }
     drawFlat(); tab(); marks(); kit(); bar(c);
     window.dispatchEvent(new Event('resize'));
-    requestAnimationFrame(() => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } tab(); phone.scrollTop = S.st === 'end' ? phone.scrollHeight : S.st === 'sec' && S.opt !== 'c' ? 330 : 0; sbOn(); });
+    requestAnimationFrame(() => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } tab(); phone.scrollTop = S.st === 'end' ? phone.scrollHeight : S.st === 'sec' && S.opt !== 'c' ? 330 : 0; sbOn(); ptScroll(); });
   };
   if (window.ResizeObserver) new ResizeObserver(() => { drawFlat(); if (eng) { fitB(); eng.moveTab(true); } }).observe(phone);
   phone.addEventListener('click', e => {
@@ -8292,7 +8315,7 @@ window.__ntBlock = (scope, blk, rimG) => {
     else if (e.target.closest('.pf-uid')) toast(COPY[S.lang]);
     else if (e.target.closest('.pf-theme')) { S.mode = S.mode === 'dark' ? 'light' : 'dark'; const y = phone.scrollTop; paint(); requestAnimationFrame(() => requestAnimationFrame(() => { phone.scrollTop = y; sbOn(); })); }
     else if (e.target.closest('.pf-dark')) { const w = phone.querySelector('.pf-dark .s-switch'); S.mode = S.mode === 'dark' ? 'light' : 'dark'; w.classList.toggle('is-on', S.mode === 'dark');
-      setTimeout(() => { const y = phone.scrollTop; paint(); requestAnimationFrame(() => requestAnimationFrame(() => { phone.scrollTop = y; sbOn(); })); }, 220); }
+      setTimeout(() => { const y = phone.scrollTop; paint(); requestAnimationFrame(() => requestAnimationFrame(() => { phone.scrollTop = y; sbOn(); ptScroll(); })); }, 220); }
     else if (e.target.closest('.s-switch')) e.target.closest('.s-switch').classList.toggle('is-on');
   });
   const seg = (id, k, after) => document.getElementById(id) && document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (after) after(); paint(); });
