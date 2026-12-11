@@ -8092,7 +8092,7 @@ document.addEventListener('click', e => {
   const paint = () => {
     const c = COPY[S.lang];
     dev.classList.toggle('pf-and', S.os === 'and');
-    root.dataset.mode = S.mode; document.documentElement.dataset.mode = S.mode;
+    root.dataset.mode = S.mode; document.documentElement.dataset.mode = S.mode; phone.dataset.mode = S.mode;
     phone.className = 'hm-phone pf'; phone.dataset.jr = S.jr; phone.removeAttribute('data-state');
     if (S.st === 'guest') phone.innerHTML = guest(c);
     else phone.innerHTML = block(c) + '<div class="pf-body">' + (['unver', 'rej'].includes(S.st) ? goReal(c) : '') + grid(c) + journey(c) + groups(c) + '</div>';
