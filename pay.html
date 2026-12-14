@@ -6237,13 +6237,48 @@ body { padding: 0 16px 48px; }
 .py-h-r { flex: none; display: grid; justify-items: end; gap: 4px; }
 .py-h-r b { font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); font-weight: 600; color: var(--c-t1); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .py-empty { padding-top: 96px; }
+
+/* B · withdrawal accounts */
+.py-glyph { font: var(--type-body-em); font-weight: 600; color: var(--c-t1); }
+.py-chev { flex: none; display: flex; color: var(--c-t3, var(--c-t2)); margin-right: -4px; }
+.py-chev .k-icon { --k-icon: 18px; }
+.py-h .m-tag { flex: none; }
+.py-h2 { margin: 0 0 12px; font: var(--type-h-sec); letter-spacing: var(--type-h-sec-ls); color: var(--c-t1); }
+.py-b1 .ky-msg { flex: 1 0 auto; }
+.py-b1 .nt-disc.is-warn { background: var(--tag-warn-fill); color: var(--tag-warn-text); }
+.py-b1 .nt-hero.is-warn::before { background: radial-gradient(circle, color-mix(in srgb, var(--tag-warn-text) 24%, transparent) 0%, transparent 62%); }
+.py-b1 .nt-hero.is-mute::before { display: none; }
+.b-btn .k-icon { flex: none; }
+.py-ro { cursor: default; }
+.py-ro-v { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); }
+.py-hint0 { margin: 0 0 8px; }
+.py-otp { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+.py-otp .ot-code { gap: 8px; }
+.py-ot { position: relative; }
+.py-ot-in { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; cursor: text; caret-color: transparent; }
+.py-ot-in:disabled { cursor: not-allowed; }
+.py-resend { display: flex; justify-content: center; }
+.py-reason { width: 100%; box-sizing: border-box; margin-top: 14px; padding: 12px var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 2px; text-align: left; }
+.py-reason span { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
+.py-reason b { font: var(--type-body); letter-spacing: var(--type-body-ls); font-weight: 400; color: var(--c-t1); }
+.py-reason + .py-rows { margin-top: 10px; }
+.py-st p b { font-weight: 600; color: var(--c-t1); white-space: nowrap; }
+/* the six code boxes, as on the approved OTP page */
+.ot-code { display: grid; gap: 4px; }
+.ot-boxes { display: grid; grid-template-columns: repeat(var(--field-otp-count), minmax(0, 1fr)); gap: var(--field-otp-gap); }
+.ot-box { position: relative; height: var(--field-otp-height); border-radius: var(--field-otp-radius); display: flex; align-items: center; justify-content: center;
+  font: var(--field-otp-digit); letter-spacing: var(--field-otp-digit-ls); color: var(--c-t1); }
+.ot-box .f-caret { animation: otBlink 1s steps(1) infinite; }
+@keyframes otBlink { 50% { opacity: 0; } }
+.ot-err { font: var(--type-small); color: var(--c-down-text); text-align: center; }
+.ot-line { font: var(--type-label); color: var(--c-t2); text-align: center; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · Nạp & rút</div>
-  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button></div></div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
       <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button></div>
@@ -6263,6 +6298,19 @@ body { padding: 0 16px 48px; }
   </div>
   <div class="rv-row" data-step="hist"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="h1-sc"><button data-v="History">History · danh sách</button><button data-v="HistoryEmpty">HistoryEmpty · chưa có giao dịch</button></div>
+  </div>
+  <div class="rv-row" data-step="wacc"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="b1-sc"><button data-v="AccountsList">AccountsList · danh sách</button><button data-v="AccountsEmpty">AccountsEmpty · chưa có tài khoản</button><button data-v="AccountsKycRequired">AccountsKycRequired · chưa KYC</button><button data-v="AccountsKycPending">AccountsKycPending · KYC đang duyệt</button></div>
+  </div>
+  <div class="rv-row" data-step="wform"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="b3-sc"><button data-v="AddForm">AddForm · thẻ ngân hàng TQ</button><button data-v="AddFormAlipay">AddFormAlipay · Alipay</button><button data-v="AddFormIntl">AddFormIntl · ngân hàng ngoài TQ</button>
+      <button data-v="AddFormEmpty">AddFormEmpty · trống</button><button data-v="AddFormErrors">AddFormErrors · lỗi field</button><button data-v="AddFormUploadError">AddFormUploadError · ảnh tải lỗi</button></div>
+  </div>
+  <div class="rv-row" data-step="wotp"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="b4-sc"><button data-v="Otp">Otp · nhập mã</button><button data-v="OtpError">OtpError · sai mã</button><button data-v="OtpExpired">OtpExpired · mã hết hạn</button><button data-v="OtpLocked">OtpLocked · khoá 30 phút</button></div>
+  </div>
+  <div class="rv-row" data-step="wdet"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button></div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -7143,7 +7191,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>
-const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+"};
+const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>", "credit-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" /></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+"};
 </script>
 <script>(() => {
   // NextTrade Deposit and Withdraw prototype. The phone is live.
@@ -7332,13 +7380,136 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-scroll"><div class="ky-in py-hin">' + list + '</div></div></div>';
   }
 
+  // ---------- B · withdrawal accounts ----------
+  const tile = x => '<span class="py-h-ic">' + (x.length === 1 ? '<b class="py-glyph">' + x + '</b>' : ic(x)) + '</span>';
+  const chev = () => '<span class="py-chev">' + ic('chevron-right') + '</span>';
+  const ACC_ROWS = [
+    { mark: '工', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', status: 'Approved', tag: 'up', go: 'AccountDetail' },
+    { mark: '支', name: 'Alipay 支付宝', number: '•••• 5678', status: 'Under review', tag: 'warn', go: 'AccountDetailPending' },
+    { mark: '招', name: 'CMB 招商银行', number: 'Bank card •••• 9012', status: 'Rejected', tag: 'down', go: 'AccountDetailRejected' }
+  ];
+  const SC_B1 = { AccountsList: 'list', AccountsEmpty: 'empty', AccountsKycRequired: 'kycRequired', AccountsKycPending: 'kycPending' };
+  function b1Screen() {
+    const k = SC_B1[S.b1] || 'list';
+    const row = r => '<div class="py-h k-press-neutral" role="button" data-act="accrow" data-v="' + r.go + '">' + tile(r.mark) +
+      '<span class="py-h-tx"><b>' + r.name + '</b><span>' + r.number + '</span></span>' +
+      '<span class="m-tag m-tag-' + r.tag + '"><span class="m-tag-l">' + r.status + '</span></span>' + chev() + '</div>';
+    const msg = (cls, icon, title, body) => '<div class="ky-msg"><div class="nt-hero ' + cls + '"><div class="nt-disc k-rim ' + cls + '">' + ic(icon) + '</div></div><h1>' + title + '</h1>' + (body ? '<p>' + body + '</p>' : '') + '</div>';
+    const body = k === 'list' ? '<div class="ky-in py-hin"><div class="py-hl k-box k-rim">' + ACC_ROWS.map(row).join('') + '</div></div>'
+      : k === 'empty' ? msg('is-mute', 'landmark', 'No withdrawal accounts')
+      : k === 'kycRequired' ? msg('is-mute', 'id-card', 'Verify your identity first')
+      : msg('is-warn', 'clock', 'Verification under review', 'You can add an account once it\'s approved.');
+    const foot = k === 'kycPending' ? '' : '<div class="ky-foot">' + (k === 'kycRequired' ? btn('Verify identity', 'kyc') : btnIc('plus', 'Add account', 'addacc')) + '</div>';
+    return '<div class="ky">' + head(['chevron-left', 'back', 'Back'], 'Withdrawal accounts') + '<div class="ky-scroll py-b1">' + body + '</div>' + foot + '</div>';
+  }
+  const btnIc = (icon, label, act) => '<div class="b-btn b-lg b-expand k-bubble b-primary k-press-brand k-held-drift k-rim-primary" role="button" data-act="' + act + '">' + ic(icon, '--k-icon:20px') + '<span class="b-label">' + label + '</span></div>';
+
+  function b2Screen() {
+    const row = (icon, label, type) => '<div class="py-h k-press-neutral" role="button" data-act="atype" data-v="' + type + '">' + tile(icon) + '<span class="py-h-tx"><b>' + label + '</b></span>' + chev() + '</div>';
+    return '<div class="ky">' + head(['chevron-left', 'b2back', 'Back'], 'Add account') + '<div class="ky-scroll"><div class="ky-in py-hin">' +
+      '<h2 class="py-h2">Choose account type</h2><div class="py-hl k-box k-rim">' +
+      row('credit-card', 'Bank card in China 中国银行卡', 'cnBank') + row('支', 'Alipay 支付宝', 'alipay') + row('globe', 'Bank account outside China', 'intl') + '</div></div></div></div>';
+  }
+
+  // add form: bank card in China / Alipay / outside China; holder name comes from KYC, locked
+  const BANKS = [['ICBC', 'ICBC 工商银行'], ['CCB', 'CCB 建设银行'], ['ABC', 'ABC 农业银行'], ['BOC', 'BOC 中国银行'], ['CMB', 'CMB 招商银行'], ['BOCOM', 'BoCom 交通银行'], ['PSBC', 'PSBC 邮储银行']];
+  const CTRY = [['MY', 'Malaysia'], ['SG', 'Singapore'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['PH', 'Philippines'], ['IN', 'India'], ['GB', 'United Kingdom']];
+  const clean = x => (x || '').replace(/[\s-]/g, '');
+  const DEFS = {
+    cnBank: [
+      { id: 'bank', label: 'Bank', select: BANKS, ph: 'Select bank', check: x => x ? '' : 'Select a bank.', need: 'Bank' },
+      { id: 'card', label: 'Card number', mode: 'numeric', ph: '6222 0000 0000 0000', hint: '16–19 digits', check: x => /^\d{16,19}$/.test(clean(x)) ? '' : 'Enter 16–19 digits.', need: 'Card number' },
+      { id: 'branch', label: 'Branch 开户支行', ph: 'e.g. Shanghai Pudong Branch', check: x => (x || '').trim().length >= 2 ? '' : 'Enter the branch name.', need: 'Branch' }],
+    alipay: [
+      { id: 'alipay', label: 'Alipay account', mode: 'email', ph: 'Phone number or email', check: x => /^1\d{10}$/.test(clean(x)) || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((x || '').trim()) ? '' : 'Enter a phone number or email.', need: 'Alipay account' }],
+    intl: [
+      { id: 'country', label: 'Bank country', select: CTRY, ph: 'Select country', check: x => x ? '' : 'Select a country.', need: 'Bank country' },
+      { id: 'bankName', label: 'Bank name', ph: 'e.g. Maybank', check: x => (x || '').trim().length >= 2 ? '' : 'Enter the bank name.', need: 'Bank name' },
+      { id: 'accountNo', label: 'Account number or IBAN', ph: '', check: x => /^[A-Za-z0-9]{5,34}$/.test(clean(x)) ? '' : 'Enter 5–34 letters or digits.', need: 'Account number' },
+      { id: 'swift', label: 'SWIFT / BIC', ph: 'e.g. MBBEMYKL', hint: '8 or 11 characters', check: x => /^[A-Za-z0-9]{8}([A-Za-z0-9]{3})?$/.test(clean(x)) ? '' : 'Enter 8 or 11 characters.', need: 'SWIFT / BIC' }]
+  };
+  const FILLED = { cnBank: { bank: 'CCB', card: '6217 0012 3456 7788', branch: 'Shanghai Xuhui Branch' }, alipay: { alipay: '13812345678' }, intl: { country: 'MY', bankName: 'Maybank', accountNo: '5140 1234 5678', swift: 'MBBEMYKL' } };
+  const BAD = { cnBank: { bank: 'ICBC', card: '6222 0212 34', branch: '' }, alipay: { alipay: '1381234' }, intl: { country: 'MY', bankName: '', accountNo: '51', swift: 'MBBEMY' } };
+  const SC_B3 = { AddForm: ['cnBank', 'filled'], AddFormAlipay: ['alipay', 'filled'], AddFormIntl: ['intl', 'filled'], AddFormEmpty: ['cnBank', 'empty'], AddFormErrors: ['cnBank', 'errors'], AddFormUploadError: ['cnBank', 'uploadError'] };
+  function resetB3(v) {
+    const [type, sc] = SC_B3[v] || SC_B3.AddForm; S.b3 = v; S.ftype = type;
+    S.fv = Object.assign({}, sc === 'empty' ? {} : sc === 'errors' ? BAD[type] : FILLED[type]);
+    S.ft = {}; S.freq = sc === 'errors'; if (S.freq) Object.keys(S.fv).forEach(k => { S.ft[k] = true; });
+    S.up = sc === 'filled' ? 'done' : sc === 'uploadError' ? 'error' : 'empty'; clearTimeout(S.upT);
+  }
+  const newForm = type => { resetB3({ cnBank: 'AddFormEmpty', alipay: 'AddFormAlipay', intl: 'AddFormIntl' }[type]); S.ftype = type; S.fv = {}; S.ft = {}; S.freq = false; S.up = 'empty'; S.b3 = null; };
+  function fvals() {
+    const missing = [], fields = DEFS[S.ftype].map(d => { const v = S.fv[d.id] || '', e = d.check(v); if (e) missing.push(d.need);
+      return { d, v, e, show: !!e && !!S.ft[d.id] && (v !== '' || S.freq) }; });
+    if (S.up !== 'done') missing.push('Proof of account');
+    return { fields, missing };
+  }
+  function b3Screen() {
+    const { fields, missing } = fvals(), t = S.ftype;
+    const field = f => { const d = f.d;
+      const inner = d.select
+        ? '<select class="ky-inp ky-sel' + (f.v ? '' : ' is-empty') + '" id="f-' + d.id + '" data-ff="' + d.id + '"><option value="">' + d.ph + '</option>' + d.select.map(([v, l]) => '<option value="' + v + '"' + (v === f.v ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span>'
+        : '<input class="ky-inp" id="f-' + d.id + '" data-ff="' + d.id + '" type="text" inputmode="' + (d.mode || 'text') + '" placeholder="' + d.ph + '" value="' + esc(f.v) + '" autocomplete="off"></span>';
+      return '<div class="f-col ky-grp"><label class="ky-grp-l" for="f-' + d.id + '">' + d.label + '</label><div class="f-tf k-box k-bubble f-pf ky-tf ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in">' + inner + '</div>' +
+        (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : d.hint ? '<div class="ky-hint">' + d.hint + '</div>' : '') + '</div>'; };
+    const act = (a, l) => '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="' + a + '">' + l + '</span>';
+    const thumb = dim => '<div class="ky-thumb' + (dim ? ' is-dim' : '') + '" aria-hidden="true"><i style="width:70%"></i><i style="width:50%"></i><i style="width:60%"></i></div>';
+    const up = S.up === 'empty' ? '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="upadd">' + ic('camera') + '<span>Add photo</span></div>'
+      : S.up === 'uploading' ? '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div></div>'
+      : S.up === 'done' ? '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b>proof.jpg</b></div>' + act('upremove', 'Remove') + '</div>'
+      : '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b></div>' + act('upadd', 'Retry') + '</div>';
+    const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + (t === 'intl' ? 'WANG XIAOMING' : '王小明') + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
+    const proof = '<div class="ky-grp"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">' + (t === 'alipay' ? 'Screenshot of your Alipay profile showing your name and account.' : 'Screenshot or photo showing the holder name and account number.') + '</div>' + up + '</div>';
+    const foot = missing.length ? btn('Continue', null, 'off') + why('Still needed: ' + missing.join(', ')) : btn('Continue', 'fnext');
+    return '<div class="ky">' + head(['chevron-left', 'b3back', 'Back'], { cnBank: 'Bank card in China', alipay: 'Alipay', intl: 'Bank account' }[t]) +
+      '<div class="ky-scroll"><div class="ky-in">' + holder + fields.map(field).join('') + proof + '</div></div><div class="ky-foot">' + foot + '</div></div>';
+  }
+
+  // email code for a new account: the approved six-box layout, Payment's copy and states
+  const SC_B4 = { Otp: '', OtpError: 'error', OtpExpired: 'expired', OtpLocked: 'locked' };
+  const resetB4 = v => { S.b4 = v; S.oerr = SC_B4[v] || ''; S.code = S.oerr ? '482913' : ''; };
+  function b4Screen() {
+    const full = /^\d{6}$/.test(S.code), locked = S.oerr === 'locked', ok = full && !S.oerr;
+    const ring = S.oerr ? ' k-ring f-ring-err' : '';
+    const boxes = [0, 1, 2, 3, 4, 5].map(i => { const d = S.code[i] || '', focus = S.ofocus && !locked && !S.oerr && i === Math.min(S.code.length, 5) && !full;
+      return '<div class="ot-box k-box' + (ring || (focus ? ' k-ring f-ring-focus' : ' k-rim')) + '">' + (d ? '<span>' + d + '</span>' : focus ? '<i class="f-caret"></i>' : '') + '</div>'; }).join('');
+    const err = { error: 'Incorrect code.', expired: 'Code expired.', locked: 'Too many attempts. Try again in 30 minutes.' }[S.oerr];
+    const after = S.oerr === 'expired' ? '<div class="py-resend"><span class="b-link k-bubble k-press-brand" role="button" data-act="resend"><span>Resend code</span></span></div>' : locked ? '' : '<div class="ot-line">Resend code in 0:45</div>';
+    const foot = (ok ? btn('Submit', 'osubmit') : btn('Submit', null, 'off')) + why(!full && !locked ? 'Still needed: Code' : '');
+    return '<div class="ky">' + head(['chevron-left', 'b4back', 'Back'], 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' +
+      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>w•••@example.com</b></div></div>' +
+      '<div class="ot-code"><label class="ky-grp-l" for="otp">6-digit code</label><div class="py-ot">' + '<div class="ot-boxes">' + boxes + '</div>' +
+      '<input class="py-ot-in" id="otp" data-f="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + S.code + '"' + (locked ? ' disabled' : '') + ' aria-label="6-digit code"></div>' +
+      (err ? '<div class="ot-err" role="alert">' + err + '</div>' : '') + '</div>' + after + '</div></div><div class="ky-foot">' + foot + '</div></div>';
+  }
+
+  // account detail · submitted
+  const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted' };
+  function b5Screen() {
+    const k = SC_B5[S.b5] || 'approved';
+    const T = { approved: ['is-ok', 'check', 'Approved', ''], pending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'],
+      rejected: ['is-bad', 'x', 'Rejected', ''], submitted: ['is-warn', 'clock', 'Account submitted', 'You can withdraw to this account once it\'s approved. We\'ll email the result to <b>w•••@example.com</b>.'] }[k];
+    const data = k === 'pending' ? [['Type', 'Alipay'], ['Alipay account', '•••• 5678'], ['Account holder', '王小明'], ['Added', '13 Dec 2026']]
+      : k === 'submitted' ? [['Type', 'Bank card in China'], ['Bank', 'CCB 建设银行'], ['Card number', '•••• 7788'], ['Branch', 'Shanghai Xuhui Branch'], ['Account holder', '王小明']]
+      : k === 'rejected' ? [['Type', 'Bank card in China'], ['Bank', 'CMB 招商银行'], ['Card number', '•••• 9012'], ['Branch', 'Beijing Chaoyang Branch'], ['Account holder', '王小明'], ['Added', '10 Dec 2026']]
+      : [['Type', 'Bank card in China'], ['Bank', 'ICBC 工商银行'], ['Card number', '•••• 1234'], ['Branch', 'Shanghai Pudong Branch'], ['Account holder', '王小明'], ['Added', '2 Dec 2026']];
+    const tone = T[0] === 'is-ok' ? '' : T[0];
+    const hd = k === 'submitted' ? '<div class="ky-head ky-head-plain"><h1 class="ky-title">Add account</h1></div>' : head(['chevron-left', 'b5back', 'Back'], 'Account details');
+    const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' ? btn('Remove account', 'b5remove', 'glass') : '';
+    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
+      '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
+      (k === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>The screenshot doesn\'t show the account holder name.</b></div>' : '') +
+      '<div class="py-rows k-box k-rim">' + data.map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div></div></div>' +
+      (foot ? '<div class="ky-foot">' + foot + '</div>' : '') + '</div>';
+  }
+
   // ---------- render ----------
   let lastView = null;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
-    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : d1Screen();
+    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' ? b4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
     scr.classList.toggle('is-ptp', S.view === 'ptp');
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
@@ -7349,14 +7520,30 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, modes: S.mode, 'ky-w': S.w };
+    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, 'b1-sc': S.b1, 'b3-sc': S.b3, 'b4-sc': S.b4, 'b5-sc': S.b5, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== S.view; });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
   }
 
   // ---------- events ----------
-  root.addEventListener('input', e => { if (e.target.dataset.f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); } });
-  root.addEventListener('focusout', e => { if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); } });
+  root.addEventListener('input', e => {
+    const f = e.target.dataset.f, ff = e.target.dataset.ff;
+    if (f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); }
+    else if (f === 'code') { S.code = e.target.value.replace(/\D/g, '').slice(0, 6); if (S.oerr !== 'locked') S.oerr = ''; S.b4 = null; render(); }
+    else if (ff) { S.fv[ff] = e.target.value; S.b3 = null; if (e.target.tagName === 'SELECT') S.ft[ff] = true; render(); }
+  });
+  // the caret box follows focus without a re-render (a re-render moves focus and would loop)
+  const paintCaret = () => { const bs = root.querySelectorAll('.ot-box'); if (!bs.length || S.oerr) return;
+    const i = Math.min(S.code.length, 5), on = S.ofocus && S.code.length < 6;
+    bs.forEach((b, j) => { const f = on && j === i; b.classList.toggle('k-ring', f); b.classList.toggle('f-ring-focus', f); b.classList.toggle('k-rim', !f);
+      const c = b.querySelector('.f-caret'); if (f && !c && !b.textContent) b.innerHTML = '<i class="f-caret"></i>'; if (!f && c) c.remove(); });
+    kit(); };
+  root.addEventListener('focusin', e => { if (e.target.dataset.f === 'code') { S.ofocus = true; paintCaret(); } });
+  root.addEventListener('focusout', e => {
+    if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); }
+    else if (e.target.dataset.f === 'code') { S.ofocus = false; paintCaret(); }
+    else if (e.target.dataset.ff) { S.ft[e.target.dataset.ff] = true; setTimeout(render, 0); }
+  });
   root.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
     switch (el.dataset.act) {
@@ -7385,7 +7572,20 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'hback': S.view = 'dep1'; break;
       case 'tab': S.tab = el.dataset.v; break;
       case 'hrow': if (!SC_D3[el.dataset.v]) return; S.view = 'dep3'; resetD3(el.dataset.v); break;   // withdrawal rows open with the withdrawal group
-      default: return;   // back: a page of the prototype
+      // withdrawal accounts
+      case 'accrow': S.view = 'wdet'; S.b5 = el.dataset.v; break;
+      case 'addacc': S.view = 'wtype'; break;
+      case 'b2back': S.view = 'wacc'; break;
+      case 'atype': S.view = 'wform'; newForm(el.dataset.v); break;
+      case 'b3back': S.view = 'wtype'; break;
+      case 'upadd': S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
+      case 'upremove': S.up = 'empty'; S.b3 = null; break;
+      case 'fnext': if (fvals().missing.length) return; S.view = 'wotp'; resetB4('Otp'); break;
+      case 'b4back': S.view = 'wform'; break;
+      case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
+      case 'osubmit': S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
+      case 'b5back': case 'b5done': case 'b5remove': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
+      default: return;   // back, kyc: pages of the prototype
     }
     render();
   });
@@ -7398,6 +7598,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('pp-sc', v => { S.view = 'ptp'; resetPP(v); });
   bind('d3-sc', v => { S.view = 'dep3'; resetD3(v); });
   bind('h1-sc', v => { S.view = 'hist'; resetH1(v); });
+  bind('b1-sc', v => { S.view = 'wacc'; S.b1 = v; });
+  bind('b3-sc', v => { S.view = 'wform'; resetB3(v); });
+  bind('b4-sc', v => { S.view = 'wotp'; resetB4(v); });
+  bind('b5-sc', v => { S.view = 'wdet'; S.b5 = v; });
   bind('modes', v => { S.mode = v; });
   bind('ky-w', v => { S.w = v; });
 
@@ -7419,16 +7623,27 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Hoàn tất / đang xem xét / đã hoàn tiền · DepositStatusSuccess, DepositStatusReview, DepositStatusRefunded', 'Tình huống tương ứng'],
     ['Lịch sử, tab All / Deposits / Withdrawals, bấm dòng mở chi tiết · History', '<code>Lịch sử</code>; hoặc nút lịch sử ở màn số tiền, "View history" ở màn trạng thái'],
     ['Chưa có giao dịch · HistoryEmpty', 'Tình huống <code>HistoryEmpty</code>'],
+    ['Tài khoản nhận tiền rút: đã duyệt / đang duyệt / bị từ chối · AccountsList', '<code>Rút · tài khoản nhận</code>, tình huống <code>AccountsList</code>; bấm dòng mở chi tiết'],
+    ['Chưa có tài khoản · chưa KYC · KYC đang duyệt · AccountsEmpty, AccountsKycRequired, AccountsKycPending', 'Tình huống tương ứng'],
+    ['Chọn loại tài khoản · AddType', '<code>Rút · chọn loại tài khoản</code>; hoặc "Add account"'],
+    ['Form thẻ ngân hàng TQ / Alipay / ngân hàng ngoài TQ, tên chủ tài khoản khoá · AddForm, AddFormAlipay, AddFormIntl', '<code>Rút · thêm tài khoản</code>, tình huống tương ứng; hoặc chọn loại ở màn trước'],
+    ['Form trống / lỗi field / ảnh tải lỗi · AddFormEmpty, AddFormErrors, AddFormUploadError', 'Tình huống tương ứng; gõ sai rồi rời ô để thấy lỗi'],
+    ['Mã email: nhập / sai / hết hạn / khoá 30 phút · Otp, OtpError, OtpExpired, OtpLocked', '<code>Rút · mã email</code>, tình huống tương ứng; hoặc Continue ở form'],
+    ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
+    ['Chi tiết: đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
   ];
   document.getElementById('ky-map').innerHTML = '<h2>Nạp · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
 
-  resetD1('Main'); resetD2('DepositConfirm'); resetD3('DepositStatus'); resetH1('History'); S.view = 'dep1';
+  resetD1('Main'); resetD2('DepositConfirm'); resetD3('DepositStatus'); resetH1('History'); S.b1 = 'AccountsList'; resetB3('AddForm'); resetB4('Otp'); S.b5 = 'AccountDetail'; S.view = 'dep1';
   const v1 = q.get('d1'); if (v1 && SC_D1[v1]) { resetD1(v1); S.view = 'dep1'; }
   resetPP('PtpCashier');
   const v3 = q.get('pp'); if (v3 && SC_PP[v3]) { resetPP(v3); S.view = 'ptp'; }
   const v2 = q.get('d2'); if (v2 && SC_D2[v2]) { resetD2(v2); S.view = 'dep2'; }
   const v4 = q.get('d3'); if (v4 && SC_D3[v4]) { resetD3(v4); S.view = 'dep3'; }
   const v5 = q.get('h1'); if (v5 && SC_H1[v5]) { resetH1(v5); S.view = 'hist'; }
+  [['b1', SC_B1, v => { S.b1 = v; }, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, v => { S.b5 = v; }, 'wdet']]
+    .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
+  if (q.get('view') === 'wtype') S.view = 'wtype';
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
