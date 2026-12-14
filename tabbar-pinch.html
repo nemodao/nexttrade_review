@@ -19,6 +19,10 @@
 .tp-ring { background: var(--k-ring-img); }
 .tp-top { background: linear-gradient(180deg, rgba(255,255,255,.7) 0%, rgba(255,255,255,.18) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,0) 82%, rgba(255,255,255,.2) 100%); }
 .r-tb-glass[data-mode=dark] > .tp-top, [data-mode=dark] .tp-top { background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.04) 30%, rgba(255,255,255,0) 52%, rgba(255,255,255,0) 82%, rgba(255,255,255,.06) 100%); }
+/* owner 14 Dec "xoá cái nền sau nó": the dips are cut out of both foot layers, the progressive blur (hm-pblur) and the
+   page-colour veil on the lower half (hm-tabbar::before), so the page shows through clear */
+.tp-on.tp-cut .hm-tabbar:not(.mk-tabbar)::before { -webkit-mask-image: linear-gradient(#000 0 0), var(--tp-hole); mask-image: linear-gradient(#000 0 0), var(--tp-hole);
+  -webkit-mask-composite: source-out; mask-composite: subtract; }
 </style><title>NextTrade · Thanh menu thắt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -6597,7 +6601,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 </style>
 <div class="bp-top">
 <div class="rv-seg" id="tp-d"><button data-v="0">Không thắt (hiện tại)</button><button data-v="4">Thắt nhẹ</button><button data-v="6">Thắt vừa</button><button data-v="9">Thắt sâu</button></div>
-<div class="rv-seg" id="tp-fb"><button data-v="keep">Mờ chân màn: giữ trong chỗ thắt</button><button data-v="cut">Mờ chân màn: khoét chỗ thắt</button></div>
+<div class="rv-seg" id="tp-fb"><button data-v="keep">Nền chân màn: giữ trong chỗ thắt</button><button data-v="cut">Nền chân màn: xoá ở chỗ thắt</button></div>
 <div class="rv-seg" id="bp-os"><button data-v="ios">iPhone 402</button><button data-v="and">Android 360</button></div>
 </div><div class="rv-top" id="rvtop">
   <div class="rv-seg" id="states" role="group" aria-label="Section 1">
@@ -6844,7 +6848,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 <tr><td>TB-P2</td><td>Độ thắt</td><td>d chờ owner chọn: nhẹ 4, vừa 6, sâu 9 (mỗi mép). Rộng chỗ thắt 56 (28 mỗi bên tâm; owner 14/12 muốn chỗ toả ra bo mềm hơn bản 32).</td></tr>
 <tr><td>TB-P3</td><td>Tab đầu / cuối</td><td>Chỗ thắt chỉ có khi tâm nằm trong phần thẳng của thanh: tâm cách đầu thanh ≥ 29 + 28 thì đủ d; từ 29 tới 57 thì d và bề rộng giảm dần về 0; dưới 29 thì không thắt. Nên tab đầu / cuối chỉ thắt phía trong.</td></tr>
 <tr><td>TB-P4</td><td>Chuyển động</td><td>Chỗ thắt luôn tính từ vị trí viên chọn ở từng khung hình, nên chạy cùng viên chọn với chuyển động sẵn có của app (trang review dùng 340 ms ease-out). Không thêm chuyển động riêng.</td></tr>
-<tr><td>TB-P6</td><td>Lớp mờ chân màn</td><td>Lớp mờ dần ở chân màn (blur 1 → 12 dưới cả vùng thanh) làm chỗ thắt vẫn trông mờ như còn kính (owner 14/12 hỏi). Bản khoét: lớp này bị khoét đúng phần lõm (hình viên nhộng trừ hình thắt), mép khoét mềm 2, nên trong chỗ thắt nhìn rõ trang phía sau. Chờ owner chọn giữ hay khoét.</td></tr>
+<tr><td>TB-P6</td><td>Lớp mờ chân màn</td><td>Lớp mờ dần ở chân màn (blur 1 → 12 dưới cả vùng thanh) làm chỗ thắt vẫn trông mờ như còn kính (owner 14/12 hỏi). Bản xoá (owner 14/12 "xoá cái nền sau nó"): cả hai lớp nền chân màn, lớp mờ dần và lớp phủ màu nền trang ở nửa dưới (0 → 88%), bị khoét đúng phần lõm (hình viên nhộng trừ hình thắt), mép khoét mềm 2, nên trong chỗ thắt nhìn rõ trang phía sau. Trong chỗ lõm không còn gì, nhìn thẳng xuống trang.</td></tr>
 <tr><td>TB-P5</td><td>Viền và bóng</td><td>Viền sáng 1 (gradient 126° của thanh) và vệt sáng mép trên (liquid) vẽ theo cùng path, chạy vào chỗ lõm. Bóng đổ của thanh giữ trên hình viên nhộng nguyên (bóng mềm, không thấy khác).</td></tr>
 </table></section>
 </div>
@@ -8165,13 +8169,15 @@ document.addEventListener('click', e => {
     const m = 'url("data:image/svg+xml;utf8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "' viewBox='0 0 " + W + " " + H + "'><path d='" + d + "' fill='none' stroke='#000' stroke-width='2'/></svg>") + '")';
     [ring, top].forEach(e => { e.style.webkitMaskImage = e.style.maskImage = m; });
     // the screen-foot blur (hm-pblur) sits under the whole bar area; fb=cut punches it out of the dips (soft edge 2)
+    scr.classList.toggle('tp-cut', S.fb === 'cut');
     pb.forEach((e, i) => { if (S.fb !== 'cut') { e.style.webkitMaskImage = e.style.maskImage = pbm[i]; e.style.webkitMaskComposite = e.style.maskComposite = ''; return; }
       const pr = pbh.getBoundingClientRect(), gr = glass.getBoundingClientRect(), k = pr.width / (pbh.offsetWidth || 1) || 1, PW2 = pbh.offsetWidth, PH = pbh.offsetHeight;
       const gx = n((gr.left - pr.left) / k), gy = n((gr.top - pr.top) / k);
       const hole = "<svg xmlns='http://www.w3.org/2000/svg' width='" + PW2 + "' height='" + PH + "' viewBox='0 0 " + PW2 + " " + PH + "'><filter id='f' x='-10%' y='-50%' width='120%' height='200%'><feGaussianBlur stdDeviation='2'/></filter><path filter='url(#f)' fill-rule='evenodd' transform='translate(" + gx + " " + gy + ")' d='" + shape(W, H, []) + " " + d + "'/></svg>";
       const u = 'url("data:image/svg+xml;utf8,' + encodeURIComponent(hole) + '")';
       e.style.webkitMaskImage = e.style.maskImage = pbm[i] + ', ' + u;
-      e.style.maskComposite = 'subtract'; e.style.webkitMaskComposite = 'source-out'; });
+      e.style.maskComposite = 'subtract'; e.style.webkitMaskComposite = 'source-out';
+      if (i === 0) pbh.parentNode.style.setProperty('--tp-hole', u); });
   };
   // tap: the pill slides (review stand-in for the app's own motion), the pinch is redrawn from the pill every frame (TB-P4)
   let raf = 0;
