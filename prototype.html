@@ -331,7 +331,7 @@ const PAGES = [
       go: [['.b-btn.b-glass', 'login'], ['.b-btn.b-primary', 'otp']] },
     { id: 'otp', name: 'Chọn kênh nhận OTP', file: 'otp.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['states', 'Kênh']] },
     { id: 'otp-code', name: 'Nhập mã OTP', file: 'otp-code.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['states', 'Trạng thái']] },
-    { id: 'password', name: 'Mật khẩu', file: 'password.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['scrs', 'Màn'], ['states', 'Trạng thái']],
+    { id: 'password', name: 'Mật khẩu', file: 'password.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['scrs', 'Màn'], ['states', 'Trạng thái', null, ['warn']]],
       go: [['.b-btn.b-primary', 'login']] },
     { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', BIO], groups: [['bp-show', 'Popup', 'act']] },
   ]],
