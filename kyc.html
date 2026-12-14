@@ -5827,6 +5827,7 @@ body { padding: 0 16px 48px; }
 .rv-spec td { vertical-align: top; padding: 9px 8px; border-bottom: 1px solid #2C2C30; }
 .rv-spec td:first-child { color: #FFFFFF; width: 38%; }
 .rv-spec code { color: #7FD7E6; font-size: 12px; }
+.rv-row[hidden] { display: none; }
 .rv-pend { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; background: #3A2F17; color: #E0B35A; }
 
 /* the phone frame (Home's) */
@@ -5868,6 +5869,7 @@ body { padding: 0 16px 48px; }
 .ky-intro b { font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); color: var(--c-t1); font-weight: 600; }
 .ky-intro span { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
 .ky-prog { display: grid; gap: 8px; margin-top: -8px; }
+.ky-prog:first-child { margin-top: 4px; }
 .ky-prog-l { display: flex; justify-content: space-between; gap: 12px; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
 .ky-prog-l b { font: var(--type-small-em); color: var(--c-t1); }
 .ky-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--flow-progress-gap); }
@@ -6031,18 +6033,60 @@ body { padding: 0 16px 48px; }
 /* camera is always dark: its glass button is the dark glass on black, white label */
 .ky-cam .b-glass { background: rgba(255,255,255,.14); box-shadow: none; }
 .ky-cam .b-glass .b-label { color: #fff; }
+
+/* ---- step 2 · address ---- */
+.ky-tf.is-area { height: auto; min-height: 96px; align-items: flex-start; }
+.ky-tf.is-area .f-tf-in { height: auto; padding: 12px 0; }
+.ky-area { resize: none; line-height: 22px; height: 66px; font-family: inherit; }
+.ky-sel { appearance: none; -webkit-appearance: none; cursor: pointer; }
+.ky-sel.is-empty { color: var(--field-placeholder); }
+.ky-tf .ky-chev { color: var(--flow-field-chevron-color); }
+.ky-tf .ky-chev .k-icon { --k-icon: var(--flow-field-chevron); }
+.ky-opt { color: var(--c-t2); font: var(--type-label); }
+.ky-res { padding-right: 4px; }
+.ky-res .f-vf-val { display: flex; align-items: center; gap: 10px; }
+.ky-res .f-flag { width: 22px; height: 22px; }
+.ky-more, .ky-link { align-self: flex-start; min-height: 44px; display: flex; align-items: center; cursor: pointer; margin: -10px 0; font: var(--type-link); letter-spacing: var(--type-link-ls); font-weight: 600; color: var(--c-accent-text); }
+.ky-link { margin: -6px 0 -10px; }
+.ky-decl { display: flex; flex-direction: column; gap: 10px; }
+.ky-decl h2, .ky-ro h2 { margin: 0; font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); font-weight: 600; }
+.ky-chk { align-items: flex-start; }
+.ky-chk .f-check { margin-top: 1px; }
+.ky-chk.is-off { cursor: default; color: var(--c-t3); }
+.ky-chk.is-off .f-check { opacity: .5; }
+.ky-lock { display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--radius-small); background: var(--c-warn-soft); color: var(--c-warn-text); font: var(--type-label); letter-spacing: var(--type-label-ls); }
+.ky-lock .k-icon { --k-icon: 16px; flex: none; margin-top: 1px; }
+/* fix mode: the rest read-only in one box */
+.ky-ro { padding: 14px var(--space-card-pad); border-radius: var(--radius-box); display: flex; flex-direction: column; gap: 12px; }
+.ky-ro-r { display: grid; gap: 2px; }
+.ky-ro-r span { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
+.ky-ro-r b { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); font-weight: 400; }
+.ky-ro-n { font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
+/* declaration sheet: checkbox option rows */
+.ky-dopt { display: flex; align-items: flex-start; gap: 12px; padding: 14px var(--space-s16); border-radius: var(--radius-tile); cursor: pointer; }
+.ky-dopt .f-check { flex: none; margin-top: 1px; }
+.ky-dopt.is-off { cursor: default; }
+.ky-dopt-t { display: grid; gap: 2px; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); text-align: left; }
+.ky-dopt-t small { font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
+/* not eligible */
+.ky-ne { justify-content: flex-start; padding-top: 36px; gap: 10px; }
+.ky-ne h1 { font: var(--type-h-sec); letter-spacing: var(--type-h-sec-ls); }
+.ky-ne-box { margin-top: 10px; width: 100%; box-sizing: border-box; padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 12px; text-align: left; }
+.ky-ne-box div { display: flex; gap: 10px; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); }
+.ky-ne-box .k-icon { --k-icon: 18px; flex: none; color: var(--c-t2); margin-top: 1px; }
 </style>
 </head><body>
 <div class="rv-top">
-  <div class="rv-title">NextTrade · KYC — Bước 1 · Giấy tờ + thông tin cá nhân, và các màn phụ</div>
-  <div class="rv-row"><span class="rv-lab">Tình huống</span>
+  <div class="rv-title">NextTrade · KYC</div>
+  <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button></div></div>
+  <div class="rv-row" data-step="1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ky-sc">
       <button data-v="DocEmpty">DocEmpty · trống</button><button data-v="Document">Document · đang nhập dở</button><button data-v="DocComplete">DocComplete · đủ</button>
       <button data-v="DocErrors">DocErrors · lỗi field</button><button data-v="DocPhotoError">DocPhotoError · ảnh lỗi</button><button data-v="DocSaving">DocSaving · đang lưu</button>
       <button data-v="DocSaveError">DocSaveError · lưu lỗi</button><button data-v="DocServerError">DocServerError · server báo hết hạn</button>
     </div>
   </div>
-  <div class="rv-row"><span class="rv-lab">Màn phụ</span>
+  <div class="rv-row" data-step="1"><span class="rv-lab">Màn phụ</span>
     <div class="rv-seg" id="ky-aux">
       <button data-v="CountryPicker">CountryPicker</button><button data-v="CountryPickerNoResult">CountryPickerNoResult</button><button data-v="NationalityConfirm">NationalityConfirm</button>
       <button data-v="UploadSheet">UploadSheet</button><button data-v="UploadSheetBack">UploadSheetBack</button><button data-v="UploadSheetPassport">UploadSheetPassport</button>
@@ -6050,13 +6094,26 @@ body { padding: 0 16px 48px; }
       <button data-v="CameraDenied">CameraDenied</button>
     </div>
   </div>
-  <div class="rv-row"><span class="rv-lab">Quốc tịch</span>
+  <div class="rv-row" data-step="1"><span class="rv-lab">Quốc tịch</span>
     <div class="rv-seg" id="ky-nat">
       <button data-v="CN">Trung Quốc<small> · Pinyin: Pending confirmation</small></button><button data-v="VN">Việt Nam</button><button data-v="ID">Indonesia</button><button data-v="MY">Malaysia</button>
       <button data-v="TH">Thái Lan</button><button data-v="PH">Philippines</button><button data-v="IN">Ấn Độ<small> · Pending confirmation</small></button><button data-v="OTHER">Nước khác (Úc)</button>
     </div>
     <span class="rv-lab">Giấy tờ</span>
     <div class="rv-seg" id="ky-doc"><button data-v="nat">Giấy tờ quốc gia</button><button data-v="pass">Passport</button></div>
+  </div>
+  <div class="rv-row" data-step="2"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="ka-sc">
+      <button data-v="AddrEmpty">AddrEmpty · trống</button><button data-v="Address">Address · chưa tick cam kết</button><button data-v="AddrComplete">AddrComplete · đủ</button>
+      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button><button data-v="AddrUS">AddrUS · Mỹ, cam kết bị khoá</button>
+      <button data-v="AddrSaving">AddrSaving · đang lưu</button><button data-v="AddrSaveError">AddrSaveError · lưu lỗi</button>
+    </div>
+  </div>
+  <div class="rv-row" data-step="2"><span class="rv-lab">Màn phụ</span>
+    <div class="rv-seg" id="ka-aux">
+      <button data-v="AddMore">+ District / postal code</button><button data-v="CountryPickerResidence">CountryPickerResidence</button>
+      <button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="DeclarationAppliesUS">DeclarationAppliesUS</button><button data-v="NotEligible">NotEligible</button>
+    </div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -6937,7 +6994,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>
-const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "settings": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+", "hk": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yODIuNCAxOTMuN2MtNS44IDI0LjItMTYuMSAxOS42LTIxLjIgNDAuN2E1NS43IDU1LjcgMCAwIDEgMjYtMTA4LjNjLTEwLjEgNDIuMi40IDQ2LTQuOCA2Ny42ek0yMDUgMjExLjZjMjEuMiAxMyAxMy42IDIxLjQgMzIuMSAzMi44YTU1LjcgNTUuNyAwIDAgMS05NC45LTU4LjJjMzcgMjIuNyA0My44IDEzLjggNjIuOCAyNS40em0tNyA3OS4zYzE5LTE2LjIgMjQuNy02LjQgNDEuMi0yMC40YTU1LjcgNTUuNyAwIDAgMS04NC43IDcyLjJjMzMtMjguMiAyNi42LTM3LjQgNDMuNi01MS44em03My40IDMxYy05LjYtMjMgMS41LTI1LjMtNi44LTQ1LjNhNTUuNyA1NS43IDAgMCAxIDQyLjYgMTAyLjhjLTE2LjYtNDAtMjcuMy0zNi45LTM1LjgtNTcuNHptNTIuMi02MGMtMjQuOSAyLTIzLjctOS4zLTQ1LjMtNy42YTU1LjcgNTUuNyAwIDAgMSAxMTEtOC43Yy00My4zIDMuNC00My42IDE0LjUtNjUuNyAxNi4zeiIvPjwvZz48L3N2Zz4=", "mo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiM0OTZlMmQiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0zMDAuNSAyNDUuM2MtNi4zIDAtMTIuMiAxLjMtMTcuOCAzLjMgMy02LjggNS4xLTE0LjMgNS4xLTIyLjQgMC0zMS44LTMxLjgtNTUuNi0zMS44LTU1LjZzLTMxLjggMjMuOC0zMS44IDU1LjZjMCA4IDIgMTUuNiA1IDIyLjQtNS41LTItMTEuNC0zLjMtMTcuNy0zLjMtMzEuOCAwLTU1LjcgMzEuOC01NS43IDMxLjhzMjMuOSAzMS44IDU1LjcgMzEuOEMyMzAgMzA5IDI0NiAyOTggMjU2IDI4OWMxMCA5LjEgMjUuOSAyMCA0NC41IDIwIDMxLjggMCA1NS43LTMxLjggNTUuNy0zMS44cy0yMy45LTMxLjgtNTUuNy0zMS44eiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0yNTYgMTAwLjIgNi42IDIwLjJoMjEuMmwtMTcuMiAxMi41IDYuNiAyMC4yLTE3LjItMTIuNS0xNy4yIDEyLjUgNi42LTIwLjItMTcuMi0xMi41aDIxLjJ6bS04MC44IDM1LjMgMTIuNiAxMS40IDE0LjctOC41LTYuOSAxNS41IDEyLjcgMTEuNC0xNy0xLjgtNi45IDE1LjYtMy41LTE2LjctMTctMS43IDE0LjgtOC41ek0xMTYgMTk0LjdsMTYuNiAzLjUgOC41LTE0LjcgMS44IDE3IDE2LjYgMy41LTE1LjUgNi45IDEuOCAxNi45LTExLjQtMTIuNi0xNS41IDYuOSA4LjUtMTQuOHptMjIwLjgtNTkuMkwzMjQuMiAxNDdsLTE0LjctOC41IDYuOSAxNS41LTEyLjcgMTEuNCAxNy0xLjggNi45IDE1LjYgMy41LTE2LjcgMTctMS43LTE0LjgtOC41em01OS4yIDU5LjItMTYuNiAzLjUtOC41LTE0LjctMS44IDE3LTE2LjYgMy41IDE1LjUgNi45LTEuOCAxNi45IDExLjQtMTIuNiAxNS41IDYuOS04LjUtMTQuOHoiLz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNMjU2IDM5OGMyNS4zIDAgNDguNS04LjUgNjcuMi0yMi42SDE4OC44YzE4LjcgMTQuMSA0MiAyMi42IDY3LjIgMjIuNnptLTEwMi02Ni44YTExMS4zIDExMS4zIDAgMCAwIDEzLjIgMjIuNmgxNzcuNmExMTEuMyAxMTEuMyAwIDAgMCAxMy4yLTIyLjZ6Ii8+PC9nPjwvc3ZnPg==", "my": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Ik0xNDIgNzhhNzggNzggMCAxIDAgNTggMTM0IDYzIDYzIDAgMCAxLTMwIDcgNjMgNjMgMCAxIDEgMzAtMTE5IDc4IDc4IDAgMCAwLTU4LTIybTQ2IDMzLTExIDI0LTI2LTYgMTIgMjMtMjEgMTcgMjYgNXYyNmwyMC0xNiAyMCAxNnYtMjZsMjYtNS0yMS0xNyAxMi0yMy0yNiA2eiIvPjwvZz48L3N2Zz4=", "sg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjI1NmwtMjU2IDMyTDAgMjU2WiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yMDAgNTZhNzggNzggMCAxIDAgMTcgMTU0IDc4IDc4IDAgMCAxIDAtMTUycS04LTItMTctMm01NiA1LTUgMTdoLTE4bDE0IDExLTUgMTcgMTQtMTEgMTUgMTEtNi0xNyAxNS0xMWgtMTh6bS00MyAzNC02IDE3aC0xOGwxNSAxMC02IDE3IDE1LTEwIDE0IDEwLTUtMTcgMTQtMTBoLTE4em04NiAwLTUgMTdoLTE4bDE0IDEwLTUgMTcgMTQtMTAgMTUgMTAtNi0xNyAxNS0xMGgtMTh6bS03MCA1MC01IDE3aC0xOGwxNCAxMC01IDE3IDE0LTEwIDE1IDEwLTYtMTcgMTUtMTBoLTE4em01NCAwLTYgMTdoLTE4bDE1IDEwLTYgMTcgMTUtMTAgMTQgMTAtNS0xNyAxNC0xMGgtMThaTTAgMjU2djI1Nmg1MTJWMjU2WiIvPjwvZz48L3N2Zz4=", "th": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjg5bC03OS4yIDE2My43TDUxMiA0MjN2ODlIMHYtODlsODIuNy0xNjkuNkwwIDg5eiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDg5aDUxMnY3OGwtNDIuNiA5MS4yTDUxMiAzNDV2NzhIMHYtNzhsNDAtOTIuNUwwIDE2N3oiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMCAxNjdoNTEydjE3OEgweiIvPjwvZz48L3N2Zz4=", "vn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNzYgMzc4IDIwOC0xNTBIMTI4bDIwOCAxNTAtODAtMjQ0WiIvPjwvZz48L3N2Zz4=", "id": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDI1NiAyNDkuNi00MS4zTDUxMiAyNTZ2MjU2SDB6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTAgMGg1MTJ2MjU2SDB6Ii8+PC9nPjwvc3ZnPg==", "ph": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjI1NmwtMjY1IDQ1LjJ6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTIxMCAyNTZoMzAydjI1NkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDB2NTEybDI1Ni0yNTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTE3NS4zIDI1NiAxNDQgMjQxLjNsMTYuNy0zMC4zLTM0IDYuNS00LjMtMzQuMy0yMy42IDI1LjJMNzUgMTgzLjJsLTQuMyAzNC4zLTM0LTYuNSAxNi43IDMwLjNMMjIuMyAyNTZsMzEuMiAxNC43TDM3IDMwMWwzNC02LjUgNC4yIDM0LjMgMjMuNy0yNS4yIDIzLjYgMjUuMiA0LjMtMzQuMyAzNCA2LjUtMTYuNy0zMC4zem0tMTA3LTE1NS44IDEwLjQgMTQuNSAxNy01LjQtMTAuNiAxNC40IDEwLjQgMTQuNS0xNy01LjZMNjggMTQ3bC4yLTE3LjktMTctNS42IDE3LTUuNHptMCAyNjQuOCAxMC40IDE0LjYgMTctNS40LTEwLjYgMTQuMyAxMC40IDE0LjYtMTctNS43TDY4IDQxMS44bC4yLTE3LjktMTctNS42IDE3LTUuNHptMTQ4LjQtMTMyLjRMMjA2LjMgMjQ3bC0xNy01LjQgMTAuNSAxNC40LTEwLjQgMTQuNiAxNy01LjcgMTAuNiAxNC40LS4xLTE3LjkgMTctNS42LTE3LjEtNS40eiIvPjwvZz48L3N2Zz4=", "in": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDE2MCAyNTYtMzIgMjU2IDMydjE5MmwtMjU2IDMyTDAgMzUyeiIvPjxwYXRoIGZpbGw9IiNmZjk4MTEiIGQ9Ik0wIDBoNTEydjE2MEgwWiIvPjxwYXRoIGZpbGw9IiM2ZGE1NDQiIGQ9Ik0wIDM1Mmg1MTJ2MTYwSDBaIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI3MiIgZmlsbD0iIzAwNTJiNCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDgiIGZpbGw9IiNlZWUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI0IiBmaWxsPSIjMDA1MmI0Ii8+PC9nPjwvc3ZnPg==", "jp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTExLjMiIGZpbGw9IiNkODAwMjciLz48L2c+PC9zdmc+", "kr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiMzMzMiIGQ9Im0zNTAgMzM1IDI0LTI0IDE2IDE2LTI0IDIzem0tMzkgMzkgMjQtMjQgMTUgMTYtMjMgMjR6bTg3IDggMjMtMjQgMTYgMTYtMjQgMjR6bS00MCAzOSAyNC0yMyAxNiAxNS0yNCAyNFptMTYtNjMgMjQtMjMgMTUgMTUtMjMgMjR6bS0zOSA0MCAyMy0yNCAxNiAxNi0yNCAyM3ptNjMtMjIxLTYzLTYzIDE1LTE1IDY0IDYzem0tNjMtMTUtMjQtMjQgMTYtMTYgMjMgMjR6bTM5IDM5LTI0LTI0IDE2LTE1IDI0IDIzem04LTg3LTI0LTIzIDE2LTE2IDI0IDI0Wm0zOSA0MC0yMy0yNCAxNS0xNiAyNCAyNFpNOTEgMzU4bDYzIDYzLTE2IDE2LTYzLTYzem02MyAxNiAyMyAyNC0xNSAxNS0yNC0yM3ptLTQwLTM5IDI0IDIzLTE2IDE2LTIzLTI0em0yNC0yNCA2MyA2My0xNiAxNi02My02M3ptMTYtMjIwLTYzIDYzLTE2LTE2IDYzLTYzem0yMyAyMy02MyA2My0xNS0xNiA2My02M3ptMjQgMjQtNjMgNjMtMTYtMTYgNjMtNjN6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTMxOSAzMTkgMTkzIDE5M2E4OSA4OSAwIDEgMSAxMjYgMTI2eiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0zMTkgMzE5YTg5IDg5IDAgMSAxLTEyNi0xMjZ6Ii8+PGNpcmNsZSBjeD0iMjI0LjUiIGN5PSIyMjQuNSIgcj0iNDQuNSIgZmlsbD0iI2Q4MDAyNyIvPjxjaXJjbGUgY3g9IjI4Ny41IiBjeT0iMjg3LjUiIHI9IjQ0LjUiIGZpbGw9IiMwMDUyYjQiLz48L2c+PC9zdmc+", "au": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xNTQgMzAwIDE0IDMwIDMyLTgtMTQgMzAgMjUgMjAtMzIgNyAxIDMzLTI2LTIxLTI2IDIxIDEtMzMtMzMtNyAyNi0yMC0xNC0zMCAzMiA4em0yMjItMjdoNDdsLTM4IDI3IDE1LTQ0IDE0IDQ0em03LTE2MiA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE3bC0xMy0xMS0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0em01NyA2NyA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE2bC0xMy0xMC0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0em0tMTIyIDIyIDcgMTUgMTYtNC03IDE1IDEyIDEwLTE1IDN2MTZsLTEzLTEwLTEzIDExdi0xN2wtMTUtMyAxMi0xMC03LTE1IDE2IDR6bTY1IDE1NiA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE3bC0xMy0xMS0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0ek0wIDB2MzJsMzIgMzJMMCA5NnYxNjBoMzJsMzItMzIgMzIgMzJoMzJ2LTgzbDgzIDgzaDQ1bC04LTE2IDgtMTV2LTE0bC04My04M2g4M1Y5NmwtMzItMzIgMzItMzJWMEg5Nkw2NCAzMiAzMiAwWiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0zMiAwdjMySDB2NjRoMzJ2MTYwaDY0Vjk2aDE2MFYzMkg5NlYwWm05NiAxMjggMTI4IDEyOHYtMzFsLTk3LTk3eiIvPjwvZz48L3N2Zz4=", "us": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xODcgMjQzIDU3LTQxaC03MGw1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIOTNsNTcgNDEtMjItNjd6bS04MSAwIDU3LTQxSDEybDU3IDQxLTIyLTY3em0xNjItODEgNTctNDFoLTcwbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUg5M2w1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIMTJsNTcgNDEtMjItNjdabTE2Mi04MiA1Ny00MWgtNzBsNTcgNDEtMjItNjdabS04MSAwIDU3LTQxSDkzbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUgxMmw1NyA0MS0yMi02N1oiLz48L2c+PC9zdmc+"};
+const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "settings": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+", "hk": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yODIuNCAxOTMuN2MtNS44IDI0LjItMTYuMSAxOS42LTIxLjIgNDAuN2E1NS43IDU1LjcgMCAwIDEgMjYtMTA4LjNjLTEwLjEgNDIuMi40IDQ2LTQuOCA2Ny42ek0yMDUgMjExLjZjMjEuMiAxMyAxMy42IDIxLjQgMzIuMSAzMi44YTU1LjcgNTUuNyAwIDAgMS05NC45LTU4LjJjMzcgMjIuNyA0My44IDEzLjggNjIuOCAyNS40em0tNyA3OS4zYzE5LTE2LjIgMjQuNy02LjQgNDEuMi0yMC40YTU1LjcgNTUuNyAwIDAgMS04NC43IDcyLjJjMzMtMjguMiAyNi42LTM3LjQgNDMuNi01MS44em03My40IDMxYy05LjYtMjMgMS41LTI1LjMtNi44LTQ1LjNhNTUuNyA1NS43IDAgMCAxIDQyLjYgMTAyLjhjLTE2LjYtNDAtMjcuMy0zNi45LTM1LjgtNTcuNHptNTIuMi02MGMtMjQuOSAyLTIzLjctOS4zLTQ1LjMtNy42YTU1LjcgNTUuNyAwIDAgMSAxMTEtOC43Yy00My4zIDMuNC00My42IDE0LjUtNjUuNyAxNi4zeiIvPjwvZz48L3N2Zz4=", "mo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiM0OTZlMmQiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0zMDAuNSAyNDUuM2MtNi4zIDAtMTIuMiAxLjMtMTcuOCAzLjMgMy02LjggNS4xLTE0LjMgNS4xLTIyLjQgMC0zMS44LTMxLjgtNTUuNi0zMS44LTU1LjZzLTMxLjggMjMuOC0zMS44IDU1LjZjMCA4IDIgMTUuNiA1IDIyLjQtNS41LTItMTEuNC0zLjMtMTcuNy0zLjMtMzEuOCAwLTU1LjcgMzEuOC01NS43IDMxLjhzMjMuOSAzMS44IDU1LjcgMzEuOEMyMzAgMzA5IDI0NiAyOTggMjU2IDI4OWMxMCA5LjEgMjUuOSAyMCA0NC41IDIwIDMxLjggMCA1NS43LTMxLjggNTUuNy0zMS44cy0yMy45LTMxLjgtNTUuNy0zMS44eiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0yNTYgMTAwLjIgNi42IDIwLjJoMjEuMmwtMTcuMiAxMi41IDYuNiAyMC4yLTE3LjItMTIuNS0xNy4yIDEyLjUgNi42LTIwLjItMTcuMi0xMi41aDIxLjJ6bS04MC44IDM1LjMgMTIuNiAxMS40IDE0LjctOC41LTYuOSAxNS41IDEyLjcgMTEuNC0xNy0xLjgtNi45IDE1LjYtMy41LTE2LjctMTctMS43IDE0LjgtOC41ek0xMTYgMTk0LjdsMTYuNiAzLjUgOC41LTE0LjcgMS44IDE3IDE2LjYgMy41LTE1LjUgNi45IDEuOCAxNi45LTExLjQtMTIuNi0xNS41IDYuOSA4LjUtMTQuOHptMjIwLjgtNTkuMkwzMjQuMiAxNDdsLTE0LjctOC41IDYuOSAxNS41LTEyLjcgMTEuNCAxNy0xLjggNi45IDE1LjYgMy41LTE2LjcgMTctMS43LTE0LjgtOC41em01OS4yIDU5LjItMTYuNiAzLjUtOC41LTE0LjctMS44IDE3LTE2LjYgMy41IDE1LjUgNi45LTEuOCAxNi45IDExLjQtMTIuNiAxNS41IDYuOS04LjUtMTQuOHoiLz48cGF0aCBmaWxsPSIjZWVlIiBkPSJNMjU2IDM5OGMyNS4zIDAgNDguNS04LjUgNjcuMi0yMi42SDE4OC44YzE4LjcgMTQuMSA0MiAyMi42IDY3LjIgMjIuNnptLTEwMi02Ni44YTExMS4zIDExMS4zIDAgMCAwIDEzLjIgMjIuNmgxNzcuNmExMTEuMyAxMTEuMyAwIDAgMCAxMy4yLTIyLjZ6Ii8+PC9nPjwvc3ZnPg==", "my": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Ik0xNDIgNzhhNzggNzggMCAxIDAgNTggMTM0IDYzIDYzIDAgMCAxLTMwIDcgNjMgNjMgMCAxIDEgMzAtMTE5IDc4IDc4IDAgMCAwLTU4LTIybTQ2IDMzLTExIDI0LTI2LTYgMTIgMjMtMjEgMTcgMjYgNXYyNmwyMC0xNiAyMCAxNnYtMjZsMjYtNS0yMS0xNyAxMi0yMy0yNiA2eiIvPjwvZz48L3N2Zz4=", "sg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjI1NmwtMjU2IDMyTDAgMjU2WiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yMDAgNTZhNzggNzggMCAxIDAgMTcgMTU0IDc4IDc4IDAgMCAxIDAtMTUycS04LTItMTctMm01NiA1LTUgMTdoLTE4bDE0IDExLTUgMTcgMTQtMTEgMTUgMTEtNi0xNyAxNS0xMWgtMTh6bS00MyAzNC02IDE3aC0xOGwxNSAxMC02IDE3IDE1LTEwIDE0IDEwLTUtMTcgMTQtMTBoLTE4em04NiAwLTUgMTdoLTE4bDE0IDEwLTUgMTcgMTQtMTAgMTUgMTAtNi0xNyAxNS0xMGgtMTh6bS03MCA1MC01IDE3aC0xOGwxNCAxMC01IDE3IDE0LTEwIDE1IDEwLTYtMTcgMTUtMTBoLTE4em01NCAwLTYgMTdoLTE4bDE1IDEwLTYgMTcgMTUtMTAgMTQgMTAtNS0xNyAxNC0xMGgtMThaTTAgMjU2djI1Nmg1MTJWMjU2WiIvPjwvZz48L3N2Zz4=", "th": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjg5bC03OS4yIDE2My43TDUxMiA0MjN2ODlIMHYtODlsODIuNy0xNjkuNkwwIDg5eiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDg5aDUxMnY3OGwtNDIuNiA5MS4yTDUxMiAzNDV2NzhIMHYtNzhsNDAtOTIuNUwwIDE2N3oiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMCAxNjdoNTEydjE3OEgweiIvPjwvZz48L3N2Zz4=", "vn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNzYgMzc4IDIwOC0xNTBIMTI4bDIwOCAxNTAtODAtMjQ0WiIvPjwvZz48L3N2Zz4=", "id": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDI1NiAyNDkuNi00MS4zTDUxMiAyNTZ2MjU2SDB6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTAgMGg1MTJ2MjU2SDB6Ii8+PC9nPjwvc3ZnPg==", "ph": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjI1NmwtMjY1IDQ1LjJ6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTIxMCAyNTZoMzAydjI1NkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDB2NTEybDI1Ni0yNTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTE3NS4zIDI1NiAxNDQgMjQxLjNsMTYuNy0zMC4zLTM0IDYuNS00LjMtMzQuMy0yMy42IDI1LjJMNzUgMTgzLjJsLTQuMyAzNC4zLTM0LTYuNSAxNi43IDMwLjNMMjIuMyAyNTZsMzEuMiAxNC43TDM3IDMwMWwzNC02LjUgNC4yIDM0LjMgMjMuNy0yNS4yIDIzLjYgMjUuMiA0LjMtMzQuMyAzNCA2LjUtMTYuNy0zMC4zem0tMTA3LTE1NS44IDEwLjQgMTQuNSAxNy01LjQtMTAuNiAxNC40IDEwLjQgMTQuNS0xNy01LjZMNjggMTQ3bC4yLTE3LjktMTctNS42IDE3LTUuNHptMCAyNjQuOCAxMC40IDE0LjYgMTctNS40LTEwLjYgMTQuMyAxMC40IDE0LjYtMTctNS43TDY4IDQxMS44bC4yLTE3LjktMTctNS42IDE3LTUuNHptMTQ4LjQtMTMyLjRMMjA2LjMgMjQ3bC0xNy01LjQgMTAuNSAxNC40LTEwLjQgMTQuNiAxNy01LjcgMTAuNiAxNC40LS4xLTE3LjkgMTctNS42LTE3LjEtNS40eiIvPjwvZz48L3N2Zz4=", "in": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDE2MCAyNTYtMzIgMjU2IDMydjE5MmwtMjU2IDMyTDAgMzUyeiIvPjxwYXRoIGZpbGw9IiNmZjk4MTEiIGQ9Ik0wIDBoNTEydjE2MEgwWiIvPjxwYXRoIGZpbGw9IiM2ZGE1NDQiIGQ9Ik0wIDM1Mmg1MTJ2MTYwSDBaIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI3MiIgZmlsbD0iIzAwNTJiNCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDgiIGZpbGw9IiNlZWUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI0IiBmaWxsPSIjMDA1MmI0Ii8+PC9nPjwvc3ZnPg==", "jp": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTExLjMiIGZpbGw9IiNkODAwMjciLz48L2c+PC9zdmc+", "kr": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiMzMzMiIGQ9Im0zNTAgMzM1IDI0LTI0IDE2IDE2LTI0IDIzem0tMzkgMzkgMjQtMjQgMTUgMTYtMjMgMjR6bTg3IDggMjMtMjQgMTYgMTYtMjQgMjR6bS00MCAzOSAyNC0yMyAxNiAxNS0yNCAyNFptMTYtNjMgMjQtMjMgMTUgMTUtMjMgMjR6bS0zOSA0MCAyMy0yNCAxNiAxNi0yNCAyM3ptNjMtMjIxLTYzLTYzIDE1LTE1IDY0IDYzem0tNjMtMTUtMjQtMjQgMTYtMTYgMjMgMjR6bTM5IDM5LTI0LTI0IDE2LTE1IDI0IDIzem04LTg3LTI0LTIzIDE2LTE2IDI0IDI0Wm0zOSA0MC0yMy0yNCAxNS0xNiAyNCAyNFpNOTEgMzU4bDYzIDYzLTE2IDE2LTYzLTYzem02MyAxNiAyMyAyNC0xNSAxNS0yNC0yM3ptLTQwLTM5IDI0IDIzLTE2IDE2LTIzLTI0em0yNC0yNCA2MyA2My0xNiAxNi02My02M3ptMTYtMjIwLTYzIDYzLTE2LTE2IDYzLTYzem0yMyAyMy02MyA2My0xNS0xNiA2My02M3ptMjQgMjQtNjMgNjMtMTYtMTYgNjMtNjN6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTMxOSAzMTkgMTkzIDE5M2E4OSA4OSAwIDEgMSAxMjYgMTI2eiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0zMTkgMzE5YTg5IDg5IDAgMSAxLTEyNi0xMjZ6Ii8+PGNpcmNsZSBjeD0iMjI0LjUiIGN5PSIyMjQuNSIgcj0iNDQuNSIgZmlsbD0iI2Q4MDAyNyIvPjxjaXJjbGUgY3g9IjI4Ny41IiBjeT0iMjg3LjUiIHI9IjQ0LjUiIGZpbGw9IiMwMDUyYjQiLz48L2c+PC9zdmc+", "au": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xNTQgMzAwIDE0IDMwIDMyLTgtMTQgMzAgMjUgMjAtMzIgNyAxIDMzLTI2LTIxLTI2IDIxIDEtMzMtMzMtNyAyNi0yMC0xNC0zMCAzMiA4em0yMjItMjdoNDdsLTM4IDI3IDE1LTQ0IDE0IDQ0em03LTE2MiA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE3bC0xMy0xMS0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0em01NyA2NyA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE2bC0xMy0xMC0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0em0tMTIyIDIyIDcgMTUgMTYtNC03IDE1IDEyIDEwLTE1IDN2MTZsLTEzLTEwLTEzIDExdi0xN2wtMTUtMyAxMi0xMC03LTE1IDE2IDR6bTY1IDE1NiA3IDE1IDE2LTQtNyAxNSAxMiAxMC0xNSAzdjE3bC0xMy0xMS0xMyAxMXYtMTdsLTE1LTMgMTItMTAtNy0xNSAxNiA0ek0wIDB2MzJsMzIgMzJMMCA5NnYxNjBoMzJsMzItMzIgMzIgMzJoMzJ2LTgzbDgzIDgzaDQ1bC04LTE2IDgtMTV2LTE0bC04My04M2g4M1Y5NmwtMzItMzIgMzItMzJWMEg5Nkw2NCAzMiAzMiAwWiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0zMiAwdjMySDB2NjRoMzJ2MTYwaDY0Vjk2aDE2MFYzMkg5NlYwWm05NiAxMjggMTI4IDEyOHYtMzFsLTk3LTk3eiIvPjwvZz48L3N2Zz4=", "us": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xODcgMjQzIDU3LTQxaC03MGw1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIOTNsNTcgNDEtMjItNjd6bS04MSAwIDU3LTQxSDEybDU3IDQxLTIyLTY3em0xNjItODEgNTctNDFoLTcwbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUg5M2w1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIMTJsNTcgNDEtMjItNjdabTE2Mi04MiA1Ny00MWgtNzBsNTcgNDEtMjItNjdabS04MSAwIDU3LTQxSDkzbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUgxMmw1NyA0MS0yMi02N1oiLz48L2c+PC9zdmc+"};
 </script>
 <script>/* NextTrade KYC prototype. Copy, rules and states as agreed for KYC; the look = NextTrade tokens + kit. One state object, one render. */
 (() => {
@@ -7073,8 +7130,11 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const err = t => t ? '<div class="ky-err" role="alert"><span>' + t + '</span></div>' : '';
   const hint = t => t ? '<div class="ky-hint">' + t + '</div>' : '';
   const tf = (o) => '<div class="f-col ky-grp"><label class="ky-grp-l" for="' + o.id + '">' + o.label + '</label>' +
-    '<div class="f-tf k-box k-bubble f-pf ky-tf ' + (o.bad ? 'k-ring f-ring-err' : 'k-rim') + (o.off ? ' is-off' : '') + '"><span class="f-tf-in">' +
-    '<input class="ky-inp' + (o.mono ? ' is-mono' : '') + '" id="' + o.id + '" data-f="' + o.f + '" type="' + (o.type || 'text') + '" value="' + esc(o.value) + '"' + (o.attrs || '') + (o.off ? ' disabled' : '') + '></span>' +
+    '<div class="f-tf k-box k-bubble f-pf ky-tf ' + (o.bad ? 'k-ring f-ring-err' : 'k-rim') + (o.off ? ' is-off' : '') + (o.area ? ' is-area' : '') + '"><span class="f-tf-in">' +
+    (o.area ? '<textarea class="ky-inp ky-area" id="' + o.id + '" data-f="' + o.f + '"' + (o.obj ? ' data-o="' + o.obj + '"' : '') + ' rows="3"' + (o.attrs || '') + '>' + esc(o.value) + '</textarea></span>'
+      : o.select ? '<select class="ky-inp ky-sel' + (o.value ? '' : ' is-empty') + '" id="' + o.id + '" data-f="' + o.f + '"' + (o.obj ? ' data-o="' + o.obj + '"' : '') + '><option value="">Select</option>' +
+        o.select.map(([v, l]) => '<option value="' + v + '"' + (v === o.value ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span>'
+      : '<input class="ky-inp' + (o.mono ? ' is-mono' : '') + '" id="' + o.id + '" data-f="' + o.f + '"' + (o.obj ? ' data-o="' + o.obj + '"' : '') + ' type="' + (o.type || 'text') + '" value="' + esc(o.value) + '"' + (o.attrs || '') + (o.off ? ' disabled' : '') + '></span>') +
     (o.icon ? '<span class="ky-tf-ic">' + ic(o.icon) + '</span>' : '') + '</div>' + (o.err ? err(o.err) : hint(o.hint)) + (o.after || '') + '</div>';
   const radio = on => '<span class="f-radio' + (on ? ' is-on"><svg viewBox="0 0 24 24" class="f-tick"><path d="M5 12l5 5l10 -10"/></svg>' : '">') + '</span>';
   const check = on => '<span class="f-check' + (on ? ' is-on' : '') + '" role="checkbox" aria-checked="' + on + '">' + (on ? ic('check', '--k-icon:var(--option-checkbox-tick-size);color:var(--option-radio-tick);--k-icon-stroke:var(--option-checkbox-tick-stroke)') : '') + '</span>';
@@ -7154,13 +7214,14 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
 
   function countryScreen() {
+    const res = S.view === 'rcountry', sel = res ? S.resName : S.natName;
     const ql = S.cq.trim().toLowerCase();
     const rows = COUNTRIES.filter(c => !ql || c[0].toLowerCase().indexOf(ql) >= 0 || c[1].indexOf(S.cq.trim()) >= 0);
-    const list = rows.length ? rows.map(c => { const on = c[0] === S.natName;
+    const list = rows.length ? rows.map(c => { const on = c[0] === sel;
       return '<div class="f-opt k-box k-bubble f-po ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" role="radio" aria-checked="' + on + '" data-act="pickc" data-v="' + c[0] + '"><div class="f-orow">' +
         '<img class="f-flag" src="' + FL[c[2]] + '" alt=""><span class="ky-cn"><b>' + c[0] + '</b><span>' + c[1] + '</span></span>' + radio(on) + '</div></div>'; }).join('')
       : '<div class="m-empty ky-empty"><div class="m-orb k-box k-rim">' + ic('search') + '</div><div class="m-empty-msg">No country matches “' + esc(S.cq.trim()) + '”.</div></div>';
-    return '<div class="ky">' + head('x', 'cpclose', 'Nationality', 'Close') +
+    return '<div class="ky">' + head('x', 'cpclose', res ? 'Country of residence' : 'Nationality', 'Close') +
       '<div class="ky-cp"><label class="ky-grp-l" for="search">Search countries</label><div class="ky-sf k-box k-rim">' + ic('search') +
       '<input class="ky-inp" id="search" data-f="cq" type="search" placeholder="Search in English or 中文" value="' + esc(S.cq) + '" autocomplete="off"></div></div>' +
       '<div class="ky-scroll"><div class="ky-list">' + list + '</div></div></div>';
@@ -7186,13 +7247,106 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-foot">' + btn('Open Settings', 'settings') + btn('Choose from photos', 'dnlib', 'glass') + '</div></div>';
   }
 
+  // ---------- step 2 · address + declaration ----------
+  const REGIONS = [['CN-BJ', 'Beijing'], ['CN-SH', 'Shanghai'], ['CN-GD', 'Guangdong'], ['CN-ZJ', 'Zhejiang'], ['CN-JS', 'Jiangsu'], ['CN-FJ', 'Fujian'], ['CN-SC', 'Sichuan']];
+  const ADDR = {
+    CN: { province: 'CN-GD', regionText: '', city: 'Shenzhen', district: 'Nanshan', street: '88 Keyuan South Road, Building 3, Unit 1201', postal: '518057' },
+    MY: { province: '', regionText: 'Selangor', city: 'Petaling Jaya', district: '', street: '12 Jalan SS 2/24, Block B, Unit 5-3', postal: '47300' },
+    US: { province: '', regionText: 'California', city: 'San Jose', district: '', street: '100 Example Street, Apt 4', postal: '95110' }
+  };
+  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrUS: 'sample', AddrSaving: 'saving', AddrSaveError: 'saveError' };
+  const RES_OF = { AddrMY: 'Malaysia', AddrUS: 'United States' };
+  const resCode = name => name === 'China' ? 'CN' : name === 'United States' ? 'US' : name === 'Malaysia' ? 'MY' : 'TEXT';
+  function addrState(resName, sc, fix) {
+    const code = resCode(resName), d = ADDR[code] || Object.assign({}, ADDR.MY, { regionText: '', city: '', street: '', postal: '' });
+    let st = Object.assign({ showMore: false, declared: false, cityTouched: true, streetTouched: true, regionTouched: true, blur: {} }, d);
+    if (fix) st.street = '88 Keyuan South Road';
+    if (sc === 'empty') st = { province: '', regionText: '', city: '', district: '', street: '', postal: '', showMore: false, declared: false, cityTouched: false, streetTouched: false, regionTouched: false, blur: {} };
+    if (sc === 'complete' || sc === 'saving' || sc === 'saveError') st.declared = code !== 'US';
+    if (sc === 'errors') Object.assign(st, { city: '', street: 'Rd 8', regionText: '', declared: code !== 'US' });
+    st.sc = sc; return st;
+  }
+  const resetAddr = (sc, resName) => { S.resName = resName || 'China'; S.a = addrState(S.resName, SC_ADDR[sc] || 'sample', S.afix); S.abusy = SC_ADDR[sc] === 'saving'; S.abanner = SC_ADDR[sc] === 'saveError' ? 'saveError' : null; };
+  function avals() {
+    const st = S.a, fix = S.afix, code = resCode(S.resName), sc = st.sc;
+    const hasList = code === 'CN', usLocked = !fix && (code === 'US' || S.natName === 'United States');
+    const region = hasList ? st.province : st.regionText.trim();
+    const cityError = st.cityTouched && !st.city.trim() ? 'Enter your city.' : '';
+    const streetTrim = st.street.trim();
+    const streetError = st.streetTouched && streetTrim.length > 0 && streetTrim.length < 5 ? 'Enter your full street address.' : (st.streetTouched && (sc === 'errors' || st.blur.street) && !streetTrim ? 'Enter your street address.' : '');
+    const regionError = !hasList && st.regionTouched && (sc === 'errors' || st.blur.region) && !region ? 'Enter your province or state.' : '';
+    const missing = [];
+    if (!region) missing.push('province or state');
+    if (!st.city.trim()) missing.push('city');
+    if (streetTrim.length < 5) missing.push('street address');
+    if (!fix && !usLocked && !st.declared) missing.push('declaration tick');
+    const ok = missing.length === 0 && !S.abusy && !usLocked;
+    const reason = usLocked ? '' : missing.length ? 'Still needed: ' + missing.join(', ') + '.' : '';
+    const regionName = hasList ? ((REGIONS.find(r => r[0] === st.province) || [])[1] || '–') : (st.regionText || '–');
+    return { code, hasList, usLocked, cityError, streetError, regionError, ok, reason, regionName, fix };
+  }
+  function addrScreen() {
+    const st = S.a, v = avals(), c = country(S.resName);
+    const banner = v.fix ? ['Add your building and unit number', ''] : S.abanner === 'saveError' ? ['Couldn\'t save your address', 'Check your connection and try again.'] : null;
+    const opt = l => l + ' <span class="ky-opt">(optional)</span>';
+    const street = tf({ id: v.fix ? 'streetFix' : 'street', f: 'street', obj: 'a', area: true, label: 'Street address', value: st.street, bad: !v.fix && !!v.streetError,
+      err: v.fix ? '' : v.streetError, hint: v.fix ? '' : 'Street, building, floor and unit number.', attrs: ' autocomplete="street-address" data-touch="streetTouched" data-blur="street"' });
+    const ro = (l, x) => '<div class="ky-ro-r"><span>' + l + '</span><b>' + esc(x) + '</b></div>';
+    const body = v.fix ? street + '<div class="ky-ro k-box k-rim"><h2>Your other details</h2>' + ro('Country of residence', S.resName) + ro('Province / State', v.regionName) + ro('City', st.city || '–') +
+        ro('District', st.district || '–') + ro('Postal code', st.postal || '–') + '<div class="ky-ro-n">To change these, contact support.</div></div>'
+      : '<div class="f-col ky-grp"><span class="ky-grp-l">Country of residence</span><div class="f-vf k-box k-rim ky-res"><span class="f-vf-val"><img class="f-flag" src="' + FL[c[2]] + '" alt="">' + esc(S.resName) + '</span>' +
+        '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="rescountry">Change</span></div></div>' +
+        (v.hasList ? tf({ id: 'province', f: 'province', obj: 'a', select: REGIONS, label: 'Province / State', value: st.province })
+          : tf({ id: 'regionText', f: 'regionText', obj: 'a', label: 'Province / State', value: st.regionText, bad: !!v.regionError, err: v.regionError, attrs: ' autocomplete="address-level1" data-touch="regionTouched" data-blur="region"' })) +
+        tf({ id: 'city', f: 'city', obj: 'a', label: 'City', value: st.city, bad: !!v.cityError, err: v.cityError, attrs: ' autocomplete="address-level2" data-touch="cityTouched"' }) + street +
+        (st.showMore ? tf({ id: 'district', f: 'district', obj: 'a', label: opt('District'), value: st.district, attrs: ' autocomplete="address-level3"' }) +
+          tf({ id: 'postal', f: 'postal', obj: 'a', label: opt('Postal code'), value: st.postal, attrs: ' inputmode="' + (v.hasList ? 'numeric' : 'text') + '" autocomplete="postal-code"' })
+          : '<div class="ky-more k-bubble k-press-neutral" role="button" data-act="more">+ Add district and postal code (optional)</div>') +
+        '<div class="ky-decl"><h2>Declaration</h2>' +
+        (v.usLocked ? '<div class="ky-chk is-off" aria-disabled="true">' + check(false) + '<span>I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).</span></div>' +
+            '<div class="ky-lock" role="status">' + ic('lock') + '<span>You can\'t tick this because your nationality or country of residence is the United States.</span></div>'
+          : '<div class="ky-chk" role="button" data-act="declare">' + check(st.declared) + '<span>I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).</span></div>') +
+        '<div class="ky-hint" style="padding-left:0">A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.</div>' +
+        '<span class="ky-link k-bubble k-press-neutral" role="button" data-act="applies">One of these applies to me</span></div>';
+    const cta = v.fix ? 'Save fix' : 'Continue';
+    const foot = S.abusy ? busyBtn('Saving…') : v.ok ? btn(!v.fix && S.abanner === 'saveError' ? 'Try again' : cta, 'acontinue') : btn(cta, null, 'off') + (v.reason ? '<div class="ky-why">' + v.reason + '</div>' : '');
+    return '<div class="ky">' + head('chevron-left', v.fix ? 'afixback' : 'aback', 'Verify identity', 'Back') +
+      '<div class="ky-scroll"><div class="ky-in">' +
+      (v.fix ? '' : '<div class="ky-prog"><div class="ky-prog-l"><span>Step 2 of 3</span><b>Address and declaration</b></div><div class="ky-bars"><i class="on"></i><i class="on"></i><i></i></div></div>') +
+      (banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + banner[0] + '</b>' + (banner[1] ? '<span>' + banner[1] + '</span>' : '') + '</div></div>' : '') +
+      '<div class="ky-h"><h1>Home address</h1><p>Where you live now. It doesn\'t have to match the address on your ID.</p></div>' + body +
+      '</div></div><div class="ky-foot">' + foot + '</div>' + declSheet() + '</div>';
+  }
+  function declSheet() {
+    if (!S.decl) return '';
+    const locked = avals().usLocked, any = S.decl.us || S.decl.pep;
+    const row = (k, inner, off) => '<div class="f-opt k-box k-bubble f-po ky-dopt ' + (S.decl[k] ? 'k-ring f-ring-sel-o' : 'k-rim') + (off ? ' is-off' : '') + '" role="checkbox" aria-checked="' + S.decl[k] + '"' +
+      (off ? ' aria-disabled="true"' : ' data-act="decl" data-v="' + k + '"') + '>' + check(S.decl[k]) + '<span class="ky-dopt-t">' + inner + '</span></div>';
+    return '<div class="ky-ov"><div class="o-scrim" data-act="declno"></div><div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="sheetTitle"><div class="ky-sh">' +
+      '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div><div class="ky-sh-h"><div class="o-title" id="sheetTitle">Which of these applies to you?</div><div class="o-hero-t">Select all that apply.</div></div>' +
+      '<div class="ky-rows">' + row('us', '<span>I am a US citizen or US tax resident</span>' + (locked ? '<small>Based on your nationality or country of residence.</small>' : ''), locked) +
+      row('pep', '<span>I am a politically exposed person (PEP), or a family member or close associate of one</span>') + '</div>' +
+      '<div class="ky-btns" style="margin-top:0">' + (any ? btn('Continue', 'declyes') : btn('Continue', null, 'off')) + btn('Cancel', 'declno', 'glass') + '</div><div class="ky-sh-foot"></div></div></div></div>';
+  }
+  function neScreen() {
+    const ans = S.neSrc !== 'review';
+    return '<div class="ky">' + head('x', 'close', 'Verify identity', 'Close') +
+      '<div class="ky-scroll"><div class="ky-msg ky-ne"><div class="nt-hero is-warn"><div class="nt-disc k-rim is-warn">' + ic('ban') + '</div></div><h1>We can\'t verify your account</h1>' +
+      '<p>' + (ans ? 'Based on your answers, we can\'t complete verification. We don\'t accept US citizens, US tax residents or politically exposed persons.' : 'After reviewing your details, we can\'t complete verification for your account.') + '</p>' +
+      '<div class="ky-ne-box k-box k-rim"><div>' + ic('lock') + '<span>Withdrawals need a verified account.</span></div><div>' + ic('info') + '<span>If you have funds in your live account, contact support.</span></div>' +
+      '<div>' + ic('info') + '<span>You can still use your demo account.</span></div></div></div></div>' +
+      '<div class="ky-foot">' + btn('Contact support', 'support') + (ans ? btn('Change my answers', 'neback', 'glass') : '') + btn('Back to home', 'home', 'glass') + '</div></div>';
+  }
+
   // ---------- render (keeps focus, caret and scroll) ----------
   let lastView = null;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
-    const html = S.view === 'country' ? countryScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen() : docScreen();
+    const html = S.view === 'country' || S.view === 'rcountry' ? countryScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : docScreen();
+    S.step = ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     root.innerHTML = html;
     if (lastView === S.view) { const sc2 = root.querySelector('.ky-scroll'); if (sc2) sc2.scrollTop = top; }
     lastView = S.view;
@@ -7203,7 +7357,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', modes: S.mode, 'ky-w': S.w };
+    const on = { 'ky-step': String(S.step), 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', 'ka-sc': S.aaux ? null : S.asc, 'ka-aux': S.aaux, modes: S.mode, 'ky-w': S.w };
+    document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== String(S.step); });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
     // an unconfigured country has the passport only: no 'national ID' choice to offer
     document.querySelector('#ky-doc [data-v=nat]').hidden = S.nat === 'OTHER';
@@ -7227,11 +7382,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   root.addEventListener('input', e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
     if (f === 'cq') { S.cq = e.target.value; render(); return; }
-    if (e.target.type === 'date') return;
-    S.d[f] = e.target.value; render();
+    if (e.target.type === 'date' || e.target.tagName === 'SELECT') return;
+    (e.target.dataset.o === 'a' ? S.a : S.d)[f] = e.target.value; render();
   });
   root.addEventListener('change', e => {
-    const f = e.target.dataset && e.target.dataset.f; if (!f || e.target.type !== 'date') return;
+    const f = e.target.dataset && e.target.dataset.f; if (!f) return;
+    if (e.target.tagName === 'SELECT') { S.a[f] = e.target.value; render(); return; }
+    if (e.target.type !== 'date') return;
     const v = vals();
     if (f === 'dob') { S.d.dob = e.target.value; S.d.gender = v.gender || null; }
     else S.d[f] = e.target.value;
@@ -7239,7 +7396,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   });
   root.addEventListener('focusout', e => {
     const k = e.target.dataset && e.target.dataset.touch; if (!k) return;
-    S.d[k] = true; setTimeout(render, 0);
+    const o = e.target.dataset.o === 'a' ? S.a : S.d; o[k] = true; if (e.target.dataset.blur) o.blur[e.target.dataset.blur] = true; setTimeout(render, 0);
   });
   root.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
@@ -7263,15 +7420,34 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'dnlib': upload(S.cam ? S.cam.side : vals().t.sides[0]); S.view = 'doc'; break;
       case 'settings': return;
       case 'country': S.view = 'country'; S.cq = ''; break;
-      case 'cpclose': S.view = 'doc'; break;
-      case 'pickc': { const name = el.dataset.v; S.view = 'doc';
-        if (name !== S.natName) { if (hasDocDetails()) S.pop = name; else setNat(name); } } break;
+      case 'cpclose': S.view = S.view === 'rcountry' ? 'addr' : 'doc'; break;
+      case 'pickc': { const name = el.dataset.v;
+        if (S.view === 'rcountry') { S.view = 'addr'; if (name !== S.resName) { S.resName = name; Object.assign(S.a, { province: '', regionText: '' }); } break; }
+        S.view = 'doc'; if (name !== S.natName) { if (hasDocDetails()) S.pop = name; else setNat(name); } } break;
+      case 'rescountry': S.view = 'rcountry'; S.cq = ''; break;
+      case 'more': S.a.showMore = true; break;
+      case 'declare': S.a.declared = !S.a.declared; break;
+      case 'applies': S.decl = { us: avals().usLocked, pep: false }; break;
+      case 'decl': S.decl[el.dataset.v] = !S.decl[el.dataset.v]; break;
+      case 'declno': S.decl = null; break;
+      case 'declyes': S.decl = null; S.neSrc = 'answers'; S.view = 'ne'; break;
+      case 'neback': S.view = 'addr'; break;
+      case 'aback': S.view = 'doc'; break;
+      case 'afixback': return;
+      case 'support': case 'home': return;
+      case 'acontinue': {
+        if (!avals().ok) return;
+        S.abusy = true; render();
+        setTimeout(() => { S.abusy = false; S.abanner = null; render(); }, 1400);
+        return;
+      }
       case 'natyes': setNat(S.pop); S.pop = null; break;
       case 'natno': S.pop = null; break;
       case 'continue': {
         const v = vals(); if (!v.ok) return;
         S.busy = true; render();
-        setTimeout(() => { S.busy = false; S.banner = null; S.d.saved = true; render(); }, 1400);
+        // saved: on to step 2 (address); a first visit starts it empty, the country of residence = the nationality
+        setTimeout(() => { S.busy = false; S.banner = null; S.d.saved = true; if (!S.aTouchedFlow) { S.asc = 'AddrEmpty'; S.aaux = null; resetAddr('AddrEmpty', S.natName); S.aTouchedFlow = true; } S.view = 'addr'; render(); }, 1400);
         return;
       }
       case 'close': return;
@@ -7300,6 +7476,17 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('ky-aux', v => { if (!S.d) reset(); applyAux(v); });
   bind('ky-nat', v => { S.nat = v; S.natName = GROUP_NAME[v]; S.pass = false; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => null);
   bind('ky-doc', v => { S.pass = v === 'pass'; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => '.ky-docs');
+  bind('ky-step', v => { S.sheet = null; S.pop = null; S.decl = null; S.view = v === '2' ? 'addr' : 'doc'; });
+  bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl', AddrUS: '.ky-lock' })[v] || null);
+  function applyAAux(v) {
+    S.aaux = v; S.decl = null; S.afix = false; S.view = 'addr';
+    if (v === 'AddMore') S.a.showMore = true;
+    else if (v === 'CountryPickerResidence') { S.view = 'rcountry'; S.cq = ''; }
+    else if (v === 'DeclarationApplies') { if (resCode(S.resName) === 'US') resetAddr('Address'); S.decl = { us: false, pep: false }; }
+    else if (v === 'DeclarationAppliesUS') { resetAddr('AddrUS', 'United States'); S.decl = { us: true, pep: false }; }
+    else if (v === 'NotEligible') { S.view = 'ne'; S.neSrc = 'answers'; }
+  }
+  bind('ka-aux', applyAAux, v => v === 'AddMore' ? '#district' : null);
   bind('modes', v => { S.mode = v; });
   bind('ky-w', v => { S.w = v; });
 
@@ -7328,11 +7515,28 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Camera: khung thẻ / hộ chiếu / xem lại · Camera, CameraBack, CameraPassport, CameraReview', 'Màn phụ tương ứng; hoặc UploadSheet → Take a photo → bấm chụp → Use photo'],
     ['Camera bị tắt quyền · CameraDenied', 'Màn phụ <code>CameraDenied</code>'],
   ];
-  document.getElementById('ky-map').innerHTML = '<h2>Bước 1 · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' +
-    MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
+  const MAP2 = [
+    ['Trống · AddrEmpty', 'Bước 2, tình huống <code>AddrEmpty</code>; hoặc đi từ Bước 1 bấm Continue'],
+    ['Đã nhập, chưa tick cam kết · Address', 'Tình huống <code>Address</code>'],
+    ['Đủ và đã tick, Continue bật · AddrComplete', 'Tình huống <code>AddrComplete</code>'],
+    ['Lỗi field: thiếu thành phố, địa chỉ quá ngắn · AddrErrors', 'Tình huống <code>AddrErrors</code>; hoặc xoá City / gõ địa chỉ ngắn rồi rời ô'],
+    ['Nước có danh sách tỉnh (ô chọn) · Address (Trung Quốc)', 'Tình huống <code>Address</code> (cư trú China)'],
+    ['Nước chưa có danh sách tỉnh (ô nhập chữ) · AddrMY', 'Tình huống <code>AddrMY</code>'],
+    ['Mở quận/huyện + mã bưu chính (tuỳ chọn)', 'Màn phụ <code>+ District / postal code</code>; hoặc bấm "+ Add district and postal code" trong máy'],
+    ['Đổi nước cư trú · CountryPickerResidence', 'Màn phụ <code>CountryPickerResidence</code>; hoặc bấm Change'],
+    ['Quốc tịch hoặc nơi cư trú là Mỹ: cam kết bị khoá · AddrUS', 'Tình huống <code>AddrUS</code>'],
+    ['"One of these applies to me" · DeclarationApplies / DeclarationAppliesUS', 'Màn phụ <code>DeclarationApplies</code>, <code>DeclarationAppliesUS</code>; hoặc bấm link trong máy'],
+    ['Đang lưu · AddrSaving / Lưu lỗi · AddrSaveError', 'Tình huống <code>AddrSaving</code>, <code>AddrSaveError</code> (bấm Try again → lưu lại)'],
+    ['Bị chặn do tự khai · NotEligible', 'Màn phụ <code>NotEligible</code>; hoặc trong sheet tick một dòng → Continue. "Change my answers" về lại Address'],
+  ];
+  const table = (h, rows) => '<h2>' + h + '</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
+  document.getElementById('ky-map').innerHTML = table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2);
 
   const v0 = q.get('sc'); if (v0 && SC_DOC[v0]) S.sc = v0;
   reset();
+  S.asc = 'Address'; S.aaux = null; S.afix = false; resetAddr('Address');
+  const s0 = q.get('asc'); if (s0 && SC_ADDR[s0]) { S.asc = s0; resetAddr(s0, RES_OF[s0]); S.view = 'addr'; }
+  const b0 = q.get('aaux'); if (b0) applyAAux(b0);
   const a0 = q.get('aux'); if (a0) applyAux(a0);
   render();
   if (document.fonts) document.fonts.ready.then(kit);
