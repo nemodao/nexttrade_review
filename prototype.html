@@ -146,6 +146,13 @@ const TX = {
   'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'], 'Bước 3 · Tài chính': ['Step 3 · About you', '第 3 步 · 个人情况'],
   'Submitted · chờ duyệt': ['Submitted · under review', 'Submitted · 审核中'], 'SubmittedResubmit · chờ duyệt sau khi nộp lại': ['SubmittedResubmit · under review after resubmitting', 'SubmittedResubmit · 重新提交后审核中'],
   'Approved · đã duyệt': ['Approved · verified', 'Approved · 已通过'], 'NotEligible · khách tự khai': ['NotEligible · client\'s own answers', 'NotEligible · 客户自行申报'],
+  'Nạp & rút': ['Deposit & withdraw', '入金与出金'], 'Mockup Nạp & rút chỉ có tiếng Anh.': ['Deposit and withdraw mockup is English only.', '入金与出金原型仅提供英文。'],
+  'Nạp · số tiền': ['Deposit · amount', '入金 · 金额'], 'Nạp · xác nhận': ['Deposit · confirm', '入金 · 确认'],
+  'Main · đã nhập': ['Main · filled in', 'Main · 已填写'], 'DepositEmpty · trống': ['DepositEmpty · empty', 'DepositEmpty · 空白'],
+  'DepositBelowMin · dưới mức tối thiểu': ['DepositBelowMin · below minimum', 'DepositBelowMin · 低于最低'], 'DepositAboveMax · trên mức tối đa': ['DepositAboveMax · above maximum', 'DepositAboveMax · 高于最高'],
+  'DepositNewAccount · chưa có tài khoản live': ['DepositNewAccount · no live account yet', 'DepositNewAccount · 尚无真实账户'], 'DepositConfirm · xác nhận': ['DepositConfirm · confirm', 'DepositConfirm · 确认'],
+  'DepositConfirmLoading · đang mở Pass to Pay': ['DepositConfirmLoading · opening Pass to Pay', 'DepositConfirmLoading · 正在打开 Pass to Pay'],
+  'DepositConfirmError · không mở được': ['DepositConfirmError · couldn\'t open', 'DepositConfirmError · 无法打开'], 'DepositConfirmNewAccount · tài khoản live mới': ['DepositConfirmNewAccount · new live account', 'DepositConfirmNewAccount · 新真实账户'],
   'Mở KYC · đang tải': ['Opening KYC · loading', '打开 KYC · 加载中'], 'Loading · khung xương': ['Loading · skeleton', 'Loading · 骨架屏'], 'LoadingError · tải lỗi': ['LoadingError · couldn\'t load', 'LoadingError · 加载失败'],
   'Bị từ chối · sửa và nộp lại': ['Rejected · fix and resubmit', '被拒 · 修改并重新提交'],
   'Rejected · nhiều mục, chưa sửa': ['Rejected · several items, none fixed', 'Rejected · 多项待修改，尚未修改'], 'RejectedProgress · sửa một phần': ['RejectedProgress · partly fixed', 'RejectedProgress · 部分已修改'],
@@ -291,19 +298,25 @@ const PAGES = [
   ]],
   ['Ứng dụng chính', [
     { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], stageOpt: true, groups: [],
-      go: [['.hm-phone[data-state=kyc] .hm-gr-cta', 'kyc1']] },
+      go: [['.hm-phone[data-state=kyc] .hm-gr-cta', 'kyc1'], ['text=Deposit', 'dep1']] },
     { id: 'market', name: 'Markets', file: 'market.html', frame: '#scr', ...MKT, groups: [['favs', 'Favorite'], ['pops', 'Mở sẵn']] },
     { id: 'symbol', name: 'Chi tiết mã', file: 'symbol.html', frame: '#scr', ...MKT, groups: [] },
     { id: 'order', name: 'Đặt lệnh', file: 'order.html', frame: '#scr', ...MKT, groups: [['oxopt-chart', 'Chart'], ['oxopt-sig', 'Tín hiệu'], ['oxopt-q', 'Giá'], ['oxopt-acct', 'Tài khoản lệnh', null, null, OX_ACCT], ['oxopt-res', 'Bấm đặt lệnh', null, null, OX_RES], ['oxopt-show', 'Xem nhanh']] },
     { id: 'position', name: 'Position', file: 'position.html', frame: '#scr', ...MKT, groups: [['pocards', 'Thẻ lệnh'], ['edopt-open', 'Mở nhanh'], ['edopt-q', 'Giá'], ['edopt-lock', 'Quyền', null, null, PO_LOCK], ['edopt-res', 'Kết quả', null, null, PO_RES], ['pcopt', 'Customize']] },
     { id: 'profile', name: 'Profile', file: 'profile.html', frame: '#scr', mode: ['pf-mode'], lang: ['pf-lang'], stage: ['pf-st', PF], groups: [['pf-st', 'Trạng thái', null, ['guest']], ['pf-av', 'Avatar']],
-      go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank'], ['text=Unverified|Belum Terverifikasi|未认证', 'kyc1']] },
+      go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank'], ['text=Unverified|Belum Terverifikasi|未认证', 'kyc1'], ['text=Deposit|Setor|入金|充值', 'dep1']] },
   ]],
   ['Tài khoản giao dịch', [
     { id: 'accounts', name: 'Your Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 0, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'document', name: 'Document', file: 'open-account.html', frame: '.dev .scr', idx: 1, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'bank', name: 'Your Bank Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 2, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'newacc', name: 'New Trading Account', file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: ['mds'], lang: ['lgs'], groups: [] },
+  ]],
+  ['Nạp & rút', [
+    { id: 'dep1', name: 'Nạp · số tiền', file: 'pay.html', frame: '#scr', mode: ['modes'], ln: 'Mockup Nạp & rút chỉ có tiếng Anh.', pick: ['py-step', 'dep1'],
+      groups: [['d1-sc', 'Tình huống']], go: [['[data-act=back]', 'home']] },
+    { id: 'dep2', name: 'Nạp · xác nhận', file: 'pay.html', frame: '#scr', mode: ['modes'], ln: 'Mockup Nạp & rút chỉ có tiếng Anh.', pick: ['py-step', 'dep2'],
+      groups: [['d2-sc', 'Tình huống']] },
   ]],
   ['KYC', [
     { id: 'kycl', name: 'Mở KYC · đang tải', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', 'l'],
@@ -412,6 +425,7 @@ function detect() {
   if (!doc) return;
   const s = doc.getElementById('scr'); if (!s) return;
   // KYC: Continue and back move between the steps; the list follows
+  if (file === 'pay.html') { const id = s.dataset.step; if (BY[id] && id !== cur.id) { cur = BY[id]; G.p = id; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); langNote(); } return; }
   if (file === 'kyc.html') { const id = 'kyc' + s.dataset.step; if (BY[id] && id !== cur.id) { cur = BY[id]; G.p = id; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); langNote(); } return; }
   if (!MARKET_BUILD.includes(file)) return;
   // Position's own edit / close / detail screens reuse the order screen (is-pos is-ox): they stay under Position
@@ -436,7 +450,7 @@ function hook() {
       return;
     }
     for (const [sel, to] of cur.go || []) {
-      const hit = sel.startsWith('text=') ? [...doc.querySelectorAll('[data-proto] a, [data-proto] button, [data-proto] [class*=row], [data-proto] [class*=item], [data-proto] .m-tag[role=button]')]
+      const hit = sel.startsWith('text=') ? [...doc.querySelectorAll('[data-proto] a, [data-proto] button, [data-proto] [class*=row], [data-proto] [class*=item], [data-proto] .m-tag[role=button], [data-proto] .b-btn[role=button], [data-proto] [class*=qa-cell]')]
         .find(el => el.contains(e.target) && sel.slice(5).split('|').some(x => el.textContent.trim().startsWith(x))) : e.target.closest('[data-proto] ' + sel);
       if (hit) { e.stopPropagation(); e.preventDefault(); go(to); return; }
     }
@@ -447,7 +461,7 @@ function hook() {
   }, true);
   new (fr.contentWindow.ResizeObserver)(() => place()).observe(doc.body);
   // KYC moves to the next step after its own saving wait: follow it when the step changes
-  const ks = file === 'kyc.html' && doc.getElementById('scr');
+  const ks = (file === 'kyc.html' || file === 'pay.html') && doc.getElementById('scr');
   if (ks) new (fr.contentWindow.MutationObserver)(() => settle()).observe(ks, { attributes: true, attributeFilter: ['data-step'] });
 }
 
