@@ -7,13 +7,15 @@
 .dev.bp-and .hb { width: 108px; height: 4px; margin-left: -54px; bottom: 7px; }
 /* the pinch (owner 14 Dec). The bar's shape becomes a path: the capsule, with a dip in the top edge and a rise in the bottom
    edge at the gap each side of the lit tab. The glass is clipped to it; its rim and its top light are drawn along the same
-   path (the ring images of the bar, masked by the path's stroke) so the rim follows into the dip. The shadow stays on the
-   plain capsule behind (soft enough that the dip does not show in it). */
+   path (the ring images of the bar, masked by the path's stroke) so the rim follows into the dip. The shadow is drawn from the
+   same path too (owner 14 Dec: on the plain capsule it left the old straight edge showing as a lighter band across the dip):
+   each layer of --tab-bar-shadow = the path, offset, Gaussian blur = blur / 2, painted only outside the path (as box-shadow). */
 .hm-tabbar .r-tb-item { cursor: pointer; }
 .tp-on .hm-tabbar .r-tb-glass { box-shadow: none !important; }
 .tp-on .hm-tabbar .r-tb-glass::after, .tp-on.scr[data-glass=liquid] .hm-tabbar .r-tb-glass::before, .tp-on .hm-tabbar .r-tb-glass::before { display: none !important; }
-.tp-sh { position: absolute; inset: 0; border-radius: 999px; pointer-events: none; box-shadow: var(--tab-bar-shadow); display: none; }
-.tp-on .tp-sh { display: block; }
+.tp-sh { position: absolute; inset: 0; border-radius: 999px; pointer-events: none; box-shadow: var(--tab-bar-shadow); display: none; }   /* probe only: its computed shadow is read */
+.tp-shs { position: absolute; left: -80px; top: -80px; width: calc(100% + 160px); height: calc(100% + 160px); pointer-events: none; overflow: visible; display: none; }
+.tp-on .tp-shs { display: block; }
 .scr .hm-tabbar .r-tb-glass > .tp-ring, .scr .hm-tabbar .r-tb-glass > .tp-top { position: absolute !important; inset: 0; z-index: 3 !important; pointer-events: none; display: none; }
 .tp-on .hm-tabbar .r-tb-glass > .tp-ring, .tp-on.scr[data-glass=liquid] .hm-tabbar .r-tb-glass > .tp-top { display: block; }
 .tp-ring { background: var(--k-ring-img); }
@@ -6849,7 +6851,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 <tr><td>TB-P3</td><td>Tab đầu / cuối</td><td>Chỗ thắt chỉ có khi tâm nằm trong phần thẳng của thanh: tâm cách đầu thanh ≥ 29 + 28 thì đủ d; từ 29 tới 57 thì d và bề rộng giảm dần về 0; dưới 29 thì không thắt. Nên tab đầu / cuối chỉ thắt phía trong.</td></tr>
 <tr><td>TB-P4</td><td>Chuyển động</td><td>Chỗ thắt luôn tính từ vị trí viên chọn ở từng khung hình, nên chạy cùng viên chọn với chuyển động sẵn có của app (trang review dùng 340 ms ease-out). Không thêm chuyển động riêng.</td></tr>
 <tr><td>TB-P6</td><td>Lớp mờ chân màn</td><td>Lớp mờ dần ở chân màn (blur 1 → 12 dưới cả vùng thanh) làm chỗ thắt vẫn trông mờ như còn kính (owner 14/12 hỏi). Bản xoá (owner 14/12 "xoá cái nền sau nó"): cả hai lớp nền chân màn, lớp mờ dần và lớp phủ màu nền trang ở nửa dưới (0 → 88%), bị khoét đúng phần lõm (hình viên nhộng trừ hình thắt), mép khoét mềm 2, nên trong chỗ thắt nhìn rõ trang phía sau. Trong chỗ lõm không còn gì, nhìn thẳng xuống trang.</td></tr>
-<tr><td>TB-P5</td><td>Viền và bóng</td><td>Viền sáng 1 (gradient 126° của thanh) và vệt sáng mép trên (liquid) vẽ theo cùng path, chạy vào chỗ lõm. Bóng đổ của thanh giữ trên hình viên nhộng nguyên (bóng mềm, không thấy khác).</td></tr>
+<tr><td>TB-P5</td><td>Viền và bóng</td><td>Viền sáng 1 (gradient 126° của thanh) và vệt sáng mép trên (liquid) vẽ theo cùng path, chạy vào chỗ lõm. Bóng đổ của thanh (từng lớp của tab-bar-shadow) vẽ theo cùng path thắt, chỉ ở ngoài thanh, nên chỗ lõm có bóng như mép thanh; không còn lộ đường mép thẳng cũ (owner 14/12).</td></tr>
 </table></section>
 </div>
 <script>
@@ -8143,6 +8145,9 @@ document.addEventListener('click', e => {
   const bar = scr.querySelector('.hm-tabbar .r-tb'), glass = bar.querySelector('.r-tb-glass'), pill = bar.querySelector('.r-tb-pill');
   const items = () => [...bar.querySelectorAll('.r-tb-item')];
   const sh = document.createElement('i'); sh.className = 'tp-sh'; bar.insertBefore(sh, glass);
+  const shs = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); shs.setAttribute('class', 'tp-shs'); shs.setAttribute('aria-hidden', 'true'); bar.insertBefore(shs, glass);
+  const shadows = () => (getComputedStyle(sh).boxShadow || '').split(/,(?![^(]*\))/).map(t => { const c = (t.match(/rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-f]+/i) || ['rgba(0,0,0,0)'])[0];
+    const nums = t.replace(c, '').trim().split(/\s+/).map(parseFloat); return { c, x: nums[0] || 0, y: nums[1] || 0, b: nums[2] || 0 }; }).filter(o => o.b || o.x || o.y);
   const ring = document.createElement('i'); ring.className = 'tp-ring'; const top = document.createElement('i'); top.className = 'tp-top';
   glass.append(ring, top);
   const pbh = scr.querySelector('.hm-pblur'), pb = pbh ? [...pbh.children] : [], pbm = pb.map(e => getComputedStyle(e).maskImage || getComputedStyle(e).webkitMaskImage);
@@ -8166,6 +8171,11 @@ document.addEventListener('click', e => {
     const W = glass.offsetWidth, H = glass.offsetHeight, L = parseFloat(pill.style.left) || pill.offsetLeft, PW = parseFloat(pill.style.width) || pill.offsetWidth;
     const d = shape(W, H, [L - 1, L + PW + 1]);
     glass.style.clipPath = "path('" + d + "')";
+    const M = 80, VW = W + 2 * M, VH = H + 2 * M, T = 'translate(' + M + ' ' + M + ')';
+    shs.setAttribute('viewBox', '0 0 ' + VW + ' ' + VH);
+    shs.innerHTML = '<defs><mask id="tpm" maskUnits="userSpaceOnUse" x="0" y="0" width="' + VW + '" height="' + VH + '"><rect width="' + VW + '" height="' + VH + '" fill="#fff"/><path d="' + d + '" transform="' + T + '" fill="#000"/></mask>' +
+      shadows().map((o, i) => '<filter id="tpb' + i + '" filterUnits="userSpaceOnUse" x="' + (-2 * M) + '" y="' + (-2 * M) + '" width="' + (VW + 2 * M) + '" height="' + (VH + 2 * M) + '"><feGaussianBlur stdDeviation="' + o.b / 2 + '"/></filter>').join('') + '</defs>' +
+      '<g mask="url(#tpm)">' + shadows().map((o, i) => '<path d="' + d + '" transform="translate(' + (M + o.x) + ' ' + (M + o.y) + ')" fill="' + o.c + '" filter="url(#tpb' + i + ')"/>').join('') + '</g>';
     const m = 'url("data:image/svg+xml;utf8,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "' viewBox='0 0 " + W + " " + H + "'><path d='" + d + "' fill='none' stroke='#000' stroke-width='2'/></svg>") + '")';
     [ring, top].forEach(e => { e.style.webkitMaskImage = e.style.maskImage = m; });
     // the screen-foot blur (hm-pblur) sits under the whole bar area; fb=cut punches it out of the dips (soft edge 2)
