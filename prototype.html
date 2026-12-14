@@ -448,6 +448,7 @@ function applyGlobal() {
 }
 
 // ---- page options: rebuilt from the loaded page's own buttons, so labels and states match the review page
+let LAST = {};
 function renderOpts() {
   const box = $('p-opts'); box.innerHTML = '';
   const gs = cur.groups.filter(([id]) => grp(id));
@@ -467,12 +468,14 @@ function renderOpts() {
     const seg = document.createElement('div'); seg.className = 'seg';
     bs.forEach(b => { const x = document.createElement('button'); x.textContent = t(b.textContent.trim());
       if (kind !== 'act') x.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') === 'true'));
-      x.addEventListener('click', () => { b.click(); settle(); if (then && doc) then(doc).then(() => setTimeout(settle, 400)); }); seg.appendChild(x); });
+      x.addEventListener('click', () => { LAST = { p: cur.id, g: id, v: val(b) }; b.click(); settle(); if (then && doc) then(doc).then(() => setTimeout(settle, 400)); }); seg.appendChild(x); });
     const d = DESC[id];
     if (d) {
       const L = G.ui === 'vi' ? 0 : G.ui === 'en' ? 1 : 2, wrap = document.createElement('div'); wrap.className = 'opt-b has-d';
-      const on = bs.find(b => b.getAttribute('aria-pressed') === 'true'), rows = d.r.filter(r => bs.some(b => val(b) === r[0]));
-      const html = '<p>' + d.s[L] + '</p>' + rows.map(r => '<div class="dsc-r' + (on && val(on) === r[0] ? ' on' : '') + '"><b>' + r[1][L] + '</b><span class="dsc-sep"> · </span>' + r[2][L] + '</div>').join('');
+      // only the chosen option's line; a group with nothing chosen shows the button tapped last, if that was in this group
+      const on = bs.find(b => b.getAttribute('aria-pressed') === 'true'), v = on ? val(on) : LAST.p === cur.id && LAST.g === id ? LAST.v : null;
+      const r = v != null && d.r.find(x => x[0] === v && bs.some(b => val(b) === v));
+      const html = '<p>' + d.s[L] + '</p>' + (r ? '<div class="dsc-r on"><b>' + r[1][L] + '</b><span class="dsc-sep"> · </span>' + r[2][L] + '</div>' : '');
       const dsc = document.createElement('div'); dsc.className = 'dsc';
       dsc.innerHTML = html + '<button class="dsc-more">' + t('Xem thêm') + '</button>';
       dsc.querySelector('.dsc-more').addEventListener('click', () => openDesc(t(cur.name) + ' · ' + t(label), html));
@@ -488,7 +491,6 @@ function fitDesc(seg, dsc) {
   dsc.classList.remove('clip'); dsc.style.maxHeight = dsc.style.minHeight = '';
   const side = getComputedStyle(seg.parentNode).display === 'grid';
   const max = side ? Math.max(seg.offsetHeight + 40, 96) : 150;
-  if (side) dsc.style.minHeight = seg.offsetHeight + 'px';
   dsc.style.maxHeight = max + 'px';
   if (dsc.scrollHeight > max + 1) dsc.classList.add('clip');
 }
