@@ -6838,10 +6838,10 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 <!-- Press + hover map for the whole Home (owner, 3 Dec). Shown under the phone in every state. -->
 
 
-<div class="rv-note"><b>Thanh menu dưới · thử kiểu thắt — chờ duyệt (14/12).</b> Tab đang chọn thì thanh hơi thắt lại ở hai bên tab đó: mép trên lõm xuống, mép dưới lõm lên, đúng chỗ khe giữa tab đó và tab bên cạnh. Tab đầu (Home) hoặc tab cuối (Profile) thì chỉ thắt ở phía bên trong thanh, đầu tròn của thanh giữ nguyên. Bấm các tab để thấy chỗ thắt chạy theo viên chọn; đi về tab đầu / cuối thì chỗ thắt phía ngoài tan dần khi tới đầu tròn. Viền sáng và vệt sáng mép trên của kính chạy theo cả chỗ lõm. Chọn độ thắt ở trên: nhẹ 4, vừa 6, sâu 9 (mỗi mép, thanh cao 58); thử máy 360 và giao diện tối.</div><section class="rv-spec"><h2>Spec thanh menu thắt (TB-P)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
-<tr><td>TB-P1</td><td>Hình thanh</td><td>Hình viên nhộng của thanh (cao 58, bo 29) thành một path. Ở mỗi chỗ thắt, tâm c = giữa khe giữa viên chọn và tab bên cạnh (mép viên chọn ± 1): mép trên đi (c − 16, 0) → cong xuống (c, d) → cong lên (c + 16, 0), hai đường bậc 3 tiếp tuyến ngang ở cả 3 điểm; mép dưới đối xứng (lõm lên d). Kính (nền, blur, phần nhìn xuyên, viên chọn) cắt theo path này.</td></tr>
-<tr><td>TB-P2</td><td>Độ thắt</td><td>d chờ owner chọn: nhẹ 4, vừa 6, sâu 9 (mỗi mép). Rộng chỗ thắt 32 (16 mỗi bên tâm).</td></tr>
-<tr><td>TB-P3</td><td>Tab đầu / cuối</td><td>Chỗ thắt chỉ có khi tâm nằm trong phần thẳng của thanh: tâm cách đầu thanh ≥ 29 + 16 thì đủ d; từ 29 tới 45 thì d và bề rộng giảm dần về 0; dưới 29 thì không thắt. Nên tab đầu / cuối chỉ thắt phía trong.</td></tr>
+<div class="rv-note"><b>Thanh menu dưới · thử kiểu thắt — chờ duyệt (14/12).</b> Owner 14/12: chỗ thắt OK; chỗ toả ra đã bo mềm hơn (rộng 56 thay 32). Tab đang chọn thì thanh hơi thắt lại ở hai bên tab đó: mép trên lõm xuống, mép dưới lõm lên, đúng chỗ khe giữa tab đó và tab bên cạnh. Tab đầu (Home) hoặc tab cuối (Profile) thì chỉ thắt ở phía bên trong thanh, đầu tròn của thanh giữ nguyên. Bấm các tab để thấy chỗ thắt chạy theo viên chọn; đi về tab đầu / cuối thì chỗ thắt phía ngoài tan dần khi tới đầu tròn. Viền sáng và vệt sáng mép trên của kính chạy theo cả chỗ lõm. Chọn độ thắt ở trên: nhẹ 4, vừa 6, sâu 9 (mỗi mép, thanh cao 58); thử máy 360 và giao diện tối.</div><section class="rv-spec"><h2>Spec thanh menu thắt (TB-P)</h2><table><tr><th>#</th><th>Mục</th><th>Nội dung</th></tr>
+<tr><td>TB-P1</td><td>Hình thanh</td><td>Hình viên nhộng của thanh (cao 58, bo 29) thành một path. Ở mỗi chỗ thắt, tâm c = giữa khe giữa viên chọn và tab bên cạnh (mép viên chọn ± 1): mép trên đi (c − 28, 0) → cong xuống (c, d) → cong lên (c + 28, 0), mỗi nửa là một đường bậc 3 tiếp tuyến ngang ở hai đầu, tay nắm phía vai 0.45 × 28 (chỗ toả ra mềm, owner 14/12), tay nắm phía eo 0.35 × 28 (eo tròn); mép dưới đối xứng (lõm lên d). Kính (nền, blur, phần nhìn xuyên, viên chọn) cắt theo path này.</td></tr>
+<tr><td>TB-P2</td><td>Độ thắt</td><td>d chờ owner chọn: nhẹ 4, vừa 6, sâu 9 (mỗi mép). Rộng chỗ thắt 56 (28 mỗi bên tâm; owner 14/12 muốn chỗ toả ra bo mềm hơn bản 32).</td></tr>
+<tr><td>TB-P3</td><td>Tab đầu / cuối</td><td>Chỗ thắt chỉ có khi tâm nằm trong phần thẳng của thanh: tâm cách đầu thanh ≥ 29 + 28 thì đủ d; từ 29 tới 57 thì d và bề rộng giảm dần về 0; dưới 29 thì không thắt. Nên tab đầu / cuối chỉ thắt phía trong.</td></tr>
 <tr><td>TB-P4</td><td>Chuyển động</td><td>Chỗ thắt luôn tính từ vị trí viên chọn ở từng khung hình, nên chạy cùng viên chọn với chuyển động sẵn có của app (trang review dùng 340 ms ease-out). Không thêm chuyển động riêng.</td></tr>
 <tr><td>TB-P5</td><td>Viền và bóng</td><td>Viền sáng 1 (gradient 126° của thanh) và vệt sáng mép trên (liquid) vẽ theo cùng path, chạy vào chỗ lõm. Bóng đổ của thanh giữ trên hình viên nhộng nguyên (bóng mềm, không thấy khác).</td></tr>
 </table></section>
@@ -8139,18 +8139,18 @@ document.addEventListener('click', e => {
   const sh = document.createElement('i'); sh.className = 'tp-sh'; bar.insertBefore(sh, glass);
   const ring = document.createElement('i'); ring.className = 'tp-ring'; const top = document.createElement('i'); top.className = 'tp-top';
   glass.append(ring, top);
-  const n = v => Math.round(v * 100) / 100, HW = 16;
+  const n = v => Math.round(v * 100) / 100, HW = 28, A = .55, B = .35;   // owner 14 Dec: softer flare: wider, long shoulder handle, round waist
   // one pinch: depth and half width fade to 0 as its centre nears the round end (TB-P3)
   const pinch = (c, W, R, d) => { const room = Math.min(c - R, W - R - c); if (room <= 0 || d <= 0) return null;
     const k = Math.min(1, room / HW); return { c, d: d * k, hw: HW * k }; };
   const shape = (W, H, cs) => {
     const R = H / 2, ps = cs.map(c => pinch(c, W, R, S.d)).filter(Boolean).sort((a, b) => a.c - b.c);
     let p = 'M ' + R + ' 0';
-    ps.forEach(({ c, d, hw }) => { p += ' L ' + n(c - hw) + ' 0 C ' + n(c - hw / 2) + ' 0 ' + n(c - hw / 2) + ' ' + n(d) + ' ' + n(c) + ' ' + n(d) +
-      ' C ' + n(c + hw / 2) + ' ' + n(d) + ' ' + n(c + hw / 2) + ' 0 ' + n(c + hw) + ' 0'; });
+    ps.forEach(({ c, d, hw }) => { p += ' L ' + n(c - hw) + ' 0 C ' + n(c - hw * A) + ' 0 ' + n(c - hw * B) + ' ' + n(d) + ' ' + n(c) + ' ' + n(d) +
+      ' C ' + n(c + hw * B) + ' ' + n(d) + ' ' + n(c + hw * A) + ' 0 ' + n(c + hw) + ' 0'; });
     p += ' L ' + n(W - R) + ' 0 A ' + R + ' ' + R + ' 0 0 1 ' + n(W - R) + ' ' + H;
-    ps.slice().reverse().forEach(({ c, d, hw }) => { p += ' L ' + n(c + hw) + ' ' + H + ' C ' + n(c + hw / 2) + ' ' + H + ' ' + n(c + hw / 2) + ' ' + n(H - d) + ' ' + n(c) + ' ' + n(H - d) +
-      ' C ' + n(c - hw / 2) + ' ' + n(H - d) + ' ' + n(c - hw / 2) + ' ' + H + ' ' + n(c - hw) + ' ' + H; });
+    ps.slice().reverse().forEach(({ c, d, hw }) => { p += ' L ' + n(c + hw) + ' ' + H + ' C ' + n(c + hw * A) + ' ' + H + ' ' + n(c + hw * B) + ' ' + n(H - d) + ' ' + n(c) + ' ' + n(H - d) +
+      ' C ' + n(c - hw * B) + ' ' + n(H - d) + ' ' + n(c - hw * A) + ' ' + H + ' ' + n(c - hw) + ' ' + H; });
     return p + ' L ' + R + ' ' + H + ' A ' + R + ' ' + R + ' 0 0 1 ' + R + ' 0 Z';
   };
   const draw = () => {
