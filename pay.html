@@ -6272,13 +6272,28 @@ body { padding: 0 16px 48px; }
 @keyframes otBlink { 50% { opacity: 0; } }
 .ot-err { font: var(--type-small); color: var(--c-down-text); text-align: center; }
 .ot-line { font: var(--type-label); color: var(--c-t2); text-align: center; }
+
+/* C · withdraw */
+.py-lrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -6px; }
+.py-44 { min-height: 44px; display: inline-flex; align-items: center; padding: 0 2px; }
+.py-acc .py-h-ic { margin-left: -2px; }
+.py-cur-s { padding-right: 8px; }
+.py-max { flex: none; min-height: 44px; margin-right: 10px; }
+.py-prog { width: 100%; margin-top: 12px; display: grid; gap: 8px; }
+.py-prog-t { height: 8px; border-radius: 4px; background: var(--c-box-bg); overflow: hidden; }
+.py-prog-t i { display: block; height: 100%; border-radius: 4px; background: var(--c-accent); }
+.py-prog-l { display: flex; justify-content: space-between; font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
+.py-b1 .nt-disc.is-info { background: var(--tag-info-fill); color: var(--tag-info-text); }
+.py-b1 .nt-hero.is-info::before { background: radial-gradient(circle, color-mix(in srgb, var(--tag-info-text) 22%, transparent) 0%, transparent 62%); }
+.py-b1 .ky-msg p + .py-prog, .py-b1 .ky-msg h1 + .py-prog { margin-top: 16px; }
+.py-otp .py-ban1 { margin: 0; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · Nạp & rút</div>
-  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button><button data-v="wd">Rút · số tiền</button><button data-v="wconf">Rút · xác nhận</button><button data-v="wotpw">Rút · mã email xác nhận</button><button data-v="wst">Rút · trạng thái lệnh</button></div></div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
       <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button></div>
@@ -6297,7 +6312,7 @@ body { padding: 0 16px 48px; }
       <button data-v="DepositStatusFailed">DepositStatusFailed · thất bại</button><button data-v="DepositStatusExpired">DepositStatusExpired · hết hạn</button><button data-v="DepositStatusReview">DepositStatusReview · đang xem xét</button><button data-v="DepositStatusRefunded">DepositStatusRefunded · đã hoàn tiền</button></div>
   </div>
   <div class="rv-row" data-step="hist"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="h1-sc"><button data-v="History">History · danh sách</button><button data-v="HistoryEmpty">HistoryEmpty · chưa có giao dịch</button></div>
+    <div class="rv-seg" id="h1-sc"><button data-v="History">History · danh sách</button><button data-v="HistoryEmpty">HistoryEmpty · chưa có giao dịch</button><button data-v="HistoryFromWithdraw">HistoryFromWithdraw · mở từ màn Rút</button></div>
   </div>
   <div class="rv-row" data-step="wacc"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="b1-sc"><button data-v="AccountsList">AccountsList · danh sách</button><button data-v="AccountsEmpty">AccountsEmpty · chưa có tài khoản</button><button data-v="AccountsKycRequired">AccountsKycRequired · chưa KYC</button><button data-v="AccountsKycPending">AccountsKycPending · KYC đang duyệt</button></div>
@@ -6311,6 +6326,17 @@ body { padding: 0 16px 48px; }
   </div>
   <div class="rv-row" data-step="wdet"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button></div>
+  </div>
+  <div class="rv-row" data-step="wd"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="c1-sc"><button data-v="Withdraw">Withdraw · đã nhập</button><button data-v="WithdrawEmpty">WithdrawEmpty · trống</button><button data-v="WithdrawBelowMin">WithdrawBelowMin · dưới tối thiểu</button><button data-v="WithdrawOverAvailable">WithdrawOverAvailable · vượt số có thể rút</button>
+      <button data-v="WithdrawKycRequired">WithdrawKycRequired · chưa KYC</button><button data-v="WithdrawKycPending">WithdrawKycPending · KYC đang duyệt</button><button data-v="WithdrawVolume">WithdrawVolume · chưa đủ khối lượng</button><button data-v="WithdrawNoAccount">WithdrawNoAccount · chưa có tài khoản duyệt</button></div>
+  </div>
+  <div class="rv-row" data-step="wotpw"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="c3-sc"><button data-v="OtpWithdraw">OtpWithdraw · nhập mã</button><button data-v="OtpSubmitting">OtpSubmitting · đang gửi</button><button data-v="OtpNetworkError">OtpNetworkError · mất mạng</button></div>
+  </div>
+  <div class="rv-row" data-step="wst"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="c4-sc"><button data-v="WithdrawStatus">WithdrawStatus · đã gửi</button><button data-v="WithdrawStatusProcessing">WithdrawStatusProcessing · đang xử lý</button><button data-v="WithdrawStatusCompleted">WithdrawStatusCompleted · hoàn tất</button>
+      <button data-v="WithdrawStatusRejected">WithdrawStatusRejected · bị từ chối</button><button data-v="WithdrawStatusFailed">WithdrawStatusFailed · thất bại</button></div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -7191,7 +7217,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>
-const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>", "credit-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" /></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+"};
+const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>", "credit-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" /></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>", "chart-column": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+"};
 </script>
 <script>(() => {
   // NextTrade Deposit and Withdraw prototype. The phone is live.
@@ -7364,8 +7390,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     { d: 'dep', amount: '+100.00 USD', meta: 'D20261209000003 · 9 Dec, 08:15', status: 'Expired', tag: 'neutral', go: 'DepositStatusExpired' },
     { d: 'wd', amount: '−300.00 USD', meta: 'W20261201000002 · 1 Dec, 16:48', status: 'Completed', tag: 'up', go: 'WithdrawStatusCompleted' }
   ];
-  const SC_H1 = { History: 'default', HistoryEmpty: 'empty' };
-  const resetH1 = v => { S.h1 = v; S.hEmpty = SC_H1[v] === 'empty'; S.tab = 'all'; };
+  const SC_H1 = { History: 'default', HistoryEmpty: 'empty', HistoryFromWithdraw: 'default' };
+  const resetH1 = v => { S.h1 = v; S.hEmpty = SC_H1[v] === 'empty'; S.tab = 'all'; S.hFromW = v === 'HistoryFromWithdraw'; };
   function h1Screen() {
     const tabs = [['all', 'All'], ['dep', 'Deposits'], ['wd', 'Withdrawals']].map(([id, l]) =>
       '<div class="r-cb-item k-bubble k-press-neutral' + (S.tab === id ? ' is-on' : '') + '" role="tab" aria-selected="' + (S.tab === id) + '" data-act="tab" data-v="' + id + '"><span class="r-cb-label">' + l + '</span></div>').join('');
@@ -7468,15 +7494,20 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // email code for a new account: the approved six-box layout, Payment's copy and states
   const SC_B4 = { Otp: '', OtpError: 'error', OtpExpired: 'expired', OtpLocked: 'locked' };
   const resetB4 = v => { S.b4 = v; S.oerr = SC_B4[v] || ''; S.code = S.oerr ? '482913' : ''; };
+  const SC_C3 = { OtpWithdraw: '', OtpSubmitting: 'busy', OtpNetworkError: 'net' };
+  const resetC3 = v => { S.c3 = v; const k = SC_C3[v] || ''; S.oerr = ''; S.obusy = k === 'busy'; S.onet = k === 'net'; S.code = k ? '482913' : ''; };
   function b4Screen() {
-    const full = /^\d{6}$/.test(S.code), locked = S.oerr === 'locked', ok = full && !S.oerr;
+    const wd = S.view === 'wotpw', busy = wd && S.obusy;
+    const full = /^\d{6}$/.test(S.code), locked = S.oerr === 'locked' || busy, ok = full && !S.oerr && !busy;
     const ring = S.oerr ? ' k-ring f-ring-err' : '';
     const boxes = [0, 1, 2, 3, 4, 5].map(i => { const d = S.code[i] || '', focus = S.ofocus && !locked && !S.oerr && i === Math.min(S.code.length, 5) && !full;
       return '<div class="ot-box k-box' + (ring || (focus ? ' k-ring f-ring-focus' : ' k-rim')) + '">' + (d ? '<span>' + d + '</span>' : focus ? '<i class="f-caret"></i>' : '') + '</div>'; }).join('');
     const err = { error: 'Incorrect code.', expired: 'Code expired.', locked: 'Too many attempts. Try again in 30 minutes.' }[S.oerr];
     const after = S.oerr === 'expired' ? '<div class="py-resend"><span class="b-link k-bubble k-press-brand" role="button" data-act="resend"><span>Resend code</span></span></div>' : locked ? '' : '<div class="ot-line">Resend code in 0:45</div>';
-    const foot = (ok ? btn('Submit', 'osubmit') : btn('Submit', null, 'off')) + why(!full && !locked ? 'Still needed: Code' : '');
-    return '<div class="ky">' + head(['chevron-left', 'b4back', 'Back'], 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' +
+    const cta = wd ? 'Confirm withdrawal' : 'Submit';
+    const foot = (busy ? busyBtn(cta) : ok ? btn(cta, wd ? 'wsubmit' : 'osubmit') : btn(cta, null, 'off')) + why(!full && !locked ? 'Still needed: Code' : '');
+    const net = wd && S.onet ? '<div class="ky-ban py-ban1" role="alert">' + ic('wifi-off') + '<div><span>Couldn\'t connect. Check your connection.</span></div></div>' : '';
+    return '<div class="ky">' + head(['chevron-left', wd ? 'c3back' : 'b4back', 'Back'], wd ? 'Withdraw' : 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' + net +
       '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>w•••@example.com</b></div></div>' +
       '<div class="ot-code"><label class="ky-grp-l" for="otp">6-digit code</label><div class="py-ot">' + '<div class="ot-boxes">' + boxes + '</div>' +
       '<input class="py-ot-in" id="otp" data-f="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + S.code + '"' + (locked ? ' disabled' : '') + ' aria-label="6-digit code"></div>' +
@@ -7503,13 +7534,79 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       (foot ? '<div class="ky-foot">' + foot + '</div>' : '') + '</div>';
   }
 
+  // ---------- C · withdraw ----------
+  const WACCS = [{ id: 'a1', label: 'Live 8800123', avail: '1,250.00 USD', max: 1250 }, { id: 'a2', label: 'Live 8800456', avail: '0.00 USD', max: 0 }];
+  const SC_C1 = { Withdraw: 'filled', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable',
+    WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount' };
+  const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k; S.wamt = { filled: '100', overAvailable: '1500', belowMin: '5' }[k] || ''; S.wacc = 'a1'; S.wtouched = k === 'overAvailable' || k === 'belowMin'; };
+  function wvals() {
+    const cur = WACCS.find(a => a.id === S.wacc) || WACCS[0], raw = (S.wamt || '').replace(/,/g, ''), n = parseFloat(raw);
+    let error = '';
+    if (raw !== '' && (isNaN(n) || !/^\d+(\.\d{0,2})?$/.test(raw))) error = 'Enter a valid amount';
+    else if (raw !== '' && n > cur.max) error = 'More than your available balance';
+    else if (raw !== '' && n < 10) error = 'Minimum is 10.00 USD';
+    else if (raw !== '' && n > 5000) error = 'Maximum is 5,000.00 USD';
+    return { cur, raw, n, error, valid: raw !== '' && !error, showError: !!error && S.wtouched };
+  }
+  function c1Screen() {
+    const hd = head(['chevron-left', 'back', 'Back'], 'Withdraw', ['history', 'whist', 'History']);
+    const G = { kycRequired: ['is-warn', 'lock', 'Verify your identity first', '', 'Verify identity', 'kyc'], kycPending: ['is-warn', 'lock', 'Verification under review', 'You can withdraw once it\'s approved.', '', ''],
+      volume: ['is-info', 'chart-column', 'Trade 3.20 more lots to withdraw', '', 'Trade now', 'funds'], noAccount: ['is-mute', 'landmark', 'Add a withdrawal account', '', 'Add account', 'addacc'] }[S.wk];
+    if (G) {
+      const prog = S.wk === 'volume' ? '<div class="py-prog"><div class="py-prog-t" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1.8" aria-label="Trading volume"><i style="width:36%"></i></div><div class="py-prog-l"><span>1.80 lots traded</span><span>5.00 lots</span></div></div>' : '';
+      return '<div class="ky">' + hd + '<div class="ky-scroll py-b1"><div class="ky-msg"><div class="nt-hero ' + G[0] + '"><div class="nt-disc k-rim ' + G[0] + '">' + ic(G[1]) + '</div></div><h1>' + G[2] + '</h1>' + (G[3] ? '<p>' + G[3] + '</p>' : '') + prog + '</div></div>' +
+        (G[4] ? '<div class="ky-foot">' + btn(G[4], G[5]) + '</div>' : '') + '</div>';
+    }
+    const v = wvals();
+    const acc = a => { const on = a.id === S.wacc;
+      return '<div class="f-opt k-box k-bubble f-po py-acc ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" role="radio" aria-checked="' + on + '" data-act="wacc" data-v="' + a.id + '">' +
+        radio(on) + '<span class="py-acc-tx"><b>' + a.label + '</b><span>Available ' + a.avail + '</span></span></div>'; };
+    const payee = '<div class="f-opt k-box k-bubble f-po py-acc k-ring f-ring-sel-o" role="radio" aria-checked="true">' + tile('工') +
+      '<span class="py-acc-tx"><b>ICBC 工商银行</b><span>Bank card •••• 1234</span></span>' + radio(true) + '</div>';
+    const foot = v.valid ? btn('Continue', 'wnext') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: Amount' : '');
+    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' +
+      '<div class="ky-grp" role="radiogroup" aria-label="From account"><span class="ky-grp-l">From account</span><div class="py-accs">' + WACCS.map(acc).join('') + '</div></div>' +
+      '<div class="ky-grp" role="radiogroup" aria-label="To account"><div class="py-lrow"><span class="ky-grp-l">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div><div class="py-accs">' + payee + '</div></div>' +
+      '<div class="f-col ky-grp"><label class="ky-grp-l" for="wamt">Amount</label>' +
+      '<div class="f-tf k-box k-bubble f-pf ky-tf py-amt ' + (v.showError ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp py-amt-in" id="wamt" data-f="wamt" type="text" inputmode="decimal" placeholder="0.00" value="' + esc(S.wamt) + '" autocomplete="off"></span><span class="py-cur py-cur-s">USD</span>' +
+      '<span class="b-btn b-sm b-glass k-bubble k-press-neutral k-rim py-max" role="button" data-act="wmax"><span class="b-label">Max</span></span></div>' +
+      (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 10.00 · Max 5,000.00 USD</div>') + '</div>' +
+      '</div></div><div class="ky-foot">' + foot + '</div></div>';
+  }
+  function c2Screen() {
+    const v = wvals(), amt = v.valid ? fmt(v.n) : '100.00';
+    const row = (l, r, cls) => '<div class="py-row"><span>' + l + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + r + '</b></div>';
+    return '<div class="ky">' + head(['chevron-left', 'c2back', 'Back'], 'Confirm withdrawal') + '<div class="ky-scroll"><div class="ky-in">' +
+      '<div class="py-big"><span>You withdraw</span><b>' + amt + ' USD</b></div>' +
+      '<div class="py-rows k-box k-rim">' + row('From account', v.cur.label) + row('To', 'ICBC 工商银行 •••• 1234') + row('Paid out in', 'CNY') + row('Fee', 'Free', 'is-up') + '</div>' +
+      '</div></div><div class="ky-foot">' + btn('Continue', 'c2next') + '</div></div>';
+  }
+  const WREC = { W20261214000001: { amount: '100.00 USD', paidOut: '¥710.00', created: '14 Dec 2026, 22:05' }, W20261213000004: { amount: '100.00 USD', paidOut: '¥710.00', created: '13 Dec 2026, 10:05' },
+    W20261201000002: { amount: '300.00 USD', paidOut: '¥2,130.00', created: '1 Dec 2026, 16:48' } };
+  const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusProcessing: ['processing', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected'], WithdrawStatusFailed: ['failed'] };
+  const resetC4 = v => { const x = SC_C4[v] || SC_C4.WithdrawStatus; S.c4 = v; S.wst = x[0]; S.wrec = x[1] || 'W20261214000001'; };
+  function c4Screen() {
+    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>w•••@example.com</b>.';
+    const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], processing: ['is-info', 'clock', 'Withdrawal processing', mail], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
+      rejected: ['is-bad', 'x', 'Withdrawal rejected', r.amount + ' has been returned to Live 8800123.'], failed: ['is-bad', 'x', 'Withdrawal failed', r.amount + ' is in Live 8800123.'] }[S.wst];
+    const row = (l, v) => '<div class="py-row"><span>' + l + '</span><b>' + v + '</b></div>';
+    const tone = T[0] === 'is-ok' ? '' : T[0];
+    return '<div class="ky">' + head(null, 'Withdraw', ['x', 'wclose', 'Close']) +
+      '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
+      '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
+      (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>Additional checks are needed. Contact support.</b></div>' : '') +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', 'Live 8800123') + row('To', 'ICBC 工商银行 •••• 1234') +
+      row('Order no.', S.wrec) + row('Created', r.created) + '</div></div></div>' +
+      '<div class="ky-foot py-foot2">' + btn('Done', 'wdone') + btn('View history', 'whist', 'glass') + '</div></div>';
+  }
+
   // ---------- render ----------
   let lastView = null;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
-    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' ? b4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
+    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
     scr.classList.toggle('is-ptp', S.view === 'ptp');
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
@@ -7520,7 +7617,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, 'b1-sc': S.b1, 'b3-sc': S.b3, 'b4-sc': S.b4, 'b5-sc': S.b5, modes: S.mode, 'ky-w': S.w };
+    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, 'b1-sc': S.b1, 'b3-sc': S.b3, 'b4-sc': S.b4, 'b5-sc': S.b5, 'c1-sc': S.c1, 'c3-sc': S.c3, 'c4-sc': S.c4, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== S.view; });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
   }
@@ -7529,11 +7626,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   root.addEventListener('input', e => {
     const f = e.target.dataset.f, ff = e.target.dataset.ff;
     if (f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); }
+    else if (f === 'wamt') { S.wamt = e.target.value; S.c1 = null; render(); }
     else if (f === 'code') { S.code = e.target.value.replace(/\D/g, '').slice(0, 6); if (S.oerr !== 'locked') S.oerr = ''; S.b4 = null; render(); }
     else if (ff) { S.fv[ff] = e.target.value; S.b3 = null; if (e.target.tagName === 'SELECT') S.ft[ff] = true; render(); }
   });
   // the caret box follows focus without a re-render (a re-render moves focus and would loop)
-  const paintCaret = () => { const bs = root.querySelectorAll('.ot-box'); if (!bs.length || S.oerr) return;
+  const paintCaret = () => { const bs = root.querySelectorAll('.ot-box'); if (!bs.length || S.oerr || (S.view === 'wotpw' && S.obusy)) return;
     const i = Math.min(S.code.length, 5), on = S.ofocus && S.code.length < 6;
     bs.forEach((b, j) => { const f = on && j === i; b.classList.toggle('k-ring', f); b.classList.toggle('f-ring-focus', f); b.classList.toggle('k-rim', !f);
       const c = b.querySelector('.f-caret'); if (f && !c && !b.textContent) b.innerHTML = '<i class="f-caret"></i>'; if (!f && c) c.remove(); });
@@ -7541,6 +7639,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   root.addEventListener('focusin', e => { if (e.target.dataset.f === 'code') { S.ofocus = true; paintCaret(); } });
   root.addEventListener('focusout', e => {
     if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); }
+    else if (e.target.dataset.f === 'wamt') { S.wtouched = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'code') { S.ofocus = false; paintCaret(); }
     else if (e.target.dataset.ff) { S.ft[e.target.dataset.ff] = true; setTimeout(render, 0); }
   });
@@ -7569,9 +7668,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'payagain': S.view = 'ptp'; resetPP('PtpCashier'); break;
       case 'close': case 'newdep': case 'done': S.view = 'dep1'; resetD1('Main'); break;
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
-      case 'hback': S.view = 'dep1'; break;
+      case 'hback': S.view = S.hFromW ? 'wd' : 'dep1'; break;
       case 'tab': S.tab = el.dataset.v; break;
-      case 'hrow': if (!SC_D3[el.dataset.v]) return; S.view = 'dep3'; resetD3(el.dataset.v); break;   // withdrawal rows open with the withdrawal group
+      case 'hrow': if (SC_D3[el.dataset.v]) { S.view = 'dep3'; resetD3(el.dataset.v); } else if (SC_C4[el.dataset.v]) { S.view = 'wst'; resetC4(el.dataset.v); } else return; break;
       // withdrawal accounts
       case 'accrow': S.view = 'wdet'; S.b5 = el.dataset.v; break;
       case 'addacc': S.view = 'wtype'; break;
@@ -7585,7 +7684,22 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
       case 'osubmit': S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
       case 'b5back': case 'b5done': case 'b5remove': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
-      default: return;   // back, kyc: pages of the prototype
+      // withdraw
+      case 'wacc': S.wacc = el.dataset.v; S.c1 = null; break;
+      case 'wmax': { const c = wvals().cur; S.wamt = (c.max > 5000 ? 5000 : c.max).toFixed(2); S.wtouched = true; S.c1 = null; break; }
+      case 'manage': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
+      case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
+      case 'wnext': if (!wvals().valid) return; S.view = 'wconf'; break;
+      case 'c2back': S.view = 'wd'; break;
+      case 'c2next': S.view = 'wotpw'; resetC3('OtpWithdraw'); break;
+      case 'c3back': S.view = 'wconf'; break;
+      case 'wsubmit': {
+        S.obusy = true; S.onet = false; S.c3 = null; render();
+        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { S.view = 'wst'; resetC4('WithdrawStatus'); } render(); }, 1400);
+        return;
+      }
+      case 'wclose': case 'wdone': S.view = 'wd'; resetC1('Withdraw'); break;
+      default: return;   // back, kyc, funds: pages of the prototype
     }
     render();
   });
@@ -7602,6 +7716,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('b3-sc', v => { S.view = 'wform'; resetB3(v); });
   bind('b4-sc', v => { S.view = 'wotp'; resetB4(v); });
   bind('b5-sc', v => { S.view = 'wdet'; S.b5 = v; });
+  bind('c1-sc', v => { S.view = 'wd'; resetC1(v); });
+  bind('c3-sc', v => { S.view = 'wotpw'; resetC3(v); });
+  bind('c4-sc', v => { S.view = 'wst'; resetC4(v); });
   bind('modes', v => { S.mode = v; });
   bind('ky-w', v => { S.w = v; });
 
@@ -7631,19 +7748,27 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Mã email: nhập / sai / hết hạn / khoá 30 phút · Otp, OtpError, OtpExpired, OtpLocked', '<code>Rút · mã email</code>, tình huống tương ứng; hoặc Continue ở form'],
     ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
     ['Chi tiết: đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
+    ['Rút: tài khoản giao dịch (số Available), tài khoản nhận đã duyệt, nút Max · Withdraw', '<code>Rút · số tiền</code>, tình huống <code>Withdraw</code>'],
+    ['Trống / dưới tối thiểu / vượt số có thể rút · WithdrawEmpty, WithdrawBelowMin, WithdrawOverAvailable', 'Tình huống tương ứng; hoặc gõ 5 / 1500 rồi rời ô'],
+    ['Chặn: chưa KYC / KYC đang duyệt / chưa đủ khối lượng / chưa có tài khoản duyệt · WithdrawKycRequired, WithdrawKycPending, WithdrawVolume, WithdrawNoAccount', 'Tình huống tương ứng'],
+    ['Xác nhận · WithdrawConfirm', '<code>Rút · xác nhận</code>; hoặc Continue ở màn số tiền'],
+    ['Mã email, đang gửi, mất mạng · OtpWithdraw, OtpSubmitting, OtpNetworkError', '<code>Rút · mã email xác nhận</code>, tình huống tương ứng'],
+    ['Đã gửi / đang xử lý (báo kết quả qua email) · WithdrawStatus, WithdrawStatusProcessing', '<code>Rút · trạng thái lệnh</code>, tình huống tương ứng; hoặc "Confirm withdrawal"'],
+    ['Hoàn tất / bị từ chối (có lý do) / thất bại · WithdrawStatusCompleted, WithdrawStatusRejected, WithdrawStatusFailed', 'Tình huống tương ứng'],
+    ['Lịch sử mở từ màn Rút (Back về Rút) · HistoryFromWithdraw', '<code>Lịch sử</code>, tình huống <code>HistoryFromWithdraw</code>; hoặc nút lịch sử ở màn Rút'],
   ];
   document.getElementById('ky-map').innerHTML = '<h2>Nạp · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
 
-  resetD1('Main'); resetD2('DepositConfirm'); resetD3('DepositStatus'); resetH1('History'); S.b1 = 'AccountsList'; resetB3('AddForm'); resetB4('Otp'); S.b5 = 'AccountDetail'; S.view = 'dep1';
+  resetD1('Main'); resetD2('DepositConfirm'); resetD3('DepositStatus'); resetH1('History'); S.b1 = 'AccountsList'; resetB3('AddForm'); resetB4('Otp'); S.b5 = 'AccountDetail'; resetC1('Withdraw'); resetC3('OtpWithdraw'); resetC4('WithdrawStatus'); S.view = 'dep1';
   const v1 = q.get('d1'); if (v1 && SC_D1[v1]) { resetD1(v1); S.view = 'dep1'; }
   resetPP('PtpCashier');
   const v3 = q.get('pp'); if (v3 && SC_PP[v3]) { resetPP(v3); S.view = 'ptp'; }
   const v2 = q.get('d2'); if (v2 && SC_D2[v2]) { resetD2(v2); S.view = 'dep2'; }
   const v4 = q.get('d3'); if (v4 && SC_D3[v4]) { resetD3(v4); S.view = 'dep3'; }
   const v5 = q.get('h1'); if (v5 && SC_H1[v5]) { resetH1(v5); S.view = 'hist'; }
-  [['b1', SC_B1, v => { S.b1 = v; }, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, v => { S.b5 = v; }, 'wdet']]
+  [['b1', SC_B1, v => { S.b1 = v; }, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, v => { S.b5 = v; }, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
-  if (q.get('view') === 'wtype') S.view = 'wtype';
+  if (['wtype', 'wconf'].includes(q.get('view'))) S.view = q.get('view');
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
