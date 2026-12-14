@@ -146,6 +146,7 @@ const TX = {
   'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'], 'Bước 3 · Tài chính': ['Step 3 · About you', '第 3 步 · 个人情况'],
   'Submitted · chờ duyệt': ['Submitted · under review', 'Submitted · 审核中'], 'SubmittedResubmit · chờ duyệt sau khi nộp lại': ['SubmittedResubmit · under review after resubmitting', 'SubmittedResubmit · 重新提交后审核中'],
   'Approved · đã duyệt': ['Approved · verified', 'Approved · 已通过'], 'NotEligible · khách tự khai': ['NotEligible · client\'s own answers', 'NotEligible · 客户自行申报'],
+  'Mở KYC · đang tải': ['Opening KYC · loading', '打开 KYC · 加载中'], 'Loading · khung xương': ['Loading · skeleton', 'Loading · 骨架屏'], 'LoadingError · tải lỗi': ['LoadingError · couldn\'t load', 'LoadingError · 加载失败'],
   'Bị từ chối · sửa và nộp lại': ['Rejected · fix and resubmit', '被拒 · 修改并重新提交'],
   'Rejected · nhiều mục, chưa sửa': ['Rejected · several items, none fixed', 'Rejected · 多项待修改，尚未修改'], 'RejectedProgress · sửa một phần': ['RejectedProgress · partly fixed', 'RejectedProgress · 部分已修改'],
   'RejectedReady · sửa hết, nộp lại': ['RejectedReady · all fixed, resubmit', 'RejectedReady · 全部已修改，重新提交'], 'RejectedSingle · 1 mục': ['RejectedSingle · 1 item', 'RejectedSingle · 1 项'],
@@ -305,6 +306,8 @@ const PAGES = [
     { id: 'newacc', name: 'New Trading Account', file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: ['mds'], lang: ['lgs'], groups: [] },
   ]],
   ['KYC', [
+    { id: 'kycl', name: 'Mở KYC · đang tải', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', 'l'],
+      groups: [['kl-sc', 'Tình huống']], go: [['[data-act=close]', 'home']] },
     { id: 'kyc1', name: 'Bước 1 · Giấy tờ', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', '1'],
       groups: [['ky-sc', 'Tình huống'], ['ky-aux', 'Màn phụ'], ['ky-nat', 'Quốc tịch'], ['ky-doc', 'Giấy tờ']], go: [['[data-act=close]', 'home']] },
     { id: 'kyc2', name: 'Bước 2 · Địa chỉ', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', '2'],
