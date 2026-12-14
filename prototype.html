@@ -90,40 +90,41 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <div class="app" id="app">
-  <aside class="side" id="side" aria-label="Trang và tuỳ chọn">
+  <aside class="side" id="side" data-ta="Trang và tuỳ chọn" aria-label="Trang và tuỳ chọn">
     <div class="col-r">
     <section class="sec first">
-      <h2>Tuỳ chọn chung</h2>
-      <div class="opt"><span>Giao diện</span><div class="seg" id="g-mode"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div></div>
-      <div class="opt"><span>Ngôn ngữ</span><div class="seg" id="g-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button></div></div>
-      <div class="opt"><span>Giai đoạn của người dùng</span><div class="seg col" id="g-stage"></div></div>
+      <h2 data-t>Tuỳ chọn chung</h2>
+      <div class="opt"><span data-t>Ngôn ngữ trang review</span><div class="seg" id="g-ui"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div></div>
+      <div class="opt"><span data-t>Giao diện</span><div class="seg" id="g-mode"><button data-v="light" data-t>Sáng</button><button data-v="dark" data-t>Tối</button></div></div>
+      <div class="opt"><span data-t>Ngôn ngữ mockup (chữ trong app)</span><div class="seg" id="g-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button><button data-v="zh">中文</button></div><p class="na" id="lang-na" hidden></p></div>
+      <div class="opt"><span data-t>Giai đoạn của người dùng</span><div class="seg col" id="g-stage"></div></div>
     </section>
     <section class="sec">
-      <h2>Tuỳ chọn của trang này</h2>
+      <h2 data-t>Tuỳ chọn của trang này</h2>
       <div id="p-opts"></div>
     </section>
     </div>
     <div class="col-l">
-    <div class="brand"><i>N</i><div><b>NextTrade prototype</b><span>Bản thiết kế đã duyệt, bấm thử như app</span></div></div>
+    <div class="brand"><i>N</i><div><b>NextTrade prototype</b><span data-t>Bản thiết kế đã duyệt, bấm thử như app</span></div></div>
     <section class="sec first">
-      <h2>Danh sách trang</h2>
+      <h2 data-t>Danh sách trang</h2>
       <nav class="pages" id="pages"></nav>
     </section>
-    <p class="hint">Bấm trong màn hình như dùng app: thanh tab dưới, mở mã, đặt lệnh, mở sheet. Phím ← → chuyển trang. Link trên thanh địa chỉ giữ trang và tuỳ chọn đang xem, gửi cho người khác sẽ mở đúng chỗ đó.</p>
+    <p class="hint" data-t>Bấm trong màn hình như dùng app: thanh tab dưới, mở mã, đặt lệnh, mở sheet. Phím ← → chuyển trang. Link trên thanh địa chỉ giữ trang và tuỳ chọn đang xem, gửi cho người khác sẽ mở đúng chỗ đó.</p>
     </div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main class="stage">
     <div class="bar">
-      <button class="nav menu" id="menu" aria-label="Mở danh sách trang và tuỳ chọn">☰</button>
-      <button class="nav" id="prev" aria-label="Trang trước">‹</button>
+      <button class="nav menu" id="menu" data-ta="Mở danh sách trang và tuỳ chọn" aria-label="Mở danh sách trang và tuỳ chọn">☰</button>
+      <button class="nav" id="prev" data-ta="Trang trước" aria-label="Trang trước">‹</button>
       <h1 id="title">NextTrade</h1>
-      <button class="nav" id="next" aria-label="Trang sau">›</button>
+      <button class="nav" id="next" data-ta="Trang sau" aria-label="Trang sau">›</button>
     </div>
     <div class="fit" id="fit">
       <div class="dev" id="dev"><div class="scr" id="scr">
         <iframe id="fr" title="Màn hình app"></iframe>
-        <div class="load" id="load"><div><i></i>Đang mở trang…</div></div>
+        <div class="load" id="load"><div><i></i><span data-t>Đang mở trang…</span></div></div>
       </div></div>
       <div class="toast" id="toast" hidden></div>
     </div>
@@ -131,6 +132,93 @@ button { font: inherit; color: inherit; }
 </div>
 <script>
 {
+// ---- page language (the review page around the phone): Vietnamese is the source, English and Chinese for the PMs.
+// Labels the loaded pages give for their own options are translated here too.
+const TX = {
+  // chrome
+  'Bản thiết kế đã duyệt, bấm thử như app': ['Approved designs, tap through like the app', '已审定设计，可像应用一样点击体验'],
+  'Tuỳ chọn chung': ['Global options', '全局选项'],
+  'Ngôn ngữ trang review': ['Page language', '页面语言'],
+  'Ngôn ngữ mockup (chữ trong app)': ['Mockup language (text in the app)', '样机语言（应用内文字）'],
+  'Giao diện': ['Theme', '主题'], 'Sáng': ['Light', '浅色'], 'Tối': ['Dark', '深色'],
+  'Giai đoạn của người dùng': ['User stage', '用户阶段'],
+  'Tuỳ chọn của trang này': ['This page\'s options', '本页选项'],
+  'Danh sách trang': ['Pages', '页面列表'],
+  'theo giai đoạn': ['by stage', '随阶段'],
+  'Trang và tuỳ chọn': ['Pages and options', '页面与选项'],
+  'Mở danh sách trang và tuỳ chọn': ['Open pages and options', '打开页面与选项'],
+  'Trang trước': ['Previous page', '上一页'], 'Trang sau': ['Next page', '下一页'],
+  'Đang mở trang…': ['Opening page…', '正在打开页面…'],
+  'Không mở được trang. Hãy mở prototype qua link web (không mở file trên máy).': ['The page could not open. Open the prototype from its web link, not from a file on your computer.', '无法打开页面。请通过网页链接打开原型，不要打开本地文件。'],
+  'Bấm trong màn hình như dùng app: thanh tab dưới, mở mã, đặt lệnh, mở sheet. Phím ← → chuyển trang. Link trên thanh địa chỉ giữ trang và tuỳ chọn đang xem, gửi cho người khác sẽ mở đúng chỗ đó.': [
+    'Tap inside the screen as in the app: the tab bar, a symbol, an order, a sheet. Keys ← → change page. The link in the address bar keeps the page and options you are viewing, so whoever opens it lands on the same screen.',
+    '在屏幕内点击即可像使用应用一样操作：底部标签栏、品种、下单、底部面板。键盘 ← → 切换页面。地址栏链接会保留当前页面和选项，发给他人即可打开同一画面。'],
+  'Mở trang này từ danh sách để có tuỳ chọn riêng.': ['Open this page from the list to get its own options.', '从页面列表打开本页即可使用其专属选项。'],
+  'Trang này không có trạng thái riêng.': ['This page has no states of its own.', '本页没有专属状态。'],
+  'Đổi “Giai đoạn của người dùng” ở trên để xem trang theo từng nhóm người dùng.': ['Change “User stage” above to see the page for each group of users.', '修改上方的“用户阶段”，即可查看不同用户群看到的页面。'],
+  'Trang này giống nhau ở mọi giai đoạn.': ['This page is the same at every stage.', '本页在各阶段都相同。'],
+  'Trang này giống nhau ở mọi giai đoạn. Thử Home, Markets, Profile.': ['This page is the same at every stage. Try Home, Markets, Profile.', '本页在各阶段都相同。可试试 Home、Markets、Profile。'],
+  'Partner chưa có trong prototype.': ['Partner is not in the prototype yet.', 'Partner 暂未包含在原型中。'],
+  'Trong bản thiết kế, màn chi tiết vẽ cho {s}. Bấm {s} để mở.': ['The design draws the product page for {s}. Tap {s} to open it.', '设计稿只绘制了 {s} 的详情页，请点击 {s} 打开。'],
+  'Trang này chỉ có tiếng Anh.': ['This page is in English only.', '本页仅有英文。'],
+  'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.': ['Only the Welcome Bonus card changes language; the rest of Home is in English.', '仅 Welcome Bonus 卡片切换语言，Home 其余部分为英文。'],
+  'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.': ['The popup changes language; Home behind it is in English.', '弹窗会切换语言，背后的 Home 为英文。'],
+  'Trang này chưa có tiếng Indonesia.': ['This page has no Indonesian yet.', '本页暂无印尼语。'],
+  // groups and pages
+  'Mở app': ['App launch', '启动'], 'Đăng nhập, đăng ký': ['Log in and sign up', '登录与注册'], 'Ứng dụng chính': ['Main app', '主要页面'],
+  'Tài khoản giao dịch': ['Trading accounts', '交易账户'], 'Popup và sheet': ['Popups and sheets', '弹窗与底部面板'],
+  'Mở app (hiệu ứng logo)': ['App open (logo motion)', '启动动画（标志）'], 'Giới thiệu (onboarding)': ['Onboarding', '新手引导'],
+  'Đăng nhập': ['Log In', '登录'], 'Đăng ký': ['Sign Up', '注册'], 'Chọn kênh nhận OTP': ['OTP channel', '选择验证码渠道'],
+  'Nhập mã OTP': ['Enter OTP', '输入验证码'], 'Mật khẩu': ['Password', '密码'], 'Bật sinh trắc học': ['Enable biometrics', '开启生物识别'],
+  'Chi tiết mã': ['Product details', '品种详情'], 'Đặt lệnh': ['Place order', '下单'], 'Popup, sheet': ['Popups, sheets', '弹窗、底部面板'],
+  // stages
+  'Chưa đăng nhập': ['Not logged in', '未登录'], 'Chưa trade demo': ['No demo trade yet', '未做模拟交易'], 'Chưa KYC': ['Not verified (KYC)', '未完成 KYC'],
+  'Chưa nạp tiền': ['Not funded', '未存款'], 'Chưa trade thật': ['No real trade yet', '未做真实交易'], 'Đang dùng Demo': ['Using Demo', '使用模拟账户'],
+  'Real 1 tài khoản': ['1 Real account', '1 个真实账户'], 'Real từ 2 tài khoản': ['2+ Real accounts', '2 个及以上真实账户'],
+  // option group names
+  'Hiệu ứng': ['Motion', '动效'], 'Nền': ['Background', '背景'], 'Chuyển động': ['Movement', '动画'], 'Slide': ['Slide', '页面'],
+  'Popup lần đầu': ['First-run popup', '首次弹窗'], 'Trạng thái': ['State', '状态'], 'Kênh': ['Channel', '渠道'], 'Màn': ['Screen', '画面'],
+  'Popup': ['Popup', '弹窗'], 'Favorite': ['Favorite', '自选'], 'Mở sẵn': ['Opened', '默认打开'], 'Chart': ['Chart', '图表'],
+  'Tín hiệu': ['Signal', '信号'], 'Giá': ['Price', '价格'], 'Tài khoản lệnh': ['Order account', '下单账户'], 'Bấm đặt lệnh': ['On Place order', '点击下单后'],
+  'Xem nhanh': ['Quick view', '快速查看'], 'Thẻ lệnh': ['Position card', '持仓卡片'], 'Mở nhanh': ['Open directly', '直接打开'], 'Quyền': ['Permission', '权限'],
+  'Kết quả': ['Result', '结果'], 'Customize': ['Customize', '自定义'], 'Avatar': ['Avatar', '头像'],
+  // option values (as the review pages label them)
+  '▶ Chạy lại 6 giây': ['▶ Replay 6 s', '▶ 重播 6 秒'], '▶ Phát lại': ['▶ Replay', '▶ 重播'],
+  'A · Cyan (app hiện tại)': ['A · Cyan (current app)', 'A · 青色（当前应用）'], 'B · Đêm': ['B · Night', 'B · 夜间'], 'C · Theo máy': ['C · Follow device', 'C · 跟随系统'],
+  'Hai thanh nhô': ['Two bars rise', '双条升起'], 'Quét sáng (như HSB)': ['Light sweep (as HSB)', '光扫（同 HSB）'],
+  'Slide 1': ['Slide 1', '第 1 页'], 'Tự chạy': ['Autoplay', '自动播放'], 'Popup ngôn ngữ': ['Language popup', '语言弹窗'], 'Popup giao diện': ['Theme popup', '主题弹窗'], 'Không popup': ['No popup', '无弹窗'],
+  'Số điện thoại': ['Phone number', '手机号'], 'Email': ['Email', '邮箱'], 'Báo lỗi': ['Error', '报错'], 'Có sinh trắc': ['With biometrics', '已开启生物识别'],
+  'Trống': ['Empty', '空白'], 'Đang gõ mật khẩu': ['Typing password', '正在输入密码'], 'Đủ điều kiện': ['All rules met', '符合条件'], 'Mở mã mời': ['Invite code open', '展开邀请码'],
+  'WhatsApp + SMS': ['WhatsApp + SMS', 'WhatsApp + 短信'], 'Chỉ SMS': ['SMS only', '仅短信'],
+  'Vừa mở (60s)': ['Just opened (60 s)', '刚打开（60 秒）'], 'Đang nhập': ['Typing', '输入中'], 'Hết giờ · gửi lại': ['Timed out · resend', '超时 · 重新发送'],
+  'Sai mã': ['Wrong code', '验证码错误'], 'Đúng mã': ['Right code', '验证码正确'], 'Đăng ký thành công': ['Sign-up done', '注册成功'],
+  'Quên mật khẩu': ['Forgot password', '忘记密码'], 'Bắt buộc đặt lại': ['Forced reset', '强制重设'], 'Đổi mật khẩu': ['Change password', '修改密码'],
+  'Tab Email': ['Email tab', '邮箱标签'], 'Từ Log In (có cảnh báo)': ['From Log In (with warning)', '从登录进入（含提醒）'], 'Thành công': ['Success', '成功'],
+  'Hiện lại popup': ['Show the popup again', '再次显示弹窗'],
+  'Có mã': ['With symbols', '有品种'], 'Danh sách': ['List', '列表'], 'Sheet tài khoản': ['Account sheet', '账户面板'], 'Giữ 1 dòng': ['Hold a row', '长按一行'],
+  'Tắt': ['Off', '关闭'], 'Có giá': ['Live prices', '有报价'], 'Đang tải': ['Loading', '加载中'], 'Lỗi': ['Error', '错误'],
+  'Không': ['None', '无'], 'Copy tín hiệu Buy': ['Copy a Buy signal', '复制买入信号'], 'Bấm chip': ['Tap the chip', '点击标签'], 'Disclaimer': ['Disclaimer', '免责声明'],
+  'Mất giá': ['No prices', '无报价'], 'Có tiền': ['Funded', '有资金'], 'Chưa có TK': ['No account', '无账户'], 'Chưa nạp': ['Not funded', '未存款'],
+  'Không đủ tiền': ['Not enough money', '资金不足'], 'Chợ đóng': ['Market closed', '休市'],
+  '? Free Margin': ['? Free Margin', '? 可用保证金'], '? Required': ['? Required', '? 所需保证金'], '? Margin Usage': ['? Margin Usage', '? 保证金使用率'], '? Risk': ['? Risk', '? 风险'],
+  'Sheet': ['Sheet', '底部面板'], 'Loader': ['Loader', '加载动画'], 'Toast': ['Toast', '提示'], 'Toast lỗi': ['Error toast', '错误提示'],
+  'Compact': ['Compact', '紧凑'], 'Full': ['Full', '完整'], 'Minimal': ['Minimal', '极简'],
+  'Close': ['Close', '平仓'], 'Edit SL/TP': ['Edit SL/TP', '修改止损/止盈'], 'Cancel lệnh chờ': ['Cancel pending order', '撤销挂单'], 'Edit lệnh chờ': ['Edit pending order', '修改挂单'],
+  'Chi tiết lệnh': ['Position details', '持仓详情'], 'Chi tiết lệnh chờ': ['Pending order details', '挂单详情'],
+  'Được thao tác': ['Allowed', '可操作'], 'Bị khoá': ['Locked', '已锁定'],
+  'Đóng': ['Closed', '关闭'], 'Mới mở': ['Just opened', '刚打开'], 'Account': ['Account', '账户'], 'Cards': ['Cards', '卡片'], 'Label': ['Label', '标签'],
+  'Close + Minimal': ['Close + Minimal', '平仓 + 极简'], 'Đã đổi (chưa lưu)': ['Changed (not saved)', '已修改（未保存）'],
+  'Giữ nút xem cả trang': ['Hold to see the whole page', '长按查看整页'], 'Xem trước nền tối': ['Dark preview', '深色预览'], 'Gợi ý lần đầu': ['First-time hint', '首次提示'],
+  'Đã xác minh': ['Verified', '已认证'], 'Chưa xác minh + Go Real': ['Unverified + Go Real', '未认证 + Go Real'], 'KYC bị từ chối': ['KYC rejected', 'KYC 被拒'],
+  'Mở Security': ['Security open', '打开安全设置'], 'Cuối trang': ['Page bottom', '页面底部'], 'Sao chép UID': ['UID copied', '复制 UID'],
+  'Avatar nam': ['Male avatar', '男性头像'], 'Avatar nữ': ['Female avatar', '女性头像'],
+  'Cập nhật': ['Update', '更新'], 'Cập nhật bắt buộc': ['Forced update', '强制更新'], 'Cập nhật thông tin': ['Update your information', '更新信息'],
+  'Xác minh email': ['Verify email', '验证邮箱'], 'Xác minh SĐT': ['Verify phone', '验证手机号'], 'Chọn mã quốc gia': ['Country code', '选择国家代码'],
+  'Đổi tài khoản': ['Switch account', '切换账户'], 'Chặn xoá tài khoản': ['Account deletion blocked', '禁止删除账户'], 'Disclaimer tín hiệu': ['Signal disclaimer', '信号免责声明'],
+  'Sheet chọn tài khoản': ['Account picker', '选择账户面板'], 'Tài khoản lưu trữ': ['Archived accounts', '已归档账户'], 'Chọn TK: chưa có Real': ['Account picker: no Real yet', '选择账户：无真实账户'],
+  'Sheet chọn mã': ['Symbol picker', '选择品种面板'],
+};
+
 // ---- user stages (global). Each page maps them onto its own account options.
 const STAGES = [
   ['guest', 'Chưa đăng nhập'], ['demo', 'Chưa trade demo'], ['kyc', 'Chưa KYC'], ['ftd', 'Chưa nạp tiền'],
@@ -158,16 +246,16 @@ const PAGES = [
     { id: 'otp-code', name: 'Nhập mã OTP', file: 'otp-code.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['states', 'Trạng thái']] },
     { id: 'password', name: 'Mật khẩu', file: 'password.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['scrs', 'Màn'], ['states', 'Trạng thái']],
       go: [['.b-btn.b-primary', 'login']] },
-    { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], stage: ['states', SAME], groups: [['bp-show', 'Popup', 'act']] },
+    { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', SAME], groups: [['bp-show', 'Popup', 'act']] },
   ]],
   ['Ứng dụng chính', [
-    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], stage: ['states', SAME], groups: [] },
+    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], groups: [] },
     { id: 'market', name: 'Markets', file: 'market.html', frame: '#scr', ...MKT, groups: [['favs', 'Favorite'], ['pops', 'Mở sẵn']] },
     { id: 'symbol', name: 'Chi tiết mã', file: 'symbol.html', frame: '#scr', ...MKT, groups: [] },
     { id: 'order', name: 'Đặt lệnh', file: 'order.html', frame: '#scr', ...MKT, groups: [['oxopt-chart', 'Chart'], ['oxopt-sig', 'Tín hiệu'], ['oxopt-q', 'Giá'], ['oxopt-acct', 'Tài khoản lệnh'], ['oxopt-res', 'Bấm đặt lệnh'], ['oxopt-show', 'Xem nhanh']] },
     { id: 'position', name: 'Position', file: 'position.html', frame: '#scr', ...MKT, groups: [['pocards', 'Thẻ lệnh'], ['edopt-open', 'Mở nhanh'], ['edopt-q', 'Giá'], ['edopt-lock', 'Quyền'], ['edopt-res', 'Kết quả'], ['pcopt', 'Customize']] },
     { id: 'profile', name: 'Profile', file: 'profile.html', frame: '#scr', mode: ['pf-mode'], lang: ['pf-lang'], stage: ['pf-st', PF], groups: [['pf-st', 'Trạng thái'], ['pf-av', 'Avatar']],
-      go: [['text=Your Documents', 'document'], ['text=Your Bank Accounts', 'bank']] },
+      go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank']] },
   ]],
   ['Tài khoản giao dịch', [
     { id: 'accounts', name: 'Your Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 0, mode: ['mds'], lang: ['lgs'], groups: [] },
@@ -176,7 +264,7 @@ const PAGES = [
     { id: 'newacc', name: 'New Trading Account', file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: ['mds'], lang: ['lgs'], groups: [] },
   ]],
   ['Popup và sheet', [
-    { id: 'popups', name: 'Popup, sheet', file: 'popups.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], stage: ['states', SAME], groups: [['pp-st', 'Popup']] },
+    { id: 'popups', name: 'Popup, sheet', file: 'popups.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', SAME], groups: [['pp-st', 'Popup']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
@@ -184,21 +272,33 @@ const MARKET_BUILD = ['market.html', 'symbol.html', 'order.html', 'position.html
 const TAB = ['home', 'market', 'position', null, 'profile'];
 
 const $ = id => document.getElementById(id);
+const t = (vi, o) => { let r = G.ui === 'vi' || !TX[vi] ? vi : TX[vi][G.ui === 'en' ? 0 : 1]; if (o) for (const k in o) r = r.split('{' + k + '}').join(o[k]); return r; };
 const fr = $('fr'), scr = $('scr'), dev = $('dev'), fit = $('fit'), load = $('load');
 const h = new URLSearchParams(location.hash.slice(1));
-const G = { p: BY[h.get('p')] ? h.get('p') : 'home', mode: h.get('m') === 'dark' ? 'dark' : 'light', lang: h.get('l') === 'id' ? 'id' : 'en',
+const nl = (navigator.language || '').toLowerCase(), UI0 = nl.startsWith('zh') ? 'zh' : nl.startsWith('vi') ? 'vi' : 'en';
+const G = { p: BY[h.get('p')] ? h.get('p') : 'home', mode: h.get('m') === 'dark' ? 'dark' : 'light', lang: ['id', 'zh'].includes(h.get('l')) ? h.get('l') : 'en',
+  ui: ['vi', 'en', 'zh'].includes(h.get('u')) ? h.get('u') : UI0,
   stage: STAGES.some(s => s[0] === h.get('s')) ? h.get('s') : 'real2' };
 let file = null, doc = null, cur = BY[G.p], sync = 0;
 
 // ---- page list and global options
-$('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + g + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + p.name +
-  (p.stage ? '<small>theo giai đoạn</small>' : '') + '</button>').join('')).join('');
-$('g-stage').innerHTML = STAGES.map(([k, t]) => '<button data-v="' + k + '">' + t + '</button>').join('');
+function ui() {
+  document.documentElement.lang = G.ui;
+  document.querySelectorAll('[data-t]').forEach(el => { if (!el.dataset.src) el.dataset.src = el.textContent; el.textContent = t(el.dataset.src); });
+  document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
+  $('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + t(g) + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + t(p.name) +
+    (p.stage ? '<small>' + t('theo giai đoạn') + '</small>' : '') + '</button>').join('')).join('');
+  $('g-stage').innerHTML = STAGES.map(([k, x]) => '<button data-v="' + k + '">' + t(x) + '</button>').join('');
+  $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>';
+  stageNote(); langNote(); if (doc) renderOpts(); pressed();
+}
 const pressed = () => {
-  [['g-mode', G.mode], ['g-lang', G.lang], ['g-stage', G.stage]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))));
+  [['g-ui', G.ui], ['g-mode', G.mode], ['g-lang', G.lang], ['g-stage', G.stage]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))));
   document.querySelectorAll('.pg').forEach(b => { const on = b.dataset.p === cur.id; b.setAttribute('aria-current', String(on)); if (on && innerWidth >= 1180) b.scrollIntoView({ block: 'nearest' }); });
 };
-const hash = () => history.replaceState(null, '', '#' + new URLSearchParams({ p: cur.id, m: G.mode, l: G.lang, s: G.stage }));
+const hash = () => history.replaceState(null, '', '#' + new URLSearchParams({ p: cur.id, m: G.mode, l: G.lang, s: G.stage, u: G.ui }));
+const langNote = () => { const n = $('lang-na'), x = !cur.lang ? 'Trang này chỉ có tiếng Anh.' : cur.ln || '';
+  n.hidden = !x; n.textContent = x ? t(x) : ''; };
 const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2400); };
 
 // ---- driving the loaded page through its own review buttons
@@ -222,21 +322,21 @@ function applyGlobal() {
 function renderOpts() {
   const box = $('p-opts'); box.innerHTML = '';
   const gs = cur.groups.filter(([id]) => grp(id));
-  if (!gs.length) { box.innerHTML = '<p class="na">' + (cur.groups.length ? 'Mở trang này từ danh sách để có tuỳ chọn riêng.' : 'Trang này không có trạng thái riêng.' +
-    (cur.stage ? ' Đổi “Giai đoạn của người dùng” ở trên để xem trang theo từng nhóm người dùng.' : '')) + '</p>'; return; }
+  if (!gs.length) { box.innerHTML = '<p class="na">' + (cur.groups.length ? t('Mở trang này từ danh sách để có tuỳ chọn riêng.') : t('Trang này không có trạng thái riêng.') +
+    (cur.stage ? ' ' + t('Đổi “Giai đoạn của người dùng” ở trên để xem trang theo từng nhóm người dùng.') : '')) + '</p>'; return; }
   for (const [id, label, kind] of gs) {
     const g = grp(id), row = document.createElement('div'); row.className = 'opt';
     const bs = g.tagName === 'BUTTON' ? [g] : [...g.querySelectorAll('button')];
-    row.innerHTML = '<span>' + label + '</span>';
+    row.innerHTML = '<span>' + t(label) + '</span>';
     const seg = document.createElement('div'); seg.className = 'seg';
-    bs.forEach(b => { const x = document.createElement('button'); x.textContent = b.textContent.trim();
+    bs.forEach(b => { const x = document.createElement('button'); x.textContent = t(b.textContent.trim());
       if (kind !== 'act') x.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') === 'true'));
       x.addEventListener('click', () => { b.click(); settle(); }); seg.appendChild(x); });
     row.appendChild(seg); box.appendChild(row);
   }
 }
 const stageNote = () => { const n = document.querySelector('#g-stage + .na'); if (n) n.remove();
-  if (!cur.stage) $('g-stage').insertAdjacentHTML('afterend', '<p class="na">Trang này giống nhau ở mọi giai đoạn.</p>'); };
+  if (!cur.stage) $('g-stage').insertAdjacentHTML('afterend', '<p class="na">' + t('Trang này giống nhau ở mọi giai đoạn.') + '</p>'); };
 
 // ---- showing only the phone: hide the review page around it and line the screen up with it
 function place() {
@@ -255,7 +355,7 @@ function detect() {
   if (!doc || !MARKET_BUILD.includes(file)) return;
   const s = doc.getElementById('scr'); if (!s) return;
   const id = s.classList.contains('is-ox') ? 'order' : s.classList.contains('is-sd') ? 'symbol' : s.classList.contains('is-pos') ? 'position' : 'market';
-  if (id !== cur.id) { cur = BY[id]; $('title').innerHTML = cur.name + '<small>' + groupOf(cur) + '</small>'; hash(); }
+  if (id !== cur.id) { cur = BY[id]; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); }
 }
 const groupOf = p => PAGES.find(([, l]) => l.includes(p))[0];
 
@@ -270,18 +370,18 @@ function hook() {
       const k = [...it.parentElement.children].indexOf(it), to = TAB[k];
       if (MARKET_BUILD.includes(file) && (to === 'market' || to === 'position')) { settle(); return; }
       e.stopPropagation(); e.preventDefault();
-      if (!to) return toast('Partner chưa có trong prototype.');
+      if (!to) return toast(t('Partner chưa có trong prototype.'));
       if (to !== cur.id) go(to);
       return;
     }
     for (const [sel, to] of cur.go || []) {
       const hit = sel.startsWith('text=') ? [...doc.querySelectorAll('[data-proto] a, [data-proto] button, [data-proto] [class*=row], [data-proto] [class*=item]')]
-        .find(el => el.contains(e.target) && el.textContent.trim().startsWith(sel.slice(5))) : e.target.closest('[data-proto] ' + sel);
+        .find(el => el.contains(e.target) && sel.slice(5).split('|').some(x => el.textContent.trim().startsWith(x))) : e.target.closest('[data-proto] ' + sel);
       if (hit) { e.stopPropagation(); e.preventDefault(); go(to); return; }
     }
     // the market list: only one symbol has the full product page in the design
     const row = MARKET_BUILD.includes(file) && e.target.closest('.mk-row[data-sym]'), q = fr.contentWindow.__SDQ;
-    if (row && q && row.dataset.sym !== q.sym) toast('Trong bản thiết kế, màn chi tiết vẽ cho ' + q.sym + '. Bấm ' + q.sym + ' để mở.');
+    if (row && q && row.dataset.sym !== q.sym) toast(t('Trong bản thiết kế, màn chi tiết vẽ cho {s}. Bấm {s} để mở.', { s: q.sym }));
     settle();
   }, true);
   new (fr.contentWindow.ResizeObserver)(() => place()).observe(doc.body);
@@ -289,8 +389,8 @@ function hook() {
 
 function go(id, push = true) {
   const p = BY[id]; if (!p) return;
-  cur = p; G.p = id; hash(); pressed(); stageNote();
-  $('title').innerHTML = p.name + '<small>' + groupOf(p) + '</small>';
+  cur = p; G.p = id; hash(); pressed(); stageNote(); langNote();
+  $('title').innerHTML = t(p.name) + '<small>' + t(groupOf(p)) + '</small>';
   $('app').classList.remove('open');
   if (p.file === file && doc) { applyGlobal(); settle(); return; }
   file = p.file; doc = null; load.hidden = false; $('p-opts').innerHTML = '';
@@ -299,7 +399,7 @@ function go(id, push = true) {
 }
 fr.addEventListener('load', () => {
   try { doc = fr.contentDocument; doc.body; } catch (e) { doc = null; }
-  if (!doc) { load.innerHTML = '<div>Không mở được trang. Hãy mở prototype qua link web (không mở file trên máy).</div>'; return; }
+  if (!doc) { load.innerHTML = '<div>' + t('Không mở được trang. Hãy mở prototype qua link web (không mở file trên máy).') + '</div>'; return; }
   hook();
   const ready = doc.fonts ? doc.fonts.ready : Promise.resolve();
   ready.then(() => setTimeout(() => { applyGlobal(); place(); setTimeout(() => { place(); detect(); renderOpts(); pressed(); load.hidden = true; }, 300); }, 150));
@@ -314,16 +414,17 @@ new ResizeObserver(scale).observe(fit); scale();
 
 // ---- controls
 $('pages').addEventListener('click', e => { const b = e.target.closest('.pg'); if (b) go(b.dataset.p); });
+$('g-ui').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.ui = b.dataset.v; hash(); ui(); });
 $('g-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.mode = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
 $('g-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.lang = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
 $('g-stage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.stage = b.dataset.v; hash(); pressed(); applyGlobal(); settle();
-  if (!cur.stage) toast('Trang này giống nhau ở mọi giai đoạn. Thử Home, Markets, Profile.'); });
+  if (!cur.stage) toast(t('Trang này giống nhau ở mọi giai đoạn. Thử Home, Markets, Profile.')); });
 const step = d => { const i = ALL.indexOf(cur); go(ALL[(i + d + ALL.length) % ALL.length].id); };
 $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
 $('menu').addEventListener('click', () => $('app').classList.add('open'));
 $('scrim').addEventListener('click', () => $('app').classList.remove('open'));
 document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
-go(G.p);
+ui(); go(G.p);
 }
 </script>
 </body>

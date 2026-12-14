@@ -6594,7 +6594,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
 </style>
 <div class="bp-top">
 <div class="rv-seg" id="bp-os"><button data-v="ios">iPhone 402</button><button data-v="and">Android 360</button></div>
-<div class="rv-seg" id="bp-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button></div>
+<div class="rv-seg" id="bp-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button><button data-v="zh">中文</button></div>
 <div class="rv-seg" id="bp-show"><button data-v="1">Hiện lại popup</button></div>
 </div><div class="rv-top" id="rvtop">
   <div class="rv-seg" id="states" role="group" aria-label="Section 1">
@@ -8148,8 +8148,8 @@ document.addEventListener('click', e => {
 </script><!--/rvfit-->
 <script>
 (() => {
-  const BIO = {"en": {"t": "Enable biometric login?", "d": "Log in faster next time with your fingerprint or Face ID instead of your password.", "no": "Not now", "yes": "Enable"}, "id": {"t": "Aktifkan login biometrik?", "d": "Masuk lebih cepat lain kali dengan sidik jari atau Face ID, tanpa kata sandi.", "no": "Nanti saja", "yes": "Aktifkan"}}, q = new URLSearchParams(location.search);
-  const S = { os: q.get('os') === 'and' ? 'and' : 'ios', lang: q.get('lang') === 'id' ? 'id' : 'en' };
+  const BIO = {"en": {"t": "Enable biometric login?", "d": "Log in faster next time with your fingerprint or Face ID instead of your password.", "no": "Not now", "yes": "Enable"}, "id": {"t": "Aktifkan login biometrik?", "d": "Masuk lebih cepat lain kali dengan sidik jari atau Face ID, tanpa kata sandi.", "no": "Nanti saja", "yes": "Aktifkan"}, "zh": {"t": "开启生物识别登录？", "d": "下次可使用指纹或面容 ID 快速登录，无需输入密码。", "no": "暂不", "yes": "开启"}}, q = new URLSearchParams(location.search);
+  const S = { os: q.get('os') === 'and' ? 'and' : 'ios', lang: (['id', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en') };
   const dev = document.querySelector('.dev'), bp = document.getElementById('bp');
   const paint = () => {
     dev.classList.toggle('bp-and', S.os === 'and');

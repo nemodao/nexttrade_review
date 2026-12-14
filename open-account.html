@@ -5754,6 +5754,56 @@
 .sc-seg.in-sw { flex-wrap: wrap; justify-content: center; border-radius: 18px; max-width: 344px; }
 .sc-seg.in-sw button { padding: 6px 10px; }
 .in-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* ===== NextTrade bottom sheet, every sheet (owner 11 Dec: "áp chung", from the OTP channel sheet): Markets' account sheet
+   ground (box + glass-edge hairline on top), one row of 5 grip dots, and the head left-aligned as the Onboarding popup head:
+   the icon 24 in accent-text before the title on one row, the text under it. Replaces HSB's 2-row grip and centred 64 orb. ===== */
+.o-sheet { background: var(--c-box-bg); box-shadow: inset 0 .5px 0 var(--c-glass-edge); }
+.o-grip { display: flex; justify-content: center; align-items: center; height: 9px; }
+.o-grip i { background: var(--c-t3); }
+.o-grip i:nth-child(n+6) { display: none; }
+.o-hero { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; column-gap: 8px; row-gap: 8px; padding: 0; text-align: left; }
+.o-hero-ic { width: 24px; height: 24px; border-radius: 0; background: none !important; box-shadow: none; color: var(--c-accent-text); }
+.o-hero-ic::after, .o-hero-ic::before { display: none !important; }
+.o-hero-ic .k-icon { --k-icon: 24px !important; color: var(--c-accent-text) !important; --k-icon-stroke: 2 !important; }
+.o-hero > :not(.o-hero-ic):not(.o-title) { grid-column: 1 / -1; }
+.o-hero > .o-title:first-child { grid-column: 1 / -1; }
+.o-hero-t b { white-space: nowrap; }   /* a number / address in the text never breaks (fit rules) */
+/* Centred hero (owner 11 Dec: "cách thiết kế cũ ok hơn", the verify-phone sheets): the kit's HsbSheetHero as before —
+   sunk orb 64 with the icon 32 in t2, then the title and the text centred. Separate class names so the left head above stays as it is. */
+.o-hero-c { padding: 0 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.o-hc-ic { width: 64px; height: 64px; border-radius: 32px; display: flex; align-items: center; justify-content: center; color: var(--c-t2); }
+.o-hc-ic .k-icon { --k-icon: 32px; --k-icon-stroke: 1.125; color: var(--c-t2); }
+.o-hero-c .o-hero-t b { white-space: nowrap; }
+/* NextTrade popup hero (owner 11 Dec): a big icon centred on top of the popup — the success badge and the biometric prompt.
+   .nt-pop centres the card; .nt-hero holds a 72 disc; .is-ok = brand disc with a white check and the "rise" effect. */
+.o-card.nt-pop { align-items: center; text-align: center; gap: 8px; animation: ntIn .28s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes ntIn { from { transform: scale(.94); opacity: 0; } }
+.nt-pop .o-body { text-wrap: balance; }
+.nt-hero { position: relative; width: 72px; height: 72px; margin: 4px 0 8px; flex: none; }
+.nt-disc { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.nt-disc .k-icon, .nt-disc > svg { width: 36px; height: 36px; --k-icon: 36px; --k-icon-stroke: 1.75; }
+.nt-hero::before { content: ""; position: absolute; left: -44px; top: -44px; width: 160px; height: 160px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-accent) 22%, transparent) 0%, transparent 62%); }
+.nt-badge { position: absolute; inset: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--g-brand); box-shadow: var(--shadow-primary);
+  animation: ntPop .5s cubic-bezier(.2,.9,.3,1.35) .08s both; }
+.nt-badge svg { width: 34px; height: 34px; fill: none; stroke: var(--button-primary-text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; animation: ntDraw .36s cubic-bezier(.3,0,.2,1) .28s forwards; }
+@keyframes ntPop { from { transform: scale(.6); opacity: 0; } }
+@keyframes ntDraw { to { stroke-dashoffset: 0; } }
+.nt-hero.is-ok::before { opacity: 0; animation: ntGlow 1.4s ease .2s forwards; }
+@keyframes ntGlow { 30% { opacity: 1; } 100% { opacity: .7; } }
+.nt-fx { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.nt-fx i { position: absolute; display: block; }
+.nt-ring { left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--c-accent); opacity: 0; animation: ntRing .9s cubic-bezier(.2,.7,.3,1) .3s forwards; }
+.nt-ring.r2 { animation-delay: .48s; }
+@keyframes ntRing { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.nt-st { left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); border-radius: 1.5px; background: var(--c); opacity: 0;
+  transform: translate(var(--x), var(--y)) skewX(-21.8deg); animation: ntSt var(--u) cubic-bezier(.15,.7,.3,1) var(--t) forwards; }
+@keyframes ntSt { 0% { opacity: 0; transform: translate(var(--x), var(--y)) skewX(-21.8deg) scaleY(.3); }
+  20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) + var(--dy))) skewX(-21.8deg) scaleY(1); } }
+.rm .nt-fx, .rm .nt-hero.is-ok::before { display: none; }
+.rm .nt-badge, .rm .o-card.nt-pop { animation: none; }
+.rm .nt-badge svg { animation: none; stroke-dashoffset: 0; }
 </style>
 <style>/* ===== Open-account card (owner 10 Dec, "Buka Akun"): one component everywhere. Owner picked B, the brand card
    (Welcome Bonus family): accent fill with its top-right light; the shield inside the Real pill; the line; ink button ===== */
@@ -5842,7 +5892,7 @@ body { padding: 0 16px 48px; }
 <div class="rv-top">
   <div class="rv-seg" id="mds"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
   <div class="rv-seg" id="szs"><button data-v="base">402</button><button data-v="small">360</button></div>
-  <div class="rv-seg" id="lgs"><button data-v="en">EN</button><button data-v="id">ID</button></div>
+  <div class="rv-seg" id="lgs"><button data-v="en">EN</button><button data-v="id">ID</button><button data-v="zh">中文</button></div>
 </div>
 <p class="rv-intro"><b>Thẻ mở tài khoản real ("Buka Akun")</b>: hiện khi người dùng chưa KYC hoặc chưa có tài khoản real (giữ nguyên điều kiện, nút và event của app). Một thẻ dùng chung cho cả 6 chỗ dưới đây. <b>Owner chốt 10/12: kiểu B (thẻ brand), khiên nằm trong pill Real; ở Position thẻ nằm dưới quick action, trên Position / Pending / History.</b> Ô 1 và 2 là trang thật (cuộn, bấm được); ô 3 đến 6 vẽ lại khung trang để xem thẻ trong ngữ cảnh. Chữ dùng key có sẵn: REAL, K_21, OPEN_ACCOUNT.</p>
 <div class="mo-grid"><figure class="mo-cell"><iframe class="mo-fr" data-src="position.html" loading="lazy" title="1 · Position"></iframe><figcaption><b>1 · Position</b><span>Trong khối tài khoản, dưới quick action, trên Position / Pending / History. Hiện khi chưa KYC hoặc chưa có tài khoản real (giữ điều kiện của app).</span></figcaption></figure><figure class="mo-cell"><iframe class="mo-fr" data-src="market.html" loading="lazy" title="2 · Sheet tài khoản (Markets)"></iframe><figcaption><b>2 · Sheet tài khoản (Markets)</b><span>Bấm dải tài khoản ở Markets. Thay nút Open Account kính dài hết bề ngang hiện nay.</span></figcaption></figure><figure class="mo-cell"><div class="dev"><div class="scr mo-ph" data-mode="light"><div class="mo-scr mo-dim"><div class="sb"><span>9:41</span><svg viewBox="0 0 70 13" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5.5" width="3" height="7.5" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M30 3.2a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM32.6 6a6.2 6.2 0 0 1 7.8 0l-1.6 1.7a3.8 3.8 0 0 0-4.6 0zM36.5 12l-2.2-2.3a3.2 3.2 0 0 1 4.4 0z"/><rect x="47.5" y=".5" width="19" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="49.5" y="2.5" width="15" height="8" rx="2"/><rect x="67.6" y="4.3" width="1.6" height="4.4" rx=".8" opacity=".4"/></svg></div><div class="mo-under"></div><div class="mo-scrim"></div><div class="mo-sheet"><i class="mo-grab"></i><div class="mo-sh-h"><h2 class="mo-sh-t"><span data-t="your">Your Accounts</span></h2><div class="mo-sh-btn k-bubble k-press-neutral" role="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
@@ -6725,8 +6775,8 @@ document.addEventListener('click', e => {
 </script>
 <script>
 (() => {
-  const q = new URLSearchParams(location.search), T = {"en": {"your": "Your Accounts", "newacc": "New Trading Account", "arch": "Archived Accounts", "demo": "Demo", "doc": "Document", "bank": "Your Bank Accounts", "type": "Select an account type:", "demoacc": "Demo Account", "realacc": "Real Account"}, "id": {"your": "Akun Anda", "newacc": "Akun Trading Baru", "arch": "Akun yang Diarsipkan", "demo": "Demo", "doc": "Dokumen", "bank": "Rekening Bank Anda", "type": "Pilih jenis akun:", "demoacc": "Akun Demo", "realacc": "Akun Real"}}, OAT = {"en": {"real": "Real", "k21": "You don’t have a real account", "open": "Open Account"}, "id": {"real": "Real", "k21": "Anda belum memiliki akun live", "open": "Buka Akun"}};
-  let md = q.get('mode') || 'light', sz = q.get('scrn') === 'small' ? 'small' : 'base', lg = q.get('lang') === 'id' ? 'id' : 'en';
+  const q = new URLSearchParams(location.search), T = {"en": {"your": "Your Accounts", "newacc": "New Trading Account", "arch": "Archived Accounts", "demo": "Demo", "doc": "Document", "bank": "Your Bank Accounts", "type": "Select an account type:", "demoacc": "Demo Account", "realacc": "Real Account"}, "id": {"your": "Akun Anda", "newacc": "Akun Trading Baru", "arch": "Akun yang Diarsipkan", "demo": "Demo", "doc": "Dokumen", "bank": "Rekening Bank Anda", "type": "Pilih jenis akun:", "demoacc": "Akun Demo", "realacc": "Akun Real"}, "zh": {"your": "您的账户", "newacc": "新交易账户", "arch": "已归档账户", "demo": "模拟账户", "doc": "证件资料", "bank": "您的银行账户", "type": "请选择账户类型：", "demoacc": "模拟账户", "realacc": "实盘账户"}}, OAT = {"en": {"real": "Real", "k21": "You don’t have a real account", "open": "Open Account"}, "id": {"real": "Real", "k21": "Anda belum memiliki akun live", "open": "Buka Akun"}, "zh": {"real": "真实账户", "k21": "您尚未开设实盘账户", "open": "开设账户"}};
+  let md = q.get('mode') || 'light', sz = q.get('scrn') === 'small' ? 'small' : 'base', lg = (['id', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en');
   const frames = () => document.querySelectorAll('.mo-fr').forEach(f => {
     const u = f.dataset.src + '?state=kyc&bare=1&still=1&oa=' + oa + '&mode=' + md + '&lang=' + lg + (sz === 'small' ? '&scrn=small' : '') + (f.dataset.src === 'market.html' ? '&pop=sheet' : '');
     if (f.getAttribute('src') !== u) f.setAttribute('src', u); });

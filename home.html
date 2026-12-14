@@ -6582,7 +6582,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
   <div class="rv-seg" id="modes" role="group" aria-label="Chế độ"><button data-m="light">Sáng</button><button data-m="dark">Tối</button></div>
-  <div class="rv-seg" id="langs" role="group" aria-label="Chữ thẻ Welcome Bonus"><span class="rv-k">Chữ thẻ $350</span><button data-l="en">EN</button><button data-l="id">ID</button></div>
+  <div class="rv-seg" id="langs" role="group" aria-label="Chữ thẻ Welcome Bonus"><span class="rv-k">Chữ thẻ $350</span><button data-l="en">EN</button><button data-l="id">ID</button><button data-l="zh">中文</button></div>
   </div>
 </div>
 <div id="root" data-mode="light">
@@ -8138,13 +8138,19 @@ document.addEventListener('click', e => {
     'Make a trade': 'Mulai trade', 'Verify identity': 'Verifikasi', 'Deposit now': 'Deposit sekarang',
     'Deposit from $25 · trade from 0.05 lot · T&C apply': 'Deposit dari $25 · trade dari 0.05 lot · Syarat berlaku',
     'Welcome reward': 'Hadiah selamat datang', 'Trade 2 more lots to claim it.': 'Trading 2 lot lagi untuk mengklaimnya.', 'Trade now': 'Trading sekarang', 'Details': 'Detail' };
+  const ZH = { 'up to': '最高', 'Welcome Bonus': '迎新奖金', 'Ends in ': '剩余 ', 'Sign Up': '注册', 'Demo Trade': '模拟交易',
+    'Verify ID': '验证身份', 'Deposit': '存款', 'Complete your first trade': '完成首笔交易', 'Verify your identity': '验证您的身份', 'Make your first deposit': '完成首次存款',
+    'Place any demo trade to unlock step 3': '完成任意一笔模拟交易即可解锁第 3 步', 'Finish identity verification to unlock the deposit bonus': '完成身份验证即可解锁存款奖金',
+    'Deposit from $25 to unlock up to $350': '存款 $25 起，最高可解锁 $350', 'Make a trade': '去交易', 'Verify identity': '去验证', 'Deposit now': '立即存款',
+    'Deposit from $25 · trade from 0.05 lot · T&C apply': '存款 $25 起 · 交易 0.05 手起 · 适用条款', 'Welcome reward': '迎新奖励', 'Trade 2 more lots to claim it.': '再交易 2 手即可领取。',
+    'Trade now': '立即交易', 'Details': '更多信息' };
   const nodes = [];
   document.querySelectorAll('#phone .hm-gr').forEach(card => { const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.grcd')) continue; const k = n.textContent; if (ID[k] !== undefined || ID[k.trim()] !== undefined) nodes.push([n, k]); } });
-  const set = l => { nodes.forEach(([n, k]) => { n.textContent = l === 'id' ? (ID[k] !== undefined ? ID[k] : ID[k.trim()]) : k; });
+  const set = l => { nodes.forEach(([n, k]) => { const D = l === 'id' ? ID : l === 'zh' ? ZH : null; n.textContent = D ? (D[k] !== undefined ? D[k] : D[k.trim()]) : k; });
     document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); };
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => set(b.dataset.l));
-  set(q.get('lang') === 'id' ? 'id' : 'en');
+  set(['id', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en');
 })();
 </script>
 <!--rvfit--><style>
