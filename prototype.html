@@ -97,7 +97,6 @@ button { font: inherit; color: inherit; }
       <div class="opt"><span data-t>Ngôn ngữ trang review</span><div class="seg" id="g-ui"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div></div>
       <div class="opt"><span data-t>Giao diện</span><div class="seg" id="g-mode"><button data-v="light" data-t>Sáng</button><button data-v="dark" data-t>Tối</button></div></div>
       <div class="opt"><span data-t>Ngôn ngữ mockup (chữ trong app)</span><div class="seg" id="g-lang"><button data-v="en">English</button><button data-v="id">Indonesia</button><button data-v="zh">中文</button></div><p class="na" id="lang-na" hidden></p></div>
-      <div class="opt"><span data-t>Giai đoạn của người dùng</span><div class="seg col" id="g-stage"></div></div>
     </section>
     <section class="sec">
       <h2 data-t>Tuỳ chọn của trang này</h2>
@@ -144,7 +143,6 @@ const TX = {
   'Giai đoạn của người dùng': ['User stage', '用户阶段'],
   'Tuỳ chọn của trang này': ['This page\'s options', '本页选项'],
   'Danh sách trang': ['Pages', '页面列表'],
-  'theo giai đoạn': ['by stage', '随阶段'],
   'Trang và tuỳ chọn': ['Pages and options', '页面与选项'],
   'Mở danh sách trang và tuỳ chọn': ['Open pages and options', '打开页面与选项'],
   'Trang trước': ['Previous page', '上一页'], 'Trang sau': ['Next page', '下一页'],
@@ -155,9 +153,6 @@ const TX = {
     '在屏幕内点击即可像使用应用一样操作：底部标签栏、品种、下单、底部面板。键盘 ← → 切换页面。地址栏链接会保留当前页面和选项，发给他人即可打开同一画面。'],
   'Mở trang này từ danh sách để có tuỳ chọn riêng.': ['Open this page from the list to get its own options.', '从页面列表打开本页即可使用其专属选项。'],
   'Trang này không có trạng thái riêng.': ['This page has no states of its own.', '本页没有专属状态。'],
-  'Đổi “Giai đoạn của người dùng” ở trên để xem trang theo từng nhóm người dùng.': ['Change “User stage” above to see the page for each group of users.', '修改上方的“用户阶段”，即可查看不同用户群看到的页面。'],
-  'Trang này giống nhau ở mọi giai đoạn.': ['This page is the same at every stage.', '本页在各阶段都相同。'],
-  'Trang này giống nhau ở mọi giai đoạn. Thử Home, Markets, Profile.': ['This page is the same at every stage. Try Home, Markets, Profile.', '本页在各阶段都相同。可试试 Home、Markets、Profile。'],
   'Partner chưa có trong prototype.': ['Partner is not in the prototype yet.', 'Partner 暂未包含在原型中。'],
   'Trong bản thiết kế, màn chi tiết vẽ cho {s}. Bấm {s} để mở.': ['The design draws the product page for {s}. Tap {s} to open it.', '设计稿只绘制了 {s} 的详情页，请点击 {s} 打开。'],
   'Trang này chỉ có tiếng Anh.': ['This page is in English only.', '本页仅有英文。'],
@@ -174,7 +169,7 @@ const TX = {
   // stages
   'Chưa đăng nhập': ['Not logged in', '未登录'], 'Chưa trade demo': ['No demo trade yet', '未做模拟交易'], 'Chưa KYC': ['Not verified (KYC)', '未完成 KYC'],
   'Chưa nạp tiền': ['Not funded', '未存款'], 'Chưa trade thật': ['No real trade yet', '未做真实交易'], 'Đang dùng Demo': ['Using Demo', '使用模拟账户'],
-  'Real 1 tài khoản': ['1 Real account', '1 个真实账户'], 'Real từ 2 tài khoản': ['2+ Real accounts', '2 个及以上真实账户'],
+  'Real 1 tài khoản': ['1 Real account', '1 个真实账户'],
   // option group names
   'Hiệu ứng': ['Motion', '动效'], 'Nền': ['Background', '背景'], 'Chuyển động': ['Movement', '动画'], 'Slide': ['Slide', '页面'],
   'Popup lần đầu': ['First-run popup', '首次弹窗'], 'Trạng thái': ['State', '状态'], 'Kênh': ['Channel', '渠道'], 'Màn': ['Screen', '画面'],
@@ -222,11 +217,28 @@ const TX = {
 // ---- user stages (global). Each page maps them onto its own account options.
 const STAGES = [
   ['guest', 'Chưa đăng nhập'], ['demo', 'Chưa trade demo'], ['kyc', 'Chưa KYC'], ['ftd', 'Chưa nạp tiền'],
-  ['reward', 'Chưa trade thật'], ['demosel', 'Đang dùng Demo'], ['real1', 'Real 1 tài khoản'], ['real2', 'Real từ 2 tài khoản'],
+  ['reward', 'Chưa trade thật'], ['demosel', 'Đang dùng Demo'], ['real1', 'Real 1 tài khoản'],
 ];
+// The stage is picked on Home only (owner 14 Dec). Other pages that change with it follow it silently,
+// so a tap from Home to Markets or Profile stays the same user; they show no stage option of their own.
 const SAME = null;   // the page's own stage buttons use the same names
-const MK = { guest: 'guest', demo: 'kyc', kyc: 'kyc', ftd: 'real', reward: 'real', real1: 'real', real2: 'real', demosel: 'demo' };
-const PF = { guest: 'guest', demo: 'unver', kyc: 'unver', ftd: 'ver', reward: 'ver', real1: 'ver', real2: 'ver', demosel: 'ver' };
+const BIO = { guest: 'demo', demo: 'demo', kyc: 'kyc', ftd: 'ftd', reward: 'reward', real1: 'real1', demosel: 'demosel' };   // shown right after login, never to a guest
+const MK = { guest: 'guest', demo: 'kyc', kyc: 'kyc', ftd: 'real', reward: 'real', real1: 'real', demosel: 'demo' };
+const PF = { guest: 'guest', demo: 'unver', kyc: 'unver', ftd: 'ver', reward: 'ver', real1: 'ver', demosel: 'ver' };
+// Choices that only show after a tap in the phone: the prototype makes that tap, so every choice changes the screen.
+// steps run one after another, each gets the page's document; a step returning false is skipped quietly.
+const steps = (...fs) => d => fs.reduce((p, f, i) => p.then(() => new Promise(ok => setTimeout(() => { try { f(d); } catch (e) {} ok(); }, i ? 700 : 250))), Promise.resolve());
+const tap = sel => d => d.querySelector(sel)?.click();
+const pick = (g, v) => d => { const b = d.querySelector('#' + g + ' [data-v="' + v + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); };
+// Order: the result shows on Buy; a result needs a funded account
+// first close what an earlier choice left open (sheet, help, signal disclaimer), so the new result is the one on screen
+const OX_CLEAR = d => { pick('oxopt-sig', 'off')(d); d.querySelector('#oxopt-show [data-v="none"]')?.click(); };
+const OX_ACCT = steps(OX_CLEAR, tap('[data-proto] .ox-go'));
+const OX_RES = steps(OX_CLEAR, pick('oxopt-acct', 'ok'), tap('[data-proto] .ox-go'));
+// Position: lock and result show on an action screen (Close / Edit / Cancel); open Close when none is open, then confirm
+const PO_ACTION = d => { const v = d.querySelector('#edopt-open [aria-pressed="true"]')?.dataset.v; if (!['close', 'edit', 'cancel', 'epend'].includes(v)) pick('edopt-open', 'close')(d); };
+const PO_LOCK = steps(PO_ACTION);
+const PO_RES = steps(pick('edopt-lock', 'off'), PO_ACTION, tap('[data-proto] .ox-edok:not(.is-off), [data-proto] .ox-clgo:not(.is-off), [data-proto] .ox-cxgo'));
 // the market build: one page family, its screens open inside each other (Markets → Product → Order, tab Position)
 const MKT = { mode: ['modes'], stage: ['states', MK] };
 // id, list name, file, phone selector, index, options; groups = [review button group id, label]
@@ -246,15 +258,15 @@ const PAGES = [
     { id: 'otp-code', name: 'Nhập mã OTP', file: 'otp-code.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['states', 'Trạng thái']] },
     { id: 'password', name: 'Mật khẩu', file: 'password.html', frame: '.ph', mode: ['modes'], lang: ['langs'], groups: [['scrs', 'Màn'], ['states', 'Trạng thái']],
       go: [['.b-btn.b-primary', 'login']] },
-    { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', SAME], groups: [['bp-show', 'Popup', 'act']] },
+    { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', BIO], groups: [['bp-show', 'Popup', 'act']] },
   ]],
   ['Ứng dụng chính', [
-    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], groups: [] },
+    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], stageOpt: true, groups: [] },
     { id: 'market', name: 'Markets', file: 'market.html', frame: '#scr', ...MKT, groups: [['favs', 'Favorite'], ['pops', 'Mở sẵn']] },
     { id: 'symbol', name: 'Chi tiết mã', file: 'symbol.html', frame: '#scr', ...MKT, groups: [] },
-    { id: 'order', name: 'Đặt lệnh', file: 'order.html', frame: '#scr', ...MKT, groups: [['oxopt-chart', 'Chart'], ['oxopt-sig', 'Tín hiệu'], ['oxopt-q', 'Giá'], ['oxopt-acct', 'Tài khoản lệnh'], ['oxopt-res', 'Bấm đặt lệnh'], ['oxopt-show', 'Xem nhanh']] },
-    { id: 'position', name: 'Position', file: 'position.html', frame: '#scr', ...MKT, groups: [['pocards', 'Thẻ lệnh'], ['edopt-open', 'Mở nhanh'], ['edopt-q', 'Giá'], ['edopt-lock', 'Quyền'], ['edopt-res', 'Kết quả'], ['pcopt', 'Customize']] },
-    { id: 'profile', name: 'Profile', file: 'profile.html', frame: '#scr', mode: ['pf-mode'], lang: ['pf-lang'], stage: ['pf-st', PF], groups: [['pf-st', 'Trạng thái'], ['pf-av', 'Avatar']],
+    { id: 'order', name: 'Đặt lệnh', file: 'order.html', frame: '#scr', ...MKT, groups: [['oxopt-chart', 'Chart'], ['oxopt-sig', 'Tín hiệu'], ['oxopt-q', 'Giá'], ['oxopt-acct', 'Tài khoản lệnh', null, null, OX_ACCT], ['oxopt-res', 'Bấm đặt lệnh', null, null, OX_RES], ['oxopt-show', 'Xem nhanh']] },
+    { id: 'position', name: 'Position', file: 'position.html', frame: '#scr', ...MKT, groups: [['pocards', 'Thẻ lệnh'], ['edopt-open', 'Mở nhanh'], ['edopt-q', 'Giá'], ['edopt-lock', 'Quyền', null, null, PO_LOCK], ['edopt-res', 'Kết quả', null, null, PO_RES], ['pcopt', 'Customize']] },
+    { id: 'profile', name: 'Profile', file: 'profile.html', frame: '#scr', mode: ['pf-mode'], lang: ['pf-lang'], stage: ['pf-st', PF], groups: [['pf-st', 'Trạng thái', null, ['guest']], ['pf-av', 'Avatar']],
       go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank']] },
   ]],
   ['Tài khoản giao dịch', [
@@ -278,7 +290,7 @@ const h = new URLSearchParams(location.hash.slice(1));
 const nl = (navigator.language || '').toLowerCase(), UI0 = nl.startsWith('zh') ? 'zh' : nl.startsWith('vi') ? 'vi' : 'en';
 const G = { p: BY[h.get('p')] ? h.get('p') : 'home', mode: h.get('m') === 'dark' ? 'dark' : 'light', lang: ['id', 'zh'].includes(h.get('l')) ? h.get('l') : 'en',
   ui: ['vi', 'en', 'zh'].includes(h.get('u')) ? h.get('u') : UI0,
-  stage: STAGES.some(s => s[0] === h.get('s')) ? h.get('s') : 'real2' };
+  stage: STAGES.some(s => s[0] === h.get('s')) ? h.get('s') : 'real1' };
 let file = null, doc = null, cur = BY[G.p], sync = 0;
 
 // ---- page list and global options
@@ -286,14 +298,12 @@ function ui() {
   document.documentElement.lang = G.ui;
   document.querySelectorAll('[data-t]').forEach(el => { if (!el.dataset.src) el.dataset.src = el.textContent; el.textContent = t(el.dataset.src); });
   document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
-  $('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + t(g) + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + t(p.name) +
-    (p.stage ? '<small>' + t('theo giai đoạn') + '</small>' : '') + '</button>').join('')).join('');
-  $('g-stage').innerHTML = STAGES.map(([k, x]) => '<button data-v="' + k + '">' + t(x) + '</button>').join('');
+  $('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + t(g) + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + t(p.name) + '</button>').join('')).join('');
   $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>';
-  stageNote(); langNote(); if (doc) renderOpts(); pressed();
+  langNote(); if (doc) renderOpts(); pressed();
 }
 const pressed = () => {
-  [['g-ui', G.ui], ['g-mode', G.mode], ['g-lang', G.lang], ['g-stage', G.stage]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))));
+  [['g-ui', G.ui], ['g-mode', G.mode], ['g-lang', G.lang]].forEach(([id, v]) => $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))));
   document.querySelectorAll('.pg').forEach(b => { const on = b.dataset.p === cur.id; b.setAttribute('aria-current', String(on)); if (on && innerWidth >= 1180) b.scrollIntoView({ block: 'nearest' }); });
 };
 const hash = () => history.replaceState(null, '', '#' + new URLSearchParams({ p: cur.id, m: G.mode, l: G.lang, s: G.stage, u: G.ui }));
@@ -322,21 +332,26 @@ function applyGlobal() {
 function renderOpts() {
   const box = $('p-opts'); box.innerHTML = '';
   const gs = cur.groups.filter(([id]) => grp(id));
-  if (!gs.length) { box.innerHTML = '<p class="na">' + (cur.groups.length ? t('Mở trang này từ danh sách để có tuỳ chọn riêng.') : t('Trang này không có trạng thái riêng.') +
-    (cur.stage ? ' ' + t('Đổi “Giai đoạn của người dùng” ở trên để xem trang theo từng nhóm người dùng.') : '')) + '</p>'; return; }
-  for (const [id, label, kind] of gs) {
+  if (cur.stageOpt) {
+    const row = document.createElement('div'); row.className = 'opt';
+    row.innerHTML = '<span>' + t('Giai đoạn của người dùng') + '</span><div class="seg col">' +
+      STAGES.map(([k, x]) => '<button data-v="' + k + '" aria-pressed="' + (k === G.stage) + '">' + t(x) + '</button>').join('') + '</div>';
+    row.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.stage = b.dataset.v; hash(); applyGlobal(); settle(); });
+    box.appendChild(row);
+  }
+  if (!gs.length) { if (!cur.stageOpt) box.innerHTML = '<p class="na">' + (cur.groups.length ? t('Mở trang này từ danh sách để có tuỳ chọn riêng.') : t('Trang này không có trạng thái riêng.')) + '</p>'; return; }
+  // then: a control the page needs tapped for the choice to show (replay the motion, tap Buy for the result)
+  for (const [id, label, kind, hide, then] of gs) {
     const g = grp(id), row = document.createElement('div'); row.className = 'opt';
-    const bs = g.tagName === 'BUTTON' ? [g] : [...g.querySelectorAll('button')];
+    const bs = (g.tagName === 'BUTTON' ? [g] : [...g.querySelectorAll('button')]).filter(b => !(hide || []).includes(val(b)));
     row.innerHTML = '<span>' + t(label) + '</span>';
     const seg = document.createElement('div'); seg.className = 'seg';
     bs.forEach(b => { const x = document.createElement('button'); x.textContent = t(b.textContent.trim());
       if (kind !== 'act') x.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') === 'true'));
-      x.addEventListener('click', () => { b.click(); settle(); }); seg.appendChild(x); });
+      x.addEventListener('click', () => { b.click(); settle(); if (then && doc) then(doc).then(() => setTimeout(settle, 400)); }); seg.appendChild(x); });
     row.appendChild(seg); box.appendChild(row);
   }
 }
-const stageNote = () => { const n = document.querySelector('#g-stage + .na'); if (n) n.remove();
-  if (!cur.stage) $('g-stage').insertAdjacentHTML('afterend', '<p class="na">' + t('Trang này giống nhau ở mọi giai đoạn.') + '</p>'); };
 
 // ---- showing only the phone: hide the review page around it and line the screen up with it
 function place() {
@@ -354,7 +369,8 @@ function settle() { clearTimeout(sync); place(); sync = setTimeout(() => { place
 function detect() {
   if (!doc || !MARKET_BUILD.includes(file)) return;
   const s = doc.getElementById('scr'); if (!s) return;
-  const id = s.classList.contains('is-ox') ? 'order' : s.classList.contains('is-sd') ? 'symbol' : s.classList.contains('is-pos') ? 'position' : 'market';
+  // Position's own edit / close / detail screens reuse the order screen (is-pos is-ox): they stay under Position
+  const id = s.classList.contains('is-pos') ? 'position' : s.classList.contains('is-ox') ? 'order' : s.classList.contains('is-sd') ? 'symbol' : 'market';
   if (id !== cur.id) { cur = BY[id]; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); }
 }
 const groupOf = p => PAGES.find(([, l]) => l.includes(p))[0];
@@ -389,7 +405,7 @@ function hook() {
 
 function go(id, push = true) {
   const p = BY[id]; if (!p) return;
-  cur = p; G.p = id; hash(); pressed(); stageNote(); langNote();
+  cur = p; G.p = id; hash(); pressed(); langNote();
   $('title').innerHTML = t(p.name) + '<small>' + t(groupOf(p)) + '</small>';
   $('app').classList.remove('open');
   if (p.file === file && doc) { applyGlobal(); settle(); return; }
@@ -417,13 +433,13 @@ $('pages').addEventListener('click', e => { const b = e.target.closest('.pg'); i
 $('g-ui').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.ui = b.dataset.v; hash(); ui(); });
 $('g-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.mode = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
 $('g-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.lang = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
-$('g-stage').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.stage = b.dataset.v; hash(); pressed(); applyGlobal(); settle();
-  if (!cur.stage) toast(t('Trang này giống nhau ở mọi giai đoạn. Thử Home, Markets, Profile.')); });
 const step = d => { const i = ALL.indexOf(cur); go(ALL[(i + d + ALL.length) % ALL.length].id); };
 $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
 $('menu').addEventListener('click', () => $('app').classList.add('open'));
 $('scrim').addEventListener('click', () => $('app').classList.remove('open'));
 document.addEventListener('keydown', e => { if (e.target.closest('input,textarea')) return; if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+// Position's first-run tip would cover the page on every visit here; it stays one of the page's options ("Gợi ý lần đầu")
+try { localStorage.setItem('nt.position.customize.hint', '1'); } catch (e) {}
 ui(); go(G.p);
 }
 </script>
