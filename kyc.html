@@ -6088,11 +6088,30 @@ body { padding: 0 16px 48px; }
 .ky-ne-box h2 { margin: 0; font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); font-weight: 600; color: var(--c-t1); }
 .ky-ne-box b { font-weight: 600; }
 .ky-ne-box .is-ok .k-icon { color: var(--c-up); }
+
+/* ---- rejected: hub, items, fix tiles ---- */
+.ky-rjh { flex: none; padding: 8px 0 0; }
+.nt-disc.is-bad { background: var(--tag-down-fill); color: var(--tag-down-text); }
+.nt-hero.is-bad::before { background: radial-gradient(circle, color-mix(in srgb, var(--tag-down-text) 22%, transparent) 0%, transparent 62%); }
+.ky-in.ky-rjin { gap: 16px; }
+.ky-rj { padding: 14px var(--space-card-pad); border-radius: var(--radius-box); display: flex; flex-direction: column; gap: 8px; }
+.ky-rj-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ky-rj-h h2 { margin: 0; font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); font-weight: 600; color: var(--c-t1); }
+.ky-rj-h .m-tag { flex: none; }
+.ky-rj p { margin: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
+.ky-rj p b { color: var(--c-t1); font-weight: 600; }
+.ky-rj .ky-rj-note, .ky-rej-note { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); font-style: italic; }
+.ky-rj .ky-link { margin: -6px 0 -10px; }
+.ky-else { display: flex; gap: 10px; align-items: flex-start; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); }
+.ky-else .k-icon { --k-icon: 18px; flex: none; color: var(--c-up); margin-top: 1px; }
+.ky-up.ky-rej { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 14px 4px; }
+.ky-rej-top { display: flex; align-items: center; gap: 12px; }
+.ky-rej .ky-act { align-self: flex-start; padding: 0; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · KYC</div>
-  <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button><button data-v="3">Bước 3 · Tài chính</button><button data-v="r">Kết quả</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button><button data-v="3">Bước 3 · Tài chính</button><button data-v="r">Kết quả</button><button data-v="x">Bị từ chối · sửa và nộp lại</button></div></div>
   <div class="rv-row" data-step="1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ky-sc">
       <button data-v="DocEmpty">DocEmpty · trống</button><button data-v="Document">Document · đang nhập dở</button><button data-v="DocComplete">DocComplete · đủ</button>
@@ -6140,6 +6159,15 @@ body { padding: 0 16px 48px; }
     <div class="rv-seg" id="kr-sc">
       <button data-v="Submitted">Submitted · chờ duyệt</button><button data-v="SubmittedResubmit">SubmittedResubmit · chờ duyệt sau khi nộp lại</button><button data-v="Approved">Approved · đã duyệt</button>
       <button data-v="NotEligible">NotEligible · khách tự khai</button><button data-v="NotEligibleReview">NotEligibleReview · BO đóng hồ sơ</button>
+    </div>
+  </div>
+  <div class="rv-row" data-step="x"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="kx-sc">
+      <button data-v="Rejected">Rejected · nhiều mục, chưa sửa</button><button data-v="RejectedProgress">RejectedProgress · sửa một phần</button><button data-v="RejectedReady">RejectedReady · sửa hết, nộp lại</button>
+      <button data-v="RejectedSingle">RejectedSingle · 1 mục</button><button data-v="RejectedGeneral">RejectedGeneral · có mục chung</button>
+      <button data-v="AddressFix">AddressFix · sửa địa chỉ</button><button data-v="DocumentFix">DocumentFix · chụp lại mặt sau</button>
+      <button data-v="RejectedServerError">RejectedServerError · server báo hết hạn</button><button data-v="DocumentFixExpired">DocumentFixExpired · mở lại phần giấy tờ</button>
+      <button data-v="RejectedLockedField">RejectedLockedField · field bị khoá</button><button data-v="RejectedSubmitting">RejectedSubmitting · đang nộp lại</button><button data-v="RejectedSubmitError">RejectedSubmitError · nộp lại lỗi</button>
     </div>
   </div>
   <div class="rv-row">
@@ -7136,7 +7164,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (!dob || dobError) missing.push('date of birth');
     if (!gender) missing.push('gender');
     if (expError) missing.push('expiry date');
-    if (states.some(s => s !== 'uploaded' && s !== 'uploading')) missing.push('photos');
+    if (states.indexOf('rejected') >= 0) missing.push('new ' + (code === 'PASSPORT' ? 'photo page' : 'back side') + ' photo');
+    else if (states.some(s => s !== 'uploaded' && s !== 'uploading')) missing.push('photos');
     const uploading = states.indexOf('uploading') >= 0;
     const ok = missing.length === 0 && !uploading && !S.busy;
     let reason = '';
@@ -7171,7 +7200,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const act = (a, l) => '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="' + a + '" data-side="' + k + '">' + l + '</span>';
     let tile;
     if (s === 'empty') tile = '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="sheet" data-side="' + k + '">' + ic('camera') + '<span>Add photo</span></div>';
-    else if (s === 'uploaded') tile = '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b class="is-ok">' + ic('check') + 'Uploaded</b><span>' + (k === 'back' ? 'id_back.jpg · 2.1 MB' : 'id_front.jpg · 2.4 MB') + '</span></div>' + act('sheet', 'Retake') + '</div>';
+    else if (s === 'uploaded') tile = '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b class="is-ok">' + ic('check') + 'Uploaded</b><span>' + (k === 'back' ? 'id_back.jpg · 2.1 MB' : 'id_front.jpg · 2.4 MB') + '</span></div>' +
+      (S.dfix === 'photo' && k === 'front' ? '' : act('sheet', 'Retake')) + '</div>';
+    else if (s === 'rejected') tile = '<div class="ky-up ky-rej k-box k-ring f-ring-err" role="alert"><div class="ky-rej-top">' + thumb() + '<div class="ky-up-tx"><b class="is-bad">Photo is blurry</b><span>Retake it in good light so all text is readable.</span></div></div>' +
+      '<div class="ky-rej-note">Note from our team: "The issue date on the back side cannot be read."</div>' + act('sheet', 'Retake photo') + '</div>';
     else if (s === 'uploading') tile = '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div>' + act('cancel', 'Cancel') + '</div>';
     else if (s === 'failed') tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b><span>Check your connection and try again.</span></div>' + act('retry', 'Retry') + '</div>';
     else { const big = s === 'tooLarge';
@@ -7186,6 +7218,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let banner = '';
     if (S.banner === 'saveError') banner = ['Couldn\'t save your details', 'Check your connection and try again.'];
     if (S.banner === 'serverError') banner = ['Your ID document has expired', 'Update the expiry date and photos, then submit again.'];
+    const fix = S.dfix, fixExp = fix === 'expired';
+    if (fix) banner = fixExp ? ['Your ID document has expired', 'Add a valid document: number, expiry date and new photos.'] : ['Retake the ' + (v.code === 'PASSPORT' ? 'photo page' : 'back side photo'), ''];
     const docs = v.list.map(k => { const on = k === v.code;
       return '<div class="f-opt k-box k-bubble f-po ky-doc ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" style="border-radius:var(--radius-row-card)" role="radio" aria-checked="' + on + '" data-act="doc" data-code="' + k + '">' +
         '<div class="f-oc"><div class="f-oc-head"><div class="ky-doc-tx"><span class="k-type-card-title f-t1">' + T[k].label + '</span><span class="k-type-label f-t2">' + T[k].sub + '</span></div>' +
@@ -7194,7 +7228,25 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<span class="f-choice"><span class="k-type-label-em f-t1">' + l + '</span></span></div>';
     const exp = (v.t.expiry !== 'none') ? tf({ id: 'expiry', f: 'expiry', label: 'Expiry date', type: 'date', value: v.longTerm ? '' : st.expiry, bad: v.expBad && !v.longTerm, off: v.longTerm, icon: 'calendar', err: v.expError,
       after: v.allowLongTerm ? '<div class="ky-chk" role="button" data-act="longterm">' + check(v.longTerm) + '<span>' + v.t.longTermLabel + '</span></div>' : '' }) : '';
-    const foot = S.busy ? busyBtn('Saving…') : v.ok ? btn(S.banner === 'saveError' ? 'Try again' : 'Continue', 'continue') : btn('Continue', null, 'off') + '<div class="ky-why">' + v.reason + '</div>';
+    const cta = fix ? 'Save fix' : 'Continue';
+    const foot = S.busy ? busyBtn('Saving…') : v.ok ? btn(!fix && S.banner === 'saveError' ? 'Try again' : cta, fix ? 'dsave' : 'continue') : btn(cta, null, 'off') + '<div class="ky-why">' + v.reason + '</div>';
+    const ban = banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + banner[0] + '</b>' + (banner[1] ? '<span>' + banner[1] + '</span>' : '') + '</div></div>' : '';
+    const docFields = '<div class="ky-grp" role="radiogroup" aria-label="Document type"><span class="ky-grp-l">Document type</span><div class="ky-docs">' + docs + '</div></div>' +
+      tf({ id: 'docNumber', f: 'number', label: 'Document number', value: st.number, bad: v.showNumError, mono: true, err: v.showNumError ? 'Check the number. ' + v.t.hint : '', hint: v.t.hint,
+        attrs: ' autocapitalize="characters" autocomplete="off" spellcheck="false" data-touch="numTouched"' });
+    const photos = '<div class="ky-grp"><span class="ky-grp-l">Photos of your document</span><div class="ky-hint" style="padding-left:0">All 4 corners visible, text readable, no glare.</div>' +
+      '<div class="ky-sides" style="margin-top:6px">' + v.t.sides.map(k => sideTile(k, st.uploads[k] || 'empty')).join('') + '</div></div>';
+    if (fix) {
+      const ro = (l, x) => '<div class="ky-ro-r"><span>' + l + '</span><b>' + esc(x) + '</b></div>';
+      const expRo = v.t.expiry === 'none' ? 'Not applicable' : (v.longTerm ? v.t.longTermLabel : (st.expiry || '–'));
+      const other = '<div class="ky-ro k-box k-rim"><h2>Your other details</h2>' + ro('Nationality', S.natName) +
+        (fixExp ? '' : ro('Document type', v.t.label) + ro('Document number', v.normalized || '–')) + ro('Full name', st.fullName || '–') +
+        (v.showLatin ? ro('Name in English letters', st.latinName || '–') : '') + ro('Date of birth', v.dob || '–') + ro('Gender', v.gender === 'male' ? 'Male' : v.gender === 'female' ? 'Female' : '–') +
+        (fixExp ? '' : ro('Expiry date', expRo)) + '<div class="ky-ro-n">To change these, contact support.</div></div>';
+      return '<div class="ky">' + head('chevron-left', 'dfixback', 'Verify identity', 'Back') + '<div class="ky-scroll"><div class="ky-in">' + ban +
+        '<div class="ky-h"><h1>Your ID document</h1><p>Fill this in exactly as it appears on your ID.</p></div>' +
+        (fixExp ? docFields + exp : '') + photos + other + '</div></div><div class="ky-foot">' + foot + '</div>' + overlay() + '</div>';
+    }
     return '<div class="ky">' + head('x', 'close', 'Verify identity', 'Close') +
       '<div class="ky-scroll"><div class="ky-in">' +
       '<div class="ky-intro k-box k-rim"><b>Verify your identity</b><span>Verification is required before you can withdraw. You can keep depositing and trading in the meantime.</span></div>' +
@@ -7427,7 +7479,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-scroll"><div class="ky-msg ky-ne"><div class="nt-hero is-warn"><div class="nt-disc k-rim is-warn">' + ic('clock') + '</div></div>' +
       '<span class="m-tag m-tag-warn"><span class="m-tag-l">Under review</span></span>' +
       '<h1>' + (S.resub ? 'We\'ve received your updates' : 'We\'ve received your details') + '</h1>' +
-      '<p>Our team is checking your documents. We\'ll email the result to <b>wang.xm@example.com</b>.</p>' +
+      '<p>Our team is checking your documents. We\'ll email the result to <b>w•••@example.com</b>.</p>' +
       '<div class="ky-ne-box k-box k-rim"><h2>While you wait</h2><div class="is-ok">' + ic('check') + '<span><b>Deposit and trade:</b> available now</span></div>' +
       '<div>' + ic('lock') + '<span><b>Withdraw:</b> available once you\'re verified</span></div></div></div></div>' +
       '<div class="ky-foot">' + btn('Back to home', 'home') + '</div></div>';
@@ -7439,6 +7491,75 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-foot">' + btn('Done', 'done') + '</div></div>';
   }
 
+  // ---------- rejected: hub, fix and resubmit ----------
+  const RJ_ITEMS = {
+    addr: { title: 'Address – street address', reason: 'Incomplete.', instruction: 'Add your building and unit number.', kind: 'fix' },
+    photo: { title: 'ID document – back side', reason: 'Photo is blurry.', instruction: 'Retake it in good light so all text is readable.', note: 'The issue date on the back side cannot be read.', kind: 'fix' },
+    general: { title: 'Your details', reason: 'Some details could not be confirmed.', instruction: 'Check that everything matches your ID, then tick the box below.', kind: 'general' },
+    expired: { title: 'ID document – expired', reason: 'Your ID document expired while it was under review.', instruction: 'Add a valid document.', kind: 'fix' },
+    locked: { title: 'Nationality', reason: 'Doesn\'t match your ID document.', instruction: 'You can\'t change this in the app. Contact support.', kind: 'support' }
+  };
+  const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], serverError: ['expired'], lockedField: ['locked'] };
+  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []],
+    RejectedServerError: ['serverError', []], RejectedLockedField: ['lockedField', []], RejectedSubmitting: ['standard', ['addr', 'photo'], 'busy'], RejectedSubmitError: ['standard', ['addr', 'photo'], 'error'],
+    AddressFix: ['standard', []], DocumentFix: ['standard', ['addr']], DocumentFixExpired: ['serverError', []] };
+  function rjState(name) {
+    const [c, done, x] = SC_RJ[name] || SC_RJ.Rejected;
+    return { c, done: done.slice(), agreed: !!x, busy: x === 'busy', banner: x === 'error' };
+  }
+  function rvals() {
+    const R = S.rj, items = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, RJ_ITEMS[k]));
+    const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = items.some(it => it.kind === 'support');
+    const allFixed = !left.length && !blocked, fixedCount = items.filter(it => it.done).length, fixable = items.filter(it => it.kind === 'fix').length;
+    let title = 'We couldn\'t verify your details';
+    let body = fixable > 1 ? 'Fix the items below, then resubmit.' : fixable === 1 ? 'Fix the item below, then resubmit.' : 'Check the item below, then resubmit.';
+    if (R.c === 'serverError') { title = 'One more thing to fix'; body = 'Fix the item below, then resubmit.'; }
+    if (R.c === 'lockedField') { title = 'Contact support to continue'; body = 'This item can only be changed by our team.'; }
+    if (fixedCount > 0 && !allFixed) { title = 'Fix and resubmit'; body = fixedCount + ' of ' + fixable + ' items fixed.'; }
+    if (allFixed && fixedCount > 0) { title = 'Fix and resubmit'; body = R.c === 'general' ? 'Check your details, then resubmit.' : 'All items are fixed.'; }
+    return { items, left, blocked, allFixed, fixedCount, title, body };
+  }
+  // the hub state that matches what has been fixed so far (keeps the review buttons in step)
+  const rjName = () => { const R = S.rj, d = R.done;
+    if (R.c === 'standard') return R.busy ? 'RejectedSubmitting' : R.banner ? 'RejectedSubmitError' : d.length === 2 ? 'RejectedReady' : d.includes('addr') ? 'RejectedProgress' : d.length ? null : 'Rejected';
+    return d.length ? null : { single: 'RejectedSingle', general: 'RejectedGeneral', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
+  function rejScreen() {
+    const R = S.rj, v = rvals();
+    const card = it => '<div class="ky-rj k-box k-rim"><div class="ky-rj-h"><h2>' + it.title + '</h2><span class="m-tag ' + (it.done ? 'm-tag-up' : 'm-tag-down') + '"><span class="m-tag-l">' +
+      (it.done ? 'Fixed' : it.kind === 'support' ? 'Contact support' : 'To fix') + '</span></span></div>' +
+      '<p><b>' + it.reason + '</b> ' + it.instruction + '</p>' + (it.note ? '<p class="ky-rj-note">Note from our team: "' + it.note + '"</p>' : '') +
+      (!it.done && it.kind === 'fix' ? '<span class="ky-link k-bubble k-press-neutral" role="button" data-act="fixit" data-v="' + it.key + '">Fix this</span>' : '') + '</div>';
+    const fixCta = v.left.length ? btn(v.fixedCount === 0 ? (v.left.length > 1 ? 'Start fixing (' + v.left.length + ' items)' : 'Fix this item') : 'Fix next item', 'fixnext') : '';
+    let resub = '';
+    if (R.busy) resub = busyBtn('Submitting…');
+    else if (v.allFixed && R.agreed) resub = btn(R.banner ? 'Try again' : 'Resubmit for review', 'resubmit');
+    else if (!v.blocked) resub = btn('Resubmit for review', null, 'off') + '<div class="ky-why">' + (!v.allFixed ? 'Fix all items to resubmit.' : 'Tick the box to resubmit.') + '</div>';
+    return '<div class="ky">' + head('x', 'close', 'Verify identity', 'Close') +
+      '<div class="ky-scroll"><div class="ky-in ky-rjin"><div class="ky-msg ky-ne ky-rjh"><div class="nt-hero is-bad"><div class="nt-disc k-rim is-bad">' + ic('circle-alert') + '</div></div>' +
+      '<span class="m-tag ' + (v.allFixed ? 'm-tag-up' : 'm-tag-down') + '"><span class="m-tag-l">' + (v.allFixed ? 'Ready to resubmit' : 'Action needed') + '</span></span>' +
+      '<h1>' + v.title + '</h1><p>' + v.body + '</p></div>' +
+      (R.banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>Couldn\'t resubmit</b><span>Check your connection and try again.</span></div></div>' : '') +
+      v.items.map(card).join('') +
+      '<div class="ky-else">' + ic('check') + '<span>To change anything else, contact support.</span></div>' +
+      (v.allFixed ? '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="ragree">' + check(R.agreed) + '<span>I confirm that the information I\'ve given is true and complete, and that the ID document is mine.</span></div></div>' : '') +
+      '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', 'glass') + '</div></div>';
+  }
+  // opening a fix screen keeps the step 1 / step 2 answers aside, and puts them back on leaving
+  function openFix(key) {
+    if (key === 'addr') { if (!S.a1) S.a1 = { a: S.a, resName: S.resName }; S.afix = true; S.abusy = false; S.abanner = null; S.decl = null; S.resName = 'China'; S.a = addrState('China', 'sample', true); S.view = 'addr'; return; }
+    if (!S.d1) S.d1 = { d: S.d, nat: S.nat, natName: S.natName, pass: S.pass, sc: S.sc };
+    S.dfix = key === 'expired' ? 'expired' : 'photo'; S.nat = 'CN'; S.natName = 'China'; S.pass = false; S.busy = false; S.banner = null; S.sheet = null; S.pop = null; clearTimers();
+    const d = docState('CN', 'complete', false);
+    d.uploads = S.dfix === 'expired' ? { front: 'empty', back: 'empty', photo_page: 'empty' } : { front: 'uploaded', back: 'rejected', photo_page: 'rejected' };
+    if (S.dfix === 'expired') { d.expiry = '2026-12-10'; d.longTerm = false; }
+    S.d = d; S.view = 'doc';
+  }
+  function leaveFix() {
+    if (S.afix) { S.afix = false; if (S.a1) { S.a = S.a1.a; S.resName = S.a1.resName; } S.a1 = null; }
+    if (S.dfix) { S.dfix = null; clearTimers(); if (S.d1) { S.d = S.d1.d; S.nat = S.d1.nat; S.natName = S.d1.natName; S.pass = S.d1.pass; S.sc = S.d1.sc; } S.d1 = null; S.busy = false; S.banner = SC_DOC[S.sc]; }
+  }
+  const toHub = fixed => { if (fixed && !S.rj.done.includes(fixed)) S.rj.done.push(fixed); leaveFix(); S.view = 'rej'; S.xsc = rjName(); };
+
   // ---------- render (keeps focus, caret and scroll) ----------
   let lastView = null;
   function render() {
@@ -7446,9 +7567,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     const html = S.view === 'country' || S.view === 'rcountry' ? countryScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : docScreen();
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : docScreen();
     // results: Submitted / Approved, and Not eligible when opened as a result (from step 2 it stays step 2)
-    S.step = ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
+    S.step = S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     root.innerHTML = html;
     if (lastView === S.view) { const sc2 = root.querySelector('.ky-scroll'); if (sc2) sc2.scrollTop = top; }
     lastView = S.view;
@@ -7459,7 +7580,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'ky-step': String(S.step), 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', 'ka-sc': S.aaux ? null : S.asc, 'ka-aux': S.aaux, 'kf-sc': S.fsc, 'kr-sc': S.rsc, modes: S.mode, 'ky-w': S.w };
+    const on = { 'ky-step': String(S.step), 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', 'ka-sc': S.aaux ? null : S.asc, 'ka-aux': S.aaux, 'kf-sc': S.fsc, 'kr-sc': S.rsc, 'kx-sc': S.xsc, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== String(S.step); });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
     // an unconfigured country has the passport only: no 'national ID' choice to offer
@@ -7537,7 +7658,23 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'neback': S.view = 'addr'; S.inRes = false; break;
       case 'done': return;
       case 'aback': S.view = 'doc'; break;
-      case 'afixback': return;
+      case 'afixback': toHub(null); break;
+      case 'dfixback': toHub(null); break;
+      case 'fixit': openFix(el.dataset.v); S.xsc = el.dataset.v === 'addr' ? 'AddressFix' : el.dataset.v === 'expired' ? 'DocumentFixExpired' : 'DocumentFix'; break;
+      case 'fixnext': { const l = rvals().left[0]; if (!l) return; openFix(l.key); S.xsc = l.key === 'addr' ? 'AddressFix' : l.key === 'expired' ? 'DocumentFixExpired' : 'DocumentFix'; } break;
+      case 'ragree': S.rj.agreed = !S.rj.agreed; break;
+      case 'resubmit': {
+        S.rj.busy = true; S.xsc = rjName(); render();
+        // resubmitted → Submitted, the "updates" version
+        setTimeout(() => { S.rj.busy = false; S.rj.banner = false; S.resub = true; S.rsc = 'SubmittedResubmit'; S.inRes = true; S.view = 'submitted'; render(); }, 1400);
+        return;
+      }
+      case 'dsave': {
+        if (!vals().ok) return;
+        S.busy = true; render();
+        setTimeout(() => { S.busy = false; toHub(S.dfix === 'expired' ? 'expired' : 'photo'); render(); }, 1400);
+        return;
+      }
       case 'income': S.f.income = el.dataset.v; break;
       case 'exp': S.f.experience = el.dataset.v; break;
       case 'fund': S.f.funds = toggleIn(S.f.funds, el.dataset.v); break;
@@ -7555,6 +7692,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'support': case 'home': return;
       case 'acontinue': {
         if (!avals().ok) return;
+        if (S.afix) { S.abusy = true; render(); setTimeout(() => { S.abusy = false; toHub('addr'); render(); }, 1400); return; }
         S.abusy = true; render();
         // saved: on to step 3; a first visit starts it empty
         setTimeout(() => { S.abusy = false; S.abanner = null; if (!S.fTouchedFlow) { resetFin('FinEmpty'); S.fTouchedFlow = true; } S.view = 'fin'; render(); }, 1400);
@@ -7590,12 +7728,15 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const at = sel => { const sc = root.querySelector('.ky-scroll'), el = sel && root.querySelector(sel);
     if (sc) sc.scrollTop = el ? el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 24 : 0; };
   const bind = (id, fn, where) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]');
-    if (b) { if (!['kr-sc', 'modes', 'ky-w', 'ky-step'].includes(id)) S.inRes = false; fn(b.dataset.v); render(); if (where) at(where(b.dataset.v)); } });
+    if (b) { if (!['kr-sc', 'modes', 'ky-w', 'ky-step'].includes(id)) S.inRes = false; if (!['kx-sc', 'modes', 'ky-w'].includes(id)) leaveFix(); fn(b.dataset.v); render(); if (where) at(where(b.dataset.v)); } });
   bind('ky-sc', v => { S.sc = v; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, v => SC_AT[v] || null);
   bind('ky-aux', v => { if (!S.d) reset(); applyAux(v); });
   bind('ky-nat', v => { S.nat = v; S.natName = GROUP_NAME[v]; S.pass = false; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => null);
   bind('ky-doc', v => { S.pass = v === 'pass'; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => '.ky-docs');
-  bind('ky-step', v => { if (v === 'r') { document.querySelector('#kr-sc [data-v="' + (S.rsc || 'Submitted') + '"]').click(); return; } S.inRes = false; S.sheet = null; S.pop = null; S.decl = null; S.view = v === '3' ? 'fin' : v === '2' ? 'addr' : 'doc'; });
+  bind('kx-sc', v => { leaveFix(); S.inRes = false; S.decl = null; S.xsc = v; S.rj = rjState(v); S.view = 'rej';
+    if (v === 'AddressFix') openFix('addr'); else if (v === 'DocumentFix') openFix('photo'); else if (v === 'DocumentFixExpired') openFix('expired'); }, v => v === 'DocumentFix' ? '.ky-sides' : null);
+  bind('ky-step', v => { if (v === 'x') { document.querySelector('#kx-sc [data-v="' + (S.xsc || 'Rejected') + '"]').click(); return; }
+    if (v === 'r') { document.querySelector('#kr-sc [data-v="' + (S.rsc || 'Submitted') + '"]').click(); return; } S.inRes = false; S.sheet = null; S.pop = null; S.decl = null; S.view = v === '3' ? 'fin' : v === '2' ? 'addr' : 'doc'; });
   bind('kr-sc', v => { S.rsc = v; S.inRes = true; S.decl = null;
     if (v === 'Submitted' || v === 'SubmittedResubmit') { S.view = 'submitted'; S.resub = v === 'SubmittedResubmit'; }
     else if (v === 'Approved') S.view = 'approved';
@@ -7671,8 +7812,20 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Không đủ điều kiện do khách tự khai (có "Change my answers") · NotEligible', 'Tình huống <code>NotEligible</code>; "Change my answers" về Address'],
     ['Không đủ điều kiện do BO đóng hồ sơ · NotEligibleReview', 'Tình huống <code>NotEligibleReview</code> (không có "Change my answers")'],
   ];
+  const MAP5 = [
+    ['Nhiều mục cần sửa, chưa sửa mục nào · Rejected', 'Tình huống <code>Rejected</code>; "Start fixing (2 items)" mở mục đầu tiên chưa sửa'],
+    ['Đã sửa một phần, nút nộp lại khoá · RejectedProgress', 'Tình huống <code>RejectedProgress</code>; hoặc sửa địa chỉ xong bấm Save fix'],
+    ['Đã sửa hết: tick xác nhận, nộp lại · RejectedReady', 'Tình huống <code>RejectedReady</code>; tick ô xác nhận → Resubmit for review → SubmittedResubmit'],
+    ['Chỉ 1 mục cần sửa · RejectedSingle', 'Tình huống <code>RejectedSingle</code>'],
+    ['Có mục chung (không có Fix this, xử lý bằng tick xác nhận) · RejectedGeneral', 'Tình huống <code>RejectedGeneral</code>'],
+    ['Sửa địa chỉ: chỉ mở street, phần khác chỉ xem · AddressFix', 'Tình huống <code>AddressFix</code>; hoặc "Fix this" ở mục địa chỉ'],
+    ['Sửa ảnh: chỉ chụp lại mặt bị đánh dấu · DocumentFix', 'Tình huống <code>DocumentFix</code>; Save fix khoá tới khi ảnh mới tải xong'],
+    ['Nộp lại bị server báo giấy tờ hết hạn · RejectedServerError → DocumentFixExpired', 'Tình huống <code>RejectedServerError</code>, rồi "Fix this item"; hoặc <code>DocumentFixExpired</code>'],
+    ['Mục thuộc field bị khoá: chỉ có Contact support · RejectedLockedField', 'Tình huống <code>RejectedLockedField</code>'],
+    ['Đang nộp lại · RejectedSubmitting / Nộp lại lỗi · RejectedSubmitError', 'Tình huống <code>RejectedSubmitting</code>, <code>RejectedSubmitError</code> (bấm Try again → nộp lại)'],
+  ];
   const table = (h, rows) => '<h2>' + h + '</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
-  document.getElementById('ky-map').innerHTML = table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2) + '<div style="height:20px"></div>' + table('Bước 3 · danh sách tình huống', MAP3) + '<div style="height:20px"></div>' + table('Kết quả · danh sách tình huống', MAP4);
+  document.getElementById('ky-map').innerHTML = table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2) + '<div style="height:20px"></div>' + table('Bước 3 · danh sách tình huống', MAP3) + '<div style="height:20px"></div>' + table('Kết quả · danh sách tình huống', MAP4) + '<div style="height:20px"></div>' + table('Bị từ chối · danh sách tình huống', MAP5);
 
   const v0 = q.get('sc'); if (v0 && SC_DOC[v0]) S.sc = v0;
   reset();
@@ -7680,6 +7833,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const s0 = q.get('asc'); if (s0 && SC_ADDR[s0]) { S.asc = s0; resetAddr(s0, RES_OF[s0]); S.view = 'addr'; }
   const b0 = q.get('aaux'); if (b0) applyAAux(b0);
   resetFin('Financial');
+  S.rj = rjState('Rejected');
+  const x0 = q.get('xsc'); if (x0) setTimeout(() => document.querySelector('#kx-sc [data-v="' + x0 + '"]').click(), 0);
   const r0 = q.get('rsc'); if (r0) setTimeout(() => document.querySelector('#kr-sc [data-v="' + r0 + '"]').click(), 0);
   const f0 = q.get('fsc'); if (f0 && SC_FIN[f0]) { resetFin(f0); S.view = 'fin'; }
   const a0 = q.get('aux'); if (a0) applyAux(a0);

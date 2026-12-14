@@ -146,6 +146,13 @@ const TX = {
   'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'], 'Bước 3 · Tài chính': ['Step 3 · About you', '第 3 步 · 个人情况'],
   'Submitted · chờ duyệt': ['Submitted · under review', 'Submitted · 审核中'], 'SubmittedResubmit · chờ duyệt sau khi nộp lại': ['SubmittedResubmit · under review after resubmitting', 'SubmittedResubmit · 重新提交后审核中'],
   'Approved · đã duyệt': ['Approved · verified', 'Approved · 已通过'], 'NotEligible · khách tự khai': ['NotEligible · client\'s own answers', 'NotEligible · 客户自行申报'],
+  'Bị từ chối · sửa và nộp lại': ['Rejected · fix and resubmit', '被拒 · 修改并重新提交'],
+  'Rejected · nhiều mục, chưa sửa': ['Rejected · several items, none fixed', 'Rejected · 多项待修改，尚未修改'], 'RejectedProgress · sửa một phần': ['RejectedProgress · partly fixed', 'RejectedProgress · 部分已修改'],
+  'RejectedReady · sửa hết, nộp lại': ['RejectedReady · all fixed, resubmit', 'RejectedReady · 全部已修改，重新提交'], 'RejectedSingle · 1 mục': ['RejectedSingle · 1 item', 'RejectedSingle · 1 项'],
+  'RejectedGeneral · có mục chung': ['RejectedGeneral · with a general item', 'RejectedGeneral · 含通用项'], 'AddressFix · sửa địa chỉ': ['AddressFix · fix address', 'AddressFix · 修改地址'],
+  'DocumentFix · chụp lại mặt sau': ['DocumentFix · retake back side', 'DocumentFix · 重拍背面'], 'RejectedServerError · server báo hết hạn': ['RejectedServerError · server: expired', 'RejectedServerError · 服务器：证件过期'],
+  'DocumentFixExpired · mở lại phần giấy tờ': ['DocumentFixExpired · ID part reopens', 'DocumentFixExpired · 证件部分重新开放'], 'RejectedLockedField · field bị khoá': ['RejectedLockedField · locked field', 'RejectedLockedField · 锁定字段'],
+  'RejectedSubmitting · đang nộp lại': ['RejectedSubmitting · resubmitting', 'RejectedSubmitting · 重新提交中'], 'RejectedSubmitError · nộp lại lỗi': ['RejectedSubmitError · resubmit failed', 'RejectedSubmitError · 重新提交失败'],
   'NotEligibleReview · BO đóng hồ sơ': ['NotEligibleReview · closed by reviewer', 'NotEligibleReview · 审核方关闭'],
   'Mockup KYC chỉ có tiếng Anh. Mức thu nhập bằng USD: Pending confirmation.': ['KYC mockup is English only. Income bands in USD: Pending confirmation.', 'KYC 原型仅提供英文。美元收入档位：Pending confirmation。'],
   'FinEmpty · trống': ['FinEmpty · empty', 'FinEmpty · 空白'], 'Financial · chưa tick xác nhận': ['Financial · confirmation not ticked', 'Financial · 未勾选确认'],
@@ -306,6 +313,8 @@ const PAGES = [
       groups: [['kf-sc', 'Tình huống']] },
     { id: 'kycr', name: 'Kết quả', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', 'r'],
       groups: [['kr-sc', 'Tình huống']], go: [['[data-act=close]', 'home'], ['[data-act=home]', 'home'], ['[data-act=done]', 'home']] },
+    { id: 'kycx', name: 'Bị từ chối · sửa và nộp lại', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', 'x'],
+      groups: [['kx-sc', 'Tình huống']], go: [['[data-act=close]', 'home']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
