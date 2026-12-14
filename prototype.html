@@ -161,11 +161,11 @@ const TX = {
   'Trang này chưa có tiếng Indonesia.': ['This page has no Indonesian yet.', '本页暂无印尼语。'],
   // groups and pages
   'Mở app': ['App launch', '启动'], 'Đăng nhập, đăng ký': ['Log in and sign up', '登录与注册'], 'Ứng dụng chính': ['Main app', '主要页面'],
-  'Tài khoản giao dịch': ['Trading accounts', '交易账户'], 'Popup và sheet': ['Popups and sheets', '弹窗与底部面板'],
+  'Tài khoản giao dịch': ['Trading accounts', '交易账户'],
   'Mở app (hiệu ứng logo)': ['App open (logo motion)', '启动动画（标志）'], 'Giới thiệu (onboarding)': ['Onboarding', '新手引导'],
   'Đăng nhập': ['Log In', '登录'], 'Đăng ký': ['Sign Up', '注册'], 'Chọn kênh nhận OTP': ['OTP channel', '选择验证码渠道'],
   'Nhập mã OTP': ['Enter OTP', '输入验证码'], 'Mật khẩu': ['Password', '密码'], 'Bật sinh trắc học': ['Enable biometrics', '开启生物识别'],
-  'Chi tiết mã': ['Product details', '品种详情'], 'Đặt lệnh': ['Place order', '下单'], 'Popup, sheet': ['Popups, sheets', '弹窗、底部面板'],
+  'Chi tiết mã': ['Product details', '品种详情'], 'Đặt lệnh': ['Place order', '下单'],
   // stages
   'Chưa đăng nhập': ['Not logged in', '未登录'], 'Chưa trade demo': ['No demo trade yet', '未做模拟交易'], 'Chưa KYC': ['Not verified (KYC)', '未完成 KYC'],
   'Chưa nạp tiền': ['Not funded', '未存款'], 'Chưa trade thật': ['No real trade yet', '未做真实交易'], 'Đang dùng Demo': ['Using Demo', '使用模拟账户'],
@@ -274,9 +274,6 @@ const PAGES = [
     { id: 'document', name: 'Document', file: 'open-account.html', frame: '.dev .scr', idx: 1, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'bank', name: 'Your Bank Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 2, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'newacc', name: 'New Trading Account', file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: ['mds'], lang: ['lgs'], groups: [] },
-  ]],
-  ['Popup và sheet', [
-    { id: 'popups', name: 'Popup, sheet', file: 'popups.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', SAME], groups: [['pp-st', 'Popup']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
