@@ -6157,13 +6157,63 @@ body { padding: 0 16px 48px; }
 .py-p { margin: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
 .py-ban1 span { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); }
 .py-quick .f-choice-o { justify-content: center; text-align: center; } .py-quick .f-choice { justify-content: center; width: 100%; box-sizing: border-box; padding-left: 4px; padding-right: 4px; }
+
+/* ===== Pass to Pay: the partner's own page. Their orange, their system font, light only; no NextTrade tokens on purpose ===== */
+.scr.is-ptp { background: #FFF7ED; }
+.scr.is-ptp .sb { color: #1C1917; }
+.scr.is-ptp .hb { background: #1C1917; }
+.pp { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: 54px; background: #FFF7ED; color: #1C1917; font: 400 15px/1.45 -apple-system, 'PingFang SC', 'Segoe UI', Roboto, sans-serif; }
+.scr[data-w="360"] .pp { padding-top: 40px; }
+.pp-head { flex: none; display: flex; align-items: center; height: 56px; padding: 0 4px; background: #FFFFFF; border-bottom: 1px solid #FED7AA; }
+.pp-hbtn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #1C1917; cursor: pointer; }
+.pp-hbtn svg { width: 22px; height: 22px; }
+.pp-brand { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.pp-brand b { font-size: 15px; font-weight: 600; }
+.pp-brand span { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #57534E; }
+.pp-brand span svg { width: 12px; height: 12px; }
+.pp-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px 16px 0; }
+.pp-mid { align-items: center; padding-top: 24px; }
+.pp-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #FED7AA; }
+.pp-s, .pp-s2 { font-size: 13px; color: #57534E; }
+.pp-s2 { font-size: 14px; }
+.pp-amt { font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.pp-amt2 { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.pp-timer { display: flex; align-items: center; gap: 6px; margin-top: 6px; padding: 5px 10px; border-radius: 12px; background: #FFEDD5; color: #9A3412; font-size: 13px; font-weight: 600; }
+.pp-timer svg { width: 14px; height: 14px; }
+.pp-list { display: flex; flex-direction: column; gap: 8px; }
+.pp-lab { font-size: 14px; font-weight: 600; color: #44403C; }
+.pp-m { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E7E5E4; cursor: pointer; }
+.pp-m.is-on { border: 1.5px solid #C2410C; padding: 11.5px 13.5px; }
+.pp-m-ic { width: 36px; height: 36px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; background: #FFEDD5; color: #9A3412; }
+.pp-m-l { flex: 1; font-size: 15px; font-weight: 600; }
+.pp-dot { width: 20px; height: 20px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid #A8A29E; display: flex; align-items: center; justify-content: center; }
+.pp-m.is-on .pp-dot { border-color: #C2410C; }
+.pp-m.is-on .pp-dot i { width: 10px; height: 10px; border-radius: 50%; background: #C2410C; }
+.pp-top { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pp-qr { position: relative; width: 248px; height: 248px; box-sizing: border-box; padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #FED7AA; }
+.pp-qr > svg { width: 100%; height: 100%; display: block; }
+.pp-qr-x { position: absolute; inset: 0; border-radius: 16px; background: rgba(255,255,255,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 16px; }
+.pp-redo { width: 28px; height: 28px; color: #9A3412; } .pp-redo svg { width: 100%; height: 100%; }
+.pp-wait { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #44403C; }
+.pp-spin { width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 2px solid #FED7AA; border-top-color: #C2410C; animation: ppSpin .8s linear infinite; }
+@keyframes ppSpin { to { transform: rotate(360deg); } }
+.pp-timer2 { font-size: 13px; font-weight: 600; color: #9A3412; }
+.pp-res { justify-content: center; gap: 10px; text-align: center; padding-bottom: 40px; }
+.pp-res h1 { margin: 6px 0 0; font-size: 20px; font-weight: 700; }
+.pp-res-ic { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #FFEDD5; color: #C2410C; }
+.pp-res-ic.is-bad { background: #FEE2E2; color: #B91C1C; }
+.pp-res-ic svg { width: 32px; height: 32px; }
+.pp-foot { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 16px 16px 34px; background: #FFFFFF; border-top: 1px solid #FED7AA; }
+.pp-btn { height: 52px; border-radius: 12px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.pp-link { height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; color: #9A3412; cursor: pointer; }
+.pp-auto { text-align: center; font-size: 13px; color: #57534E; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · Nạp & rút</div>
-  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button></div></div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
       <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button></div>
@@ -6171,6 +6221,11 @@ body { padding: 0 16px 48px; }
   <div class="rv-row" data-step="dep2"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d2-sc"><button data-v="DepositConfirm">DepositConfirm · xác nhận</button><button data-v="DepositConfirmLoading">DepositConfirmLoading · đang mở Pass to Pay</button>
       <button data-v="DepositConfirmError">DepositConfirmError · không mở được</button><button data-v="DepositConfirmNewAccount">DepositConfirmNewAccount · tài khoản live mới</button></div>
+  </div>
+  <div class="rv-row" data-step="ptp"><span class="rv-partner">Trang của Pass to Pay (đối tác), không phải NextTrade · không theo chế độ tối của app</span></div>
+  <div class="rv-row" data-step="ptp"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="pp-sc"><button data-v="PtpCashier">PtpCashier · chọn phương thức</button><button data-v="PtpPay">PtpPay · quét mã / mở ví</button><button data-v="PtpPayExpired">PtpPayExpired · QR hết hạn</button>
+      <button data-v="PtpResult">PtpResult · thành công</button><button data-v="PtpResultFailed">PtpResultFailed · thất bại</button></div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -7138,13 +7193,62 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '</div></div><div class="ky-foot">' + foot + '</div></div>';
   }
 
+  // ---------- Pass to Pay: the partner's own pages (orange, their look, light only) ----------
+  const METHODS = [['alipay', '支', 'Alipay 支付宝', 'Alipay'], ['wechat', '微', 'WeChat Pay 微信支付', 'WeChat Pay'], ['unionpay', '云', 'UnionPay 云闪付', 'UnionPay'], ['card', '卡', 'Bank card 银行卡', 'your bank app']];
+  const SC_PP = { PtpCashier: ['cashier'], PtpPay: ['pay'], PtpPayExpired: ['pay', 'expired'], PtpResult: ['result'], PtpResultFailed: ['result', 'failed'] };
+  const PP_ICON = {
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
+  };
+  // a made-up QR pattern (fixed seed), only to read as "a code to scan"
+  const QR = (() => { let x = 7, cells = ''; const N = 25, rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    const finder = (r, c) => [[0, 0], [0, N - 7], [N - 7, 0]].some(([a, b]) => r >= a && r < a + 7 && c >= b && c < b + 7);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (!finder(r, c) && rnd() > .52) cells += 'M' + c + ' ' + r + 'h1v1h-1z';
+    const eye = (a, b) => '<path d="M' + b + ' ' + a + 'h7v7h-7z M' + (b + 1) + ' ' + (a + 1) + 'v5h5v-5z" fill-rule="evenodd"/><path d="M' + (b + 2) + ' ' + (a + 2) + 'h3v3h-3z"/>';
+    return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" fill="#1C1917"><path d="' + cells + '"/>' + eye(0, 0) + eye(0, N - 7) + eye(N - 7, 0) + '</svg>'; })();
+  const ppHead = (act, icon) => '<div class="pp-head">' + (act ? '<span class="pp-hbtn" role="button" aria-label="' + (icon === 'x' ? 'Close' : 'Back') + '" data-act="' + act + '">' + PP_ICON[icon] + '</span>' : '<span class="pp-hbtn"></span>') +
+    '<div class="pp-brand"><b>Pass to Pay</b><span>' + PP_ICON.lock + 'cashier.passtopay.io</span></div><span class="pp-hbtn"></span></div>';
+  const ppBtn = (label, act) => '<span class="pp-btn" role="button" data-act="' + act + '">' + label + '</span>';
+  const ppLink = (label, act) => '<span class="pp-link" role="button" data-act="' + act + '">' + label + '</span>';
+  function ppScreen() {
+    const m = METHODS.find(x => x[0] === S.method) || METHODS[0];
+    if (S.pp === 'cashier') {
+      const row = x => { const on = x[0] === S.method;
+        return '<div class="pp-m' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-act="method" data-v="' + x[0] + '"><span class="pp-m-ic">' + x[1] + '</span><span class="pp-m-l">' + x[2] + '</span><span class="pp-dot"><i></i></span></div>'; };
+      return '<div class="pp">' + ppHead('ppclose', 'x') + '<div class="pp-body">' +
+        '<div class="pp-card"><span class="pp-s">NextTrade · Order D20261214000001</span><b class="pp-amt">¥730.00</b><span class="pp-s">100.00 USD · 1 USD = 7.3000 CNY</span><span class="pp-timer">' + PP_ICON.clock + 'Pay within 14:52</span></div>' +
+        '<div class="pp-list"><div class="pp-lab">Payment method</div>' + METHODS.map(row).join('') + '</div></div>' +
+        '<div class="pp-foot">' + ppBtn('Pay ¥730.00', 'pppay') + '</div></div>';
+    }
+    if (S.pp === 'pay') {
+      const exp = S.ppx === 'expired';
+      return '<div class="pp">' + ppHead('ppback', 'back') + '<div class="pp-body pp-mid">' +
+        '<div class="pp-top"><span class="pp-s2">' + m[2] + '</span><b class="pp-amt2">¥730.00</b></div>' +
+        '<div class="pp-qr">' + QR + (exp ? '<div class="pp-qr-x"><span class="pp-redo">' + PP_ICON.redo + '</span><b>QR code expired</b></div>' : '') + '</div>' +
+        (exp ? '' : '<div class="pp-wait"><span class="pp-spin"></span>Waiting for payment</div><div class="pp-timer2">Pay within 14:31</div>') + '</div>' +
+        '<div class="pp-foot">' + (exp ? ppBtn('Return to NextTrade', 'ppexpired') : ppBtn('Open ' + m[3], 'ppopen') + ppLink('Change payment method', 'ppchange')) + '</div></div>';
+    }
+    const bad = S.ppx === 'failed';
+    return '<div class="pp">' + ppHead(null) + '<div class="pp-body pp-mid pp-res">' +
+      '<span class="pp-res-ic' + (bad ? ' is-bad' : '') + '">' + (bad ? PP_ICON.bad : PP_ICON.ok) + '</span><h1>' + (bad ? 'Payment failed' : 'Payment successful') + '</h1>' +
+      '<b class="pp-amt2">¥730.00</b><span class="pp-s">NextTrade · Order D20261214000001</span></div>' +
+      '<div class="pp-foot">' + (bad ? ppBtn('Try another method', 'ppretry') + ppLink('Return to NextTrade', 'ppfail') : ppBtn('Return to NextTrade', 'ppdone') + '<div class="pp-auto">Returning automatically in 5s</div>') + '</div></div>';
+  }
+  const resetPP = v => { S.ppsc = v; const [pp, x] = SC_PP[v] || SC_PP.PtpCashier; S.pp = pp; S.ppx = x || null; if (v === 'PtpCashier') S.method = 'alipay'; };
+
   // ---------- render ----------
   let lastView = null;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
-    root.innerHTML = S.view === 'dep2' ? d2Screen() : d1Screen();
+    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : d1Screen();
+    scr.classList.toggle('is-ptp', S.view === 'ptp');
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
     lastView = S.view;
@@ -7154,7 +7258,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, modes: S.mode, 'ky-w': S.w };
+    const on = { 'py-step': S.view, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== S.view; });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
   }
@@ -7171,10 +7275,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'd2back': S.view = 'dep1'; break;
       case 'd2next': {
         S.dBusy = true; S.dErr = false; S.d2 = null; render();
-        // the Pass to Pay pages come in the next group: for now the wait ends back on this screen
-        setTimeout(() => { S.dBusy = false; render(); }, 1400);
+        // opened: the Pass to Pay cashier
+        setTimeout(() => { S.dBusy = false; if (S.view === 'dep2') { S.view = 'ptp'; resetPP('PtpCashier'); } render(); }, 1400);
         return;
       }
+      case 'method': S.method = el.dataset.v; S.ppsc = null; break;
+      case 'pppay': S.pp = 'pay'; S.ppx = null; S.ppsc = 'PtpPay'; break;
+      case 'ppback': case 'ppchange': case 'ppretry': S.pp = 'cashier'; S.ppx = null; S.ppsc = 'PtpCashier'; break;
+      case 'ppopen': S.pp = 'result'; S.ppx = null; S.ppsc = 'PtpResult'; break;
+      // back in NextTrade: the order status pages come with the next group; for now the return lands on Deposit
+      case 'ppclose': case 'ppexpired': case 'ppdone': case 'ppfail': S.view = 'dep1'; break;
       default: return;   // back, history: pages of the prototype
     }
     render();
@@ -7185,6 +7295,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('py-step', v => { S.view = v; });
   bind('d1-sc', v => { S.view = 'dep1'; resetD1(v); });
   bind('d2-sc', v => { S.view = 'dep2'; resetD1('Main'); resetD2(v); if (v !== 'DepositConfirmNewAccount') S.noAcc = false; });
+  bind('pp-sc', v => { S.view = 'ptp'; resetPP(v); });
   bind('modes', v => { S.mode = v; });
   bind('ky-w', v => { S.w = v; });
 
@@ -7195,11 +7306,17 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Chưa có tài khoản live · DepositNewAccount → DepositConfirmNewAccount', 'Tình huống <code>DepositNewAccount</code>, gõ số rồi Continue'],
     ['Xác nhận trước khi sang Pass to Pay · DepositConfirm', '<code>Nạp · xác nhận</code>; hoặc Continue ở màn số tiền'],
     ['Đang mở Pass to Pay / không mở được · DepositConfirmLoading, DepositConfirmError', 'Tình huống tương ứng; bấm "Continue to Pass to Pay" để xem đang mở'],
+    ['Pass to Pay: chọn phương thức (số CNY, tỷ giá, đồng hồ đếm ngược) · PtpCashier', '<code>Pass to Pay</code>, tình huống <code>PtpCashier</code>; hoặc ở màn xác nhận bấm "Continue to Pass to Pay"'],
+    ['Quét QR / mở ví · PtpPay', 'Tình huống <code>PtpPay</code>; hoặc bấm "Pay ¥730.00"'],
+    ['QR hết hạn · PtpPayExpired', 'Tình huống <code>PtpPayExpired</code>'],
+    ['Thanh toán thành công / thất bại · PtpResult, PtpResultFailed', 'Tình huống tương ứng; hoặc bấm "Open Alipay"'],
   ];
   document.getElementById('ky-map').innerHTML = '<h2>Nạp · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
 
   resetD1('Main'); resetD2('DepositConfirm'); S.view = 'dep1';
   const v1 = q.get('d1'); if (v1 && SC_D1[v1]) { resetD1(v1); S.view = 'dep1'; }
+  resetPP('PtpCashier');
+  const v3 = q.get('pp'); if (v3 && SC_PP[v3]) { resetPP(v3); S.view = 'ptp'; }
   const v2 = q.get('d2'); if (v2 && SC_D2[v2]) { resetD2(v2); S.view = 'dep2'; }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
