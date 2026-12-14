@@ -144,6 +144,9 @@ const TX = {
   'Ấn Độ · Pending confirmation': ['India · Pending confirmation', '印度 · Pending confirmation'], 'Nước khác (Úc)': ['Other country (Australia)', '其他国家（澳大利亚）'],
   'Giấy tờ quốc gia': ['National ID', '本国证件'],
   'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'], 'Bước 3 · Tài chính': ['Step 3 · About you', '第 3 步 · 个人情况'],
+  'Submitted · chờ duyệt': ['Submitted · under review', 'Submitted · 审核中'], 'SubmittedResubmit · chờ duyệt sau khi nộp lại': ['SubmittedResubmit · under review after resubmitting', 'SubmittedResubmit · 重新提交后审核中'],
+  'Approved · đã duyệt': ['Approved · verified', 'Approved · 已通过'], 'NotEligible · khách tự khai': ['NotEligible · client\'s own answers', 'NotEligible · 客户自行申报'],
+  'NotEligibleReview · BO đóng hồ sơ': ['NotEligibleReview · closed by reviewer', 'NotEligibleReview · 审核方关闭'],
   'Mockup KYC chỉ có tiếng Anh. Mức thu nhập bằng USD: Pending confirmation.': ['KYC mockup is English only. Income bands in USD: Pending confirmation.', 'KYC 原型仅提供英文。美元收入档位：Pending confirmation。'],
   'FinEmpty · trống': ['FinEmpty · empty', 'FinEmpty · 空白'], 'Financial · chưa tick xác nhận': ['Financial · confirmation not ticked', 'Financial · 未勾选确认'],
   'FinComplete · đủ': ['FinComplete · complete', 'FinComplete · 已填完'], 'FinOther · chọn Other / None': ['FinOther · Other / None picked', 'FinOther · 选择 Other / None'],
@@ -301,6 +304,8 @@ const PAGES = [
       groups: [['ka-sc', 'Tình huống'], ['ka-aux', 'Màn phụ']], go: [['[data-act=close]', 'home'], ['[data-act=home]', 'home']] },
     { id: 'kyc3', name: 'Bước 3 · Tài chính', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh. Mức thu nhập bằng USD: Pending confirmation.', pick: ['ky-step', '3'],
       groups: [['kf-sc', 'Tình huống']] },
+    { id: 'kycr', name: 'Kết quả', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', 'r'],
+      groups: [['kr-sc', 'Tình huống']], go: [['[data-act=close]', 'home'], ['[data-act=home]', 'home'], ['[data-act=done]', 'home']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
