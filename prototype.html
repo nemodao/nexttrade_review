@@ -134,6 +134,15 @@ button { font: inherit; color: inherit; }
 // ---- page language (the review page around the phone): Vietnamese is the source, English and Chinese for the PMs.
 // Labels the loaded pages give for their own options are translated here too.
 const TX = {
+  'Bước 1 · Giấy tờ': ['Step 1 · ID document', '第 1 步 · 证件'], 'Mockup KYC chỉ có tiếng Anh.': ['KYC mockup is English only.', 'KYC 原型仅提供英文。'],
+  'Màn phụ': ['Sub-screens', '辅助画面'], 'Quốc tịch': ['Nationality', '国籍'], 'Giấy tờ': ['Document', '证件'], 'Tình huống': ['Scenario', '场景'],
+  'DocEmpty · trống': ['DocEmpty · empty', 'DocEmpty · 空白'], 'Document · đang nhập dở': ['Document · partly filled', 'Document · 填写中'], 'DocComplete · đủ': ['DocComplete · complete', 'DocComplete · 已填完'],
+  'DocErrors · lỗi field': ['DocErrors · field errors', 'DocErrors · 字段错误'], 'DocPhotoError · ảnh lỗi': ['DocPhotoError · photo errors', 'DocPhotoError · 照片错误'],
+  'DocSaving · đang lưu': ['DocSaving · saving', 'DocSaving · 保存中'], 'DocSaveError · lưu lỗi': ['DocSaveError · save failed', 'DocSaveError · 保存失败'],
+  'DocServerError · server báo hết hạn': ['DocServerError · server: expired', 'DocServerError · 服务器：证件过期'],
+  'Trung Quốc · Pinyin: Pending confirmation': ['China · Pinyin: Pending confirmation', '中国 · 拼音：Pending confirmation'], 'Việt Nam': ['Vietnam', '越南'], 'Thái Lan': ['Thailand', '泰国'],
+  'Ấn Độ · Pending confirmation': ['India · Pending confirmation', '印度 · Pending confirmation'], 'Nước khác (Úc)': ['Other country (Australia)', '其他国家（澳大利亚）'],
+  'Giấy tờ quốc gia': ['National ID', '本国证件'],
   // chrome
   'Bản thiết kế đã duyệt, bấm thử như app': ['Approved designs, tap through like the app', '已审定设计，可像应用一样点击体验'],
   'Tuỳ chọn chung': ['Global options', '全局选项'],
@@ -261,19 +270,24 @@ const PAGES = [
     { id: 'biometric', name: 'Bật sinh trắc học', file: 'biometric.html', frame: '#scr', mode: ['modes'], lang: ['bp-lang'], ln: 'Popup đổi ngôn ngữ; trang Home phía sau là tiếng Anh.', stage: ['states', BIO], groups: [['bp-show', 'Popup', 'act']] },
   ]],
   ['Ứng dụng chính', [
-    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], stageOpt: true, groups: [] },
+    { id: 'home', name: 'Home', file: 'home.html', frame: '#scr', mode: ['modes'], lang: ['langs'], ln: 'Chỉ thẻ Welcome Bonus đổi ngôn ngữ; phần còn lại của Home là tiếng Anh.', stage: ['states', SAME], stageOpt: true, groups: [],
+      go: [['.hm-phone[data-state=kyc] .hm-gr-cta', 'kyc1']] },
     { id: 'market', name: 'Markets', file: 'market.html', frame: '#scr', ...MKT, groups: [['favs', 'Favorite'], ['pops', 'Mở sẵn']] },
     { id: 'symbol', name: 'Chi tiết mã', file: 'symbol.html', frame: '#scr', ...MKT, groups: [] },
     { id: 'order', name: 'Đặt lệnh', file: 'order.html', frame: '#scr', ...MKT, groups: [['oxopt-chart', 'Chart'], ['oxopt-sig', 'Tín hiệu'], ['oxopt-q', 'Giá'], ['oxopt-acct', 'Tài khoản lệnh', null, null, OX_ACCT], ['oxopt-res', 'Bấm đặt lệnh', null, null, OX_RES], ['oxopt-show', 'Xem nhanh']] },
     { id: 'position', name: 'Position', file: 'position.html', frame: '#scr', ...MKT, groups: [['pocards', 'Thẻ lệnh'], ['edopt-open', 'Mở nhanh'], ['edopt-q', 'Giá'], ['edopt-lock', 'Quyền', null, null, PO_LOCK], ['edopt-res', 'Kết quả', null, null, PO_RES], ['pcopt', 'Customize']] },
     { id: 'profile', name: 'Profile', file: 'profile.html', frame: '#scr', mode: ['pf-mode'], lang: ['pf-lang'], stage: ['pf-st', PF], groups: [['pf-st', 'Trạng thái', null, ['guest']], ['pf-av', 'Avatar']],
-      go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank']] },
+      go: [['text=Your Documents|Dokumen Anda|您的证件资料', 'document'], ['text=Your Bank Accounts|Rekening Bank Anda|您的银行账户', 'bank'], ['text=Unverified|Belum Terverifikasi|未认证', 'kyc1']] },
   ]],
   ['Tài khoản giao dịch', [
     { id: 'accounts', name: 'Your Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 0, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'document', name: 'Document', file: 'open-account.html', frame: '.dev .scr', idx: 1, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'bank', name: 'Your Bank Accounts', file: 'open-account.html', frame: '.dev .scr', idx: 2, mode: ['mds'], lang: ['lgs'], groups: [] },
     { id: 'newacc', name: 'New Trading Account', file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: ['mds'], lang: ['lgs'], groups: [] },
+  ]],
+  ['KYC', [
+    { id: 'kyc1', name: 'Bước 1 · Giấy tờ', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.',
+      groups: [['ky-sc', 'Tình huống'], ['ky-aux', 'Màn phụ'], ['ky-nat', 'Quốc tịch'], ['ky-doc', 'Giấy tờ']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
@@ -304,7 +318,7 @@ const pressed = () => {
   document.querySelectorAll('.pg').forEach(b => { const on = b.dataset.p === cur.id; b.setAttribute('aria-current', String(on)); if (on && innerWidth >= 1180) b.scrollIntoView({ block: 'nearest' }); });
 };
 const hash = () => history.replaceState(null, '', '#' + new URLSearchParams({ p: cur.id, m: G.mode, l: G.lang, s: G.stage, u: G.ui }));
-const langNote = () => { const n = $('lang-na'), x = !cur.lang ? 'Trang này chỉ có tiếng Anh.' : cur.ln || '';
+const langNote = () => { const n = $('lang-na'), x = !cur.lang ? cur.ln || 'Trang này chỉ có tiếng Anh.' : cur.ln || '';
   n.hidden = !x; n.textContent = x ? t(x) : ''; };
 const toast = t => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2400); };
 
@@ -340,7 +354,7 @@ function renderOpts() {
   // then: a control the page needs tapped for the choice to show (replay the motion, tap Buy for the result)
   for (const [id, label, kind, hide, then] of gs) {
     const g = grp(id), row = document.createElement('div'); row.className = 'opt';
-    const bs = (g.tagName === 'BUTTON' ? [g] : [...g.querySelectorAll('button')]).filter(b => !(hide || []).includes(val(b)));
+    const bs = (g.tagName === 'BUTTON' ? [g] : [...g.querySelectorAll('button')]).filter(b => !b.hidden && !(hide || []).includes(val(b)));
     row.innerHTML = '<span>' + t(label) + '</span>';
     const seg = document.createElement('div'); seg.className = 'seg';
     bs.forEach(b => { const x = document.createElement('button'); x.textContent = t(b.textContent.trim());
@@ -388,7 +402,7 @@ function hook() {
       return;
     }
     for (const [sel, to] of cur.go || []) {
-      const hit = sel.startsWith('text=') ? [...doc.querySelectorAll('[data-proto] a, [data-proto] button, [data-proto] [class*=row], [data-proto] [class*=item]')]
+      const hit = sel.startsWith('text=') ? [...doc.querySelectorAll('[data-proto] a, [data-proto] button, [data-proto] [class*=row], [data-proto] [class*=item], [data-proto] .m-tag[role=button]')]
         .find(el => el.contains(e.target) && sel.slice(5).split('|').some(x => el.textContent.trim().startsWith(x))) : e.target.closest('[data-proto] ' + sel);
       if (hit) { e.stopPropagation(); e.preventDefault(); go(to); return; }
     }
