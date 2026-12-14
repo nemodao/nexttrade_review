@@ -6287,13 +6287,14 @@ body { padding: 0 16px 48px; }
 .py-b1 .nt-hero.is-info::before { background: radial-gradient(circle, color-mix(in srgb, var(--tag-info-text) 22%, transparent) 0%, transparent 62%); }
 .py-b1 .ky-msg p + .py-prog, .py-b1 .ky-msg h1 + .py-prog { margin-top: 16px; }
 .py-otp .py-ban1 { margin: 0; }
+.py-fm { min-height: 56px; box-sizing: border-box; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · Nạp & rút</div>
-  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button><button data-v="wd">Rút · số tiền</button><button data-v="wconf">Rút · xác nhận</button><button data-v="wotpw">Rút · mã email xác nhận</button><button data-v="wst">Rút · trạng thái lệnh</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="funds">Funds (menu tạm)</button><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button><button data-v="wd">Rút · số tiền</button><button data-v="wconf">Rút · xác nhận</button><button data-v="wotpw">Rút · mã email xác nhận</button><button data-v="wst">Rút · trạng thái lệnh</button></div></div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
       <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button></div>
@@ -7600,13 +7601,20 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-foot py-foot2">' + btn('Done', 'wdone') + btn('View history', 'whist', 'glass') + '</div></div>';
   }
 
+  // ---------- Funds: a plain stand-in menu to move around ----------
+  function fundsScreen() {
+    const row = (label, act) => '<div class="py-h py-fm k-press-neutral" role="button" data-act="' + act + '"><span class="py-h-tx"><b>' + label + '</b></span>' + chev() + '</div>';
+    return '<div class="ky"><div class="ky-head ky-head-plain"><h1 class="ky-title">Funds</h1></div><div class="ky-scroll"><div class="ky-in py-hin"><div class="py-hl k-box k-rim">' +
+      row('Deposit', 'go-dep') + row('Withdraw', 'go-wd') + row('Withdrawal accounts', 'go-wacc') + row('History', 'go-hist') + '</div></div></div></div>';
+  }
+
   // ---------- render ----------
   let lastView = null;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
-    root.innerHTML = S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
+    root.innerHTML = S.view === 'funds' ? fundsScreen() : S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
     scr.classList.toggle('is-ptp', S.view === 'ptp');
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
@@ -7699,7 +7707,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         return;
       }
       case 'wclose': case 'wdone': S.view = 'wd'; resetC1('Withdraw'); break;
-      default: return;   // back, kyc, funds: pages of the prototype
+      // Funds menu and the ways back to it
+      case 'back': case 'funds': S.view = 'funds'; break;
+      case 'go-dep': S.view = 'dep1'; resetD1('Main'); break;
+      case 'go-wd': S.view = 'wd'; resetC1('Withdraw'); break;
+      case 'go-wacc': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
+      case 'go-hist': S.view = 'hist'; resetH1('History'); break;
+      default: return;   // kyc: a page of the prototype
     }
     render();
   });
@@ -7748,6 +7762,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Mã email: nhập / sai / hết hạn / khoá 30 phút · Otp, OtpError, OtpExpired, OtpLocked', '<code>Rút · mã email</code>, tình huống tương ứng; hoặc Continue ở form'],
     ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
     ['Chi tiết: đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
+    ['Menu tạm Funds: Deposit / Withdraw / Withdrawal accounts / History · AppHome', '<code>Funds (menu tạm)</code>; hoặc Back ở màn Nạp, Rút, danh sách tài khoản, nút "Trade now"'],
     ['Rút: tài khoản giao dịch (số Available), tài khoản nhận đã duyệt, nút Max · Withdraw', '<code>Rút · số tiền</code>, tình huống <code>Withdraw</code>'],
     ['Trống / dưới tối thiểu / vượt số có thể rút · WithdrawEmpty, WithdrawBelowMin, WithdrawOverAvailable', 'Tình huống tương ứng; hoặc gõ 5 / 1500 rồi rời ô'],
     ['Chặn: chưa KYC / KYC đang duyệt / chưa đủ khối lượng / chưa có tài khoản duyệt · WithdrawKycRequired, WithdrawKycPending, WithdrawVolume, WithdrawNoAccount', 'Tình huống tương ứng'],
@@ -7768,7 +7783,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const v5 = q.get('h1'); if (v5 && SC_H1[v5]) { resetH1(v5); S.view = 'hist'; }
   [['b1', SC_B1, v => { S.b1 = v; }, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, v => { S.b5 = v; }, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
-  if (['wtype', 'wconf'].includes(q.get('view'))) S.view = q.get('view');
+  if (['wtype', 'wconf', 'funds'].includes(q.get('view'))) S.view = q.get('view');
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
