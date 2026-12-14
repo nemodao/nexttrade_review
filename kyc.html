@@ -6074,11 +6074,18 @@ body { padding: 0 16px 48px; }
 .ky-ne-box { margin-top: 10px; width: 100%; box-sizing: border-box; padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 12px; text-align: left; }
 .ky-ne-box div { display: flex; gap: 10px; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); }
 .ky-ne-box .k-icon { --k-icon: 18px; flex: none; color: var(--c-t2); margin-top: 1px; }
+
+/* ---- step 3 · About you: compact radio / checkbox lists (no cards), counter, confirmation ---- */
+.ky-lst { display: flex; flex-direction: column; }
+.ky-li { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; box-sizing: border-box; cursor: pointer; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t1); -webkit-tap-highlight-color: transparent; }
+.ky-li .f-radio, .ky-li .f-check { flex: none; }
+.ky-count { text-align: right; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); font-variant-numeric: tabular-nums; }
+.ky-agree { padding: 12px var(--space-card-pad); border-radius: var(--radius-box); }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · KYC</div>
-  <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button><button data-v="3">Bước 3 · Tài chính</button></div></div>
   <div class="rv-row" data-step="1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ky-sc">
       <button data-v="DocEmpty">DocEmpty · trống</button><button data-v="Document">Document · đang nhập dở</button><button data-v="DocComplete">DocComplete · đủ</button>
@@ -6114,6 +6121,13 @@ body { padding: 0 16px 48px; }
       <button data-v="AddMore">+ District / postal code</button><button data-v="CountryPickerResidence">CountryPickerResidence</button>
       <button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="DeclarationAppliesUS">DeclarationAppliesUS</button><button data-v="NotEligible">NotEligible</button>
     </div>
+  </div>
+  <div class="rv-row" data-step="3"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="kf-sc">
+      <button data-v="FinEmpty">FinEmpty · trống</button><button data-v="Financial">Financial · chưa tick xác nhận</button><button data-v="FinComplete">FinComplete · đủ</button>
+      <button data-v="FinOther">FinOther · chọn Other / None</button><button data-v="FinSubmitting">FinSubmitting · đang nộp</button><button data-v="FinSubmitError">FinSubmitError · nộp lỗi</button>
+    </div>
+    <span class="rv-lab">Mức thu nhập bằng USD: <span class="rv-pend">Pending confirmation</span></span>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -7338,6 +7352,61 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-foot">' + btn('Contact support', 'support') + (ans ? btn('Change my answers', 'neback', 'glass') : '') + btn('Back to home', 'home', 'glass') + '</div></div>';
   }
 
+  // ---------- step 3 · About you + submit ----------
+  const OCC = [['manager', 'Manager / executive'], ['professional', 'Professional (doctor, teacher, engineer, lawyer…)'], ['finance_professional', 'Finance professional (banking, securities, insurance)'],
+    ['office_staff', 'Office / clerical staff'], ['civil_servant', 'Civil servant / public sector'], ['sales_service', 'Sales / service staff'],
+    ['production_worker', 'Production, transport or construction worker'], ['agriculture', 'Agriculture, forestry or fishery'], ['military', 'Military'],
+    ['business_owner', 'Business owner / self-employed'], ['freelancer', 'Freelancer'], ['student', 'Student'], ['retired', 'Retired'],
+    ['homemaker', 'Homemaker'], ['unemployed', 'Unemployed'], ['other', 'Other (please specify)']];
+  const INC = [['under_10k', 'Under US$10,000'], ['10k_25k', 'US$10,000 – 25,000'], ['25k_50k', 'US$25,000 – 50,000'], ['50k_100k', 'US$50,000 – 100,000'], ['100k_250k', 'US$100,000 – 250,000'], ['over_250k', 'Over US$250,000']];
+  const FUN = [['salary', 'Salary / employment income'], ['business_income', 'Business income'], ['savings', 'Personal savings'], ['investment_returns', 'Investment returns (stocks, funds, interest…)'],
+    ['property_sale', 'Sale of property or other assets'], ['inheritance_gift', 'Inheritance or gift'], ['pension', 'Pension'], ['loan', 'Loan / borrowed money'], ['other', 'Other (please specify)']];
+  const EXP = [['none', 'No experience'], ['lt_1y', 'Less than 1 year'], ['1_3y', '1 – 3 years'], ['3_5y', '3 – 5 years'], ['gt_5y', 'More than 5 years']];
+  const PRO = [['stocks', 'Stocks'], ['funds', 'Funds / wealth management products'], ['futures', 'Futures'], ['fx_cfd', 'Forex / CFDs'], ['crypto', 'Crypto'], ['none', 'None']];
+  const SC_FIN = { FinEmpty: 'empty', Financial: 'sample', FinComplete: 'complete', FinOther: 'other', FinSubmitting: 'submitting', FinSubmitError: 'submitError' };
+  function finState(sc) {
+    let st = { occupation: 'office_staff', occOtherText: '', income: '10k_25k', funds: ['salary', 'savings'], fundsOtherText: '', experience: 'lt_1y', products: ['stocks'], agreed: false };
+    if (sc === 'empty') st = { occupation: '', occOtherText: '', income: '', funds: [], fundsOtherText: '', experience: '', products: [], agreed: false };
+    if (sc === 'complete' || sc === 'submitting' || sc === 'submitError') st.agreed = true;
+    if (sc === 'other') Object.assign(st, { occupation: 'other', occOtherText: '', funds: ['salary', 'other'], fundsOtherText: 'Rental income', products: ['none'] });
+    return st;
+  }
+  const resetFin = sc => { S.fsc = sc; S.f = finState(SC_FIN[sc] || 'sample'); S.fbusy = SC_FIN[sc] === 'submitting'; S.fbanner = SC_FIN[sc] === 'submitError'; };
+  const toggleIn = (arr, c) => arr.includes(c) ? arr.filter(x => x !== c) : arr.concat([c]);
+  function fvals() {
+    const st = S.f, occOther = st.occupation === 'other', fundsOther = st.funds.includes('other'), missing = [];
+    if (!st.occupation) missing.push('occupation');
+    if (occOther && !st.occOtherText.trim()) missing.push('occupation details');
+    if (!st.income) missing.push('annual income');
+    if (!st.funds.length) missing.push('source of money');
+    if (fundsOther && !st.fundsOtherText.trim()) missing.push('other source of money');
+    if (!st.experience) missing.push('trading experience');
+    if (!st.agreed) missing.push('confirmation tick');
+    const ok = !missing.length && !S.fbusy;
+    return { occOther, fundsOther, ok, reason: ok || S.fbusy ? '' : 'Still needed: ' + missing.join(', ') + '.' };
+  }
+  function finScreen() {
+    const st = S.f, v = fvals();
+    const leg = (l, sub) => '<span class="ky-grp-l">' + l + (sub ? ' <span class="ky-opt">' + sub + '</span>' : '') + '</span>';
+    const li = (kind, on, act, code, label) => '<div class="ky-li k-press-neutral" role="' + kind + '" aria-checked="' + on + '" data-act="' + act + '" data-v="' + code + '">' + (kind === 'radio' ? radio(on) : check(on)) + '<span>' + label + '</span></div>';
+    const other = (id, f, val) => tf({ id, f, obj: 'f', label: 'Please specify', value: val, attrs: ' maxlength="100"', after: '<div class="ky-count">' + val.length + '/100</div>' });
+    const set = (label, sub, rows, extra) => '<div class="f-col ky-grp" role="group">' + leg(label, sub) + '<div class="ky-lst">' + rows + '</div>' + (extra || '') + '</div>';
+    const body =
+      '<div class="f-col ky-grp">' + tf({ id: 'occupation', f: 'occupation', obj: 'f', select: OCC, label: 'Occupation', value: st.occupation }).replace(/^<div class="f-col ky-grp">|<\/div>$/g, '') + (v.occOther ? other('occOther', 'occOtherText', st.occOtherText) : '') + '</div>' +
+      set('Annual income (before tax)', '', INC.map(([c, l]) => li('radio', st.income === c, 'income', c, l)).join('')) +
+      set('Source of the money you deposit', '(select all that apply)', FUN.map(([c, l]) => li('checkbox', st.funds.includes(c), 'fund', c, l)).join(''), v.fundsOther ? other('fundsOther', 'fundsOtherText', st.fundsOtherText) : '') +
+      set('Experience trading leveraged products (forex, CFDs, futures)', '', EXP.map(([c, l]) => li('radio', st.experience === c, 'exp', c, l)).join('')) +
+      set('Products you have invested in', '(optional, select all that apply)', PRO.map(([c, l]) => li('checkbox', st.products.includes(c), 'prod', c, l)).join('')) +
+      '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="agree">' + check(st.agreed) + '<span>I confirm that the information I\'ve given is true and complete, and that the ID document is mine.</span></div></div>';
+    const foot = S.fbusy ? busyBtn('Submitting…') : v.ok ? btn(S.fbanner ? 'Try again' : 'Submit for review', 'submit') : btn('Submit for review', null, 'off') + '<div class="ky-why">' + v.reason + '</div>';
+    return '<div class="ky">' + head('chevron-left', 'fback', 'Verify identity', 'Back') +
+      '<div class="ky-scroll"><div class="ky-in">' +
+      '<div class="ky-prog"><div class="ky-prog-l"><span>Step 3 of 3</span><b>About you</b></div><div class="ky-bars"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>' +
+      (S.fbanner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>Couldn\'t submit</b><span>Check your connection and try again.</span></div></div>' : '') +
+      '<div class="ky-h"><h1>About you</h1><p>A few questions about your job, income and trading experience.</p></div>' + body +
+      '</div></div><div class="ky-foot">' + foot + '</div></div>';
+  }
+
   // ---------- render (keeps focus, caret and scroll) ----------
   let lastView = null;
   function render() {
@@ -7345,8 +7414,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     const html = S.view === 'country' || S.view === 'rcountry' ? countryScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : docScreen();
-    S.step = ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : docScreen();
+    S.step = S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     root.innerHTML = html;
     if (lastView === S.view) { const sc2 = root.querySelector('.ky-scroll'); if (sc2) sc2.scrollTop = top; }
     lastView = S.view;
@@ -7357,7 +7426,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'ky-step': String(S.step), 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', 'ka-sc': S.aaux ? null : S.asc, 'ka-aux': S.aaux, modes: S.mode, 'ky-w': S.w };
+    const on = { 'ky-step': String(S.step), 'ky-sc': S.aux ? null : S.sc, 'ky-aux': S.aux, 'ky-nat': S.nat, 'ky-doc': S.pass ? 'pass' : 'nat', 'ka-sc': S.aaux ? null : S.asc, 'ka-aux': S.aaux, 'kf-sc': S.fsc, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== String(S.step); });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
     // an unconfigured country has the passport only: no 'national ID' choice to offer
@@ -7379,15 +7448,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
 
   // ---------- events ----------
+  const obj = el => ({ a: S.a, f: S.f })[el.dataset.o] || S.d;
   root.addEventListener('input', e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
     if (f === 'cq') { S.cq = e.target.value; render(); return; }
     if (e.target.type === 'date' || e.target.tagName === 'SELECT') return;
-    (e.target.dataset.o === 'a' ? S.a : S.d)[f] = e.target.value; render();
+    obj(e.target)[f] = e.target.value; render();
   });
   root.addEventListener('change', e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
-    if (e.target.tagName === 'SELECT') { S.a[f] = e.target.value; render(); return; }
+    if (e.target.tagName === 'SELECT') { obj(e.target)[f] = e.target.value; render(); return; }
     if (e.target.type !== 'date') return;
     const v = vals();
     if (f === 'dob') { S.d.dob = e.target.value; S.d.gender = v.gender || null; }
@@ -7434,11 +7504,25 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'neback': S.view = 'addr'; break;
       case 'aback': S.view = 'doc'; break;
       case 'afixback': return;
+      case 'income': S.f.income = el.dataset.v; break;
+      case 'exp': S.f.experience = el.dataset.v; break;
+      case 'fund': S.f.funds = toggleIn(S.f.funds, el.dataset.v); break;
+      // "None" clears the other products; any product clears "None"
+      case 'prod': { const c = el.dataset.v, p = S.f.products; S.f.products = c === 'none' ? (p.includes('none') ? [] : ['none']) : toggleIn(p.filter(x => x !== 'none'), c); } break;
+      case 'agree': S.f.agreed = !S.f.agreed; break;
+      case 'fback': S.view = 'addr'; break;
+      case 'submit': {
+        if (!fvals().ok) return;
+        S.fbusy = true; render();
+        setTimeout(() => { S.fbusy = false; S.fbanner = false; render(); }, 1400);
+        return;
+      }
       case 'support': case 'home': return;
       case 'acontinue': {
         if (!avals().ok) return;
         S.abusy = true; render();
-        setTimeout(() => { S.abusy = false; S.abanner = null; render(); }, 1400);
+        // saved: on to step 3; a first visit starts it empty
+        setTimeout(() => { S.abusy = false; S.abanner = null; if (!S.fTouchedFlow) { resetFin('FinEmpty'); S.fTouchedFlow = true; } S.view = 'fin'; render(); }, 1400);
         return;
       }
       case 'natyes': setNat(S.pop); S.pop = null; break;
@@ -7476,7 +7560,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('ky-aux', v => { if (!S.d) reset(); applyAux(v); });
   bind('ky-nat', v => { S.nat = v; S.natName = GROUP_NAME[v]; S.pass = false; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => null);
   bind('ky-doc', v => { S.pass = v === 'pass'; S.aux = null; S.view = 'doc'; S.sheet = null; S.pop = null; reset(); }, () => '.ky-docs');
-  bind('ky-step', v => { S.sheet = null; S.pop = null; S.decl = null; S.view = v === '2' ? 'addr' : 'doc'; });
+  bind('ky-step', v => { S.sheet = null; S.pop = null; S.decl = null; S.view = v === '3' ? 'fin' : v === '2' ? 'addr' : 'doc'; });
+  bind('kf-sc', v => { S.view = 'fin'; resetFin(v); }, v => v === 'FinComplete' ? '.ky-agree' : null);
   bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl', AddrUS: '.ky-lock' })[v] || null);
   function applyAAux(v) {
     S.aaux = v; S.decl = null; S.afix = false; S.view = 'addr';
@@ -7529,14 +7614,27 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Đang lưu · AddrSaving / Lưu lỗi · AddrSaveError', 'Tình huống <code>AddrSaving</code>, <code>AddrSaveError</code> (bấm Try again → lưu lại)'],
     ['Bị chặn do tự khai · NotEligible', 'Màn phụ <code>NotEligible</code>; hoặc trong sheet tick một dòng → Continue. "Change my answers" về lại Address'],
   ];
+  const MAP3 = [
+    ['Trống · FinEmpty', 'Bước 3, tình huống <code>FinEmpty</code>; hoặc đi từ Bước 2 bấm Continue'],
+    ['Đã trả lời, chưa tick xác nhận · Financial', 'Tình huống <code>Financial</code>'],
+    ['Đủ và đã tick, Submit bật · FinComplete', 'Tình huống <code>FinComplete</code>'],
+    ['Chọn "Other" (nghề nghiệp / nguồn tiền): ô nhập bắt buộc, bộ đếm 0/100 · FinOther', 'Tình huống <code>FinOther</code>; hoặc chọn Other trong máy'],
+    ['Chọn "None" ở sản phẩm: bỏ các lựa chọn khác', '<code>FinOther</code>; hoặc trên <code>Financial</code> bấm None'],
+    ['Nút chính bị khoá + "Still needed: …"', '<code>FinEmpty</code>, <code>Financial</code>, <code>FinOther</code>'],
+    ['Đang nộp · FinSubmitting', 'Tình huống <code>FinSubmitting</code>; hoặc bấm Submit for review'],
+    ['Nộp lỗi (mất mạng) · FinSubmitError', 'Tình huống <code>FinSubmitError</code> (bấm Try again → nộp lại)'],
+    ['Mức thu nhập bằng USD', '<span class="rv-pend">Pending confirmation</span>'],
+  ];
   const table = (h, rows) => '<h2>' + h + '</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
-  document.getElementById('ky-map').innerHTML = table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2);
+  document.getElementById('ky-map').innerHTML = table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2) + '<div style="height:20px"></div>' + table('Bước 3 · danh sách tình huống', MAP3);
 
   const v0 = q.get('sc'); if (v0 && SC_DOC[v0]) S.sc = v0;
   reset();
   S.asc = 'Address'; S.aaux = null; S.afix = false; resetAddr('Address');
   const s0 = q.get('asc'); if (s0 && SC_ADDR[s0]) { S.asc = s0; resetAddr(s0, RES_OF[s0]); S.view = 'addr'; }
   const b0 = q.get('aaux'); if (b0) applyAAux(b0);
+  resetFin('Financial');
+  const f0 = q.get('fsc'); if (f0 && SC_FIN[f0]) { resetFin(f0); S.view = 'fin'; }
   const a0 = q.get('aux'); if (a0) applyAux(a0);
   render();
   if (document.fonts) document.fonts.ready.then(kit);

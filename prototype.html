@@ -143,7 +143,11 @@ const TX = {
   'Trung Quốc · Pinyin: Pending confirmation': ['China · Pinyin: Pending confirmation', '中国 · 拼音：Pending confirmation'], 'Việt Nam': ['Vietnam', '越南'], 'Thái Lan': ['Thailand', '泰国'],
   'Ấn Độ · Pending confirmation': ['India · Pending confirmation', '印度 · Pending confirmation'], 'Nước khác (Úc)': ['Other country (Australia)', '其他国家（澳大利亚）'],
   'Giấy tờ quốc gia': ['National ID', '本国证件'],
-  'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'],
+  'Bước 2 · Địa chỉ': ['Step 2 · Address', '第 2 步 · 地址'], 'Bước 3 · Tài chính': ['Step 3 · About you', '第 3 步 · 个人情况'],
+  'Mockup KYC chỉ có tiếng Anh. Mức thu nhập bằng USD: Pending confirmation.': ['KYC mockup is English only. Income bands in USD: Pending confirmation.', 'KYC 原型仅提供英文。美元收入档位：Pending confirmation。'],
+  'FinEmpty · trống': ['FinEmpty · empty', 'FinEmpty · 空白'], 'Financial · chưa tick xác nhận': ['Financial · confirmation not ticked', 'Financial · 未勾选确认'],
+  'FinComplete · đủ': ['FinComplete · complete', 'FinComplete · 已填完'], 'FinOther · chọn Other / None': ['FinOther · Other / None picked', 'FinOther · 选择 Other / None'],
+  'FinSubmitting · đang nộp': ['FinSubmitting · submitting', 'FinSubmitting · 提交中'], 'FinSubmitError · nộp lỗi': ['FinSubmitError · submit failed', 'FinSubmitError · 提交失败'],
   'AddrEmpty · trống': ['AddrEmpty · empty', 'AddrEmpty · 空白'], 'Address · chưa tick cam kết': ['Address · declaration not ticked', 'Address · 未勾选声明'],
   'AddrComplete · đủ': ['AddrComplete · complete', 'AddrComplete · 已填完'], 'AddrErrors · lỗi field': ['AddrErrors · field errors', 'AddrErrors · 字段错误'],
   'AddrMY · tỉnh nhập chữ': ['AddrMY · state typed in', 'AddrMY · 州为手动输入'], 'AddrUS · Mỹ, cam kết bị khoá': ['AddrUS · US, declaration locked', 'AddrUS · 美国，声明锁定'],
@@ -295,6 +299,8 @@ const PAGES = [
       groups: [['ky-sc', 'Tình huống'], ['ky-aux', 'Màn phụ'], ['ky-nat', 'Quốc tịch'], ['ky-doc', 'Giấy tờ']], go: [['[data-act=close]', 'home']] },
     { id: 'kyc2', name: 'Bước 2 · Địa chỉ', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh.', pick: ['ky-step', '2'],
       groups: [['ka-sc', 'Tình huống'], ['ka-aux', 'Màn phụ']], go: [['[data-act=close]', 'home'], ['[data-act=home]', 'home']] },
+    { id: 'kyc3', name: 'Bước 3 · Tài chính', file: 'kyc.html', frame: '#scr', mode: ['modes'], ln: 'Mockup KYC chỉ có tiếng Anh. Mức thu nhập bằng USD: Pending confirmation.', pick: ['ky-step', '3'],
+      groups: [['kf-sc', 'Tình huống']] },
   ]],
 ];
 const ALL = PAGES.flatMap(([, l]) => l), BY = Object.fromEntries(ALL.map(p => [p.id, p]));
@@ -389,7 +395,7 @@ function detect() {
   if (!doc) return;
   const s = doc.getElementById('scr'); if (!s) return;
   // KYC: Continue and back move between the steps; the list follows
-  if (file === 'kyc.html') { const id = 'kyc' + s.dataset.step; if (BY[id] && id !== cur.id) { cur = BY[id]; G.p = id; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); } return; }
+  if (file === 'kyc.html') { const id = 'kyc' + s.dataset.step; if (BY[id] && id !== cur.id) { cur = BY[id]; G.p = id; $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>'; hash(); langNote(); } return; }
   if (!MARKET_BUILD.includes(file)) return;
   // Position's own edit / close / detail screens reuse the order screen (is-pos is-ox): they stay under Position
   const id = s.classList.contains('is-pos') ? 'position' : s.classList.contains('is-ox') ? 'order' : s.classList.contains('is-sd') ? 'symbol' : 'market';
