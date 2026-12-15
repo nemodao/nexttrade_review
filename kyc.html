@@ -7111,13 +7111,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const country = name => COUNTRIES.find(c => c[0] === name) || COUNTRIES[0];
   const SAMPLES = {
     CN: { number: '44030519900512123X', fullName: '王小明', latinName: 'WANG XIAOMING', expiry: '2036-05-12' },
-    VN: { number: '079090001234', fullName: 'Nguyễn Văn An', latinName: '', expiry: '2035-03-15' },
-    ID: { number: '3171021505900001', fullName: 'Budi Santoso', latinName: '', expiry: '' },
-    MY: { number: '900512145677', fullName: 'Tan Wei Ming', latinName: '', expiry: '' },
-    TH: { number: '1103700012345', fullName: 'Somchai Jaidee', latinName: '', expiry: '2031-05-11' },
-    PH: { number: '1234567890123456', fullName: 'Maria Santos Reyes', latinName: '', expiry: '', gender: 'female' },
-    IN: { number: 'ABCPK1234F', fullName: 'Rahul Kumar Sharma', latinName: '', expiry: '' },
-    OTHER: { number: 'PA1234567', fullName: 'Olivia Smith', latinName: '', expiry: '2033-08-20', gender: 'female' }
+    VN: { number: '079090001234', fullName: 'NGUYEN VAN AN', latinName: '', expiry: '2035-03-15' },
+    ID: { number: '3171021505900001', fullName: 'BUDI SANTOSO', latinName: '', expiry: '' },
+    MY: { number: '900512145677', fullName: 'TAN WEI MING', latinName: '', expiry: '' },
+    TH: { number: '1103700012345', fullName: 'SOMCHAI JAIDEE', latinName: '', expiry: '2031-05-11' },
+    PH: { number: '1234567890123456', fullName: 'MARIA SANTOS REYES', latinName: '', expiry: '', gender: 'female' },
+    IN: { number: 'ABCPK1234F', fullName: 'RAHUL KUMAR SHARMA', latinName: '', expiry: '' },
+    OTHER: { number: 'PA1234567', fullName: 'OLIVIA SMITH', latinName: '', expiry: '2033-08-20', gender: 'female' }
   };
   const PASS_SAMPLE = { number: 'E12345678', expiry: '2033-08-20' };
   const SIDE_NAMES = { front: 'Front side', back: 'Back side', photo_page: 'Photo page' };
@@ -7138,7 +7138,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       expiry: '', longTerm: false, uploads: { front: 'empty', back: 'empty', photo_page: 'empty' } });
     if (sc === 'empty') return empty;
     if (sc === 'sample') return Object.assign({}, base, { uploads: { front: 'uploaded', back: 'failed', photo_page: 'failed' } });
-    if (sc === 'errors') return Object.assign({}, base, { number: derives ? '4403051990051212' : '12345', fullName: '王', latinName: derives ? 'WANG 小明' : '', dob: '2010-03-01',
+    if (sc === 'errors') return Object.assign({}, base, { number: derives ? '4403051990051212' : '12345', fullName: nat === 'CN' ? '王' : 'A', latinName: derives ? 'WANG 小明' : '', dob: '2010-03-01',
       gender: 'male', expiry: '2024-01-01', longTerm: false, uploads: { front: 'uploaded', back: 'empty', photo_page: 'empty' } });
     if (sc === 'photoError') return Object.assign({}, base, { uploads: { front: 'tooLarge', back: 'badFormat', photo_page: 'tooLarge' } });
     if (sc === 'serverError') return Object.assign({}, base, { expiry: '2026-12-10', longTerm: false });
@@ -7171,7 +7171,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (numOk && t.derive && !derived) numOk = false;
     const numEmpty = normalized.length === 0, showNumError = !numOk && !numEmpty && st.numTouched;
     const nameTrim = st.fullName.trim();
-    const nameError = (st.nameTouched && nameTrim.length > 0 && nameTrim.length < 2) ? 'Enter your full name as it appears on your ID.' : '';
+    // outside China the name is typed in English: A–Z, space, hyphen, apostrophe (no accents)
+    const enName = nat !== 'CN', enBad = enName && nameTrim.length > 0 && !/^[A-Za-z][A-Za-z '\-]*$/.test(nameTrim);
+    const nameError = !st.nameTouched || !nameTrim ? '' : enBad ? 'Use English letters (A–Z) only.' : nameTrim.length < 2 ? (enName ? 'Enter your full name in English.' : 'Enter your full name as it appears on your ID.') : '';
     const showLatin = nat === 'CN', latinTrim = st.latinName.trim();
     const latinBad = latinTrim.length > 0 && !/^[A-Za-z][A-Za-z '\-]*$/.test(latinTrim);
     const latinError = (showLatin && st.latinTouched && latinBad) ? 'Use English letters (A–Z) only.' : '';
@@ -7192,7 +7194,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const states = t.sides.map(k => st.uploads[k] || 'empty');
     const missing = [];
     if (!numOk) missing.push('document number');
-    if (!nameTrim || nameError) missing.push('full name');
+    if (!nameTrim || nameError || enBad || nameTrim.length < 2) missing.push('full name');
     if (showLatin && (!latinTrim || latinBad)) missing.push('name in English letters');
     if (!dob || dobError) missing.push('date of birth');
     if (!gender) missing.push('gender');
@@ -7203,7 +7205,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const ok = missing.length === 0 && !uploading && !S.busy;
     let reason = '';
     if (missing.length) reason = 'Still needed: ' + missing.join(', ') + '.'; else if (uploading) reason = 'Photos are still uploading.';
-    return { code, t, list, normalized, showNumError, nameError, showLatin, latinError, dob, gender, fromId, dobError, allowLongTerm, longTerm,
+    return { code, t, list, normalized, showNumError, nameError, enName, enBad, showLatin, latinError, dob, gender, fromId, dobError, allowLongTerm, longTerm,
       expError: showExpError ? expError : '', expBad: !!(expError && st.expiry), ok, reason };
   }
 
@@ -7279,7 +7281,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       const ro = (l, x) => '<div class="ky-ro-r"><span>' + l + '</span><b>' + esc(x) + '</b></div>';
       const expRo = v.t.expiry === 'none' ? 'Not applicable' : (v.longTerm ? v.t.longTermLabel : (st.expiry || '–'));
       const other = '<div class="ky-ro k-box k-rim"><h2>Your other details</h2>' + ro('Nationality', S.natName) +
-        (fixExp ? '' : ro('Document type', v.t.label) + ro('Document number', v.normalized || '–')) + ro('Full name', st.fullName || '–') +
+        (fixExp ? '' : ro('Document type', v.t.label) + ro('Document number', v.normalized || '–')) + ro(v.enName ? 'Full name in English' : 'Full name', st.fullName || '–') +
         (v.showLatin ? ro('Name in English letters', st.latinName || '–') : '') + ro('Date of birth', v.dob || '–') + ro('Gender', v.gender === 'male' ? 'Male' : v.gender === 'female' ? 'Female' : '–') +
         (fixExp ? '' : ro('Expiry date', expRo)) + '<div class="ky-ro-n">To change these, contact support.</div></div>';
       return '<div class="ky">' + head('chevron-left', 'dfixback', 'Verify identity', 'Back') + '<div class="ky-scroll"><div class="ky-in">' + ban +
@@ -7297,8 +7299,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-grp" role="radiogroup" aria-label="Document type"><span class="ky-grp-l">Document type</span><div class="ky-docs">' + docs + '</div></div>' +
       tf({ id: 'docNumber', f: 'number', label: 'Document number', value: st.number, bad: v.showNumError, mono: true, err: v.showNumError ? 'Check the number. ' + v.t.hint : '', hint: v.t.hint,
         attrs: ' autocapitalize="characters" autocomplete="off" spellcheck="false" data-touch="numTouched"' }) +
-      tf({ id: 'fullName', f: 'fullName', label: 'Full name (as on your ID)', value: st.fullName, bad: !!v.nameError, err: v.nameError, hint: v.t.nameHint && !v.nameError ? v.t.nameHint : '',
-        attrs: ' autocomplete="name" data-touch="nameTouched"' }) +
+      tf({ id: 'fullName', f: 'fullName', label: v.enName ? 'Full name in English' : 'Full name (as on your ID)', value: st.fullName, bad: !!v.nameError, err: v.nameError,
+        hint: v.nameError ? '' : v.t.nameHint || (v.enName ? 'As on your passport.' : ''),
+        attrs: ' autocomplete="name" data-touch="nameTouched"' + (v.enName ? ' autocapitalize="characters" spellcheck="false"' : '') }) +
       (v.showLatin ? tf({ id: 'latinName', f: 'latinName', label: 'Name in English letters (Pinyin)', value: st.latinName, bad: !!v.latinError, err: v.latinError, hint: 'Example: WANG XIAOMING',
         attrs: ' autocapitalize="characters" data-touch="latinTouched"' }) : '') +
       '<div class="ky-dob">' + (v.fromId ? '<div class="ky-note">' + ic('info') + '<span>Filled in from your ID number.</span></div>' : '') +
@@ -7843,8 +7846,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Đang lưu · DocSaving', 'Tình huống <code>DocSaving</code>'],
     ['Lưu lỗi (banner + "Try again") · DocSaveError', 'Tình huống <code>DocSaveError</code>; bấm Try again → lưu lại'],
     ['Server báo giấy tờ hết hạn · DocServerError', 'Tình huống <code>DocServerError</code>'],
-    ['Trung Quốc (CCCD 2 mặt, tự điền, 长期, ô Pinyin)', 'Quốc tịch <code>Trung Quốc</code> <span class="rv-pend">Pending confirmation</span> cho ô Pinyin'],
-    ['Việt Nam · DocVN / Indonesia · DocID / Malaysia · DocMY / Thái Lan · DocTH / Philippines · DocPH', 'Quốc tịch tương ứng + Tình huống <code>DocComplete</code>'],
+    ['Trung Quốc (CCCD 2 mặt, tự điền, 长期, ô Pinyin)', 'Quốc tịch <code>Trung Quốc</code>'],
+    ['Việt Nam · DocVN / Indonesia · DocID / Malaysia · DocMY / Thái Lan · DocTH / Philippines · DocPH', 'Quốc tịch tương ứng + Tình huống <code>DocComplete</code>; tên tiếng Anh không dấu, gõ "Nguyễn" → lỗi'],
     ['Ấn Độ · DocIN', 'Quốc tịch <code>Ấn Độ</code> + <code>DocComplete</code> <span class="rv-pend">Pending confirmation</span>'],
     ['Nước chưa cấu hình: chỉ hộ chiếu · DocOther', 'Quốc tịch <code>Nước khác (Úc)</code> + <code>DocComplete</code>'],
     ['Chọn Passport (chỉ trang ảnh, ngày hết hạn bắt buộc)', 'Giấy tờ <code>Passport</code>, hoặc bấm thẻ Passport trong máy'],
