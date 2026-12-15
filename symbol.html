@@ -6329,6 +6329,9 @@
 .hm-phone[data-state=guest] .hm-lv-v, .hm-phone[data-state=guest] .hm-srow-res b { filter: blur(4.5px); opacity: .7; user-select: none; }
 .hm-phone[data-state=guest] .hm-srow-acts { justify-content: flex-end; }
 .hm-phone[data-state=guest] .hm-srow-acts .hm-sinfo, .hm-phone[data-state=guest] .hm-srow-acts .hm-scopy { display: none !important; }
+/* guest Home has no tab bar (owner 14 Dec); the page ends at the device bottom pad + page-end gap */
+.hm-phone[data-state=guest] ~ .hm-tabbar { display: none; }
+.hm-phone[data-state=guest] { padding-bottom: calc(var(--page-end-gap-to-tab-bar) + var(--tab-bar-bottom-pad-device)); }
 
 /* ---- demo-trade stage, Go Real card (owner 3 Dec: bolder, less "go real" wording). A = brand fill, B = dark glow ---- */
 .hm-gr { position: relative; overflow: hidden; border-radius: var(--radius-section-card); padding: 18px 20px 16px; display: grid; gap: 0;
@@ -11421,7 +11424,9 @@ window.__ntSetCard = k => { window.__ntCardRoots.forEach(r => r.setCard(k));
     closeHint(); F.lock = false; close(null, true);
     if (v === 'hint') return showHint();
     if (!RV[v]) return;
-    open({ instant: true, ...RV[v] });
+    // the 'changed' sample always differs from what is saved, so it stays unsaved after an earlier ✓
+    const o = v === 'dirty' ? { k: 'acct', draft: { acct: LOOK.acct === 'min' ? 'std' : 'min' } } : RV[v];
+    open({ instant: true, ...o });
     if (v === 'whole') { F.whole = true; F.lock = true; zoom.classList.add('is-on'); fit(true); }
     if (v === 'dark') pc.querySelector('.pc-mode').click();
   };
