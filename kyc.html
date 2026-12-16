@@ -8119,7 +8119,8 @@ window.NT_KYC_STR = (() => {
     let resub = '';
     if (R.busy) resub = busyBtn('Submitting…');
     else if (v.allFixed && R.agreed) resub = btn(R.banner ? 'Try again' : 'Resubmit for review', 'resubmit');
-    else if (!v.blocked) resub = btn('Resubmit for review', null, 'off') + '<div class="ky-why">' + tr(!v.allFixed ? 'Fix all items to resubmit.' : 'Tick the box to resubmit.') + '</div>';
+    // owner 16 Dec: no Resubmit button at all (not even a dimmed one) while an item is left; it appears once every item is fixed
+    else if (!v.blocked && v.allFixed) resub = btn('Resubmit for review', null, 'off') + '<div class="ky-why">' + tr('Tick the box to resubmit.') + '</div>';
     return '<div class="ky">' + head('x', 'close', 'Verify identity', 'Close') +
       '<div class="ky-scroll"><div class="ky-in ky-rjin"><div class="ky-msg ky-ne ky-rjh"><div class="nt-hero is-bad"><div class="nt-disc k-rim is-bad">' + ic('circle-alert') + '</div></div>' +
       '<span class="m-tag ' + (v.allFixed ? 'm-tag-up' : 'm-tag-down') + '"><span class="m-tag-l">' + tr(v.allFixed ? 'Ready to resubmit' : 'Action needed') + '</span></span>' +
