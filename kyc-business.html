@@ -77,6 +77,21 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-oa.is-off { cursor: default; opacity: .55; }
 .bz-oa.is-again { background: #232327; box-shadow: none; margin-top: 4px; }
 .bz-oa.is-again:hover { background: #2C2C30; }
+/* a result with its two ways in (Nemo 16 Dec): the client's app, and how staff handle it in the back office */
+.bz-oc { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; color: #C7C7CC; }
+.bz-oc b { font-weight: 600; color: #fff; }
+.bz-oc > span { font-size: 13px; line-height: 19px; }
+.bz-oc.is-off { opacity: .55; }
+.bz-ob { display: grid; gap: 6px; margin-top: 10px; }
+.bz-ob a { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; background: #17B6D3; color: #0B1F24; text-decoration: none; font-size: 13px; line-height: 18px; font-weight: 600; }
+.bz-ob a:hover { background: #3CC6DE; }
+.bz-ob a i { font-style: normal; margin-left: auto; }
+.bz-ob a.is-staff { background: #232327; color: #fff; box-shadow: inset 0 0 0 1px #3A3A3F; }
+.bz-ob a.is-staff:hover { background: #2C2C30; }
+.bz-ob a small { margin-left: auto; font-size: 11px; line-height: 14px; font-weight: 500; color: #8E8E93; white-space: nowrap; }
+.bz-ob a small + i, .bz-ob a i:last-child { margin-left: 0; }
+.bz-ob a > span { min-width: 0; }
+.bz-card > .bz-ob { margin-top: 0; }
 /* the phone-language switch, on top of the panel */
 .bz-ml { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px 10px 16px; border-radius: 16px; background: #1C1C1F; }
 .bz-ml > span { font-size: 13px; line-height: 18px; color: #A6A6AB; }
@@ -756,6 +771,10 @@ window.NT_KYC_STR = (() => {
     simD: ['Hỗ trợ đã chuyển hồ sơ về chờ duyệt: Home và Profile hết thông báo, Profile hiện [[Under review]].', 'Support has moved the case back to review: the notices are gone from Home and Profile, and Profile shows [[Under review]].', '客服已将资料转回审核：首页和个人中心的提示消失，个人中心显示[[Under review]]。'],
     pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
     nowProfile: ['Profile', 'Profile', '个人中心'],
+    // Nemo 16 Dec: each result has two ways in — the client's app, and the back office side (bo-guide.html)
+    cx: ['Trải nghiệm của khách', 'Client experience', '客户体验'],
+    sx: ['Nhân viên xử lý thế nào', 'How staff handle it', '员工如何处理'],
+    sxSub: ['Back office (CRM)', 'Back office (CRM)', 'Back office (CRM)'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
     againD: ['Về Home ở tab này, xoá sạch dữ liệu để điền lại từ đầu.', 'Back to Home in this tab, with everything cleared, to fill it in again.', '在本标签页回到首页并清空数据，重新填写。'],
     noExp: ['Không áp dụng: giấy tờ bạn nhập không có hạn.', 'Doesn\'t apply: the document you entered has no expiry date.', '不适用：你填写的证件没有有效期。'],
@@ -882,11 +901,14 @@ window.NT_KYC_STR = (() => {
     const noExp = st.noExp;
     const item = o => { const off = o[0] === 'expired' && noExp;
       const inner = '<b>' + o[1][L()] + '</b><span>' + (off ? t('noExp') : o[2][L()]) + '</span>';
-      return off ? '<div class="bz-oa is-off" aria-disabled="true">' + inner + '</div>'
-        : '<a class="bz-oa" target="_blank" href="kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o[0] + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(st.natName || '') + '">' + inner + '<i>↗</i></a>'; };
+      if (off) return '<div class="bz-oc is-off" aria-disabled="true">' + inner + '</div>';
+      return '<div class="bz-oc">' + inner + '<div class="bz-ob">' +
+        '<a target="_blank" href="kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o[0] + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(st.natName || '') + '"><span>' + t('cx') + '</span><i style="margin-left:auto">↗</i></a>' +
+        staffLink(o[0]) + '</div></div>'; };
     return '<section class="bz-card bz-hl"><h2>' + t('outH') + '</h2><p>' + fx(t('outLead')) + '</p><div class="bz-out">' + OUT.map(item).join('') +
       '<button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
   }
+  const staffLink = k => '<a class="is-staff" target="_blank" href="bo-guide.html?case=' + k + '#l=' + lang + '"><span>' + t('sx') + '</span><small>' + t('sxSub') + '</small><i>↗</i></a>';
   // a result tab: which result this is, where the viewer is in it, what to try
   function outTab() {
     const o = OUT.find(x => x[0] === OUTK);
@@ -898,7 +920,8 @@ window.NT_KYC_STR = (() => {
       (where && !st.pair && !st.simDone ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
       '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + (st.simDone ? fx(t('simD')) : st.waitCs && OUTK === 'general' ? fx(t('simT')) : tryT) + '</p>' +
       (st.waitCs && OUTK === 'general' && !st.simDone ? '<p><a class="bz-oa" id="bz-sim" href="#" role="button"><b>' + t('simL') + '</b></a></p>' : '') +
-      '<p class="bz-tip">' + src + '</p></section>';
+      '<p class="bz-tip">' + src + '</p></section>' +
+      (OUTK ? '<section class="bz-card"><div class="bz-ob">' + staffLink(OUTK) + '</div></section>' : '');
   }
   // the simulated CRM step: Home with no notice beside Profile showing Under review (this tab's own phones)
   function showReviewed() {
