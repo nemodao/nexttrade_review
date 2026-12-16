@@ -18,6 +18,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-main { flex: 1; display: flex; min-height: 0; }
 .bo-col { width: 400px; flex: none; box-sizing: border-box; padding: 20px 20px 32px; border-right: 1px solid #222225; overflow-y: auto; height: calc(100vh - 57px); position: sticky; top: 0; display: grid; align-content: start; gap: 14px; }
 .bo-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
+.bo-app { display: inline-block; margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: #7FD7E6; text-decoration: none; }
+.bo-app:hover { color: #fff; text-decoration: underline; }
+.bo-sep { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
 .bo-col h1 { margin: 2px 0 0; font-size: 20px; line-height: 27px; font-weight: 700; color: #fff; }
 .bo-card { padding: 14px 16px; border-radius: 16px; background: #1C1C1F; }
 .bo-card h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
@@ -70,6 +73,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 <script>// How staff handle each KYC result in the back office (CRM), in Vietnamese, English and 中文.
 // [[...]] = a back-office label (menu, button, field, reason): shown as is, in English, in every language (the back office is English).
 // Step `act` = the event the CRM demo sends (postMessage {type: 'nt-crm', action, id}) to tick that step on its own; none → the viewer ticks it.
+// `app` = a step the client does: links to the same result in the app prototype.
 // `find` = the Client ID to type in Search when the submission isn't on the first page.
 // `id` = the Client ID that step expects (another submission's event doesn't tick it); `open` = a deep link for a step that moves to another submission.
 // `who` keys: rev = KYC reviewer, cs = Support, adm = Admin. Sample names follow the CRM demo's data.
@@ -100,7 +104,7 @@ window.NT_BO = {
         { t: ['Tick [[Back photo]]. Chọn lý do [[Photo is blurry]].', 'Tick [[Back photo]]. Choose the reason [[Photo is blurry]].', '勾选 [[Back photo]]，选择原因 [[Photo is blurry]]。'] },
         { t: ['Đọc phần [[Client sees]] để chắc lời nhắn rõ ràng.', 'Read [[Client sees]] to check the message is clear.', '查看 [[Client sees]]，确认给客户的说明清楚。'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]].', 'Click [[Reject submission]].', '点击 [[Reject submission]]。'] },
-        { t: ['Xong. Khách nhận email liệt kê 2 mục. Trong app chỉ sửa được 2 mục này. Khi khách nộp lại, hồ sơ quay về [[KYC · Resubmitted]], phần đã sửa có nhãn "Changed".', 'Done. The client gets an email listing the 2 items. Only these 2 can be changed in the app. When the client resubmits, the submission comes back in [[KYC · Resubmitted]], with the changes marked "Changed".', '完成。客户收到列出这 2 项的邮件，App 中只能修改这 2 项。客户重新提交后，提交会出现在 [[KYC · Resubmitted]]，修改过的内容标为 "Changed"。'] }
+        { app: 1, t: ['Xong. Khách nhận email liệt kê 2 mục. Trong app chỉ sửa được 2 mục này. Khi khách nộp lại, hồ sơ quay về [[KYC · Resubmitted]], phần đã sửa có nhãn "Changed".', 'Done. The client gets an email listing the 2 items. Only these 2 can be changed in the app. When the client resubmits, the submission comes back in [[KYC · Resubmitted]], with the changes marked "Changed".', '完成。客户收到列出这 2 项的邮件，App 中只能修改这 2 项。客户重新提交后，提交会出现在 [[KYC · Resubmitted]]，修改过的内容标为 "Changed"。'] }
       ]
     },
     single: {
@@ -112,7 +116,7 @@ window.NT_BO = {
         { t: ['Phóng to ảnh mặt trước: vệt loá che mất số giấy tờ.', 'Zoom the front photo: glare covers the number.', '放大正面照片：反光遮住了证件号码。'] },
         { act: 'reject', t: ['Bấm [[Reject]], chỉ tick [[Front photo]], chọn [[Glare covers some details]].', 'Click [[Reject]], tick [[Front photo]] only, choose [[Glare covers some details]].', '点击 [[Reject]]，只勾选 [[Front photo]]，选择 [[Glare covers some details]]。'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]].', 'Click [[Reject submission]].', '点击 [[Reject submission]]。'] },
-        { t: ['Xong. Khách chỉ chụp lại ảnh đó rồi nộp lại. Mọi thứ khác giữ nguyên.', 'Done. The client retakes just that photo and resubmits. Everything else stays as it was.', '完成。客户只需重拍这张照片并重新提交，其余内容保持不变。'] }
+        { app: 1, t: ['Xong. Khách chỉ chụp lại ảnh đó rồi nộp lại. Mọi thứ khác giữ nguyên.', 'Done. The client retakes just that photo and resubmits. Everything else stays as it was.', '完成。客户只需重拍这张照片并重新提交，其余内容保持不变。'] }
       ]
     },
     general: {
@@ -123,7 +127,7 @@ window.NT_BO = {
         { act: 'open_case', id: '100291', find: '100291', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[ZHOU Min]].', 'Open [[KYC · Pending]], then the submission of [[ZHOU Min]].', '打开 [[KYC · Pending]]，再打开 [[ZHOU Min]] 的提交。'] },
         { act: 'reject', t: ['Bấm [[Reject]], rồi [[Add general issue]], chọn [[Some details could not be confirmed]]. Thêm mục khác khách phải sửa (ví dụ ảnh mặt sau).', 'Click [[Reject]], then [[Add general issue]], choose [[Some details could not be confirmed]]. Add any other item the client must fix (e.g. the back photo).', '点击 [[Reject]]，再点击 [[Add general issue]]，选择 [[Some details could not be confirmed]]。再添加客户需要修改的其他项目（例如背面照片）。'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]]. Khách thấy "Contact support to continue" và không tự nộp lại được.', 'Click [[Reject submission]]. The client sees "Contact support to continue" and can\'t resubmit alone.', '点击 [[Reject submission]]。客户会看到 "Contact support to continue"，无法自行重新提交。'] },
-        { t: ['Sau đó, khách sửa ảnh và liên hệ hỗ trợ.', 'Later, the client fixes the photo and contacts support.', '之后，客户修改照片并联系客服。'] },
+        { app: 1, t: ['Sau đó, khách sửa ảnh và liên hệ hỗ trợ.', 'Later, the client fixes the photo and contacts support.', '之后，客户修改照片并联系客服。'] },
         { act: 'open_all', open: '#/kyc/submission/100281?demo=1', t: ['Với vai trò hỗ trợ: mở [[KYC · All cases]], lọc [[Status = Rejected]], mở [[TRAN Thi Mai]] (một khách đã sửa xong ảnh).', 'As Support: open [[KYC · All cases]], filter [[Status = Rejected]], open [[TRAN Thi Mai]] (a client who has already fixed the photo).', '以客服身份：打开 [[KYC · All cases]]，筛选 [[Status = Rejected]]，打开 [[TRAN Thi Mai]]（一位已修改好照片的客户）。'] },
         { t: ['Xem danh sách mục: ảnh hiện [[Fixed]], mục chung hiện [[Contact support]].', 'Check the list of items: the photo shows [[Fixed]], the general item shows [[Contact support]].', '查看项目列表：照片显示 [[Fixed]]，一般项目显示 [[Contact support]]。'] },
         { act: 'edit_save', t: ['Nếu cuộc gọi cho thấy có thông tin sai, người duyệt bấm [[Edit]] ở ô đó và lưu giá trị đúng (mặc định đội hỗ trợ không có quyền sửa).', 'If the call shows a detail is wrong, a reviewer clicks [[Edit]] on that field and saves the correct value (Support can\'t edit by default).', '如果通话发现某项资料有误，由审核员点击该字段的 [[Edit]] 并保存正确的值（客服默认没有编辑权限）。'] },
@@ -136,7 +140,7 @@ window.NT_BO = {
       what: ['Giấy tờ hết hạn trước khi duyệt xong. Khi khách nộp lại, app tự phát hiện và yêu cầu giấy tờ mới: nhân viên không cần làm gì.', 'The ID expired before the review was finished. When the client resubmits, the app sees this on its own and asks for a new document: no staff action is needed.', '证件在审核完成前已过期。客户重新提交时，App 会自动发现并要求提交新证件：无需员工操作。'],
       who: ['Người duyệt KYC (chỉ để duyệt giấy tờ mới).', 'KYC reviewer (only to review the new document).', 'KYC 审核员（只需审核新证件）。'],
       steps: [
-        { t: ['Chưa cần làm gì khi hồ sơ đang chờ. Khi khách nộp lại, app sẽ yêu cầu giấy tờ mới.', 'Nothing to do while the submission waits. When the client resubmits, the app asks for a new document.', '提交等待期间无需操作。客户重新提交时，App 会要求提交新证件。'] },
+        { app: 1, t: ['Chưa cần làm gì khi hồ sơ đang chờ. Khi khách nộp lại, app sẽ yêu cầu giấy tờ mới.', 'Nothing to do while the submission waits. When the client resubmits, the app asks for a new document.', '提交等待期间无需操作。客户重新提交时，App 会要求提交新证件。'] },
         { t: ['Khi khách gửi, hồ sơ hiện trong [[KYC · Resubmitted]], giấy tờ mới có nhãn "Changed".', 'When the client sends it, the submission shows up in [[KYC · Resubmitted]] with the new document marked "Changed".', '客户提交后，该提交会出现在 [[KYC · Resubmitted]]，新证件标为 "Changed"。'] },
         { act: 'decide', t: ['Duyệt như mọi hồ sơ nộp lại: kiểm tra ảnh và số giấy tờ mới, rồi [[Approve]] hoặc [[Reject]].', 'Review it like any resubmission: check the new photos and number, then [[Approve]] or [[Reject]].', '按普通重新提交审核：检查新照片和号码，然后 [[Approve]] 或 [[Reject]]。'] },
         { act: 'open_case', id: '100198', find: '100198', open: '#/kyc/submission/100198?demo=1', t: ['Cần biết: nếu giấy tờ hết hạn sau khi đã duyệt, hồ sơ chỉ hiện nhãn [[Expired]] cạnh ngày hết hạn để biết. Khách không phải xác minh lại. Ví dụ: [[ZHAO Lei]] trong [[KYC · All cases]].', 'Good to know: if an ID expires after approval, only an [[Expired]] label shows next to the expiry date, for information. The client isn\'t asked to verify again. Example: [[ZHAO Lei]] in [[KYC · All cases]].', '须知：如果证件在审核通过后过期，只会在有效期旁显示 [[Expired]] 标签作提示，客户无需重新验证。示例：[[KYC · All cases]] 中的 [[ZHAO Lei]]。'] }
@@ -150,7 +154,7 @@ window.NT_BO = {
         { act: 'open_case', id: '100293', find: '100293', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[GOH Wei Ming]].', 'Open [[KYC · Pending]], then the submission of [[GOH Wei Ming]].', '打开 [[KYC · Pending]]，再打开 [[GOH Wei Ming]] 的提交。'] },
         { act: 'reject', t: ['Bấm [[Reject]]. Ô [[Nationality]] có ổ khoá nên không tick được. Dùng [[Add general issue]], chọn [[Some details could not be confirmed]], kèm ghi chú như "Your nationality doesn\'t match your ID document."', 'Click [[Reject]]. The [[Nationality]] field has a lock, so it can\'t be ticked. Use [[Add general issue]] and choose [[Some details could not be confirmed]], with a note such as "Your nationality doesn\'t match your ID document."', '点击 [[Reject]]。[[Nationality]] 字段带锁，无法勾选。使用 [[Add general issue]]，选择 [[Some details could not be confirmed]]，并添加备注，例如 "Your nationality doesn\'t match your ID document."'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]]. Khách thấy "Contact support to continue".', 'Click [[Reject submission]]. The client sees "Contact support to continue".', '点击 [[Reject submission]]。客户会看到 "Contact support to continue"。'] },
-        { t: ['Khách liên hệ hỗ trợ và xác nhận quốc tịch đúng.', 'The client contacts support and confirms the right nationality.', '客户联系客服并确认正确的国籍。'] },
+        { app: 1, t: ['Khách liên hệ hỗ trợ và xác nhận quốc tịch đúng.', 'The client contacts support and confirms the right nationality.', '客户联系客服并确认正确的国籍。'] },
         { act: 'edit_save', open: '#/kyc/submission/100295?demo=1', t: ['Người duyệt mở hồ sơ của [[TEO Jia Hui]] ([[KYC · All cases]], [[Status = Rejected]]), bấm [[Edit]] ở [[Nationality]] và lưu nước đúng. Sau khi đổi quốc tịch chỉ hộ chiếu còn hợp lệ; nếu là căn cước, từ chối lại và yêu cầu hộ chiếu.', 'A reviewer opens [[TEO Jia Hui]]\'s submission ([[KYC · All cases]], [[Status = Rejected]]), clicks [[Edit]] on [[Nationality]] and saves the correct country. Only a passport stays valid after a nationality change; for a national ID card, reject again and ask for a passport.', '审核员打开 [[TEO Jia Hui]] 的提交（[[KYC · All cases]]，[[Status = Rejected]]），点击 [[Nationality]] 的 [[Edit]] 并保存正确的国家。更改国籍后只有护照仍然有效；如果是身份证，需再次驳回并要求提供护照。'] },
         { act: 'move_review', t: ['Bấm [[Move to review]], rồi xác nhận.', 'Click [[Move to review]], then confirm.', '点击 [[Move to review]] 并确认。'] },
         { act: 'approve', t: ['Xong. Hồ sơ quay về [[KYC · Resubmitted]]; duyệt và bấm [[Approve]].', 'Done. The submission is back in [[KYC · Resubmitted]]; review and [[Approve]].', '完成。提交回到 [[KYC · Resubmitted]]；审核后点击 [[Approve]]。'] }
@@ -195,6 +199,9 @@ window.NT_BO = {
     others: ['Tình huống khác', 'Other cases', '其他情况'],
     phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
     openSub: ['Mở hồ sơ này', 'Open this submission', '打开此提交'],
+    appL: ['Trải nghiệm của khách ↗', 'Client experience ↗', '客户体验 ↗'],
+    appN: ['Bản app và bản back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
+    seeApp: ['Xem trên app ↗', 'See it in the app ↗', '在 App 中查看 ↗'],
     find: ['Không thấy ở trang đầu? Gõ {id} vào ô [[Search]] trong [[Filters]], rồi bấm [[Apply]].', 'Not on the first page? Type {id} in [[Search]] under [[Filters]], then [[Apply]].', '第一页没有？在 [[Filters]] 的 [[Search]] 中输入 {id}，然后点击 [[Apply]]。'],
     phT: ['Bản demo CRM sẽ hiện ở đây, mở thẳng hồ sơ của tình huống này. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo will show here, opened straight on this case\'s submission. Meanwhile the steps on the left can be read as they are.', 'CRM 演示将显示在这里，并直接打开此情况的提交。在此之前，可以先阅读左侧的步骤。']
   };
@@ -222,11 +229,12 @@ window.NT_BO = {
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bo-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
     const c = D.cases[cs], n = c.steps.length, allDone = done.size === n;
-    $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(c.name[L()]) + '</h1></div>' +
+    const appUrl = 'kyc-business.html#l=' + lang + '&o=' + cs, appA = (cls, txt) => '<a class="' + cls + '" href="' + appUrl + '" target="_blank" rel="noopener">' + txt + '</a>';
+    $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(c.name[L()]) + '</h1>' + appA('bo-app', t('appL')) + '<p class="bo-sep">' + t('appN') + '</p></div>' +
       '<div class="bo-card"><h2>' + t('what') + '</h2><p>' + md(c.what[L()]) + '</p></div>' +
       '<div class="bo-card"><h2>' + t('who') + '</h2><p>' + md(c.who[L()]) + '</p></div>' +
       '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', n)) + '</span></div>' +
-      '<ol class="bo-steps">' + c.steps.map((s, i) => '<li data-i="' + i + '" class="' + (done.has(i) ? 'is-done' : i === cur && !allDone ? 'is-on' : '') + '"' + (i === cur && !allDone ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i><span>' + md(s.t[L()]) + (s.open && live ? ' <a class="bo-open" href="#" data-open="' + esc(s.open) + '">' + t('openSub') + ' →</a>' : '') + (s.find ? '<small class="bo-find">' + md(t('find').replace('{id}', s.find)) + '</small>' : '') + '</span></li>').join('') + '</ol>' +
+      '<ol class="bo-steps">' + c.steps.map((s, i) => '<li data-i="' + i + '" class="' + (done.has(i) ? 'is-done' : i === cur && !allDone ? 'is-on' : '') + '"' + (i === cur && !allDone ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i><span>' + md(s.t[L()]) + (s.open && live ? ' <a class="bo-open" href="#" data-open="' + esc(s.open) + '">' + t('openSub') + ' →</a>' : '') + (s.app ? ' ' + appA('bo-open', t('seeApp')) : '') + (s.find ? '<small class="bo-find">' + md(t('find').replace('{id}', s.find)) + '</small>' : '') + '</span></li>').join('') + '</ol>' +
       '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
       '<p class="bo-tip">' + t('tip') + '</p>' +
       '<div><div class="bo-now" style="margin-bottom:8px">' + t('others') + '</div><div class="bo-cases">' + ORDER.map(k => '<a href="bo-guide.html?case=' + k + '#l=' + lang + '" aria-current="' + (k === cs) + '">' + esc(D.cases[k].name[L()]) + '</a>').join('') + '</div></div>';
@@ -235,6 +243,7 @@ window.NT_BO = {
   const tick = i => { done.add(i); cur = firstOpen(); render(); };
   $('bo-col').addEventListener('click', e => {
     const op = e.target.closest('[data-open]'); if (op) { e.preventDefault(); openIn(op.dataset.open); return; }
+    if (e.target.closest('a[target]')) return;   // the app opens in a new tab; don't tick the step
     const li = e.target.closest('.bo-steps li');
     if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
     if (e.target.closest('#bo-next')) { tick(cur); return; }
