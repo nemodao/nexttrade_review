@@ -41,6 +41,7 @@ b { font-weight: 600; color: #7FD7E6; }
 .fl-n + .fl-n > div:first-child::before { content: ''; position: absolute; left: -24px; top: 31px; width: 18px; border-top: 2px solid #3A3A3E; }
 .fl-n + .fl-n > div:first-child::after { content: ''; position: absolute; left: -9px; top: 27px; border: 5px solid transparent; border-left: 6px solid #3A3A3E; }
 .fl-n.end > div { background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; }
+.fl-n > .fl-try { margin-top: 12px; padding: 0; min-height: 0; background: none; border-radius: 0; }
 .fl-side { position: relative; margin-top: 14px; padding: 9px 11px; border: 1.5px dashed #3A3A3E; border-radius: 10px; font-size: 12px; line-height: 17px; color: #A6A6AB; }
 .fl-side::before { content: ''; position: absolute; left: 22px; top: -15px; height: 13px; border-left: 1.5px dashed #3A3A3E; }
 .fl-side em { font-style: normal; display: block; color: #E4E4E7; font-weight: 600; margin-bottom: 2px; }
@@ -150,7 +151,7 @@ b { font-weight: 600; color: #7FD7E6; }
     mistake: ['Chỉ khi đóng nhầm', 'Only if closed by mistake', '仅限误关闭'], notre: ['Không mở lại', 'Not reopened', '未重新打开']
   };
   const F1 = [
-    { t: ['Xác minh danh tính', 'Verify identity', '验证身份'], s: ['Thẻ Welcome Bonus ở Home', 'Welcome Bonus card on Home', '首页的 Welcome Bonus 卡片'] },
+    { t: ['Xác minh danh tính', 'Verify identity', '验证身份'], s: ['Thẻ Welcome Bonus ở Home', 'Welcome Bonus card on Home', '首页的 Welcome Bonus 卡片'], try: 1 },
     { t: ['1 · Giấy tờ', '1 · Document', '1 · 证件'], s: ['Giấy tờ + họ tên, ngày sinh, ảnh', 'ID + full name, date of birth, photos', '证件 + 姓名、出生日期、照片'],
       side: { t: ['Dưới 18 tuổi', 'Under 18', '未满 18 岁'], s: ['Không qua được bước này.', 'Can\'t get past this step.', '无法通过这一步。'] } },
     { t: ['2 · Địa chỉ', '2 · Address', '2 · 地址'], s: ['Địa chỉ cư trú + cam kết: không phải công dân Mỹ, không phải người có ảnh hưởng chính trị', 'Home address + declarations: not a US person, not politically exposed', '居住地址 + 声明：非美国人士、非政治公众人物'],
@@ -236,9 +237,9 @@ b { font-weight: 600; color: #7FD7E6; }
     }).join('');
     document.getElementById('fl').innerHTML =
       '<p class="fl-intro"><i>' + t('solid') + '</i><i class="dash">' + t('dash') + '</i><span>' + t('sep') + '</span></p>' +
-      '<section class="fl-f1"><div class="fl-f1-h"><h2 class="fl-h">' + t('f1') + '</h2>' + btn('big', appUrl(''), PHONE + t('tryApp')) + '</div>' +
+      '<section class="fl-f1"><div class="fl-f1-h"><h2 class="fl-h">' + t('f1') + '</h2></div>' +
       '<div class="fl-chain">' + F1.map(n => '<div class="fl-n' + (n.end ? ' end' : '') + '"' + (n.end ? ' id="fl-end"' : '') + '><div><strong>' + x(n.t) + '</strong><small>' + md(x(n.s)) + '</small></div>' +
-        (n.side ? '<div class="fl-side"><em>' + x(n.side.t) + '</em>' + (n.side.ne ? '<span class="ne">' + x(n.side.ne) + '</span> ' : '') + x(n.side.s) + '</div>' : '') + '</div>').join('') + '</div></section>' +
+        (n.try ? '<div class="fl-try">' + btn('big', appUrl(''), PHONE + t('tryApp')) + '</div>' : '') + (n.side ? '<div class="fl-side"><em>' + x(n.side.t) + '</em>' + (n.side.ne ? '<span class="ne">' + x(n.side.ne) + '</span> ' : '') + x(n.side.s) + '</div>' : '') + '</div>').join('') + '</div></section>' +
       '<div class="fl-con" id="fl-con"><svg aria-hidden="true"><path id="fl-path"/></svg><span class="fl-pill" id="fl-pill">' + t('con') + '</span></div>' +
       '<div class="fl-grid" id="fl-grid">' +
         [3, 5, 7, 9].map(c => '<div class="fl-band" style="grid-column:' + c + '"></div>').join('') +
