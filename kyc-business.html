@@ -613,7 +613,9 @@ window.NT_KYC_STR = (() => {
     'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
     'Fix {n} items to get verified': '修改 {n} 项即可完成验证',
     'Fix 1 item to get verified': '修改 1 项即可完成验证',
-    'Your ID document has expired': '您的证件已过期',
+    'All items are fixed. Contact support to finish.': '所有项目已修改完成。请联系客服完成验证。',
+    'Fix the item below.': '请修改以下项目。',
+    'Fix the items below.': '请修改以下各项。',
     'Our team needs to talk to you before we can verify you.': '我们需要先与您沟通，才能完成验证。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
@@ -743,6 +745,10 @@ window.NT_KYC_STR = (() => {
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
     okH: ['Đã xác minh', 'Verified', '已验证'],
     okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
+    // Nemo 16 Dec: the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM
+    simL: ['Mô phỏng: hỗ trợ chuyển hồ sơ về chờ duyệt', 'Simulate: support moves it back to review', '模拟：客服将资料转回审核'],
+    simT: ['Ảnh đã sửa xong. Khách không tự nộp lại được: còn yêu cầu chung, chỉ đội hỗ trợ đóng được. Hỗ trợ xử lý xong sẽ chuyển hồ sơ về chờ duyệt trong CRM.', 'The photo is fixed. The client can\'t resubmit: the general request is still open and only support can clear it. Once support is done, they move the case back to review in the CRM.', '照片已修改。客户无法自行重新提交：通用要求仍未处理，只有客服能完成。客服处理完后，会在 CRM 中将资料转回审核。'],
+    simD: ['Hỗ trợ đã chuyển hồ sơ về chờ duyệt: Home và Profile hết thông báo, Profile hiện [[Under review]].', 'Support has moved the case back to review: the notices are gone from Home and Profile, and Profile shows [[Under review]].', '客服已将资料转回审核：首页和个人中心的提示消失，个人中心显示[[Under review]]。'],
     pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
     nowProfile: ['Profile', 'Profile', '个人中心'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
@@ -772,7 +778,7 @@ window.NT_KYC_STR = (() => {
       ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。']],
     ['general', ['Từ chối: yêu cầu chung', 'Rejected: general request', '被拒：一般要求'],
       ['Một ảnh cần chụp lại, và một số chi tiết đội hỗ trợ cần trao đổi với khách. Home và Profile hiện 2 thẻ: một thẻ để sửa, một thẻ để liên hệ hỗ trợ.', 'A photo to retake, and some details our team needs to discuss with the client. Home and Profile show two cards: one to fix, one to contact support.', '有一张照片需要重拍，另有部分资料需要客服与客户沟通。首页和个人中心显示两张卡片：一张用于修改，一张用于联系客服。'],
-      ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。'],
+      ['Bấm [[Fix this item]], chụp lại ảnh rồi lưu. Không có ô xác nhận hay [[Resubmit for review]]: còn yêu cầu chung thì chỉ hỗ trợ mới chuyển hồ sơ về chờ duyệt.', 'Tap [[Fix this item]], retake the photo and save. There is no confirm box or [[Resubmit for review]]: while the general request is open, only support can move the case back to review.', '点击[[Fix this item]]，重拍照片并保存。没有确认勾选，也没有[[Resubmit for review]]：通用要求未处理时，只有客服能将资料转回审核。'],
       ['Trang này giải thích lý do. Không có gì để sửa trong app: nút duy nhất là [[Contact support]].', 'This page explains the reason. There is nothing to fix in the app: the only button is [[Contact support]].', '此页说明原因。App 内无可修改项：唯一的按钮是[[Contact support]]。']],
     ['expired', ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
       ['Giấy tờ hết hạn trong lúc chờ duyệt. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired while under review. The client resubmits the document part: type, number, expiry, photos.', '证件在审核期间过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
@@ -884,8 +890,15 @@ window.NT_KYC_STR = (() => {
     const src = st.real === false ? t('sample').replace('{c}', esc(cname(st.natName))) : t('real');
     const tryT = OUTK === 'ok' ? fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) : st.pair ? fx(t('pairT').replace('{c}', btns(OUTK))) : fx((h.get('go') === 'cs' && o[4] ? o[4] : o[3])[L()]);
     return '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p>' +
-      (where && !st.pair ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
-      '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + tryT + '</p><p class="bz-tip">' + src + '</p></section>';
+      (where && !st.pair && !st.simDone ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
+      '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + (st.simDone ? fx(t('simD')) : st.waitCs && OUTK === 'general' ? fx(t('simT')) : tryT) + '</p>' +
+      (st.waitCs && OUTK === 'general' && !st.simDone ? '<p><a class="bz-oa" id="bz-sim" href="#" role="button"><b>' + t('simL') + '</b></a></p>' : '') +
+      '<p class="bz-tip">' + src + '</p></section>';
+  }
+  // the simulated CRM step: Home with no notice beside Profile showing Under review (this tab's own phones)
+  function showReviewed() {
+    st.simDone = true; $('bz-ph').hidden = true; $('bz-pair').hidden = false; const zh = ml === 'zh' ? '&lang=zh' : '';
+    $('bz-p1').src = 'home.html?bare=1&sb=1&state=kyc' + zh; $('bz-p2').src = 'profile.html?bare=1&sb=1&st=rev' + zh; dispatchEvent(new Event('resize')); render();
   }
   // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
@@ -948,10 +961,11 @@ window.NT_KYC_STR = (() => {
       const sel = () => { const r = document.createRange(); r.selectNodeContents(c.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       try { navigator.clipboard.writeText(c.dataset.copy).then(() => done('copied'), () => { sel(); done('copyFail'); }); } catch (err) { sel(); done('copyFail'); }
       return; }
+    if (e.target.closest('#bz-sim')) { e.preventDefault(); showReviewed(); return; }
     const p = e.target.closest('[data-pick]'); if (p) $('bz-fr').contentWindow.postMessage({ cmd: 'pick', name: p.dataset.pick }, '*');
     // the phone's language: the frame re-renders in it, what the viewer filled in stays
     const mb = e.target.closest('#bz-ml button[data-v]');
-    if (mb) { ml = mb.dataset.v; $('bz-fr').contentWindow.postMessage({ cmd: 'lang', v: ml }, '*'); if (st.pair) { $('bz-p1').src = pairSrc(st.pair, 'home'); $('bz-p2').src = pairSrc(st.pair, 'profile'); } history.replaceState(null, '', hashOf()); render(); return; }
+    if (mb) { ml = mb.dataset.v; $('bz-fr').contentWindow.postMessage({ cmd: 'lang', v: ml }, '*'); if (st.simDone) showReviewed(); if (st.pair) { $('bz-p1').src = pairSrc(st.pair, 'home'); $('bz-p2').src = pairSrc(st.pair, 'profile'); } history.replaceState(null, '', hashOf()); render(); return; }
     // Try another country: this tab starts again from Home with nothing filled in
     if (e.target.closest('#bz-again')) { endPair(false); st = { view: 'start', step: 1 }; $('bz-fr').src = frameSrc() + '&r=' + Date.now(); render(); }
   });
@@ -963,7 +977,7 @@ window.NT_KYC_STR = (() => {
     if (m.view === 'submitted' && !m.out) st.sub = true;
     const key = JSON.stringify(m); if (key === st.key) return; st.key = key;
     if (typeof m.step === 'number' && m.view !== 'start') st.last = m.step;
-    Object.assign(st, { pst: m.pst, out: st.pair ? st.out : m.out, view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example, noExp: m.noExp, fix: m.fix, real: m.real });
+    Object.assign(st, { waitCs: !!m.waitCs, pst: m.pst, out: st.pair ? st.out : m.out, view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example, noExp: m.noExp, fix: m.fix, real: m.real });
     render();
   });
   $('bz-fr').src = frameSrc();

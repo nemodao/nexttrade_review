@@ -6237,7 +6237,7 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="x"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="kx-sc">
       <button data-v="Rejected">Rejected · nhiều mục, chưa sửa</button><button data-v="RejectedProgress">RejectedProgress · sửa một phần</button><button data-v="RejectedReady">RejectedReady · sửa hết, nộp lại</button>
-      <button data-v="RejectedSingle">RejectedSingle · 1 mục</button><button data-v="RejectedGeneral">RejectedGeneral · có mục chung</button><button data-v="RejectedGeneralSupport">RejectedGeneralSupport · trang liên hệ hỗ trợ</button>
+      <button data-v="RejectedSingle">RejectedSingle · 1 mục</button><button data-v="RejectedGeneral">RejectedGeneral · có mục chung</button><button data-v="RejectedGeneralSupport">RejectedGeneralSupport · trang liên hệ hỗ trợ</button><button data-v="RejectedGeneralFixed">RejectedGeneralFixed · sửa xong, chờ hỗ trợ</button>
       <button data-v="AddressFix">AddressFix · sửa địa chỉ</button><button data-v="DocumentFix">DocumentFix · chụp lại mặt sau</button>
       <button data-v="RejectedServerError">RejectedServerError · server báo hết hạn</button><button data-v="DocumentFixExpired">DocumentFixExpired · mở lại phần giấy tờ</button>
       <button data-v="RejectedLockedField">RejectedLockedField · field bị khoá</button><button data-v="RejectedSubmitting">RejectedSubmitting · đang nộp lại</button><button data-v="RejectedSubmitError">RejectedSubmitError · nộp lại lỗi</button>
@@ -7468,7 +7468,9 @@ window.NT_KYC_STR = (() => {
     'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
     'Fix {n} items to get verified': '修改 {n} 项即可完成验证',
     'Fix 1 item to get verified': '修改 1 项即可完成验证',
-    'Your ID document has expired': '您的证件已过期',
+    'All items are fixed. Contact support to finish.': '所有项目已修改完成。请联系客服完成验证。',
+    'Fix the item below.': '请修改以下项目。',
+    'Fix the items below.': '请修改以下各项。',
     'Our team needs to talk to you before we can verify you.': '我们需要先与您沟通，才能完成验证。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
@@ -8090,7 +8092,7 @@ window.NT_KYC_STR = (() => {
   const rjSide = () => { const b = BIZ && S.bz; if (!b) return 'back'; const sides = T[bzCode(b)].sides; return sides.includes('back') ? 'back' : sides[0]; };
   const rjItem = k => k !== 'photo' ? RJ_ITEMS[k] : Object.assign({}, RJ_ITEMS.photo, { title: 'ID document – ' + SIDE_NAMES[rjSide()].toLowerCase(), note: RJ_NOTE[rjSide()] });
   const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], serverError: ['expired'], lockedField: ['locked'] };
-  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []], RejectedGeneralSupport: ['general', [], null, 'cs'],
+  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []], RejectedGeneralSupport: ['general', [], null, 'cs'], RejectedGeneralFixed: ['general', ['photo']],
     RejectedServerError: ['serverError', []], RejectedLockedField: ['lockedField', []], RejectedSubmitting: ['standard', ['addr', 'photo'], 'busy'], RejectedSubmitError: ['standard', ['addr', 'photo'], 'error'],
     AddressFix: ['standard', []], DocumentFix: ['standard', ['addr']], DocumentFixExpired: ['serverError', []] };
   function rjState(name) {
@@ -8102,20 +8104,26 @@ window.NT_KYC_STR = (() => {
     // the fix page lists the fixable items only. No fixable item at all: the Contact support page is the only page
     const R = S.rj, all = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, rjItem(k)));
     const cs = R.page === 'cs' || !all.some(it => it.kind === 'fix'), items = all.filter(it => (it.kind === 'support') === cs);
-    const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = cs;
+    // Nemo 16 Dec (spec §7): while a support item is open the client never resubmits (no confirm box, no Resubmit); support moves the
+    // case back to review in the CRM. Every fixable item done → "All items are fixed. Contact support to finish."
+    const sup = all.some(it => it.kind === 'support');
+    const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = cs || sup, waitCs = !cs && sup && !left.length;
     const allFixed = !left.length && !blocked, fixedCount = items.filter(it => it.done).length, fixable = items.filter(it => it.kind === 'fix').length;
     let title = 'We couldn\'t verify your details';
     let body = fixable > 1 ? 'Fix the items below, then resubmit.' : fixable === 1 ? 'Fix the item below, then resubmit.' : 'Check the item below, then resubmit.';
     if (R.c === 'serverError') { title = 'One more thing to fix'; body = 'Fix the item below, then resubmit.'; }
+    if (sup && !cs) body = fixable > 1 ? 'Fix the items below.' : 'Fix the item below.';   // no resubmit while support has an item open
     if (cs) { title = 'Contact support to continue'; body = R.c === 'lockedField' ? 'This item can only be changed by our team.' : 'Our team needs to talk to you before we can verify you.'; }
     if (fixedCount > 0 && !allFixed) { title = 'Fix and resubmit'; body = fixedCount + ' of ' + fixable + ' items fixed.'; }
     if (allFixed && fixedCount > 0) { title = 'Fix and resubmit'; body = 'All items are fixed.'; }
-    title = tr(title); body = fixedCount > 0 && !allFixed ? tr('{a} of {b} items fixed.', { a: fixedCount, b: fixable }) : tr(body);
-    return { items, left, blocked, allFixed, fixedCount, title, body, cs };
+    if (waitCs) { title = 'Contact support to continue'; body = 'All items are fixed. Contact support to finish.'; }
+    title = tr(title); body = fixedCount > 0 && !allFixed && !waitCs ? tr('{a} of {b} items fixed.', { a: fixedCount, b: fixable }) : tr(body);
+    return { items, left, blocked, allFixed, fixedCount, title, body, cs, waitCs };
   }
   // the hub state that matches what has been fixed so far (keeps the review buttons in step)
   const rjName = () => { const R = S.rj, d = R.done;
     if (R.c === 'standard') return R.busy ? 'RejectedSubmitting' : R.banner ? 'RejectedSubmitError' : d.length === 2 ? 'RejectedReady' : d.includes('addr') ? 'RejectedProgress' : d.length ? null : 'Rejected';
+    if (R.c === 'general' && R.page !== 'cs' && d.includes('photo')) return 'RejectedGeneralFixed';
     return d.length ? null : { single: 'RejectedSingle', general: R.page === 'cs' ? 'RejectedGeneralSupport' : 'RejectedGeneral', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
   function rejScreen() {
     const R = S.rj, v = rvals();
@@ -8137,7 +8145,7 @@ window.NT_KYC_STR = (() => {
       v.items.map(card).join('') +
       (v.cs ? '' : '<div class="ky-else">' + ic('check') + '<span>' + tr('To change anything else, contact support.') + '</span></div>') +
       (v.allFixed ? '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="ragree">' + check(R.agreed) + '<span>' + tr('I confirm that the information I\'ve given is true and complete, and that the ID document is mine.') + '</span></div></div>' : '') +
-      '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', v.cs ? undefined : 'glass') + '</div></div>';
+      '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', v.cs || v.waitCs ? undefined : 'glass') + '</div></div>';
   }
   // opening a fix screen keeps the step 1 / step 2 answers aside, and puts them back on leaving
   // Business result tabs (S.bz): the fix screens open on the viewer's own submitted details
@@ -8264,7 +8272,7 @@ window.NT_KYC_STR = (() => {
     const f = fieldNow(), inForm = ['doc', 'addr', 'fin'].includes(scrn) && !S.dfix && !S.afix, ex = inForm && f ? example(f) : null;
     parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
       fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
-      out: S.bizOut || null, pst: S.view === 'profile' ? S.pst || 'rev' : null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
+      out: S.bizOut || null, waitCs: S.view === 'rej' && !!(S.rj && rvals().waitCs), pst: S.view === 'profile' ? S.pst || 'rev' : null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
   // Business results: the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
   // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
   const BZK = q.get('k'), BZO = q.get('o');
@@ -8562,6 +8570,7 @@ window.NT_KYC_STR = (() => {
     ['Chỉ 1 mục cần sửa · RejectedSingle', 'Tình huống <code>RejectedSingle</code>'],
     ['Có yêu cầu chung: trang sửa chỉ còn ảnh cần chụp lại; yêu cầu chung nằm ở trang Contact support riêng · RejectedGeneral', 'Tình huống <code>RejectedGeneral</code>'],
     ['Trang Contact support của yêu cầu chung: lý do + một nút Contact support · RejectedGeneralSupport', 'Tình huống <code>RejectedGeneralSupport</code>'],
+    ['Đã sửa xong ảnh, còn mục hỗ trợ: không có ô xác nhận, không có Resubmit; chỉ còn Contact support (hỗ trợ chuyển hồ sơ về chờ duyệt) · RejectedGeneralFixed', 'Tình huống <code>RejectedGeneralFixed</code>'],
     ['Sửa địa chỉ: chỉ mở street, phần khác chỉ xem · AddressFix', 'Tình huống <code>AddressFix</code>; hoặc "Fix this" ở mục địa chỉ'],
     ['Sửa ảnh: chỉ chụp lại mặt bị đánh dấu · DocumentFix', 'Tình huống <code>DocumentFix</code>; Save fix khoá tới khi ảnh mới tải xong'],
     ['Nộp lại bị server báo giấy tờ hết hạn · RejectedServerError → DocumentFixExpired', 'Tình huống <code>RejectedServerError</code>, rồi "Fix this item"; hoặc <code>DocumentFixExpired</code>'],
