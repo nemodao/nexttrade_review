@@ -208,7 +208,7 @@ window.NT_BO = (() => {
       },
       general: {
         sub: '100291',
-        name: ['Từ chối: yêu cầu chung (liên hệ hỗ trợ)', 'Rejected: general request (contact support)', '被拒：一般要求（联系客服）'],
+        name: ['Từ chối: yêu cầu chung, khách liên hệ hỗ trợ', 'Rejected: general request, client contacts support', '被拒：一般要求，客户联系客服'],
         what: ['Có điểm không xác nhận được từ giấy tờ. Việc này cần nói chuyện với khách, không sửa bằng một ô thông tin. Ngoài ra ảnh mặt sau bị mờ.', 'Something can\'t be confirmed from the documents. It needs a conversation with the client, not a fix to one field. The back photo is also blurry.', '有些内容无法通过证件确认，需要与客户沟通，而不是修改某一项资料。另外背面照片也很模糊。'],
         spot: ['Trong hồ sơ ZHOU Min, không có ô nào sai rõ ràng, nhưng có điểm không khớp. Ảnh mặt sau bị mờ.', 'In ZHOU Min\'s submission, no single field is clearly wrong, but something doesn\'t add up. The back photo is blurry.', '在 ZHOU Min 的提交中，没有哪一项明显有误，但有些地方对不上。背面照片模糊。'],
         who: ['Người duyệt từ chối. Đội hỗ trợ (CS) nói chuyện với khách rồi chuyển hồ sơ về hàng chờ duyệt. Người duyệt duyệt lần cuối.', 'The reviewer rejects. Support (CS) talks to the client and moves the submission back to review. The reviewer makes the final decision.', '审核员驳回。客服（CS）与客户沟通后，将提交转回审核。最终由审核员决定。'],
@@ -264,7 +264,7 @@ window.NT_BO = (() => {
       },
       locked: {
         sub: '100293',
-        name: ['Liên hệ hỗ trợ để tiếp tục (mục bị khoá)', 'Contact support to continue (locked detail)', '联系客服以继续（锁定项目）'],
+        name: ['Liên hệ hỗ trợ để tiếp tục: thông tin bị khoá', 'Contact support to continue: locked details', '联系客服以继续：资料已锁定'],
         what: ['Quốc tịch khách khai không khớp với hộ chiếu. Sau lần nộp đầu, quốc tịch bị khoá, khách không tự sửa được trên app.', 'The nationality the client gave doesn\'t match their passport. After the first submission, nationality is locked, so the client can\'t change it in the app.', '客户填写的国籍与护照不符。首次提交后国籍被锁定，客户无法在 App 中修改。'],
         spot: ['Trong hồ sơ GOH Wei Ming, ô [[Nationality]] ghi Malaysia, nhưng ảnh hộ chiếu in SINGAPORE. Ô [[Nationality]] có biểu tượng ổ khoá.', 'In GOH Wei Ming\'s submission, [[Nationality]] says Malaysia, but the passport says SINGAPORE. [[Nationality]] has a lock icon.', '在 GOH Wei Ming 的提交中，[[Nationality]] 写的是 Malaysia，但护照上印的是 SINGAPORE。[[Nationality]] 带有锁形图标。'],
         who: ['Người duyệt từ chối. Sau khi khách gọi hỗ trợ, người duyệt sửa quốc tịch rồi duyệt.', 'The reviewer rejects. After the client calls Support, the reviewer corrects the nationality and approves.', '审核员驳回。客户致电客服后，审核员更正国籍并批准。'],
@@ -295,7 +295,7 @@ window.NT_BO = (() => {
       },
       closed: {
         sub: '100297',
-        name: ['Đóng sau khi duyệt', 'Closed after review', '审核后关闭'],
+        name: ['Đóng hồ sơ', 'Close the submission', '关闭提交'],
         what: ['Giấy tờ giả, hoặc khách hoá ra là công dân Mỹ, người có ảnh hưởng chính trị, hoặc dưới 18 tuổi. Khách không thể tiếp tục.', 'The ID is forged, or the client turns out to be a US person, a politically exposed person, or under 18. The client can\'t continue.', '证件是伪造的，或客户实际是美国人士、政治公众人物或未满 18 岁。客户无法继续。'],
         spot: ['Trong hồ sơ REYES Maria, ảnh giấy tờ có dấu hiệu bị chỉnh sửa.', 'In REYES Maria\'s submission, the ID photo shows signs of editing.', '在 REYES Maria 的提交中，证件照片有被修改的痕迹。'],
         who: ['Người duyệt đóng hồ sơ. Admin mở lại nếu đóng nhầm.', 'The reviewer closes the submission. An Admin can reopen it if it was a mistake.', '审核员关闭提交。如有误，Admin 可以重新打开。'],
@@ -365,7 +365,7 @@ window.NT_BO = (() => {
     next: ['Bước tiếp', 'Next step', '下一步'],
     fin: ['Xong', 'Done', '完成'],
     reset: ['Làm lại', 'Start over', '重新开始'],
-    tip: ['Làm theo trên back office bên phải, bấm "Bước tiếp" sau mỗi bước, hoặc bấm vào một bước để tick tay. Bạn đang đăng nhập với vai trò Admin.', 'Follow along in the back office on the right and press "Next step" after each step, or click a step to tick it by hand. You are signed in as Admin.', '在右侧的 back office 中跟着操作，每完成一步点击“下一步”，或点击某一步手动勾选。你当前以 Admin 身份登录。'],
+    tip: ['Làm theo trên back office bên phải, bấm "Bước tiếp" sau mỗi bước, hoặc bấm vào một bước để tick tay. Bạn đang đăng nhập với vai trò Admin, nên làm được cả các bước của đội hỗ trợ (CS) và Admin.', 'Follow along in the back office on the right and press "Next step" after each step, or click a step to tick it by hand. You\'re signed in as Admin, so you can also do the Support (CS) and Admin steps.', '在右侧的 back office 中跟着操作，每完成一步点击“下一步”，或点击某一步手动勾选。你当前以 Admin 身份登录，因此也可以完成客服（CS）和 Admin 的步骤。'],
     others: ['Tình huống khác', 'Other cases', '其他情况'],
     phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
     openSub: ['Mở hồ sơ này', 'Open this submission', '打开此提交'],
