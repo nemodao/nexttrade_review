@@ -746,6 +746,11 @@ window.NT_KYC_STR = (() => {
     okH: ['Đã xác minh', 'Verified', '已验证'],
     okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
     // Nemo 16 Dec: the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM
+    // Nemo 16 Dec (spec §1): Home's Welcome Bonus card by KYC status; the tab bar switches Home / Profile in the walkthrough
+    homeH: ['Home', 'Home', '首页'],
+    homeRev: ['Thẻ Welcome Bonus hiện [[Under review]]; nút đổi thành [[View status]], bấm vào mở màn đã nộp. Bấm tab Profile để quay lại.', 'The Welcome Bonus card shows [[Under review]]; its button becomes [[View status]], which opens the Submitted screen. Tap the Profile tab to go back.', '迎新奖金卡片显示[[Under review]]；按钮变为[[View status]]，点击打开已提交页面。点击“个人中心”标签返回。'],
+    homeOk: ['Đã duyệt: thẻ Welcome Bonus không nhắc xác minh nữa (bỏ nút và dòng nhắc), phần còn lại giữ nguyên. Bấm tab Profile để quay lại.', 'Approved: the Welcome Bonus card no longer asks for verification (no button, no reminder line); the rest stays. Tap the Profile tab to go back.', '已通过：迎新奖金卡片不再提示验证（去掉按钮和提示文字），其余保持不变。点击“个人中心”标签返回。'],
+    tabT: ['Bấm tab Home ở dưới để xem thẻ Welcome Bonus theo trạng thái này.', 'Tap the Home tab at the bottom to see the Welcome Bonus card in this status.', '点击底部的“首页”标签，查看此状态下的迎新奖金卡片。'],
     simL: ['Mô phỏng: hỗ trợ chuyển hồ sơ về chờ duyệt', 'Simulate: support moves it back to review', '模拟：客服将资料转回审核'],
     simT: ['Ảnh đã sửa xong. Khách không tự nộp lại được: còn yêu cầu chung, chỉ đội hỗ trợ đóng được. Hỗ trợ xử lý xong sẽ chuyển hồ sơ về chờ duyệt trong CRM.', 'The photo is fixed. The client can\'t resubmit: the general request is still open and only support can clear it. Once support is done, they move the case back to review in the CRM.', '照片已修改。客户无法自行重新提交：通用要求仍未处理，只有客服能完成。客服处理完后，会在 CRM 中将资料转回审核。'],
     simD: ['Hỗ trợ đã chuyển hồ sơ về chờ duyệt: Home và Profile hết thông báo, Profile hiện [[Under review]].', 'Support has moved the case back to review: the notices are gone from Home and Profile, and Profile shows [[Under review]].', '客服已将资料转回审核：首页和个人中心的提示消失，个人中心显示[[Under review]]。'],
@@ -888,7 +893,7 @@ window.NT_KYC_STR = (() => {
     const where = st.view === 'start' ? t('stHome') : st.view === 'profile' ? (st.pst === 'ver' ? t('stOk') : t('stResub')) : st.view === 'rej' ? t('stRej') : st.fix ? t('stFix')
       : st.view === 'submitted' ? t('stResub') : st.view === 'ne' ? t('stNe') : '';
     const src = st.real === false ? t('sample').replace('{c}', esc(cname(st.natName))) : t('real');
-    const tryT = OUTK === 'ok' ? fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) : st.pair ? fx(t('pairT').replace('{c}', btns(OUTK))) : fx((h.get('go') === 'cs' && o[4] ? o[4] : o[3])[L()]);
+    const tryT = OUTK === 'ok' ? (st.view === 'home' ? fx(t('homeOk')) : fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) + ' ' + t('tabT')) : st.pair ? fx(t('pairT').replace('{c}', btns(OUTK))) : fx((h.get('go') === 'cs' && o[4] ? o[4] : o[3])[L()]);
     return '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p>' +
       (where && !st.pair && !st.simDone ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
       '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + (st.simDone ? fx(t('simD')) : st.waitCs && OUTK === 'general' ? fx(t('simT')) : tryT) + '</p>' +
@@ -898,7 +903,7 @@ window.NT_KYC_STR = (() => {
   // the simulated CRM step: Home with no notice beside Profile showing Under review (this tab's own phones)
   function showReviewed() {
     st.simDone = true; $('bz-ph').hidden = true; $('bz-pair').hidden = false; const zh = ml === 'zh' ? '&lang=zh' : '';
-    $('bz-p1').src = 'home.html?bare=1&sb=1&state=kyc' + zh; $('bz-p2').src = 'profile.html?bare=1&sb=1&st=rev' + zh; dispatchEvent(new Event('resize')); render();
+    $('bz-p1').src = 'home.html?bare=1&sb=1&state=kyc&kst=rev' + zh; $('bz-p2').src = 'profile.html?bare=1&sb=1&st=rev' + zh; dispatchEvent(new Event('resize')); render();
   }
   // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
@@ -929,7 +934,7 @@ window.NT_KYC_STR = (() => {
     const o = OUT.find(x => x[0] === st.out);
     if (st.pair) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(t('pairT').replace('{c}', btns(st.pair))) + '</p></section>' + outCard();
     if (st.view === 'submitted') return '<section class="bz-card bz-hl"><h2>' + t('subH') + '</h2><p>' + fx(t('subT')) + '</p></section>';
-    if (st.view === 'profile') return (st.pst === 'ver' ? '<section class="bz-card bz-hl"><h2>' + t('okH') + '</h2><p>' + fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) + '</p></section>' : '') + outCard();
+    if (st.view === 'profile' || st.view === 'home') return (st.view === 'home' ? '<section class="bz-card bz-hl"><h2>' + t('homeH') + '</h2><p>' + fx(t(st.pst === 'ver' ? 'homeOk' : 'homeRev')) + '</p></section>' : st.pst === 'ver' ? '<section class="bz-card bz-hl"><h2>' + t('okH') + '</h2><p>' + fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) + '</p></section>' : '') + (st.view === 'profile' ? '<section class="bz-card"><p class="bz-tip" style="margin-top:0!important">' + t('tabT') + '</p></section>' : '') + outCard();
     if (o) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(o[3][L()]) + '</p></section>';
     return outCard();
   }
@@ -973,6 +978,10 @@ window.NT_KYC_STR = (() => {
     history.replaceState(null, '', hashOf()); render(); });
   addEventListener('message', e => {
     const m0 = e.data; if (m0 && m0.ntApp && st.pair && (e.source === $('bz-p1').contentWindow || e.source === $('bz-p2').contentWindow)) { endPair(true, m0.ntApp); return; }
+    // after the simulated CRM step: View status on Home (or the KYC tag on Profile) opens the Submitted screen on this tab's phone
+    if (m0 && st.simDone && ['start', 'tag'].includes(m0.ntApp) && (e.source === $('bz-p1').contentWindow || e.source === $('bz-p2').contentWindow)) {
+      st.simDone = false; st.waitCs = false; $('bz-pair').hidden = true; $('bz-ph').hidden = false; $('bz-p1').src = $('bz-p2').src = 'about:blank';
+      $('bz-fr').contentWindow.postMessage({ cmd: 'status' }, '*'); dispatchEvent(new Event('resize')); render(); return; }
     const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
     if (m.view === 'submitted' && !m.out) st.sub = true;
     const key = JSON.stringify(m); if (key === st.key) return; st.key = key;

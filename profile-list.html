@@ -6774,6 +6774,23 @@
 .hm-phone[data-state=ftd] .hm-gr-steps span:nth-child(-n+3) svg { display: inline-block; }
 .hm-gr-steps span:nth-child(4) { transform: none; }
 
+/* Nemo 16 Dec (KYC spec §1): the KYC stage follows the KYC status. rev = waiting for review (first submit, resubmit, or support moved it back):
+   the line gives way to an "Under review" chip and the button reads "View status" (opens the Submitted screen).
+   ok = approved: no KYC prompt, no button; Verify ID ticked, the rest of the card as is. */
+.hm-gr-kst, .hm-gr-cta .hm-kst-l { display: none; }
+.hm-phone[data-kst=rev] .hm-gr-kst:not([hidden]) { display: flex; margin-top: 8px; }
+.hm-phone[data-kst=rev] .hm-gr-kst .hm-gr-cd { margin: 0; }
+.hm-phone[data-kst=rev] .hm-gr-d[data-for=kyc] { display: none; }
+.hm-phone[data-kst=rev] .hm-gr-cta .hm-kst-go { display: none; }
+.hm-phone[data-kst=rev] .hm-gr-cta .hm-kst-l:not([hidden]) { display: inline; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-t, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-d, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-cta { display: none !important; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(3) svg { display: block; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(3) { color: var(--gr-soft); font-weight: 600; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(4) { color: var(--gr-ink); font-weight: 800; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-bar i { width: 100%; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-star, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-bar::after { display: none; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-fine { margin-top: 12px; }
+
 .n-qa-tile { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
   --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
 .n-art-svg { width: var(--quick-action-tile-art); height: var(--quick-action-tile-art); display: block; flex: none; }
@@ -7611,7 +7628,7 @@ document.addEventListener('click', e => {
   let spk = q.get('spk') || 'f';
   let gr = q.get('gr') || 'a';
   const apply = () => {
-    phone.dataset.state = st;
+    phone.dataset.state = st; phone.dataset.kst = ['rev', 'ok'].includes(q.get('kst')) ? q.get('kst') : '';
     phone.dataset.gr = gr; document.querySelectorAll('#grs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gr));
     document.querySelectorAll('.rv-spec[data-spec]').forEach(el => { el.hidden = !el.dataset.spec.split(' ').includes(st); });
     phone.dataset.spk = spk; document.querySelectorAll('#spks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === spk));
@@ -8106,8 +8123,9 @@ document.addEventListener('click', e => {
     'Deposit from $25 to unlock up to $350': 'Deposit dari $25 untuk membuka hingga $350',
     'Make a trade': 'Mulai trade', 'Verify identity': 'Verifikasi', 'Deposit now': 'Deposit sekarang',
     'Deposit from $25 · trade from 0.05 lot · T&C apply': 'Deposit dari $25 · trade dari 0.05 lot · Syarat berlaku',
+    'Under review': 'Sedang ditinjau', 'View status': 'Lihat status',
     'Welcome reward': 'Hadiah selamat datang', 'Trade 2 more lots to claim it.': 'Trading 2 lot lagi untuk mengklaimnya.', 'Trade now': 'Trading sekarang', 'Details': 'Detail' };
-  const ZH = { 'up to': '最高', 'Welcome Bonus': '迎新奖金', 'Ends in ': '剩余 ', 'Sign Up': '注册', 'Demo Trade': '模拟交易',
+  const ZH = { 'Under review': '审核中', 'View status': '查看状态', 'up to': '最高', 'Welcome Bonus': '迎新奖金', 'Ends in ': '剩余 ', 'Sign Up': '注册', 'Demo Trade': '模拟交易',
     'Verify ID': '验证身份', 'Deposit': '存款', 'Complete your first trade': '完成首笔交易', 'Verify your identity': '验证您的身份', 'Make your first deposit': '完成首次存款',
     'Place any demo trade to unlock step 3': '完成任意一笔模拟交易即可解锁第 3 步', 'Finish identity verification to unlock the deposit bonus': '完成身份验证即可解锁存款奖金',
     'Deposit from $25 to unlock up to $350': '存款 $25 起，最高可解锁 $350', 'Make a trade': '去交易', 'Verify identity': '去验证', 'Deposit now': '立即存款',
@@ -8150,7 +8168,7 @@ document.addEventListener('click', e => {
 <!-- ?bare=1: the phone screen only, no frame or review chrome, for a page that shows this screen inside its own phone
      (the KYC prototype). ?warn={"t","c","a"} (or a list of them; "b" adds a second, smaller line) adds the problem card(s) at the top, each with its button;
      a: 'fix' (default) or 'cs' (a request only support can clear: headset icon). Taps on the KYC entry points
-     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix' | 'cs'}). Without ?bare nothing here runs. -->
+     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix' | 'cs' | 'tab-home' | 'tab-profile'}). Without ?bare nothing here runs. -->
 <style>
 html[data-bare], html[data-bare] body { background: transparent !important; }
 html[data-bare] body { padding: 0 !important; margin: 0 !important; overflow: hidden; }
@@ -8188,7 +8206,9 @@ html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibil
     if (window.hsbKit && hsbKit.rims) hsbKit.rims();
   };
   document.addEventListener('click', e => {
-    const t = e.target, wb = t.closest('.nt-warn-btn'); const m = wb ? wb.dataset.a || 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
+    // the tab bar's Home / Profile: the walkthrough's phone switches between the two screens
+    const ti = e.target.closest('.r-tb-item'), tix = ti ? [...ti.parentElement.querySelectorAll('.r-tb-item')].indexOf(ti) : -1;
+    const t = e.target, wb = t.closest('.nt-warn-btn'); const m = tix === 0 ? 'tab-home' : tix === 4 ? 'tab-profile' : wb ? wb.dataset.a || 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
     if (!m) return; e.preventDefault(); e.stopPropagation();
     // the page around may open a new tab for it (same origin, called inside the tap so the browser allows the tab)
     let done = false; try { done = !!(parent !== window && parent.__ntApp && parent.__ntApp(m, window)); } catch (err) {}

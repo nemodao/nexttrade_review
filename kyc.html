@@ -8055,7 +8055,8 @@ window.NT_KYC_STR = (() => {
 
   // ---------- Business: the app's own Home and Profile pages (home.html / profile.html, screen only) ----------
   // Home: the Welcome Bonus card at its Verify ID step; its button starts KYC. Profile: the KYC tag (Under review / Verified).
-  const appSrc = () => (S.view === 'profile' ? 'profile.html?bare=1&st=' + (S.pst || 'rev') : 'home.html?bare=1&state=kyc') +
+  // Nemo 16 Dec (spec §1): Home's Welcome Bonus card follows the KYC status (kst rev: Under review + View status; ok: no KYC prompt)
+  const appSrc = () => (S.view === 'profile' ? 'profile.html?bare=1&st=' + (S.pst || 'rev') : 'home.html?bare=1&state=kyc' + (S.view === 'home' ? '&kst=' + (S.pst === 'ver' ? 'ok' : 'rev') : '')) +
     '&mode=' + S.mode + (ML === 'zh' ? '&lang=zh' : '');
   const appScreen = () => '<div class="ky ky-app"><iframe class="ky-app-fr" title="NextTrade" src="' + appSrc() + '"></iframe></div>';
 
@@ -8189,10 +8190,10 @@ window.NT_KYC_STR = (() => {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0, pl = root.querySelector('.ps-list'), ptop = pl ? pl.scrollTop : 0;
-    const isApp = S.view === 'start' || S.view === 'profile', fr = root.querySelector('.ky-app-fr');
+    const isApp = ['start', 'profile', 'home'].includes(S.view), fr = root.querySelector('.ky-app-fr');
     if (isApp && fr && fr.getAttribute('src') === appSrc()) { lastView = S.view; marks(); if (BIZ) post(); return; }
     let html = S.view === 'country' ? docScreen() : S.view === 'rcountry' ? addrScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'start' || S.view === 'profile' ? appScreen() : docScreen();
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'home' || S.view === 'start' || S.view === 'profile' ? appScreen() : docScreen();
     // results: Submitted / Approved, and Not eligible when opened as a result (from step 2 it stays step 2)
     S.step = S.view === 'load' ? 'l' : S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     if (S.view !== 'doc') S.dp = null;   // the date sheet belongs to step 1's screen
@@ -8272,7 +8273,7 @@ window.NT_KYC_STR = (() => {
     const f = fieldNow(), inForm = ['doc', 'addr', 'fin'].includes(scrn) && !S.dfix && !S.afix, ex = inForm && f ? example(f) : null;
     parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
       fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
-      out: S.bizOut || null, waitCs: S.view === 'rej' && !!(S.rj && rvals().waitCs), pst: S.view === 'profile' ? S.pst || 'rev' : null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
+      out: S.bizOut || null, waitCs: S.view === 'rej' && !!(S.rj && rvals().waitCs), pst: S.view === 'profile' || S.view === 'home' ? S.pst || 'rev' : null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
   // Business results: the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
   // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
   const BZK = q.get('k'), BZO = q.get('o');
@@ -8311,11 +8312,16 @@ window.NT_KYC_STR = (() => {
       const fr = root.querySelector('.ky-app-fr');
       if (m.ntApp && fr && e.source === fr.contentWindow) {
         if (m.ntApp === 'start' && S.view === 'start') root.insertAdjacentHTML('beforeend', '<span data-act="bzstart" hidden></span>');
+        else if (m.ntApp === 'tab-home' && S.view === 'profile') { S.view = 'home'; render(); return; }
+        else if (m.ntApp === 'tab-profile' && S.view === 'home') { S.view = 'profile'; render(); return; }
+        else if (m.ntApp === 'start' && S.view === 'home' && S.pst !== 'ver') root.insertAdjacentHTML('beforeend', '<span data-act="bzstatus" hidden></span>');
         else if (m.ntApp === 'tag' && S.view === 'profile' && S.pst === 'rev') root.insertAdjacentHTML('beforeend', '<span data-act="bzstatus" hidden></span>');
         const x = root.querySelector('span[data-act][hidden]'); if (x) x.click(); return; }
       if (e.source !== parent) return;
       // the panel's results: Approved turns the Profile tag to Verified here; the others open their flow (after the viewer taps the card's button)
       if (m.cmd === 'out') { if (m.o === 'ok') { S.bizOut = 'ok'; S.resub = false; S.view = 'profile'; S.pst = 'ver'; S.inRes = false; } else bzOpen(m.o, m.v); render(); return; }
+      // the panel's simulated CRM step: the client taps View status on Home → the Submitted screen (the resubmit version)
+      if (m.cmd === 'status') { S.view = 'submitted'; S.resub = true; S.inRes = true; render(); return; }
       // the panel's phone-language switch: everything re-renders in the new language, the details filled in stay
       if (m.cmd === 'lang' && MLS.includes(m.v) && m.v !== ML) { ML = m.v; setLang(); render(); return; }
       if (m.cmd === 'fill') { const ex = example(m.field); if (ex) { S.bzField = m.field; ex[1](); render(); } }
