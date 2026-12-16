@@ -6102,7 +6102,7 @@ body { padding: 0 16px 48px; }
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -6250,7 +6250,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -6493,7 +6493,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
@@ -6778,7 +6778,7 @@ document.addEventListener('click', e => {
   const q = new URLSearchParams(location.search), T = {"en": {"your": "Your Accounts", "newacc": "New Trading Account", "arch": "Archived Accounts", "demo": "Demo", "doc": "Document", "bank": "Your Bank Accounts", "type": "Select an account type:", "demoacc": "Demo Account", "realacc": "Real Account"}, "id": {"your": "Akun Anda", "newacc": "Akun Trading Baru", "arch": "Akun yang Diarsipkan", "demo": "Demo", "doc": "Dokumen", "bank": "Rekening Bank Anda", "type": "Pilih jenis akun:", "demoacc": "Akun Demo", "realacc": "Akun Real"}, "zh": {"your": "您的账户", "newacc": "新交易账户", "arch": "已归档账户", "demo": "模拟账户", "doc": "证件资料", "bank": "您的银行账户", "type": "请选择账户类型：", "demoacc": "模拟账户", "realacc": "实盘账户"}}, OAT = {"en": {"real": "Real", "k21": "You don’t have a real account", "open": "Open Account"}, "id": {"real": "Real", "k21": "Anda belum memiliki akun live", "open": "Buka Akun"}, "zh": {"real": "真实账户", "k21": "您尚未开设实盘账户", "open": "开设账户"}};
   let md = q.get('mode') || 'light', sz = q.get('scrn') === 'small' ? 'small' : 'base', lg = (['id', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en');
   const frames = () => document.querySelectorAll('.mo-fr').forEach(f => {
-    const u = f.dataset.src + '?state=kyc&bare=1&still=1&oa=' + oa + '&mode=' + md + '&lang=' + lg + (sz === 'small' ? '&scrn=small' : '') + (f.dataset.src === 'market.html' ? '&pop=sheet' : '');
+    const u = f.dataset.src + '?state=kyc&bare=1&still=1&mode=' + md + '&lang=' + lg + (sz === 'small' ? '&scrn=small' : '') + (f.dataset.src === 'market.html' ? '&pop=sheet' : '');
     if (f.getAttribute('src') !== u) f.setAttribute('src', u); });
   const apply = () => {
     document.documentElement.dataset.sz = sz;

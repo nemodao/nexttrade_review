@@ -6141,7 +6141,7 @@ body { padding: 0 16px 48px; }
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -6289,7 +6289,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -6532,7 +6532,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
