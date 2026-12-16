@@ -311,7 +311,7 @@ window.NT_KYC_HINTS = {
   }
 };
 </script>
-<script>/* NextTrade KYC: the phone's strings in 中文 / ไทย / Bahasa Melayu (brief §3.8). One table for both pages (kyc.html and kyc-business.html).
+<script>/* NextTrade KYC: the phone's strings in 中文 / ไทย / Bahasa Melayu. One table for both pages (kyc.html and kyc-business.html).
    Key = the English text exactly as the code shows it; value = [中文, ไทย, Bahasa Melayu]. A key missing here shows in English.
    {x} marks a part the code fills in. Sample data (names, numbers, addresses) is never translated. */
 window.NT_KYC_STR = (() => {
@@ -734,7 +734,13 @@ window.NT_KYC_STR = (() => {
     nowPaused: ['Đang dừng ở bước {n} · bấm [[Continue verification]] để làm tiếp', 'Paused at step {n} · tap [[Continue verification]] to go on', '停在第 {n} 步 · 点击 [[Continue verification]] 继续'],
     nowDone: ['Đã nộp', 'Submitted', '已提交'],
     nowNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件'],
-    // after Submitted: the results (brief §3.7), each in a new tab
+    neH: ['Vì sao dừng ở đây', 'Why it stops here', '为什么在这里结束'],
+    ne1: ['Bạn đã chọn [[One of these applies to me]] ở phần cam kết: công dân hoặc người cư trú thuế Mỹ, hoặc người có ảnh hưởng chính trị (PEP). App không nhận các trường hợp này nên dừng xác minh tại đây.',
+      'You picked [[One of these applies to me]] in the declaration: a US citizen or US tax resident, or a politically exposed person (PEP). The app does not accept these, so verification stops here.',
+      '您在声明中选择了 [[One of these applies to me]]：美国公民或美国税务居民，或政治公众人物（PEP）。应用不接受这些情况，因此验证在此结束。'],
+    ne2: ['Bấm [[Change my answers]] để quay lại phần cam kết, hoặc [[Back to home]] để về trang chủ.', 'Tap [[Change my answers]] to go back to the declaration, or [[Back to home]] to leave.',
+      '点 [[Change my answers]] 返回声明，或点 [[Back to home]] 回到首页。'],
+    // after Submitted: the results, each in a new tab
     outH: ['Sau khi nộp', 'What happens next', '提交之后'],
     outLead: ['Sau khi duyệt, khách nhận email báo kết quả, mở app sẽ thấy một trong các tình huống dưới. Mỗi nút mở tab mới với dữ liệu bạn vừa nhập.',
       'After review, the client gets an email with the result and opens the app to one of these. Each button opens a new tab with the details you entered.',
@@ -886,6 +892,7 @@ window.NT_KYC_STR = (() => {
       '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
       (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
         : st.sub ? outCard()
+        : st.view === 'ne' ? '<section class="bz-card bz-hl"><h2>' + t('neH') + '</h2><p>' + fx(t('ne1')) + '</p><p>' + fx(t('ne2')) + '</p></section>'
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + fx(t('intro1')) + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>');
     const fb = $('bz-fill'); if (fb) fb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'fill', field: st.field }, '*'));

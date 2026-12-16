@@ -5857,7 +5857,7 @@ html[data-biz] .dev { margin: 0; }
   font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; padding-top: var(--sb-h, 54px); box-sizing: border-box; }
 .scr[data-w="360"] { --sb-h: 40px; }
 .ky input, .ky button { font-family: inherit; }
-/* Thai has no spaces: let Chrome break by its Thai dictionary, never inside a word (KYC 16 Dec) */
+/* Thai has no spaces: let Chrome break by its Thai dictionary, never inside a word */
 :lang(th) .ky, :lang(th) .ky * { word-break: normal; line-break: auto; overflow-wrap: break-word; }
 
 /* header: one button (close or back) on the left, so the title sits beside it (TOKENS header rule); the round button
@@ -5955,8 +5955,8 @@ html[data-biz] .dev { margin: 0; }
 .ky-thumb i { height: 6px; border-radius: 3px; background: var(--c-t3); opacity: .55; }
 .ky-thumb.is-dim { opacity: .5; } .ky-thumb.is-dim i { display: none; }
 .ky-up-tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.ky-up-tx b { display: flex; align-items: center; gap: 4px; white-space: nowrap; font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); font-weight: 600; color: var(--c-t1); }
-.ky-up-tx b.is-ok { color: var(--c-up-text); } .ky-up-tx b.is-ok .k-icon { --k-icon: 14px; --k-icon-stroke: 2.5; }
+.ky-up-tx b { display: flex; align-items: center; gap: 4px; font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); font-weight: 600; color: var(--c-t1); }
+.ky-up-tx b.is-ok { color: var(--c-up-text); white-space: nowrap; } .ky-up-tx b.is-ok .k-icon { --k-icon: 14px; --k-icon-stroke: 2.5; }
 .ky-up-tx b.is-bad { color: var(--c-down-text); }
 .ky-up-tx span { font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
 .ky-up > .k-icon { --k-icon: 22px; flex: none; color: var(--c-down-text); }
@@ -6197,7 +6197,7 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="1"><span class="rv-lab">Quốc tịch</span>
     <div class="rv-seg" id="ky-nat">
       <button data-v="CN">Trung Quốc</button><button data-v="VN">Việt Nam</button><button data-v="ID">Indonesia</button><button data-v="MY">Malaysia</button>
-      <button data-v="TH">Thái Lan</button><button data-v="PH">Philippines</button><button data-v="IN">Ấn Độ<small> · Pending confirmation</small></button><button data-v="OTHER">Nước khác (Úc)</button>
+      <button data-v="TH">Thái Lan</button><button data-v="PH">Philippines</button><button data-v="IN">Ấn Độ</button><button data-v="OTHER">Nước khác (Úc)</button>
     </div>
     <span class="rv-lab">Giấy tờ</span>
     <div class="rv-seg" id="ky-doc"><button data-v="nat">Giấy tờ quốc gia</button><button data-v="pass">Passport</button></div>
@@ -6246,7 +6246,7 @@ html[data-biz] .dev { margin: 0; }
 <div id="ky" class="ky-root"></div>
 <div class="hb" aria-hidden="true"></div>
 </div></div>
-<p class="rv-note"><b>Prototype bấm được.</b> Gõ, tick, chọn đều có phản hồi; lỗi chỉ hiện khi rời ô; nút Continue chỉ bật khi đủ dữ liệu, kèm dòng "Still needed". Ngày và select dùng picker của hệ điều hành (không vẽ riêng). Bản mockup chỉ có tiếng Anh; app thật có tiếng Trung.</p>
+<p class="rv-note"><b>Prototype bấm được.</b> Gõ, tick, chọn đều có phản hồi; lỗi chỉ hiện khi rời ô; nút Continue chỉ bật khi đủ dữ liệu, kèm dòng "Still needed". Ngày dùng sheet chọn ngày (ngày / tháng / năm); select dùng sheet. Chữ trên máy mặc định tiếng Anh; bản Business có thêm 中文 / ไทย / Melayu.</p>
 <section class="rv-spec" id="ky-map"></section>
 <script>
 /* Kit script: ground, sweep rims, springs, grain. Runs once the page is parsed
@@ -6443,7 +6443,7 @@ html[data-biz] .dev { margin: 0; }
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -7170,7 +7170,7 @@ window.NT_KYC_CFG = (() => {
   return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX };
 })();
 
-/* NextTrade KYC: the phone's strings in 中文 / ไทย / Bahasa Melayu (brief §3.8). One table for both pages (kyc.html and kyc-business.html).
+/* NextTrade KYC: the phone's strings in 中文 / ไทย / Bahasa Melayu. One table for both pages (kyc.html and kyc-business.html).
    Key = the English text exactly as the code shows it; value = [中文, ไทย, Bahasa Melayu]. A key missing here shows in English.
    {x} marks a part the code fills in. Sample data (names, numbers, addresses) is never translated. */
 window.NT_KYC_STR = (() => {
@@ -7575,7 +7575,7 @@ window.NT_KYC_STR = (() => {
   const root = document.getElementById('ky'), scr = document.getElementById('scr'), dev = document.getElementById('dev');
   const ic = (n, st) => IC[n].replace('<svg ', '<svg class="k-icon"' + (st ? ' style="' + st + '"' : '') + ' ');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  // ---------- mockup language (brief §3.8): one string table, intl/kyc/strings.js, keyed by the English text. English by default (the detailed version);
+  // ---------- mockup language: one string table, keyed by the English text. English by default (the detailed version);
   // ?ml= or the Business panel picks 中文 / ไทย / Bahasa Melayu. A string missing from the table shows in English.
   const STR = window.NT_KYC_STR || { t: {}, mon: {} }, MLS = ['en', 'zh', 'th', 'ms'];
   let ML = MLS.includes(q.get('ml')) ? q.get('ml') : 'en';
@@ -7589,7 +7589,7 @@ window.NT_KYC_STR = (() => {
   const setLang = () => { document.documentElement.lang = ML === 'zh' ? 'zh-Hans' : ML; };
   if (ML !== 'en') setLang();
 
-  // ---------- configuration (document types per nationality): intl/kyc/countries.js, shared with the Business page ----------
+  // ---------- configuration (document types per nationality), shared with the Business page ----------
   const { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX } = window.NT_KYC_CFG;
   const country = name => COUNTRIES.find(c => c[0] === name) || COUNTRIES[0];
   const SIDE_NAMES = { front: 'Front side', back: 'Back side', photo_page: 'Photo page' };
@@ -7701,7 +7701,7 @@ window.NT_KYC_STR = (() => {
       '<div class="f-tf k-box k-bubble f-pf ky-tf ky-dd ' + (o.bad ? 'k-ring f-ring-err' : 'k-rim') + '" role="button" aria-haspopup="dialog" aria-labelledby="' + o.id + 'L" data-act="dd" data-dd="' + o.f + '">' +
       '<span class="f-tf-in"><span class="ky-inp' + (on ? '' : ' is-empty') + '"><span>' + tr(on ? on[1] : 'Select') + '</span></span></span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span></div>' +
       (o.err ? err(o.err) : hint(o.hint)) + (o.after || '') + '</div>'; };
-  // a date field opens the date sheet (no system date picker, KYC spec 16 Dec); shown as 12 May 1990
+  // a date field opens the date sheet (no system date picker); shown as 12 May 1990
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const monOf = () => ML !== 'en' && STR.mon[ML] || MON;
   const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return ''; const d = Number(m[3]), mo = Number(m[2]);
@@ -7870,16 +7870,16 @@ window.NT_KYC_STR = (() => {
     root.querySelectorAll('.dp-col').forEach(c => {
       const k = c.dataset.k, its = [...c.querySelectorAll('.dp-it')], at = v => its.findIndex(x => Number(x.dataset.v) === v);
       c.scrollTop = Math.max(0, at(S.dp[k])) * DP_ROW;
-      let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
-        const i = Math.max(0, Math.min(its.length - 1, Math.round(c.scrollTop / DP_ROW))), v = Number(its[i].dataset.v); if (!S.dp || S.dp[k] === v) return;
+      // a row counts as picked the moment it is tapped or stepped to (Done right after a tap keeps it), and when a scroll settles on it
+      const pick = i => { const v = Number(its[i].dataset.v); if (!S.dp || S.dp[k] === v) return;
         S.dp[k] = v; its.forEach((x, j) => { x.classList.toggle('is-on', j === i); x.setAttribute('aria-selected', String(j === i)); });
         const max = dim(S.dp.y, S.dp.m), dc = root.querySelector('.dp-col[data-k=d]');
         dc.querySelectorAll('.dp-it').forEach(x => x.classList.toggle('is-x', Number(x.dataset.v) > max));
-        if (S.dp.d > max) dc.scrollTo({ top: (max - 1) * DP_ROW, behavior: 'smooth' });
-      }, 90); });
-      c.addEventListener('click', e => { const it = e.target.closest('.dp-it'); if (it) c.scrollTo({ top: its.indexOf(it) * DP_ROW, behavior: 'smooth' }); });
+        if (S.dp.d > max) dc.scrollTo({ top: (max - 1) * DP_ROW, behavior: 'smooth' }); };   // Done clamps the day too
+      let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => pick(Math.max(0, Math.min(its.length - 1, Math.round(c.scrollTop / DP_ROW)))), 90); });
+      c.addEventListener('click', e => { const it = e.target.closest('.dp-it'); if (!it) return; const i = its.indexOf(it); pick(i); c.scrollTo({ top: i * DP_ROW, behavior: 'smooth' }); });
       c.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
-        const i = Math.max(0, Math.min(its.length - 1, at(S.dp[k]) + (e.key === 'ArrowDown' ? 1 : -1))); c.scrollTo({ top: i * DP_ROW, behavior: 'smooth' }); });
+        const i = Math.max(0, Math.min(its.length - 1, at(S.dp[k]) + (e.key === 'ArrowDown' ? 1 : -1))); pick(i); c.scrollTo({ top: i * DP_ROW, behavior: 'smooth' }); });
     });
   }
 
@@ -8284,7 +8284,7 @@ window.NT_KYC_STR = (() => {
     parent.postMessage(JSON.parse(noWJ(JSON.stringify({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
       fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
       out: S.bizOut || null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }))), '*'); };
-  // Business results (brief §3.7): the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
+  // Business results: the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
   // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
   const BZK = q.get('k'), BZO = q.get('o');
   function bzSave() {
@@ -8332,6 +8332,8 @@ window.NT_KYC_STR = (() => {
   const obj = el => ({ a: S.a, f: S.f })[el.dataset.o] || S.d;
   root.addEventListener('input', e => {
     const f = e.target.dataset && e.target.dataset.f; if (!f) return;
+    // pinyin and other input methods: keep the value but redraw only when the word is composed (a redraw mid-word breaks the composition)
+    if (e.isComposing) { if (f === 'cq') S.cq = e.target.value; else if (e.target.type !== 'date' && e.target.tagName !== 'SELECT') obj(e.target)[f] = e.target.value; return; }
     if (f === 'cq') { S.cq = e.target.value; render(); return; }
     if (e.target.type === 'date' || e.target.tagName === 'SELECT') return;
     obj(e.target)[f] = e.target.value; render();
@@ -8345,8 +8347,13 @@ window.NT_KYC_STR = (() => {
     else S.d[f] = e.target.value;
     render();
   });
+  root.addEventListener('compositionend', e => {
+    const f = e.target.dataset && e.target.dataset.f; if (!f || e.target.type === 'date' || e.target.tagName === 'SELECT') return;
+    if (f === 'cq') S.cq = e.target.value; else obj(e.target)[f] = e.target.value; render();
+  });
   root.addEventListener('focusout', e => {
-    const k = e.target.dataset && e.target.dataset.touch; if (!k || redraw) return;
+    // leaving a field the viewer has not typed in yet is not an answer: no error for it until they have
+    const k = e.target.dataset && e.target.dataset.touch; if (!k || redraw || !e.target.value.trim()) return;
     const o = e.target.dataset.o === 'a' ? S.a : S.d; o[k] = true; if (e.target.dataset.blur) o.blur[e.target.dataset.blur] = true; setTimeout(render, 0);
   });
   root.addEventListener('click', e => {
@@ -8518,7 +8525,7 @@ window.NT_KYC_STR = (() => {
     ['Server báo giấy tờ hết hạn · DocServerError', 'Tình huống <code>DocServerError</code>'],
     ['Trung Quốc (CCCD 2 mặt, tự điền, 长期, ô Pinyin)', 'Quốc tịch <code>Trung Quốc</code>'],
     ['Việt Nam · DocVN / Indonesia · DocID / Malaysia · DocMY / Thái Lan · DocTH / Philippines · DocPH', 'Quốc tịch tương ứng + Tình huống <code>DocComplete</code>; tên tiếng Anh không dấu, gõ "Nguyễn" → lỗi'],
-    ['Ấn Độ · DocIN', 'Quốc tịch <code>Ấn Độ</code> + <code>DocComplete</code> <span class="rv-pend">Pending confirmation</span>'],
+    ['Ấn Độ · DocIN', 'Quốc tịch <code>Ấn Độ</code> + <code>DocComplete</code>'],
     ['Nước chưa cấu hình: chỉ hộ chiếu · DocOther', 'Quốc tịch <code>Nước khác (Úc)</code> + <code>DocComplete</code>'],
     ['Chọn Passport (chỉ trang ảnh, ngày hết hạn bắt buộc)', 'Giấy tờ <code>Passport</code>, hoặc bấm thẻ Passport trong máy'],
     ['Đổi loại giấy tờ (xoá số, ngày hết hạn, ảnh)', 'Bấm thẻ loại giấy tờ trong máy'],
