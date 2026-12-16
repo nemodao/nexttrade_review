@@ -76,7 +76,7 @@ window.NT_BO = {
       who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
       steps: [
         { act: 'open_list', t: ['Mở [[KYC · Pending]] trong menu. Hồ sơ cũ nhất nằm trên cùng.', 'Open [[KYC · Pending]] in the menu. The oldest submission is on top.', '在菜单中打开 [[KYC · Pending]]。最早的提交排在最上面。'] },
-        { act: 'open_case', t: ['Mở hồ sơ của [[CHEN Jing]].', 'Open the submission of [[CHEN Jing]].', '打开 [[CHEN Jing]] 的提交。'] },
+        { act: 'open_case', t: ['Mở hồ sơ của [[CHAIYA Niran]].', 'Open the submission of [[CHAIYA Niran]].', '打开 [[CHAIYA Niran]] 的提交。'] },
         { t: ['Đối chiếu ảnh giấy tờ bên trái với thông tin bên phải: họ tên, ngày sinh, số giấy tờ, ngày hết hạn.', 'Check the ID photos on the left against the details on the right: name, date of birth, document number, expiry date.', '将左侧的证件照片与右侧的资料核对：姓名、出生日期、证件号码、有效期。'] },
         { t: ['Kiểm tra địa chỉ và các câu trả lời phần "About you" có hợp lý.', 'Check the address and the "About you" answers look reasonable.', '检查地址和 "About you" 部分的回答是否合理。'] },
         { act: 'approve', t: ['Bấm [[Approve]], rồi bấm [[Approve]] lần nữa để xác nhận.', 'Click [[Approve]], then [[Approve]] again to confirm.', '点击 [[Approve]]，再点击一次 [[Approve]] 确认。'] },
@@ -88,7 +88,7 @@ window.NT_BO = {
       what: ['Địa chỉ thiếu số nhà và ảnh mặt sau bị mờ. Khách phải sửa cả hai.', 'The street address is incomplete and the back photo is blurry. The client must fix both.', '街道地址不完整，背面照片模糊。客户需要修改这两项。'],
       who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
       steps: [
-        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[NGUYEN VAN AN]].', 'Open [[KYC · Pending]], then the submission of [[NGUYEN VAN AN]].', '打开 [[KYC · Pending]]，再打开 [[NGUYEN VAN AN]] 的提交。'] },
+        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[PHAM Quoc Bao]].', 'Open [[KYC · Pending]], then the submission of [[PHAM Quoc Bao]].', '打开 [[KYC · Pending]]，再打开 [[PHAM Quoc Bao]] 的提交。'] },
         { t: ['So ảnh với thông tin. Bạn thấy địa chỉ thiếu số nhà và ảnh mặt sau bị mờ.', 'Compare the photos with the details. You find the street address is missing the house number, and the back photo is blurry.', '将照片与资料对比。你会发现街道地址缺少门牌号，背面照片模糊。'] },
         { act: 'reject', t: ['Bấm [[Reject]]. (Lần đầu? Xem hướng dẫn nhanh.)', 'Click [[Reject]]. (First time? Take the short tour.)', '点击 [[Reject]]。（第一次使用？可以看一下简短引导。）'] },
         { t: ['Tick [[Street address]]. Chọn lý do [[Incomplete]]. Có thể thêm ghi chú, ví dụ "Add your house number."', 'Tick [[Street address]]. Choose the reason [[Incomplete]]. Optional: add a note, e.g. "Add your house number."', '勾选 [[Street address]]，选择原因 [[Incomplete]]。可选：添加备注，例如 "Add your house number."'] },
@@ -115,11 +115,11 @@ window.NT_BO = {
       what: ['Có điểm không xác nhận được từ giấy tờ, cần trao đổi với khách chứ không sửa một ô thông tin.', 'Something can\'t be confirmed from the documents and needs a conversation, not a field fix.', '有些内容无法通过证件确认，需要与客户沟通，而不是修改某个字段。'],
       who: ['Người duyệt KYC từ chối; đội hỗ trợ (CS) hoàn tất.', 'KYC reviewer rejects; Support (CS) finishes.', 'KYC 审核员驳回；客服（CS）完成后续。'],
       steps: [
-        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[WANG Xiaoming]].', 'Open [[KYC · Pending]], then the submission of [[WANG Xiaoming]].', '打开 [[KYC · Pending]]，再打开 [[WANG Xiaoming]] 的提交。'] },
+        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[ZHOU Min]].', 'Open [[KYC · Pending]], then the submission of [[ZHOU Min]].', '打开 [[KYC · Pending]]，再打开 [[ZHOU Min]] 的提交。'] },
         { act: 'reject', t: ['Bấm [[Reject]], rồi [[Add general issue]], chọn [[Some details could not be confirmed]]. Thêm mục khác khách phải sửa (ví dụ ảnh mặt sau).', 'Click [[Reject]], then [[Add general issue]], choose [[Some details could not be confirmed]]. Add any other item the client must fix (e.g. the back photo).', '点击 [[Reject]]，再点击 [[Add general issue]]，选择 [[Some details could not be confirmed]]。再添加客户需要修改的其他项目（例如背面照片）。'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]]. Khách thấy "Contact support to continue" và không tự nộp lại được.', 'Click [[Reject submission]]. The client sees "Contact support to continue" and can\'t resubmit alone.', '点击 [[Reject submission]]。客户会看到 "Contact support to continue"，无法自行重新提交。'] },
         { t: ['Sau đó, khách sửa ảnh và liên hệ hỗ trợ.', 'Later, the client fixes the photo and contacts support.', '之后，客户修改照片并联系客服。'] },
-        { act: 'open_all', t: ['Với vai trò hỗ trợ: mở [[KYC · All cases]], lọc [[Status = Rejected]], mở [[WANG Xiaoming]].', 'As Support: open [[KYC · All cases]], filter [[Status = Rejected]], open [[WANG Xiaoming]].', '以客服身份：打开 [[KYC · All cases]]，筛选 [[Status = Rejected]]，打开 [[WANG Xiaoming]]。'] },
+        { act: 'open_all', t: ['Với vai trò hỗ trợ: mở [[KYC · All cases]], lọc [[Status = Rejected]], mở [[TRAN Thi Mai]] (một khách đã sửa xong ảnh).', 'As Support: open [[KYC · All cases]], filter [[Status = Rejected]], open [[TRAN Thi Mai]] (a client who has already fixed the photo).', '以客服身份：打开 [[KYC · All cases]]，筛选 [[Status = Rejected]]，打开 [[TRAN Thi Mai]]（一位已修改好照片的客户）。'] },
         { t: ['Xem danh sách mục: ảnh hiện [[Fixed]], mục chung hiện [[Contact support]].', 'Check the list of items: the photo shows [[Fixed]], the general item shows [[Contact support]].', '查看项目列表：照片显示 [[Fixed]]，一般项目显示 [[Contact support]]。'] },
         { act: 'edit_save', t: ['Nếu cuộc gọi cho thấy có thông tin sai, bấm [[Edit]] ở ô đó và lưu giá trị đúng.', 'If the call shows a detail is wrong, click [[Edit]] on that field and save the correct value.', '如果通话发现某项资料有误，点击该字段的 [[Edit]] 并保存正确的值。'] },
         { act: 'move_review', t: ['Bấm [[Move to review]], rồi xác nhận. (Nếu khách còn mục phải sửa, nút bị khoá và cho biết còn bao nhiêu mục.)', 'Click [[Move to review]], then confirm. (If the client still has items to fix, the button is locked and tells you how many.)', '点击 [[Move to review]] 并确认。（如果客户还有未修改的项目，按钮会锁定并显示剩余数量。）'] },
@@ -142,11 +142,11 @@ window.NT_BO = {
       what: ['Quốc tịch không khớp giấy tờ. Quốc tịch bị khoá sau lần nộp đầu, nên khách không sửa được trong app.', 'The nationality doesn\'t match the ID. Nationality is locked after the first submission, so the client can\'t change it in the app.', '国籍与证件不符。国籍在首次提交后锁定，客户无法在 App 中修改。'],
       who: ['Người duyệt KYC từ chối và sửa; đội hỗ trợ có thể chuyển hồ sơ về chờ duyệt.', 'KYC reviewer rejects and corrects; Support can move it back.', 'KYC 审核员驳回并更正；客服可以将其转回审核。'],
       steps: [
-        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[LIU Yang]].', 'Open [[KYC · Pending]], then the submission of [[LIU Yang]].', '打开 [[KYC · Pending]]，再打开 [[LIU Yang]] 的提交。'] },
+        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[GOH Wei Ming]].', 'Open [[KYC · Pending]], then the submission of [[GOH Wei Ming]].', '打开 [[KYC · Pending]]，再打开 [[GOH Wei Ming]] 的提交。'] },
         { act: 'reject', t: ['Bấm [[Reject]]. Không tick được quốc tịch (có khoá). Dùng [[Add general issue]], chọn [[Some details could not be confirmed]], kèm ghi chú như "Your nationality doesn\'t match your ID document."', 'Click [[Reject]]. Nationality can\'t be ticked (it has a lock). Use [[Add general issue]] and choose [[Some details could not be confirmed]], with a note such as "Your nationality doesn\'t match your ID document."', '点击 [[Reject]]。国籍无法勾选（已锁定）。使用 [[Add general issue]]，选择 [[Some details could not be confirmed]]，并添加备注，例如 "Your nationality doesn\'t match your ID document."'] },
         { act: 'reject_submit', t: ['Bấm [[Reject submission]]. Khách thấy "Contact support to continue".', 'Click [[Reject submission]]. The client sees "Contact support to continue".', '点击 [[Reject submission]]。客户会看到 "Contact support to continue"。'] },
         { t: ['Khách liên hệ hỗ trợ và xác nhận quốc tịch đúng.', 'The client contacts support and confirms the right nationality.', '客户联系客服并确认正确的国籍。'] },
-        { act: 'edit_save', t: ['Người duyệt mở hồ sơ ([[KYC · All cases]], [[Status = Rejected]]), bấm [[Edit]] ở [[Nationality]] và lưu nước đúng. Sau khi đổi quốc tịch chỉ hộ chiếu còn hợp lệ; nếu là căn cước, từ chối lại và yêu cầu hộ chiếu.', 'A reviewer opens the submission ([[KYC · All cases]], [[Status = Rejected]]), clicks [[Edit]] on [[Nationality]] and saves the correct country. Only a passport stays valid after a nationality change; for a national ID card, reject again and ask for a passport.', '审核员打开该提交（[[KYC · All cases]]，[[Status = Rejected]]），点击 [[Nationality]] 的 [[Edit]] 并保存正确的国家。更改国籍后只有护照仍然有效；如果是身份证，需再次驳回并要求提供护照。'] },
+        { act: 'edit_save', t: ['Người duyệt mở hồ sơ của [[TEO Jia Hui]] ([[KYC · All cases]], [[Status = Rejected]]), bấm [[Edit]] ở [[Nationality]] và lưu nước đúng. Sau khi đổi quốc tịch chỉ hộ chiếu còn hợp lệ; nếu là căn cước, từ chối lại và yêu cầu hộ chiếu.', 'A reviewer opens [[TEO Jia Hui]]\'s submission ([[KYC · All cases]], [[Status = Rejected]]), clicks [[Edit]] on [[Nationality]] and saves the correct country. Only a passport stays valid after a nationality change; for a national ID card, reject again and ask for a passport.', '审核员打开 [[TEO Jia Hui]] 的提交（[[KYC · All cases]]，[[Status = Rejected]]），点击 [[Nationality]] 的 [[Edit]] 并保存正确的国家。更改国籍后只有护照仍然有效；如果是身份证，需再次驳回并要求提供护照。'] },
         { act: 'move_review', t: ['Bấm [[Move to review]], rồi xác nhận.', 'Click [[Move to review]], then confirm.', '点击 [[Move to review]] 并确认。'] },
         { act: 'approve', t: ['Xong. Hồ sơ quay về [[KYC · Resubmitted]]; duyệt và bấm [[Approve]].', 'Done. The submission is back in [[KYC · Resubmitted]]; review and [[Approve]].', '完成。提交回到 [[KYC · Resubmitted]]；审核后点击 [[Approve]]。'] }
       ]
@@ -156,16 +156,18 @@ window.NT_BO = {
       what: ['Giấy tờ giả, hoặc khách thực ra là người Mỹ, người có ảnh hưởng chính trị, hoặc dưới 18 tuổi. Khách không thể tiếp tục.', 'The document is forged, or the client turns out to be a US person, a politically exposed person, or under 18. The client can\'t continue.', '证件伪造，或客户实为美国人士、政治公众人物或未满 18 岁。客户无法继续。'],
       who: ['Người duyệt KYC đóng; Admin có thể mở lại nếu đóng nhầm.', 'KYC reviewer closes; Admin can reopen if it was a mistake.', 'KYC 审核员关闭；如有误，Admin 可以重新打开。'],
       steps: [
-        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[MARIA REYES]].', 'Open [[KYC · Pending]], then the submission of [[MARIA REYES]].', '打开 [[KYC · Pending]]，再打开 [[MARIA REYES]] 的提交。'] },
+        { act: 'open_case', t: ['Mở [[KYC · Pending]], rồi mở hồ sơ của [[REYES Maria]].', 'Open [[KYC · Pending]], then the submission of [[REYES Maria]].', '打开 [[KYC · Pending]]，再打开 [[REYES Maria]] 的提交。'] },
         { t: ['Bạn thấy ảnh giấy tờ đã bị chỉnh sửa.', 'You find the ID photo has been altered.', '你发现证件照片被修改过。'] },
         { act: 'close', t: ['Bấm [[Close as not eligible]], chọn [[Forged or altered document]], thêm ghi chú nội bộ nếu cần, rồi xác nhận.', 'Click [[Close as not eligible]], choose [[Forged or altered document]], add an internal note if useful, confirm.', '点击 [[Close as not eligible]]，选择 [[Forged or altered document]]，如有需要添加内部备注，然后确认。'] },
         { t: ['Xong. Khách chỉ thấy một thông báo chung; lý do chỉ nội bộ biết. Hồ sơ nằm trong [[KYC · All cases]] với [[Status = Not eligible]].', 'Done. The client only sees a general message; the reason stays internal. The submission is in [[KYC · All cases]] with [[Status = Not eligible]].', '完成。客户只会看到一般提示，原因仅内部可见。该提交在 [[KYC · All cases]] 中，[[Status = Not eligible]]。'] },
-        { act: 'reopen', t: ['Đóng nhầm? Với vai trò Admin, mở hồ sơ, bấm [[Reopen]], ghi lý do, xác nhận. Hồ sơ quay về [[KYC · Pending]].', 'Closed by mistake? As Admin, open it, click [[Reopen]], write the reason, confirm. It goes back to [[KYC · Pending]].', '误关闭？以 Admin 身份打开，点击 [[Reopen]]，填写原因并确认。它会回到 [[KYC · Pending]]。'] }
+        { act: 'reopen', t: ['Đóng nhầm? Với vai trò Admin, mở hồ sơ [[SOMCHAI JAIDEE]] (đã đóng trước đó), bấm [[Reopen]], ghi lý do, xác nhận. Hồ sơ quay về [[KYC · Pending]].', 'Closed by mistake? As Admin, open [[SOMCHAI JAIDEE]] (closed earlier), click [[Reopen]], write the reason, confirm. It goes back to [[KYC · Pending]].', '误关闭？以 Admin 身份打开 [[SOMCHAI JAIDEE]]（之前已关闭），点击 [[Reopen]]，填写原因并确认。它会回到 [[KYC · Pending]]。'] }
       ]
     }
   },
   // the CRM demo: folder on this site and the deep link per case (filled in when the CRM demo arrives; null → placeholder)
-  crm: { base: 'crm-demo/index.html', links: { ok: null, fix: null, single: null, general: null, expired: null, locked: null, closed: null } }
+  crm: { base: 'crm-demo/index.html', links: { ok: '#/kyc/pending?demo=1', fix: '#/kyc/pending?demo=1', single: '#/kyc/pending?demo=1', general: '#/kyc/pending?demo=1', expired: '#/kyc/all?demo=1', locked: '#/kyc/pending?demo=1', closed: '#/kyc/pending?demo=1' },
+    // until crm-demo/ is on the site the frame shows the placeholder (the page checks the folder first)
+    live: false }
 };
 </script>
 <script>
@@ -200,7 +202,7 @@ window.NT_BO = {
   const $ = id => document.getElementById(id);
   const hash = () => '#l=' + lang + '&case=' + cs;
   function view() {
-    const c = D.cases[cs], link = D.crm.links[cs];
+    const c = D.cases[cs], link = D.crm.live && D.crm.links[cs];
     $('bo-view').innerHTML = link ? '<iframe id="bo-fr" title="Back office (CRM)" src="' + esc(D.crm.base + link) + '"></iframe>'
       : '<div class="bo-ph"><div><b>' + t('phH') + '</b>' + t('phT') + '</div></div>';
   }
