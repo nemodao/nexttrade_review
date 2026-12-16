@@ -738,7 +738,7 @@ window.NT_KYC_STR = (() => {
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
     okH: ['Đã xác minh', 'Verified', '已验证'],
     okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
-    pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng vào đúng luồng xử lý.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow to deal with it.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，即可进入对应的处理流程。'],
+    pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
     nowProfile: ['Profile', 'Profile', '个人中心'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
     againD: ['Về Home ở tab này, xoá sạch dữ liệu để điền lại từ đầu.', 'Back to Home in this tab, with everything cleared, to fill it in again.', '在本标签页回到首页并清空数据，重新填写。'],
@@ -795,7 +795,7 @@ window.NT_KYC_STR = (() => {
   let sid = OUTK ? h.get('k') || '' : null;
   if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
   const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (ml !== 'en' ? '&ml=' + ml : '') + (OUTK ? '&o=' + OUTK + '&n=' + encodeURIComponent(h.get('n') || '') : '');
-  const hashOf = () => '#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + (OUTK ? '&o=' + OUTK + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
+  const hashOf = () => '#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + (OUTK ? '&o=' + OUTK + (h.get('go') ? '&go=1' : '') + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
   const t = k => TX[k][LANGS.indexOf(lang)];
   const CFG = window.NT_KYC_CFG, H = window.NT_KYC_HINTS, L = () => LANGS.indexOf(lang);
   // panel words and hints may quote a phone label as [[label]]: it reads as on the phone, in the phone's language
@@ -895,6 +895,9 @@ window.NT_KYC_STR = (() => {
     st.pair = o; st.out = o; $('bz-ph').hidden = true; $('bz-pair').hidden = false;
     $('bz-p1').src = pairSrc(o, 'home'); $('bz-p2').src = pairSrc(o, 'profile'); dispatchEvent(new Event('resize')); render();
   }
+  // the flow opens in its own tab (go=1), so this tab keeps Home + Profile and the viewer can come back to it
+  const flowUrl = o => 'kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o + '&go=1&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || st.natName || '');
+  window.__ntApp = (m, win) => { if (!st.pair || (win !== $('bz-p1').contentWindow && win !== $('bz-p2').contentWindow)) return false; window.open(flowUrl(st.pair), '_blank'); return true; };
   function endPair(open) {
     const o = st.pair; if (!o) return; st.pair = null; $('bz-pair').hidden = true; $('bz-ph').hidden = false; $('bz-p1').src = $('bz-p2').src = 'about:blank';
     if (open) $('bz-fr').contentWindow.postMessage({ cmd: 'out', o }, '*'); dispatchEvent(new Event('resize')); render();
@@ -920,7 +923,8 @@ window.NT_KYC_STR = (() => {
     const inForm = FORM.includes(st.view) && typeof st.step === 'number';
     if (OUTK) { $('bz-pan').innerHTML = mlBar() + outTab(); return; }
     $('bz-pan').innerHTML = mlBar() +
-      '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
+      // the 3-step box belongs to filling in KYC: gone once the details are submitted
+      (st.sub || st.pair ? '' : '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>') +
       (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
         : st.sub || st.pair ? resultCards()
         : st.view === 'ne' ? '<section class="bz-card bz-hl"><h2>' + t('neH') + '</h2><p>' + fx(t('ne1')) + '</p><p>' + fx(t('ne2')) + '</p></section>'
@@ -954,7 +958,7 @@ window.NT_KYC_STR = (() => {
     render();
   });
   $('bz-fr').src = frameSrc();
-  if (OUTK && OUTK !== 'ok') showPair(OUTK);
+  if (OUTK && OUTK !== 'ok' && !h.get('go')) showPair(OUTK);
   render();
 })();
 </script>

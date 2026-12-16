@@ -8182,7 +8182,10 @@ html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibil
   };
   document.addEventListener('click', e => {
     const t = e.target; const m = t.closest('.nt-warn-btn') ? 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
-    if (!m) return; e.preventDefault(); e.stopPropagation(); parent.postMessage({ ntApp: m }, '*');
+    if (!m) return; e.preventDefault(); e.stopPropagation();
+    // the page around may open a new tab for it (same origin, called inside the tap so the browser allows the tab)
+    let done = false; try { done = !!(parent !== window && parent.__ntApp && parent.__ntApp(m, window)); } catch (err) {}
+    if (!done) parent.postMessage({ ntApp: m }, '*');
   }, true);
   window.__ntBare(); addEventListener('load', () => window.__ntBare());
 })();
