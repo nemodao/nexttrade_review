@@ -204,6 +204,7 @@ window.BZH = (() => {
     outNow: ['Tab này đang mở', 'This tab shows', '本标签页显示'],
     outSample: ['Tab này không tìm thấy dữ liệu bạn nhập, nên điện thoại dùng khách mẫu.', 'This tab has no entries of yours, so the phone uses a sample client.', '本标签页没有你填写的内容，因此手机使用示例客户。'],
     when: ['Khi', 'When', '何时'], open: ['đang xem', 'open here', '正在查看'],
+    nextDep: ['Tiếp theo: bấm Deposit để nạp lần đầu.', 'Next: tap Deposit to make a first deposit.', '下一步：点击 Deposit 进行首次入金。'],
     nextAcc: ['Tiếp theo: bấm Withdrawal để thêm tài khoản nhận tiền.', 'Next: tap Withdrawal to add an account.', '下一步：点击 Withdrawal 添加收款账户。'],
     nextWd: ['Tiếp theo: bấm Withdrawal để rút tiền.', 'Next: tap Withdrawal to withdraw.', '下一步：点击 Withdrawal 出金。'],
     nextDone: ['Bạn đã đi hết hành trình. Mở một kết quả ở trên, hoặc thử quốc gia khác.', 'You\'ve done the whole journey. Open a result, or try another country.', '你已完成整个流程。可以查看结果，或换一个国家试试。']
@@ -342,7 +343,7 @@ window.BZH = (() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
-    const d = st.done || {}, next = d.wd ? 'nextDone' : d.acc ? 'nextWd' : d.dep ? 'nextAcc' : null;
+    const d = st.done || {}, next = d.wd ? 'nextDone' : !d.dep ? (d.acc ? 'nextDep' : null) : d.acc ? 'nextWd' : 'nextAcc';
     const intro = '<section class="bz-card"><h2>' + t('introH') + '</h2>' + (next ? '<p class="bz-st">' + ht(next) + '</p>' : '<p>' + t('intro1') + '</p><p>' + t('intro2') + '</p>') + '</section>' +
       '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li><li>' + t('rule3') + '</li><li>' + t('rule4') + '</li></ul></section>';
     const wdPart = st.area === 'acc' || st.area === 'wd';
