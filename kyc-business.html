@@ -91,7 +91,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 }
 </style>
 <!--rvfit--><style>
-/* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+/* On a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
 @media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
   .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
 </style><script>
@@ -212,11 +212,11 @@ window.NT_KYC_HINTS = {
     declaration: [['Cam kết', 'Declaration', '声明'], ['Khách xác nhận không phải công dân Mỹ / người cư trú thuế Mỹ và không phải người có ảnh hưởng chính trị (PEP). Nếu có một mục đúng, luồng dừng lại (không đủ điều kiện).',
       'Client confirms they are not a US citizen / US tax resident and not a politically exposed person. If one applies, the flow stops (not eligible).',
       '客户确认自己不是美国公民 / 美国税务居民，也不是政治公众人物（PEP）。如有任一情况，流程将停止（不符合条件）。']],
-    occupation: [['Nghề nghiệp', 'Occupation', '职业'], ['Chọn một. "Other" cần mô tả ngắn.', 'Pick one. "Other" needs a short description.', '选择一项。选 "Other" 需简短说明。']],
+    occupation: [['Nghề nghiệp', 'Occupation', '职业'], ['Chọn một. [[Other (please specify)]] cần mô tả ngắn.', 'Pick one. [[Other (please specify)]] needs a short description.', '选择一项。选[[Other (please specify)]]需简短说明。']],
     income: [['Thu nhập năm', 'Annual income', '年收入'], ['Tính bằng USD. Tài khoản chỉ dùng USD.', 'In USD. Accounts are USD only.', '以美元计。账户仅支持美元。']],
-    funds: [['Nguồn tiền', 'Source of funds', '资金来源'], ['Chọn mọi mục phù hợp. "Other" cần mô tả ngắn.', 'Pick all that apply. "Other" needs a short description.', '选择所有适用项。选 "Other" 需简短说明。']],
+    funds: [['Nguồn tiền', 'Source of funds', '资金来源'], ['Chọn mọi mục phù hợp. [[Other (please specify)]] cần mô tả ngắn.', 'Pick all that apply. [[Other (please specify)]] needs a short description.', '选择所有适用项。选[[Other (please specify)]]需简短说明。']],
     experience: [['Kinh nghiệm giao dịch đòn bẩy', 'Leveraged trading experience', '杠杆交易经验'], ['Chọn một.', 'Pick one.', '选择一项。']],
-    products: [['Sản phẩm đã giao dịch', 'Products traded', '交易过的产品'], ['Không bắt buộc. "None" bỏ chọn các mục khác.', 'Optional. "None" clears the others.', '选填。选 "None" 会清除其他选项。']],
+    products: [['Sản phẩm đã giao dịch', 'Products traded', '交易过的产品'], ['Không bắt buộc. [[None]] bỏ chọn các mục khác.', 'Optional. [[None]] clears the others.', '选填。选[[None]]会清除其他选项。']],
     consent: [['Xác nhận', 'Consent', '确认'], ['Bắt buộc trước khi nộp.', 'Required before submitting.', '提交前必须勾选。']]
   },
   // step overview when no field is chosen yet: title, required fields, optional fields
@@ -281,7 +281,7 @@ window.NT_KYC_HINTS = {
     Indonesia: 'Indonesia', Philippines: 'Philippines', India: 'Ấn Độ', Japan: 'Nhật Bản', 'South Korea': 'Hàn Quốc', Australia: 'Úc', 'United States': 'Mỹ' },
   words: {
     front: ['mặt trước', 'front', '正面'], back: ['mặt sau', 'back', '背面'], photo_page: ['trang ảnh', 'photo page', '照片页'],
-    expOptional: ['Có ngày, hoặc tick "{l}"', 'Date, or tick "{l}"', '填写日期，或勾选"{l}"'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
+    expOptional: ['Có ngày, hoặc tick [[{l}]]', 'Date, or tick [[{l}]]', '填写日期，或勾选[[{l}]]'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
     forCountry: ['Với {c}', 'For {c}', '{c}的证件要求'], doc: ['Giấy tờ', 'Document', '证件'], fmt: ['Định dạng số', 'Number format', '号码格式'], sides: ['Ảnh', 'Photos', '照片'],
     exp: ['Hạn', 'Expiry', '有效期'], note: ['Lưu ý', 'Note', '提示'], example: ['Ví dụ', 'Example', '示例'], fill: ['Điền ví dụ', 'Fill example', '填入示例'],
     photosEx: ['ảnh mẫu cho mọi mặt cần chụp', 'sample photos for every side needed', '为所有需要的面添加示例照片'],
@@ -295,7 +295,7 @@ window.NT_KYC_HINTS = {
     future: ['Bước tiếp theo, chúng tôi dự định thử một công cụ quét giấy tờ của khách và tự điền thông tin.', 'Next, we plan to try a tool that scans the client\'s ID and fills in the details automatically.',
       '下一步，我们计划试用一款扫描客户证件并自动填写信息的工具。'],
     numH: ['Thử kiểm tra số giấy tờ', 'Try the number check', '试一试号码校验'],
-    numLead: ['Copy một số rồi dán vào ô "Document number" trên điện thoại.', 'Copy a number and paste it into "Document number" on the phone.', '复制一个号码，粘贴到手机上的 "Document number" 输入框。'],
+    numLead: ['Copy một số rồi dán vào ô [[Document number]] trên điện thoại.', 'Copy a number and paste it into [[Document number]] on the phone.', '复制一个号码，粘贴到手机上的[[Document number]]输入框。'],
     nameH: ['Thử kiểm tra họ tên', 'Try the name check', '试一试姓名校验'],
     nameLead: ['Copy một tên rồi dán vào ô tên trên điện thoại.', 'Copy a name and paste it into the name field on the phone.', '复制一个姓名，粘贴到手机上的姓名输入框。'],
     validName: ['Tên hợp lệ', 'Valid name', '有效姓名'], invalidName: ['Tên sai', 'Wrong name', '错误姓名'],
@@ -765,18 +765,20 @@ window.NT_KYC_STR = (() => {
   // a button name the panel quotes ([[label]]) reads as on the phone, in the phone's language
   const SM = window.NT_KYC_STR || { t: {} };
   // a button name reads in quotes so the sentence around it stays readable (“Fix and resubmit”)
-  const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => '“' + esc((ml !== 'en' && SM.t[k] && SM.t[k][ml] || k).replace('{n}', '2')) + '”');
+  const ph = k => ml !== 'en' && SM.t[k] && SM.t[k][ml] || k;   // a phone label in the phone's language
+  const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => '“' + esc(ph(k).replace('{n}', '2')) + '”');
   let sid = OUTK ? h.get('k') || '' : null;
   if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
   const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (ml !== 'en' ? '&ml=' + ml : '') + (OUTK ? '&o=' + OUTK + '&n=' + encodeURIComponent(h.get('n') || '') : '');
   const hashOf = () => '#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + (OUTK ? '&o=' + OUTK + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
   const t = k => TX[k][LANGS.indexOf(lang)];
   const CFG = window.NT_KYC_CFG, H = window.NT_KYC_HINTS, L = () => LANGS.indexOf(lang);
-  const w = k => H.words[k][L()];
+  // panel words and hints may quote a phone label as [[label]]: it reads as on the phone, in the phone's language
+  const w = k => fx(H.words[k][L()]);
   const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const cname = name => { const c = CFG.COUNTRIES.find(x => x[0] === name); return lang === 'vi' ? (H.namesVi[name] || name) : lang === 'zh' && c ? c[1] : name; };
   const sidesOf = code => CFG.T[code].sides.map(k => w(k)).join(' + ');
-  const expOf = (code, short) => { const d = CFG.T[code]; return d.expiry === 'none' ? w('expNone') : d.expiry === 'required' ? w('expRequired') : short ? w('expShort') : w('expOptional').replace('{l}', d.longTermLabel); };
+  const expOf = (code, short) => { const d = CFG.T[code]; return d.expiry === 'none' ? w('expNone') : d.expiry === 'required' ? w('expRequired') : short ? w('expShort') : fx(H.words.expOptional[L()].replace('{l}', d.longTermLabel)); };
   const FORM = ['doc', 'addr', 'fin', 'country', 'rcountry'];
   const STEP1 = ['docType', 'number', 'photos', 'fullName', 'latinName', 'dob', 'gender', 'expiry'];
 
@@ -787,7 +789,7 @@ window.NT_KYC_STR = (() => {
     const ex = st.field === 'dob' && st.fromId ? '<p class="bz-ex">' + w('fromId') + '</p>'
       : exTxt ? '<div class="bz-ex"><span>' + w('example') + ': ' + exTxt + '</span><button class="bz-fill" id="bz-fill">' + w('fill') + '</button></div>' : '';
     const bad = st.example == null ? null : st.field === 'number' ? H.badNum[st.docCode] : st.field === 'fullName' ? H.badName[st.nat] || H.badName.OTHER : st.field === 'latinName' ? H.badName.latin : null;
-    return '<section class="bz-card"><div class="bz-now">' + H.steps[st.step][0][L()] + '</div><h2>' + f[0][L()] + '</h2><p>' + f[1][L()] + '</p>' + (bad ? tryBlock(bad) : ex) +
+    return '<section class="bz-card"><div class="bz-now">' + H.steps[st.step][0][L()] + '</div><h2>' + f[0][L()] + '</h2><p>' + fx(f[1][L()]) + '</p>' + (bad ? tryBlock(bad) : ex) +
       (st.step === 1 && STEP1.includes(st.field) ? countryBox() : '') + '</section>';
   }
   // ID number, full name, Pinyin: a valid and a wrong value to copy and paste, and Fill example (highlight)
@@ -801,7 +803,7 @@ window.NT_KYC_STR = (() => {
   // what the chosen nationality and document mean
   function countryBox() {
     const code = st.docCode, note = H.notes[st.nat], row = (k, v) => '<div><span>' + w(k) + '</span><b>' + v + '</b></div>';
-    return '<div class="bz-cbox"><h3>' + w('forCountry').replace('{c}', esc(cname(st.natName))) + '</h3>' + row('doc', esc(CFG.T[code].label)) + row('fmt', H.docFmt[code][L()]) +
+    return '<div class="bz-cbox"><h3>' + w('forCountry').replace('{c}', esc(cname(st.natName))) + '</h3>' + row('doc', esc(ph(CFG.T[code].label))) + row('fmt', H.docFmt[code][L()]) +
       row('sides', sidesOf(code)) + row('exp', esc(expOf(code))) + (note ? row('note', note[L()]) : '') + '</div>';
   }
   // no field yet: the step, what is required
@@ -816,7 +818,7 @@ window.NT_KYC_STR = (() => {
   function scaleCard() {
     const groups = Object.keys(CFG.BY).filter(g => g !== 'OTHER');
     const rows = groups.map(g => { const code = CFG.BY[g][0];
-      return '<tr' + (st.nat === g ? ' class="is-on"' : '') + '><td>' + esc(cname(CFG.GROUP_NAME[g])) + '</td><td>' + esc(CFG.T[code].label) + '</td><td>' + sidesOf(code) + '</td></tr>'; }).join('');
+      return '<tr' + (st.nat === g ? ' class="is-on"' : '') + '><td>' + esc(cname(CFG.GROUP_NAME[g])) + '</td><td>' + esc(ph(CFG.T[code].label)) + '</td><td>' + sidesOf(code) + '</td></tr>'; }).join('');
     const inv = H.invite.map(g => '<button class="bz-pick' + (st.nat === g ? ' is-on' : '') + '" data-pick="' + esc(CFG.GROUP_NAME[g]) + '">' + esc(cname(CFG.GROUP_NAME[g])) + '</button>').join('');
     return '<section class="bz-card bz-hl"><h2>' + w('scaleH') + '</h2><p>' + w('scaleLead') + '</p>' +
       '<table class="bz-tb"><tr><th>' + w('country') + '</th><th>' + w('nationalId') + '</th><th>' + w('sides') + '</th></tr>' + rows + '</table>' +

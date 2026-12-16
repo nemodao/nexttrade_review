@@ -7614,7 +7614,7 @@ window.NT_KYC_STR = (() => {
     const nameTrim = st.fullName.trim();
     // outside China the name is typed in English: A–Z, space, hyphen, apostrophe (no accents)
     const enName = nat !== 'CN', enBad = enName && nameTrim.length > 0 && !/^[A-Za-z][A-Za-z '\-]*$/.test(nameTrim);
-    // China: Chinese characters only, rare ones included, and the · of minority names (阿依古丽·买买提); at least 2 characters (KYC spec 5.1)
+    // China: Chinese characters only, rare ones included, and the · of minority names (阿依古丽·买买提); at least 2 characters
     const hanBad = !enName && nameTrim.length > 0 && !/^[\p{Script=Han}·]+$/u.test(nameTrim), nameLen = enName ? nameTrim.length : [...nameTrim.replace(/·/g, '')].length;
     const nameError = !st.nameTouched || !nameTrim ? '' : enBad ? 'Use English letters (A–Z) only.' : hanBad ? 'Use Chinese characters only.' : nameLen < 2 ? (enName ? 'Enter your full name in English.' : 'Enter your full name as it appears on your ID.') : '';
     const showLatin = nat === 'CN', latinTrim = st.latinName.trim();
@@ -8236,9 +8236,9 @@ window.NT_KYC_STR = (() => {
       case 'number': { const x = pass ? PASS_EXAMPLE.number : sm.number; return [x, () => { d.number = x; d.numTouched = true; }]; }
       case 'fullName': return [sm.fullName, () => { d.fullName = sm.fullName; d.nameTouched = true; }];
       case 'latinName': return v.showLatin ? [SAMPLES.CN.latinName, () => { d.latinName = SAMPLES.CN.latinName; d.latinTouched = true; }] : null;
-      case 'dob': return v.fromId ? null : ['1990-05-12', () => { d.dob = '1990-05-12'; d.dobTouched = true; S.dp = null; }];
+      case 'dob': return v.fromId ? null : [fmtDate('1990-05-12'), () => { d.dob = '1990-05-12'; d.dobTouched = true; S.dp = null; }];
       case 'expiry': { if (v.t.expiry === 'none') return null; const x = pass ? PASS_EXAMPLE.expiry : sm.expiry || '2035-05-15';
-        return [x, () => { d.expiry = x; d.longTerm = false; d.expTouched = true; S.dp = null; }]; }
+        return [fmtDate(x), () => { d.expiry = x; d.longTerm = false; d.expTouched = true; S.dp = null; }]; }
       case 'photos': return ['photos', () => { v.t.sides.forEach(k => { if (!['uploaded', 'uploading'].includes(d.uploads[k])) upload(k); }); S.sheet = null; }];
       case 'province': return avals().hasList ? [tr((REGIONS.find(r => r[0] === ax.province) || [])[1]), () => { a.province = ax.province; S.dd = null; }]
         : [ax.regionText, () => { a.regionText = ax.regionText; a.regionTouched = true; }];
@@ -8571,7 +8571,7 @@ window.NT_KYC_STR = (() => {
 })();
 </script>
 <!--rvfit--><style>
-/* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+/* On a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
 @media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
   .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
 </style><script>
