@@ -209,7 +209,7 @@ window.NT_KYC_HINTS = {
     street: [['Địa chỉ đường', 'Street address', '街道地址'], ['Đường, toà nhà, căn hộ. Ít nhất 5 ký tự.', 'Street, building, unit. At least 5 characters.', '街道、楼栋、单元。至少 5 个字符。']],
     district: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
     postal: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
-    declaration: [['Cam kết', 'Declaration', '声明'], ['Khách xác nhận không phải công dân Mỹ / người nộp thuế tại Mỹ và không phải người có ảnh hưởng chính trị (PEP). Nếu có một mục đúng, luồng dừng lại (không đủ điều kiện).',
+    declaration: [['Cam kết', 'Declaration', '声明'], ['Khách xác nhận không phải công dân Mỹ / người cư trú thuế Mỹ và không phải người có ảnh hưởng chính trị (PEP). Nếu có một mục đúng, luồng dừng lại (không đủ điều kiện).',
       'Client confirms they are not a US citizen / US tax resident and not a politically exposed person. If one applies, the flow stops (not eligible).',
       '客户确认自己不是美国公民 / 美国税务居民，也不是政治公众人物（PEP）。如有任一情况，流程将停止（不符合条件）。']],
     occupation: [['Nghề nghiệp', 'Occupation', '职业'], ['Chọn một. "Other" cần mô tả ngắn.', 'Pick one. "Other" needs a short description.', '选择一项。选 "Other" 需简短说明。']],
@@ -255,9 +255,9 @@ window.NT_KYC_HINTS = {
   },
   // the nationality sheet invites these (group codes)
   invite: ['VN', 'ID', 'MY', 'TH', 'PH', 'IN'],
-  // a wrong full name per nationality (group code), to try the error: [name, why]; latin = the Pinyin field (China)
+  // a wrong full name per nationality (group code), to try the error: [name, why], or a list of them; latin = the Pinyin field (China)
   badName: {
-    CN: ['王', ['Quá ngắn', 'Too short', '太短']],
+    CN: [['Wang Xiaoming', ['Không phải chữ Hán', 'Not Chinese characters', '非汉字']], ['王', ['Quá ngắn', 'Too short', '太短']]],
     VN: ['Nguyễn Văn An', ['Có dấu', 'Has accents', '带变音符号']],
     ID: ['A', ['Quá ngắn', 'Too short', '太短']],
     MY: ['陈伟明', ['Chữ Hán', 'Chinese characters', '汉字']],
@@ -384,7 +384,7 @@ window.NT_KYC_STR = (() => {
     'Use a JPG, PNG or HEIC photo.': '请使用 JPG、PNG 或 HEIC 格式的照片。',
     'Choose again': '重新选择',
     'Photos are still uploading.': '照片仍在上传中。',
-    'Couldn\'t save your details': '无法保存您的信息',
+    'Couldn\'t save your details': '无法保存您的资料',
     'Your ID document has expired': '您的证件已过期',
     'Update the expiry date and photos, then submit again.': '请更新有效期和照片后重新提交。',
     'Add a valid document: number, expiry date and new photos.': '请提供有效证件：号码、有效期和新照片。',
@@ -392,11 +392,12 @@ window.NT_KYC_STR = (() => {
     'Retake the front side photo': '重拍正面照片',
     'Retake the photo page': '重拍资料页',
     'Not applicable': '不适用',
-    'Your other details': '您的其他信息',
+    'Your other details': '您的其他资料',
     'To change these, contact support.': '如需修改，请联系客服。',
     'Use English letters (A–Z) only.': '只能使用英文字母（A–Z）。',
     'Enter your full name in English.': '请输入英文全名。',
     'Enter your full name as it appears on your ID.': '请按证件填写完整姓名。',
+    'Use Chinese characters only.': '请只填写中文汉字。',
     'Enter a valid date.': '请输入有效日期。',
     'You must be 18 or older.': '您必须年满 18 周岁。',
     'Enter the expiry date, or tick the box if it has none.': '请输入有效期；如无有效期，请勾选下方选项。',
@@ -558,7 +559,7 @@ window.NT_KYC_STR = (() => {
     'We\'ve received your details': '我们已收到您的资料',
     'We\'ve received your updates': '我们已收到您的更新',
     'Under review': '审核中',
-    'Our team is checking your documents. We\'ll email the result to {e}.': '我们的团队正在审核您的资料，结果将发送至 {e}。',
+    'Our team is checking your documents. We\'ll email the result to {e}.': '我们的团队正在审核您的资料，结果将通过电子邮件发送至 {e}。',
     'While you wait': '等待期间',
     '<b>Deposit and trade:</b> available now': '<b>入金和交易：</b>现在即可使用',
     '<b>Withdraw:</b> available once you\'re verified': '<b>出金：</b>验证通过后开放',
@@ -590,7 +591,7 @@ window.NT_KYC_STR = (() => {
     'The document number on the front side cannot be read.': '正面的证件号码无法辨认。',
     'The document number on the photo page cannot be read.': '资料页上的证件号码无法辨认。',
     'Your details': '您的资料',
-    'Some details could not be confirmed.': '部分信息无法确认。',
+    'Some details could not be confirmed.': '部分资料无法确认。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
     'Add a valid document.': '请提供有效证件。',
@@ -618,7 +619,7 @@ window.NT_KYC_STR = (() => {
     'Address': '地址',
     'Financial profile': '财务信息',
     'We\'re checking your details': '我们正在审核您的资料',
-    'We\'ll email the result to {e}.': '结果将发送至 {e}。',
+    'We\'ll email the result to {e}.': '结果将通过电子邮件发送至 {e}。',
     'Verified': '已验证',
     'Not verified': '未通过验证',
     'View status': '查看状态',
@@ -707,9 +708,9 @@ window.NT_KYC_STR = (() => {
     neH: ['Vì sao dừng ở đây', 'Why it stops here', '为什么在这里结束'],
     ne1: ['Bạn đã chọn [[One of these applies to me]] ở phần cam kết: công dân hoặc người cư trú thuế Mỹ, hoặc người có ảnh hưởng chính trị (PEP). App không nhận các trường hợp này nên dừng xác minh tại đây.',
       'You picked [[One of these applies to me]] in the declaration: a US citizen or US tax resident, or a politically exposed person (PEP). The app does not accept these, so verification stops here.',
-      '您在声明中选择了 [[One of these applies to me]]：美国公民或美国税务居民，或政治公众人物（PEP）。应用不接受这些情况，因此验证在此结束。'],
+      '你在声明中选择了[[One of these applies to me]]：美国公民或美国税务居民，或政治公众人物（PEP）。应用不接受这些情况，因此验证在此结束。'],
     ne2: ['Bấm [[Change my answers]] để quay lại phần cam kết, hoặc [[Back to home]] để về trang chủ.', 'Tap [[Change my answers]] to go back to the declaration, or [[Back to home]] to leave.',
-      '点 [[Change my answers]] 返回声明，或点 [[Back to home]] 回到首页。'],
+      '点[[Change my answers]]返回声明，或点[[Back to home]]回到首页。'],
     // after Submitted: the results, each in a new tab
     outH: ['Sau khi nộp', 'What happens next', '提交之后'],
     outLead: ['Sau khi duyệt, khách nhận email báo kết quả, mở app sẽ thấy một trong các tình huống dưới. Mỗi nút mở tab mới với dữ liệu bạn vừa nhập.',
@@ -763,7 +764,8 @@ window.NT_KYC_STR = (() => {
   let ml = MLS.some(x => x[0] === h.get('m')) ? h.get('m') : 'en';
   // a button name the panel quotes ([[label]]) reads as on the phone, in the phone's language
   const SM = window.NT_KYC_STR || { t: {} };
-  const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => esc((ml !== 'en' && SM.t[k] && SM.t[k][ml] || k).replace('{n}', '2')));
+  // a button name reads in quotes so the sentence around it stays readable (“Fix and resubmit”)
+  const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => '“' + esc((ml !== 'en' && SM.t[k] && SM.t[k][ml] || k).replace('{n}', '2')) + '”');
   let sid = OUTK ? h.get('k') || '' : null;
   if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
   const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (ml !== 'en' ? '&ml=' + ml : '') + (OUTK ? '&o=' + OUTK + '&n=' + encodeURIComponent(h.get('n') || '') : '');
@@ -793,7 +795,7 @@ window.NT_KYC_STR = (() => {
     const num = st.field === 'number', cp = (v, k, why) => '<div class="bz-num"><span>' + w(k) + (why ? ' · ' + why : '') + '</span><code>' + esc(v) + '</code>' +
       '<button class="bz-copy" data-copy="' + esc(v) + '">' + w('copy') + '</button></div>';
     return '<div class="bz-hl"><h3>' + w(num ? 'numH' : 'nameH') + '</h3><p>' + w(num ? 'numLead' : 'nameLead') + '</p>' +
-      cp(st.example, num ? 'valid' : 'validName') + cp(bad[0], num ? 'invalid' : 'invalidName', bad[1][L()]) +
+      cp(st.example, num ? 'valid' : 'validName') + (Array.isArray(bad[0]) ? bad : [bad]).map(b => cp(b[0], num ? 'invalid' : 'invalidName', b[1][L()])).join('') +
       '<p class="bz-hl-tip">' + w('invalidTip') + '</p><button class="bz-fill" id="bz-fill">' + w('fill') + '</button></div>';
   }
   // what the chosen nationality and document mean

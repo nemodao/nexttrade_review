@@ -6156,6 +6156,7 @@ html[data-biz] .dev { margin: 0; }
 
 /* date sheet (16 Dec): day / month / year wheels, the chosen row sits in the band, Done below */
 .ky-dp .dp-wheel { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.3fr; gap: 4px; height: 220px; margin: 16px var(--space-gutter) 0; }
+.ky-dp .dp-wheel.is-ymd { grid-template-columns: 1.3fr 1.2fr 1fr; }
 .ky-dp .dp-band { position: absolute; left: 0; right: 0; top: 88px; height: 44px; border-radius: var(--radius-box); pointer-events: none; }
 .ky-dp .dp-col { position: relative; height: 220px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; outline: none;
   -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); }
@@ -7241,7 +7242,7 @@ window.NT_KYC_STR = (() => {
     'Use a JPG, PNG or HEIC photo.': '请使用 JPG、PNG 或 HEIC 格式的照片。',
     'Choose again': '重新选择',
     'Photos are still uploading.': '照片仍在上传中。',
-    'Couldn\'t save your details': '无法保存您的信息',
+    'Couldn\'t save your details': '无法保存您的资料',
     'Your ID document has expired': '您的证件已过期',
     'Update the expiry date and photos, then submit again.': '请更新有效期和照片后重新提交。',
     'Add a valid document: number, expiry date and new photos.': '请提供有效证件：号码、有效期和新照片。',
@@ -7249,11 +7250,12 @@ window.NT_KYC_STR = (() => {
     'Retake the front side photo': '重拍正面照片',
     'Retake the photo page': '重拍资料页',
     'Not applicable': '不适用',
-    'Your other details': '您的其他信息',
+    'Your other details': '您的其他资料',
     'To change these, contact support.': '如需修改，请联系客服。',
     'Use English letters (A–Z) only.': '只能使用英文字母（A–Z）。',
     'Enter your full name in English.': '请输入英文全名。',
     'Enter your full name as it appears on your ID.': '请按证件填写完整姓名。',
+    'Use Chinese characters only.': '请只填写中文汉字。',
     'Enter a valid date.': '请输入有效日期。',
     'You must be 18 or older.': '您必须年满 18 周岁。',
     'Enter the expiry date, or tick the box if it has none.': '请输入有效期；如无有效期，请勾选下方选项。',
@@ -7415,7 +7417,7 @@ window.NT_KYC_STR = (() => {
     'We\'ve received your details': '我们已收到您的资料',
     'We\'ve received your updates': '我们已收到您的更新',
     'Under review': '审核中',
-    'Our team is checking your documents. We\'ll email the result to {e}.': '我们的团队正在审核您的资料，结果将发送至 {e}。',
+    'Our team is checking your documents. We\'ll email the result to {e}.': '我们的团队正在审核您的资料，结果将通过电子邮件发送至 {e}。',
     'While you wait': '等待期间',
     '<b>Deposit and trade:</b> available now': '<b>入金和交易：</b>现在即可使用',
     '<b>Withdraw:</b> available once you\'re verified': '<b>出金：</b>验证通过后开放',
@@ -7447,7 +7449,7 @@ window.NT_KYC_STR = (() => {
     'The document number on the front side cannot be read.': '正面的证件号码无法辨认。',
     'The document number on the photo page cannot be read.': '资料页上的证件号码无法辨认。',
     'Your details': '您的资料',
-    'Some details could not be confirmed.': '部分信息无法确认。',
+    'Some details could not be confirmed.': '部分资料无法确认。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
     'Add a valid document.': '请提供有效证件。',
@@ -7475,7 +7477,7 @@ window.NT_KYC_STR = (() => {
     'Address': '地址',
     'Financial profile': '财务信息',
     'We\'re checking your details': '我们正在审核您的资料',
-    'We\'ll email the result to {e}.': '结果将发送至 {e}。',
+    'We\'ll email the result to {e}.': '结果将通过电子邮件发送至 {e}。',
     'Verified': '已验证',
     'Not verified': '未通过验证',
     'View status': '查看状态',
@@ -7612,7 +7614,9 @@ window.NT_KYC_STR = (() => {
     const nameTrim = st.fullName.trim();
     // outside China the name is typed in English: A–Z, space, hyphen, apostrophe (no accents)
     const enName = nat !== 'CN', enBad = enName && nameTrim.length > 0 && !/^[A-Za-z][A-Za-z '\-]*$/.test(nameTrim);
-    const nameError = !st.nameTouched || !nameTrim ? '' : enBad ? 'Use English letters (A–Z) only.' : nameTrim.length < 2 ? (enName ? 'Enter your full name in English.' : 'Enter your full name as it appears on your ID.') : '';
+    // China: Chinese characters only, rare ones included, and the · of minority names (阿依古丽·买买提); at least 2 characters (KYC spec 5.1)
+    const hanBad = !enName && nameTrim.length > 0 && !/^[\p{Script=Han}·]+$/u.test(nameTrim), nameLen = enName ? nameTrim.length : [...nameTrim.replace(/·/g, '')].length;
+    const nameError = !st.nameTouched || !nameTrim ? '' : enBad ? 'Use English letters (A–Z) only.' : hanBad ? 'Use Chinese characters only.' : nameLen < 2 ? (enName ? 'Enter your full name in English.' : 'Enter your full name as it appears on your ID.') : '';
     const showLatin = nat === 'CN', latinTrim = st.latinName.trim();
     const latinBad = latinTrim.length > 0 && !/^[A-Za-z][A-Za-z '\-]*$/.test(latinTrim);
     const latinError = (showLatin && st.latinTouched && latinBad) ? 'Use English letters (A–Z) only.' : '';
@@ -7636,7 +7640,7 @@ window.NT_KYC_STR = (() => {
     const states = t.sides.map(k => st.uploads[k] || 'empty');
     const missing = [];
     if (!numOk) missing.push('document number');
-    if (!nameTrim || nameError || enBad || nameTrim.length < 2) missing.push('full name');
+    if (!nameTrim || nameError || enBad || hanBad || nameLen < 2) missing.push('full name');
     if (showLatin && (!latinTrim || latinBad)) missing.push('name in English letters');
     if (!dob || dobError) missing.push('date of birth');
     if (!gender) missing.push('gender');
@@ -7825,11 +7829,13 @@ window.NT_KYC_STR = (() => {
     const col = (k, label, items) => '<div class="dp-col" data-k="' + k + '" tabindex="0" role="listbox" aria-label="' + label + '"><i class="dp-pad"></i><i class="dp-pad"></i>' +
       items.map(([v, l, x]) => '<div class="dp-it' + (v === p[k] ? ' is-on' : '') + (x ? ' is-x' : '') + '" role="option" aria-selected="' + (v === p[k]) + '" data-v="' + v + '">' + l + '</div>').join('') +
       '<i class="dp-pad"></i><i class="dp-pad"></i></div>';
-    const days = []; for (let i = 1; i <= 31; i++) days.push([i, String(i), i > max]);
+    const zh = ML === 'zh', days = []; for (let i = 1; i <= 31; i++) days.push([i, String(i) + (zh ? '日' : ''), i > max]);
+    const cd = col('d', tr('Day'), days), cm = col('m', tr('Month'), monOf().map((l, i) => [i + 1, l])), cy = col('y', tr('Year'), dpYears(p.f).map(y => [y, String(y) + (zh ? '年' : '')]));
     return '<div class="ky-ov ky-ps ky-dp"><div class="o-scrim" data-act="dpclose"></div>' +
       '<div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="dpT"><div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
       '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic('calendar') + '</div><div class="o-title" id="dpT">' + tr(DP_TITLE[p.f]) + '</div></div></div>' +
-      '<div class="dp-wheel"><div class="dp-band k-box" aria-hidden="true"></div>' + col('d', tr('Day'), days) + col('m', tr('Month'), monOf().map((l, i) => [i + 1, l])) + col('y', tr('Year'), dpYears(p.f).map(y => [y, String(y)])) + '</div>' +
+      // 中文 reads 年 / 月 / 日 like its dates (1990年5月12日); English reads day / month / year
+      '<div class="dp-wheel' + (zh ? ' is-ymd' : '') + '"><div class="dp-band k-box" aria-hidden="true"></div>' + (zh ? cy + cm + cd : cd + cm + cy) + '</div>' +
       '<div class="dp-foot">' + btn('Done', 'dpdone') + '</div></div></div>';
   }
   // wheels: snap scrolling picks the row in the band; a tap scrolls that row in; arrow keys step
