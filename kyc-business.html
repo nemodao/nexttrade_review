@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextTrade · Identity verification walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* page chrome: fixed dark literals (bz-*), never tokens; only the phone shows the design */
+html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
+body { min-height: 100vh; }
+.bz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
+.bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.bz-brand i { width: 28px; height: 28px; border-radius: 8px; background: #17B6D3; color: #0B1F24; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+.bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
+.bz-main { display: flex; justify-content: center; align-items: flex-start; gap: 32px; padding: 24px 24px 48px; }
+.bz-ph { flex: none; width: 426px; height: 898px; }
+.bz-ph iframe { display: block; width: 426px; height: 898px; border: 0; background: transparent; transform-origin: 0 0; }
+.bz-pan { width: 380px; flex: none; display: grid; gap: 16px; position: sticky; top: 24px; }
+.bz-card { padding: 20px; border-radius: 20px; background: #1C1C1F; }
+.bz-card h2 { margin: 0 0 8px; font-size: 17px; line-height: 24px; font-weight: 600; color: #fff; }
+.bz-card p { margin: 0 0 8px; color: #C7C7CC; }
+.bz-card p:last-child { margin-bottom: 0; }
+.bz-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.bz-steps li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #232327; color: #C7C7CC; }
+.bz-steps li b { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #2C2C30; color: #fff; font-size: 12px; }
+.bz-steps li.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bz-steps li.is-on b { background: #17B6D3; color: #0B1F24; }
+.bz-steps li.is-done b { background: #1F4D33; color: #8FE3B0; }
+.bz-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.bz-rules { margin: 0; padding-left: 18px; color: #C7C7CC; }
+.bz-rules li + li { margin-top: 4px; }
+@media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
+@media (max-width: 900px) {
+  .bz-top { padding: 12px 16px; }
+  .bz-main { flex-direction: column; align-items: center; gap: 20px; padding: 16px 12px 40px; }
+  .bz-pan { width: 100%; max-width: 426px; position: static; }
+}
+</style>
+<!--rvfit--><style>
+/* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+@media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
+  .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
+</style><script>
+(() => {
+  if (self !== top) return;   // a page shown inside another review page (Buka Akun's frames) keeps its size
+  const sel = '.dev, .rv-ph, .mo-cell';
+  const fit = () => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, touch = matchMedia('(pointer: coarse)').matches;
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.parentElement.closest(sel)) return;
+      el.style.zoom = '';
+      const r = el.getBoundingClientRect(), ring = el.classList.contains('rv-ph') ? 22 : 0;
+      let z = Math.min(1, (vw - 20) / (r.width + ring));
+      if (touch) z = Math.min(z, (vh - 24) / (r.height + ring));
+      if (z < 1) el.style.zoom = String(Math.max(.5, Math.floor(z * 100) / 100));
+    });
+  };
+  let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', later); addEventListener('orientationchange', later);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', fit); else fit();
+  addEventListener('load', fit);
+})();
+</script><!--/rvfit-->
+</head><body>
+<header class="bz-top">
+  <div class="bz-brand"><i>N</i><span><span data-t="title"></span><small data-t="sub"></small></span></div>
+  <div class="bz-seg" id="bz-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+</header>
+<main class="bz-main">
+  <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app" src="kyc.html?biz=1"></iframe></div>
+  <aside class="bz-pan" id="bz-pan"></aside>
+</main>
+<script>/* NextTrade KYC walkthrough for business viewers. The phone is kyc.html?biz=1 (the same screens and rules as the detailed
+   KYC prototype); this page only listens to what the viewer is on and explains it. Panel text in VI / EN / ZH. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const TX = {
+    title: ['Xác minh danh tính · bản trải nghiệm', 'Identity verification walkthrough', '身份验证体验版'],
+    sub: ['Tự điền như một khách hàng thật', 'Fill it in as a real client would', '像真实客户一样填写'],
+    introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
+    intro1: ['Bấm Start KYC trên điện thoại và tự điền 3 bước tới khi nộp xong. Mọi nút đều hoạt động như app thật.',
+      'Tap Start KYC on the phone and fill in the 3 steps until you submit. Everything works as in the real app.',
+      '点击手机上的 Start KYC，填写 3 个步骤直到提交。所有操作都与真实 App 一致。'],
+    intro2: ['Lỗi chỉ hiện khi bạn nhập sai thật. Mockup chỉ có tiếng Anh.',
+      'Errors show only when something you enter is actually wrong. The app screens are in English only.',
+      '只有输入确实有误时才会显示错误。App 画面仅有英文。'],
+    rulesH: ['Ai được làm gì', 'What clients can do', '客户权限'],
+    rule1: ['Ai cũng có thể nạp tiền và giao dịch ngay, trước khi xác minh.', 'Anyone can deposit and trade right away, before verification.', '任何人在验证前都可以立即入金和交易。'],
+    rule2: ['Rút tiền chỉ mở sau khi hồ sơ được duyệt.', 'Withdrawals open only after verification is approved.', '验证通过后才能出金。'],
+    stepsH: ['3 bước', '3 steps', '3 个步骤'],
+    s1: ['Giấy tờ tùy thân', 'ID document', '身份证件'],
+    s2: ['Địa chỉ', 'Address', '地址'],
+    s3: ['Hồ sơ tài chính', 'Financial profile', '财务信息'],
+    nowStart: ['Chưa bắt đầu', 'Not started', '尚未开始'],
+    nowLoad: ['Đang mở', 'Opening', '正在打开'],
+    nowStep: ['Bước {n} / 3', 'Step {n} of 3', '第 {n} 步 / 共 3 步'],
+    nowPaused: ['Đang dừng ở bước {n} · bấm Continue verification để làm tiếp', 'Paused at step {n} · tap Continue verification to go on', '停在第 {n} 步 · 点击 Continue verification 继续'],
+    nowDone: ['Đã nộp', 'Submitted', '已提交'],
+    nowNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件']
+  };
+  const LANGS = ['vi', 'en', 'zh'];
+  const h = new URLSearchParams(location.hash.slice(1));
+  let lang = LANGS.includes(h.get('l')) ? h.get('l') : 'en';
+  let st = { view: 'start', step: 1 };
+  const t = k => TX[k][LANGS.indexOf(lang)];
+
+  function now() {
+    if (st.view === 'start') return st.sub ? t('nowDone') : st.last ? t('nowPaused').replace('{n}', st.last) : t('nowStart');
+    if (st.view === 'load') return t('nowLoad');
+    if (st.view === 'ne') return t('nowNe');
+    if (st.step === 'r') return t('nowDone');
+    return t('nowStep').replace('{n}', st.step);
+  }
+  function render() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
+    const n = st.sub ? 4 : st.view === 'start' ? st.last || 0 : typeof st.step === 'number' ? st.step : st.step === 'r' ? 4 : 0;
+    const li = (i, k) => '<li class="' + (n === i ? 'is-on' : n > i ? 'is-done' : '') + '"><b>' + (n > i ? '✓' : i) + '</b>' + t(k) + '</li>';
+    $('bz-pan').innerHTML =
+      '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
+      '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
+      '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>';
+  }
+  $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v;
+    history.replaceState(null, '', '#l=' + lang); render(); });
+  addEventListener('message', e => {
+    const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
+    const step = m.view === 'start' ? 0 : m.step;
+    if (m.view === 'submitted') st.sub = true;
+    if (m.view === st.view && step === st.step && m.field === st.field) return;
+    if (typeof m.step === 'number' && m.view !== 'start') st.last = m.step;
+    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, docCode: m.docCode });
+    render();
+  });
+  render();
+})();
+</script>
+</body></html>

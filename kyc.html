@@ -5828,6 +5828,11 @@ body { padding: 0 16px 48px; }
 .rv-spec td:first-child { color: #FFFFFF; width: 38%; }
 .rv-spec code { color: #7FD7E6; font-size: 12px; }
 .rv-row[hidden] { display: none; }
+/* Business page (?biz=1): only the phone shows, the page around it is kyc-business.html */
+html[data-biz], html[data-biz] body { background: transparent; }
+html[data-biz] body { padding: 0; overflow: hidden; }
+html[data-biz] .rv-top, html[data-biz] .rv-note, html[data-biz] .rv-spec { display: none; }
+html[data-biz] .dev { margin: 0; }
 .rv-pend { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; background: #3A2F17; color: #E0B35A; }
 
 /* the phone frame (Home's) */
@@ -6137,6 +6142,17 @@ body { padding: 0 16px 48px; }
 .ky-ps .o-opt .ky-cn { flex: 1; min-width: 0; }
 .ky-ps .o-opt-n { flex: 1; min-width: 0; }
 .ky-ps .ky-empty { padding-top: 8px; }
+
+/* Business page (?biz=1): minimal Home with Start KYC */
+.ky-bz { gap: 16px; padding-top: 8px; }
+.ky-bz .ky-ne-box { margin-top: 0; }
+.ky-bz-acct { padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 4px; }
+.ky-bz-acct span { font: var(--type-meta); letter-spacing: var(--type-meta-ls); color: var(--c-t2); }
+.ky-bz-acct b { font: var(--type-home-hero); letter-spacing: var(--type-home-hero-ls); font-weight: 600; color: var(--c-t1); }
+.ky-bz-acct small { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
+.ky-bz-card p { margin: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
+.ky-bz-card .m-tag { justify-self: start; }
+.ky-bz-card p b { color: var(--c-t1); }
 </style>
 </head><body>
 <div class="rv-top">
@@ -7086,6 +7102,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 <script>/* NextTrade KYC prototype. Copy, rules and states as agreed for KYC; the look = NextTrade tokens + kit. One state object, one render. */
 (() => {
   const q = new URLSearchParams(location.search);
+  // ?biz=1: the Business page (kyc-business.html) shows this same KYC inside its own frame: no review rows, starts on a minimal Home
+  // with Start KYC, empty forms, saves always succeed. Every biz-only path checks BIZ; without it nothing here changes.
+  const BIZ = q.get('biz') === '1';
+  if (BIZ) document.documentElement.dataset.biz = '';
   const root = document.getElementById('ky'), scr = document.getElementById('scr'), dev = document.getElementById('dev');
   const ic = (n, st) => IC[n].replace('<svg ', '<svg class="k-icon"' + (st ? ' style="' + st + '"' : '') + ' ');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7524,6 +7544,19 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '</div></div><div class="ky-foot">' + foot + '</div></div>';
   }
 
+  // ---------- Business: minimal Home with Start KYC (biz only) ----------
+  function startScreen() {
+    const sub = S.bizSub, row = (i, t) => '<div>' + ic(i) + '<span>' + t + '</span></div>';
+    const card = sub
+      ? '<div class="ky-ne-box k-box k-rim ky-bz-card"><span class="m-tag m-tag-warn"><span class="m-tag-l">Under review</span></span><h2>We\'re checking your details</h2>' +
+        '<p>We\'ll email the result to <b>w•••@example.com</b>.</p>' + row('check', '<b>Deposit and trade:</b> available now') + row('lock', '<b>Withdraw:</b> available once you\'re verified') + '</div>'
+      : '<div class="ky-ne-box k-box k-rim ky-bz-card"><h2>Verify your identity</h2><p>3 short steps. You can deposit and trade now; withdrawals open once you\'re verified.</p>' +
+        row('id-card', '<b>1</b> · Your ID document') + row('map-pin', '<b>2</b> · Address') + row('briefcase', '<b>3</b> · Financial profile') + '</div>';
+    return '<div class="ky">' + headPlain('Home') + '<div class="ky-scroll"><div class="ky-in ky-bz">' +
+      '<div class="ky-bz-acct k-box k-rim"><span>Live account · 8800123</span><b>0.00 <small>USD</small></b></div>' + card + '</div></div>' +
+      '<div class="ky-foot">' + (sub ? btn('View status', 'bzstatus', 'glass') : btn(S.bizGo ? 'Continue verification' : 'Start KYC', 'bzstart')) + '</div></div>';
+  }
+
   // ---------- results ----------
   const headPlain = title => '<div class="ky-head ky-head-plain"><h1 class="ky-title">' + title + '</h1></div>';
   function submittedScreen() {
@@ -7630,7 +7663,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0, pl = root.querySelector('.ps-list'), ptop = pl ? pl.scrollTop : 0;
     let html = S.view === 'country' ? docScreen() : S.view === 'rcountry' ? addrScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : docScreen();
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'start' ? startScreen() : docScreen();
     // results: Submitted / Approved, and Not eligible when opened as a result (from step 2 it stays step 2)
     S.step = S.view === 'load' ? 'l' : S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     const sh = S.view === 'country' || S.view === 'rcountry' ? countrySheet() : ddSheet();
@@ -7642,7 +7675,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     lastView = S.view;
     if (id) { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} } }
     scr.classList.toggle('is-cam', S.view === 'camera');
-    marks(); kit();
+    marks(); kit(); if (BIZ) { if (S.view === 'submitted') S.bizSub = true; post(); }
   }
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
@@ -7667,6 +7700,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     Object.assign(S.d, { docCode: null, number: '', numTouched: false, expiry: '', longTerm: false, uploads: { front: 'empty', back: 'empty', photo_page: 'empty' } });
     clearTimers();
   }
+
+  // ---------- Business: tell the page around the frame what the viewer is on (biz only) ----------
+  const fieldNow = () => {
+    if (S.view === 'country') return 'nationality'; if (S.view === 'rcountry') return 'residence'; if (S.dd) return S.dd;
+    if (S.sheet || S.view === 'camera' || S.view === 'denied') return 'photos';
+    const a = document.activeElement; return a && root.contains(a) && a.dataset && a.dataset.f && a.dataset.f !== 'cq' ? a.dataset.f : null;
+  };
+  const post = () => { if (!BIZ || parent === self) return;
+    parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, docCode: S.d ? vals().code : null, field: fieldNow() }, '*'); };
+  if (BIZ) { root.addEventListener('focusin', post); root.addEventListener('focusout', () => setTimeout(post, 0)); }
 
   // ---------- events ----------
   const obj = el => ({ a: S.a, f: S.f })[el.dataset.o] || S.d;
@@ -7726,7 +7769,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'declno': S.decl = null; break;
       case 'declyes': S.decl = null; S.neSrc = 'answers'; S.view = 'ne'; break;
       case 'neback': S.view = 'addr'; S.inRes = false; break;
-      case 'done': return;
+      case 'done': if (!BIZ) return; S.view = 'start'; S.inRes = false; break;
       case 'aback': S.view = 'doc'; break;
       case 'afixback': toHub(null); break;
       case 'dfixback': toHub(null); break;
@@ -7761,7 +7804,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         setTimeout(() => { S.fbusy = false; S.fbanner = false; S.resub = false; S.rsc = 'Submitted'; S.inRes = true; S.view = 'submitted'; render(); }, 1400);
         return;
       }
-      case 'support': case 'home': return;
+      case 'support': return;
+      case 'home': if (!BIZ) return; S.view = 'start'; S.inRes = false; break;
+      // Business: Start KYC opens with the loading skeleton, then step 1; after Close it continues where the viewer left
+      case 'bzstart': if (S.bizGo) { S.view = S.bizAt || 'doc'; break; } S.bizGo = true; S.view = 'load'; S.lst = 'loading'; render();
+        setTimeout(() => { if (S.view === 'load') { S.view = 'doc'; render(); } }, 1500); return;
+      case 'bzstatus': S.view = 'submitted'; S.inRes = true; break;
       case 'acontinue': {
         if (!avals().ok) return;
         if (S.afix) { S.abusy = true; render(); setTimeout(() => { S.abusy = false; toHub('addr'); render(); }, 1400); return; }
@@ -7779,7 +7827,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         setTimeout(() => { S.busy = false; S.banner = null; S.d.saved = true; if (!S.aTouchedFlow) { S.asc = 'AddrEmpty'; S.aaux = null; resetAddr('AddrEmpty', S.natName); S.aTouchedFlow = true; } S.view = 'addr'; render(); }, 1400);
         return;
       }
-      case 'close': return;
+      case 'close': if (!BIZ) return; if (S.view !== 'load') S.bizAt = S.view; S.view = 'start'; S.sheet = null; S.pop = null; S.dd = null; break;
       default: return;
     }
     go();
@@ -7904,6 +7952,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   document.getElementById('ky-map').innerHTML = table('Mở KYC · danh sách tình huống', MAP0) + '<div style="height:20px"></div>' + table('Bước 1 · danh sách tình huống', MAP) + '<div style="height:20px"></div>' + table('Bước 2 · danh sách tình huống', MAP2) + '<div style="height:20px"></div>' + table('Bước 3 · danh sách tình huống', MAP3) + '<div style="height:20px"></div>' + table('Kết quả · danh sách tình huống', MAP4) + '<div style="height:20px"></div>' + table('Bị từ chối · danh sách tình huống', MAP5);
 
   const v0 = q.get('sc'); if (v0 && SC_DOC[v0]) S.sc = v0;
+  if (BIZ) { S.sc = 'DocEmpty'; S.view = 'start'; }
   reset();
   S.asc = 'Address'; S.aaux = null; S.afix = false; resetAddr('Address');
   const s0 = q.get('asc'); if (s0 && SC_ADDR[s0]) { S.asc = s0; resetAddr(s0, RES_OF[s0]); S.view = 'addr'; }

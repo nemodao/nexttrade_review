@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; }
 .pages h3:first-child { margin-top: 0; }
 .pg { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; border-radius: 12px; padding: 9px 10px; min-height: 40px; cursor: pointer; text-align: left; color: #D7D7DB; font-size: 14px; }
 .pg:hover { background: #202024; }
+a.pg { text-decoration: none; box-sizing: border-box; }
 .pg[aria-current=true] { background: #00B8D4; color: #04262C; font-weight: 600; }
 .pg small { margin-left: auto; font-size: 11px; color: #77777E; }
 .pg[aria-current=true] small { color: #0B4A54; }
@@ -161,6 +162,7 @@ button { font: inherit; color: inherit; }
 // ---- page language (the review page around the phone): Vietnamese is the source, English and Chinese for the PMs.
 // Labels the loaded pages give for their own options are translated here too.
 const TX = {
+  'Bản Business · tự điền từ đầu': ['Business walkthrough · fill it in yourself', '商务体验版 · 从头自行填写'],
   'Bước 1 · Giấy tờ': ['Step 1 · ID document', '第 1 步 · 证件'], 'Mockup KYC chỉ có tiếng Anh.': ['KYC mockup is English only.', 'KYC 原型仅提供英文。'],
   'Màn phụ': ['Sub-screens', '辅助画面'], 'Quốc tịch': ['Nationality', '国籍'], 'Giấy tờ': ['Document', '证件'], 'Tình huống': ['Scenario', '场景'],
   'DocEmpty · trống': ['DocEmpty · empty', 'DocEmpty · 空白'], 'Document · đang nhập dở': ['Document · partly filled', 'Document · 填写中'], 'DocComplete · đủ': ['DocComplete · complete', 'DocComplete · 已填完'],
@@ -428,7 +430,8 @@ function ui() {
   document.documentElement.lang = G.ui;
   document.querySelectorAll('[data-t]').forEach(el => { if (!el.dataset.src) el.dataset.src = el.textContent; el.textContent = t(el.dataset.src); });
   document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', t(el.dataset.ta)));
-  $('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + t(g) + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + t(p.name) + '</button>').join('')).join('');
+  $('pages').innerHTML = PAGES.map(([g, l]) => '<h3>' + t(g) + '</h3>' + l.map(p => '<button class="pg" data-p="' + p.id + '">' + t(p.name) + '</button>').join('') +
+    (g === 'KYC' ? '<a class="pg" href="kyc-business.html#l=' + G.ui + '" target="_blank" rel="noopener">' + t('Bản Business · tự điền từ đầu') + '<small>↗</small></a>' : '')).join('');
   $('title').innerHTML = t(cur.name) + '<small>' + t(groupOf(cur)) + '</small>';
   langNote(); if (doc) renderOpts(); pressed();
 }
@@ -603,7 +606,7 @@ function scale() {
 new ResizeObserver(scale).observe(fit); scale();
 
 // ---- controls
-$('pages').addEventListener('click', e => { const b = e.target.closest('.pg'); if (b) go(b.dataset.p); });
+$('pages').addEventListener('click', e => { const b = e.target.closest('.pg'); if (b && b.dataset.p) go(b.dataset.p); });
 $('g-ui').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.ui = b.dataset.v; hash(); ui(); });
 $('g-mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.mode = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
 $('g-lang').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; G.lang = b.dataset.v; hash(); pressed(); applyGlobal(); settle(); });
