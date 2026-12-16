@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextTrade · Deposit and withdrawal walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* page chrome: fixed dark literals (bz-*), never tokens; only the phone shows the design */
+html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
+body { min-height: 100vh; }
+.bz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
+.bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.bz-brand i { width: 28px; height: 28px; border-radius: 8px; background: #17B6D3; color: #0B1F24; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+.bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
+.bz-main { display: flex; justify-content: center; align-items: flex-start; gap: 32px; padding: 24px 24px 48px; }
+.bz-ph { flex: none; width: 426px; height: 898px; }
+.bz-ph iframe { display: block; width: 426px; height: 898px; border: 0; background: transparent; transform-origin: 0 0; }
+.bz-pan { width: 380px; flex: none; display: grid; gap: 16px; position: sticky; top: 24px; }
+.bz-card { padding: 20px; border-radius: 20px; background: #1C1C1F; }
+.bz-card h2 { margin: 0 0 8px; font-size: 17px; line-height: 24px; font-weight: 600; color: #fff; }
+.bz-card p { margin: 0 0 8px; color: #C7C7CC; }
+.bz-card p:last-child { margin-bottom: 0; }
+.bz-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.bz-steps li { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #232327; color: #C7C7CC; }
+.bz-steps li b { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #2C2C30; color: #fff; font-size: 12px; }
+.bz-steps li.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bz-steps li.is-on b { background: #17B6D3; color: #0B1F24; }
+.bz-steps li.is-done b { background: #1F4D33; color: #8FE3B0; }
+.bz-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.bz-rules { margin: 0; padding-left: 18px; color: #C7C7CC; }
+.bz-rules li + li { margin-top: 4px; }
+.bz-card code { font: 500 13px/20px ui-monospace, 'SF Mono', Menlo, monospace; color: #7FD7E6; }
+.bz-ex { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #232327; color: #C7C7CC; }
+p.bz-ex { display: block; }
+.bz-fill { flex: none; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.bz-fill:hover { background: #3CC6DE; }
+.bz-cbox { margin-top: 12px; padding: 12px; border-radius: 12px; background: #17171A; box-shadow: inset 0 0 0 1px #2C2C30; display: grid; gap: 6px; }
+.bz-cbox h3 { margin: 0 0 2px; font-size: 13px; line-height: 18px; font-weight: 600; color: #fff; }
+.bz-cbox div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 13px; line-height: 19px; }
+.bz-cbox span { color: #8E8E93; }
+.bz-cbox b { font-weight: 500; color: #E4E4E7; }
+.bz-tip { margin-top: 12px !important; font-size: 13px; line-height: 19px; color: #8E8E93 !important; }
+.bz-rules small { color: #8E8E93; }
+.bz-tb { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 17px; margin-top: 4px; }
+.bz-tb th { text-align: left; font-weight: 600; color: #8E8E93; padding: 6px 6px 6px 0; border-bottom: 1px solid #2C2C30; }
+.bz-tb td { vertical-align: top; padding: 7px 6px 7px 0; border-bottom: 1px solid #2C2C30; color: #C7C7CC; }
+.bz-tb td:first-child { color: #fff; }
+.bz-tb small { display: block; color: #8E8E93; }
+.bz-tb tr.is-on td { color: #7FD7E6; }
+/* highlight blocks (nationality sheet, ID number): the brand ring, a step above the plain cards */
+.bz-hl { background: linear-gradient(180deg, #11323A 0%, #15191C 100%); box-shadow: inset 0 0 0 1px #17B6D3, 0 10px 30px rgba(23,182,211,.12); }
+div.bz-hl { margin-top: 12px; padding: 14px; border-radius: 16px; display: grid; gap: 8px; }
+div.bz-hl p { margin: 0; }
+.bz-hl h3 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
+.bz-hl .bz-tb { margin: 4px 0 10px; }
+.bz-hl .bz-tb td, .bz-hl .bz-tb th { border-color: #24474F; }
+.bz-hl-tip { font-size: 13px; line-height: 19px; color: #9FC9D2 !important; }
+.bz-num { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; }
+.bz-num span { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: #8FB4BC; }
+.bz-num code { font-size: 15px; letter-spacing: .02em; color: #fff; overflow-wrap: anywhere; }
+.bz-copy { font: 600 12px/1 'Plus Jakarta Sans', sans-serif; color: #E4E4E7; background: #2C2C30; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; min-width: 64px; }
+.bz-copy:hover { background: #3A3A3E; }
+div.bz-hl .bz-fill { justify-self: start; }
+.bz-inv { margin: 10px 0; padding: 12px; border-radius: 12px; background: #0E1E22; }
+.bz-inv p { margin: 0 0 8px !important; color: #fff !important; font-weight: 500; }
+.bz-inv div { display: flex; flex-wrap: wrap; gap: 6px; }
+.bz-pick { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: #12333A; border: 0; box-shadow: inset 0 0 0 1px #24606B; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.bz-pick:hover, .bz-pick.is-on { background: #17B6D3; color: #0B1F24; box-shadow: none; }
+/* after Submitted: the result buttons (links to a new tab) */
+.bz-out { display: grid; gap: 8px; margin-top: 12px; }
+.bz-oa { position: relative; display: grid; gap: 2px; padding: 12px 40px 12px 14px; border-radius: 12px; background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; color: #C7C7CC; text-decoration: none; text-align: left; font: inherit; border: 0; cursor: pointer; }
+.bz-oa b { font-weight: 600; color: #fff; }
+.bz-oa span { font-size: 13px; line-height: 19px; }
+.bz-oa i { position: absolute; top: 12px; right: 14px; font-style: normal; color: #7FD7E6; }
+a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bz-oa.is-off { cursor: default; opacity: .55; }
+.bz-oa.is-again { background: #232327; box-shadow: none; margin-top: 4px; }
+.bz-oa.is-again:hover { background: #2C2C30; }
+/* the phone-language switch, on top of the panel */
+.bz-ml { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px 10px 16px; border-radius: 16px; background: #1C1C1F; }
+.bz-ml > span { font-size: 13px; line-height: 18px; color: #A6A6AB; }
+.bz-ml .bz-seg { background: #232327; }
+.bz-ml .bz-seg button { padding: 7px 10px; }
+/* narrow screens: the panel sits under the phone, so say so at the top */
+.bz-below { display: none; margin: 0; font-size: 13px; line-height: 18px; color: #A6A6AB; text-align: center; }
+.bz-st { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; color: #fff; font-weight: 500; }
+/* customer state (withdraw part): one button per state, the picked one in the brand ring */
+.bz-states { display: grid; gap: 8px; margin-top: 12px; }
+.bz-sb { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 0; cursor: pointer; font: inherit; background: #232327; color: #C7C7CC; }
+.bz-sb b { font-weight: 600; color: #fff; }
+.bz-sb span { font-size: 13px; line-height: 19px; }
+.bz-sb:hover { background: #2C2C30; }
+.bz-sb[aria-pressed=true] { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bz-sb[aria-pressed=true] b { color: #7FD7E6; }
+.bz-card > .bz-out:first-child { margin-top: 0; }
+@media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
+@media (max-width: 900px) {
+  .bz-top { padding: 12px 16px; }
+  .bz-main { flex-direction: column; align-items: center; gap: 20px; padding: 16px 12px 40px; }
+  .bz-pan { width: 100%; max-width: 426px; position: static; }
+  .bz-below { display: block; margin-bottom: -8px; }
+}
+</style>
+<!--rvfit--><style>
+/* On a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+@media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
+  .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
+</style><script>
+(() => {
+  if (self !== top) return;   // a page shown inside another review page (Buka Akun's frames) keeps its size
+  const sel = '.dev, .rv-ph, .mo-cell';
+  const fit = () => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, touch = matchMedia('(pointer: coarse)').matches;
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.parentElement.closest(sel)) return;
+      el.style.zoom = '';
+      const r = el.getBoundingClientRect(), ring = el.classList.contains('rv-ph') ? 22 : 0;
+      let z = Math.min(1, (vw - 20) / (r.width + ring));
+      if (touch) z = Math.min(z, (vh - 24) / (r.height + ring));
+      if (z < 1) el.style.zoom = String(Math.max(.5, Math.floor(z * 100) / 100));
+    });
+  };
+  let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', later); addEventListener('orientationchange', later);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', fit); else fit();
+  addEventListener('load', fit);
+})();
+</script><!--/rvfit-->
+</head><body>
+<header class="bz-top">
+  <div class="bz-brand"><i>N</i><span><span data-t="title"></span><small data-t="sub"></small></span></div>
+  <div class="bz-seg" id="bz-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+</header>
+<main class="bz-main">
+  <p class="bz-below" data-t="below"></p>
+  <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app"></iframe></div>
+  <aside class="bz-pan" id="bz-pan"></aside>
+</main>
+<script></script>
+<script>/* NextTrade deposit and withdrawal walkthrough for business viewers. The phone is pay.html?biz=1 (the same screens and rules as the
+   detailed Pay prototype); this page only listens to where the viewer is and explains it. Panel text in VI / EN / ZH; the phone is English. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const TX = {
+    title: ['Nạp & rút · bản trải nghiệm', 'Deposit and withdrawal walkthrough', '入金与出金体验版'],
+    sub: ['Tự làm như một khách hàng thật', 'Play a client from start to finish', '像真实客户一样操作'],
+    below: ['Gợi ý ở bên dưới ↓', 'Tips are below ↓', '提示在下方 ↓'],
+    introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
+    intro1: ['Trên điện thoại, bấm “Deposit” để nạp lần đầu, rồi “Withdrawal” để thêm tài khoản nhận tiền và rút. Mọi nút đều hoạt động như app thật.',
+      'On the phone, tap “Deposit” to make a first deposit, then “Withdrawal” to add a withdrawal account and withdraw. Everything works as in the real app.',
+      '在手机上点击 “Deposit” 进行首次入金，再点击 “Withdrawal” 添加收款账户并出金。所有操作都与真实 App 一致。'],
+    intro2: ['Lỗi chỉ hiện khi bạn nhập sai thật. Quốc tịch bạn chọn ở màn “Your name” quyết định các bước sau.',
+      'Errors show only when something you enter is actually wrong. The nationality you pick on “Your name” decides what comes next.',
+      '只有输入确实有误时才会显示错误。你在 “Your name” 选择的国籍会决定后续步骤。'],
+    rulesH: ['Cần biết', 'Good to know', '须知'],
+    rule1: ['Khách chỉ nhập số tiền bằng USD.', 'Clients enter amounts in USD only.', '客户只需输入美元金额。'],
+    rule2: ['Nạp tiền không cần xác minh danh tính.', 'Deposits don\'t need identity verification.', '入金无需身份验证。'],
+    rule3: ['Rút tiền cần xác minh danh tính và một tài khoản nhận tiền đã được duyệt.', 'Withdrawals need identity verification and an approved withdrawal account.', '出金需要完成身份验证，并有一个已审核通过的收款账户。'],
+    rule4: ['Trang thanh toán màu cam là trang của đối tác thanh toán (Pass to Pay), không phải của app.', 'The orange payment page belongs to the payment partner (Pass to Pay), not to the app.', '橙色的支付页面属于支付合作方（Pass to Pay），不是 App 的页面。'],
+    stepsH: ['Hành trình', 'The journey', '流程'],
+    s1: ['Nạp lần đầu', 'First deposit', '首次入金'],
+    s2: ['Thêm tài khoản nhận tiền', 'Add a withdrawal account', '添加收款账户'],
+    s3: ['Rút tiền', 'Withdraw', '出金'],
+    now: ['Đang ở', 'You are on', '当前'],
+    aStart: ['Trang Position', 'Position page', 'Position 页面'],
+    aDep: ['Nạp tiền', 'Deposit', '入金'],
+    aPtp: ['Trang thanh toán của đối tác', 'The payment partner\'s page', '支付合作方页面'],
+    aAcc: ['Tài khoản nhận tiền', 'Withdrawal accounts', '收款账户'],
+    aWd: ['Rút tiền', 'Withdraw', '出金'],
+    aHist: ['Lịch sử giao dịch', 'Transaction history', '交易记录'],
+    natNone: ['Chưa chọn quốc tịch', 'No nationality yet', '尚未选择国籍'],
+    natCn: ['Khách Trung Quốc', 'Client from China', '中国客户'],
+    natOther: ['Khách nước khác', 'Client from another country', '其他国家的客户'],
+    stateH: ['Bạn là khách ở tình huống nào?', 'Which client are you?', '你是哪种情况的客户？'],
+    stateLead: ['Chọn một tình huống, điện thoại chạy đúng tình huống đó. Quốc tịch và tên bạn đã nhập vẫn giữ.',
+      'Pick one and the phone runs that case. Your nationality and name stay as entered.', '选择一种情况，手机会按该情况运行。你已填写的国籍和姓名保持不变。'],
+    again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
+    againD: ['Về trang Position ở tab này, xoá sạch dữ liệu để làm lại từ đầu.', 'Back to the Position page in this tab, with everything cleared, to start again.', '在本标签页回到 Position 页面，清空所有内容，从头开始。']
+  };
+  // the customer states for the withdraw part: [key, name, what the client sees]
+  const STATES = [
+    ['notVerified', ['Chưa xác minh danh tính', 'Not verified yet', '尚未验证身份'], ['Màn “Verify your identity first”; nút mở bản KYC ở tab mới.', '“Verify your identity first”; the button opens the KYC walkthrough in a new tab.', '“Verify your identity first”；按钮会在新标签页打开 KYC 体验版。']],
+    ['review', ['Xác minh đang chờ duyệt', 'Verification under review', '验证审核中'], ['“You can withdraw once it\'s approved.”', '“You can withdraw once it\'s approved.”', '“You can withdraw once it\'s approved.”']],
+    ['volume', ['Chưa đủ khối lượng giao dịch', 'Not enough trading volume', '交易量不足'], ['“Trade 3.20 more lots to withdraw” kèm thanh tiến độ.', '“Trade 3.20 more lots to withdraw” with a progress bar.', '“Trade 3.20 more lots to withdraw”，带进度条。']],
+    ['noAccount', ['Chưa có tài khoản được duyệt', 'No approved account yet', '尚无已审核的账户'], ['“Add a withdrawal account” → luồng thêm tài khoản.', '“Add a withdrawal account” → the add-account flow.', '“Add a withdrawal account” → 添加账户流程。']],
+    ['ready', ['Sẵn sàng rút', 'Ready to withdraw', '可以出金'], ['Có 1 tài khoản đã duyệt theo quốc tịch → luồng rút.', 'One approved account for the nationality → the withdraw flow.', '有一个与国籍对应的已审核账户 → 出金流程。']]
+  ];
+  const LANGS = ['vi', 'en', 'zh'];
+  const h = new URLSearchParams(location.hash.slice(1));
+  let lang = LANGS.includes(h.get('l')) ? h.get('l') : 'en';
+  const L = () => LANGS.indexOf(lang), t = k => TX[k][L()];
+  const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // a walkthrough key for this tab (letters and digits only); the phone keeps the viewer's entries under it in this browser
+  let sid = null; try { sid = sessionStorage.getItem('ntpay-sid'); } catch (e) {}
+  const newSid = () => { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntpay-sid', sid); } catch (e) {} };
+  if (!sid || !/^[a-z0-9]{1,16}$/.test(sid)) newSid();
+  const frameSrc = () => 'pay.html?biz=1&k=' + encodeURIComponent(sid);
+  const hashOf = () => '#l=' + lang;
+  let st = { area: 'start', view: 'pos', gate: 'noAccount', done: {} };
+  const fr = $('bz-fr');
+
+  function journey() {
+    const d = st.done || {}, li = (i, k, ok, on) => '<li class="' + (on ? 'is-on' : ok ? 'is-done' : '') + '"><b>' + (ok ? '✓' : i) + '</b>' + t(k) + '</li>';
+    const on = st.area === 'dep' || st.area === 'ptp' ? 1 : st.area === 'acc' ? 2 : st.area === 'wd' ? 3 : 0;
+    const area = { start: 'aStart', dep: 'aDep', ptp: 'aPtp', acc: 'aAcc', wd: 'aWd', hist: 'aHist' }[st.area] || 'aStart';
+    const nat = !st.nat ? t('natNone') : st.nat === 'CN' ? t('natCn') : t('natOther');
+    return '<section class="bz-card"><div class="bz-now">' + t('now') + ': ' + t(area) + ' · ' + nat + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' +
+      journey1(li, d, on) + '</ol></section>';
+  }
+  const journey1 = (li, d, on) => li(1, 's1', d.dep, on === 1) + li(2, 's2', d.acc, on === 2) + li(3, 's3', d.wd, on === 3);
+  function stateCard() {
+    const b = s => '<button class="bz-sb" data-state="' + s[0] + '" aria-pressed="' + (st.gate === s[0]) + '"><b>' + s[1][L()] + '</b><span>' + esc(s[2][L()]) + '</span></button>';
+    return '<section class="bz-card bz-hl"><h2>' + t('stateH') + '</h2><p>' + t('stateLead') + '</p><div class="bz-states">' + STATES.map(b).join('') + '</div></section>';
+  }
+  const againCard = () => '<section class="bz-card"><div class="bz-out"><button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
+  function render() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
+    const intro = '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
+      '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li><li>' + t('rule3') + '</li><li>' + t('rule4') + '</li></ul></section>';
+    $('bz-pan').innerHTML = journey() + (st.area === 'acc' || st.area === 'wd' ? stateCard() : st.area === 'start' ? intro : '') + againCard();
+  }
+  // only to the phone frame, same origin
+  const send = m => { try { fr.contentWindow.postMessage(m, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
+  $('bz-pan').addEventListener('click', e => {
+    const s = e.target.closest('[data-state]'); if (s) { st.gate = s.dataset.state; send({ cmd: 'state', v: st.gate }); render(); return; }
+    // Try another country: this tab starts again on Position with nothing filled in, under a new key
+    if (e.target.closest('#bz-again')) { try { localStorage.removeItem('ntpay:' + sid); } catch (err) {} newSid(); st = { area: 'start', view: 'pos', gate: 'noAccount', done: {} }; fr.src = frameSrc(); render(); }
+  });
+  $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', hashOf()); render(); });
+  // only the phone frame, same origin, only its own message type
+  addEventListener('message', e => {
+    const m = e.data; if (!m || typeof m !== 'object' || m.type !== 'nt-pay' || e.source !== fr.contentWindow || (location.origin !== 'null' && e.origin !== location.origin)) return;
+    Object.assign(st, { area: m.area, view: m.view, field: m.field, nat: m.nat, named: m.named, intl: m.intl, gate: m.gate, wk: m.wk, ftype: m.ftype, pp: m.pp, st: m.st, done: m.done || {} });
+    render();
+  });
+  fr.src = frameSrc();
+  render();
+})();
+</script>
+</body></html>

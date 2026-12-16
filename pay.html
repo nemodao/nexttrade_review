@@ -5828,6 +5828,11 @@ body { padding: 0 16px 48px; }
 .rv-spec td:first-child { color: #FFFFFF; width: 38%; }
 .rv-spec code { color: #7FD7E6; font-size: 12px; }
 .rv-row[hidden] { display: none; }
+/* Business page (?biz=1): only the phone shows, the page around it is pay-business.html */
+html[data-biz], html[data-biz] body { background: transparent; }
+html[data-biz] body { padding: 0; overflow: hidden; }
+html[data-biz] .rv-top, html[data-biz] .rv-note, html[data-biz] .rv-spec { display: none; }
+html[data-biz] .dev { margin: 0; }
 .rv-pend { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 6px; background: #3A2F17; color: #E0B35A; }
 
 /* the phone frame (Home's) */
@@ -6429,6 +6434,10 @@ body { padding: 0 16px 48px; }
 .py-row { min-height: 44px; }
 .py-cfr { grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .py-cfr > * { min-width: 0; }
+
+/* Business page (?biz=1): the line on the Position mock-up */
+.py-fake { position: absolute; z-index: 5; left: 50%; bottom: 112px; transform: translateX(-50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+  font: var(--type-meta-em); letter-spacing: var(--type-meta-em-ls, 0); color: #FFFFFF; background: rgba(18,18,20,.82); box-shadow: 0 6px 18px rgba(0,0,0,.18); pointer-events: none; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
@@ -6441,7 +6450,7 @@ body { padding: 0 16px 48px; }
   </div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositSheet">DepositSheet · chọn tài khoản</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
-      <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button><button data-v="DepositBonus">DepositBonus · thưởng nạp lần đầu</button><button data-v="DepositLoading">DepositLoading · đang mở Pass to Pay</button><button data-v="DepositError">DepositError · không mở được</button></div>
+      <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản real</button><button data-v="DepositBonus">DepositBonus · thưởng nạp lần đầu</button><button data-v="DepositLoading">DepositLoading · đang mở Pass to Pay</button><button data-v="DepositError">DepositError · không mở được</button></div>
   </div>
   <div class="rv-row" data-step="ptp"><span class="rv-partner">Trang của Pass to Pay (đối tác), không phải NextTrade · không theo chế độ tối của app</span></div>
   <div class="rv-row" data-step="ptp"><span class="rv-lab">Tình huống</span>
@@ -7370,6 +7379,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // NextTrade Deposit and Withdraw prototype. The phone is live.
   const q = new URLSearchParams(location.search);
   const root = document.getElementById('ky'), scr = document.getElementById('scr'), dev = document.getElementById('dev');
+  // ?biz=1: the Business page (pay-business.html) shows these same screens in its own frame: no review rows, starts on Position,
+  // forms start empty, the viewer's own entries drive what follows. Every biz-only path checks BIZ; without it nothing here changes.
+  const BIZ = q.get('biz') === '1';
+  if (BIZ) document.documentElement.dataset.biz = '';
+  // the viewer as a customer: nationality and names from "Your name", first deposit done, own accounts, own orders, the state picked on the panel
+  const B = { nat: '', named: false, deposited: false, accts: [], tx: [], gate: 'noAccount', n: 0 };
   const ic = (n, st) => IC[n].replace('<svg ', '<svg class="k-icon"' + (st ? ' style="' + st + '"' : '') + ' ');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -7534,22 +7549,26 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     '<div class="pp-brand"><b>Pass to Pay</b><span>' + PP_ICON.lock + 'cashier.passtopay.io</span></div><span class="pp-hbtn"></span></div>';
   const ppBtn = (label, act) => '<span class="pp-btn" role="button" data-act="' + act + '">' + label + '</span>';
   const ppLink = (label, act) => '<span class="pp-link" role="button" data-act="' + act + '">' + label + '</span>';
+  // Business: the cashier, QR and result show the amount the viewer entered (sample rate); the review page keeps its 100 USD
+  const depUsd = () => { const n = parseFloat((S.amount || '').replace(/,/g, '')); return isNaN(n) ? 100 : n; };
+  const ppBig = intl => BIZ ? (intl ? '$' + fmt(depUsd()) : '¥' + fmt(depUsd() * 7.3)) : intl ? '$100.00' : '¥730.00';
+  const ordNo = () => BIZ && S.ord ? S.ord : 'D20261214000001';
   function ppScreen() {
     const m = METHODS.find(x => x[0] === S.method) || METHODS[0];
     if (S.pp === 'cashier') {
-      const intl = S.ppx === 'intl', big = intl ? '$100.00' : '¥730.00';
+      const intl = S.ppx === 'intl', big = ppBig(intl);
       const row = x => { const on = x[0] === S.method;
         return '<div class="pp-m' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-act="method" data-v="' + x[0] + '"><span class="pp-m-ic">' + x[1].map(ppLogo).join('') + '</span><span class="pp-m-l">' + x[2] + '</span><span class="pp-dot"><i></i></span></div>'; };
       return '<div class="pp">' + ppHead('ppclose', 'x') + '<div class="pp-body">' +
-        '<div class="pp-card"><span class="pp-s">NextTrade · Order D20261214000001</span><b class="pp-amt">' + big + '</b>' + (intl ? '' : '<span class="pp-s">100.00 USD · 1 USD = 7.3000 CNY</span>') + '<span class="pp-timer">' + PP_ICON.clock + 'Pay within 14:52</span></div>' +
+        '<div class="pp-card"><span class="pp-s">NextTrade · Order ' + ordNo() + '</span><b class="pp-amt">' + big + '</b>' + (intl ? '' : '<span class="pp-s">' + (BIZ ? fmt(depUsd()) : '100.00') + ' USD · 1 USD = 7.3000 CNY</span>') + '<span class="pp-timer">' + PP_ICON.clock + 'Pay within 14:52</span></div>' +
         '<div class="pp-list"><div class="pp-lab">Payment method</div>' + (intl ? METHODS_I : METHODS).map(row).join('') + '</div></div>' +
         // other nationalities: the card / USDT payment page isn't drawn yet
-        '<div class="pp-foot">' + ppBtn('Pay ' + big, intl ? 'ppnone' : 'pppay') + '</div></div>';
+        '<div class="pp-foot">' + ppBtn('Pay ' + big, intl ? (BIZ ? 'ppopen' : 'ppnone') : 'pppay') + '</div></div>';
     }
     if (S.pp === 'pay') {
       const exp = S.ppx === 'expired';
       return '<div class="pp">' + ppHead('ppback', 'back') + '<div class="pp-body pp-mid">' +
-        '<div class="pp-top"><span class="pp-s2 pp-mt">' + m[1].map(ppLogo).join('') + m[2] + '</span><b class="pp-amt2">¥730.00</b></div>' +
+        '<div class="pp-top"><span class="pp-s2 pp-mt">' + m[1].map(ppLogo).join('') + m[2] + '</span><b class="pp-amt2">' + ppBig(false) + '</b></div>' +
         '<div class="pp-qr">' + QR + (exp ? '<div class="pp-qr-x"><span class="pp-redo">' + PP_ICON.redo + '</span><b>QR code expired</b></div>' : '') + '</div>' +
         (exp ? '' : '<div class="pp-wait"><span class="pp-spin"></span>Waiting for payment</div><div class="pp-timer2">Pay within 14:31</div>') + '</div>' +
         '<div class="pp-foot">' + (exp ? ppBtn('Return to NextTrade', 'ppexpired') : ppBtn('Open ' + m[3], 'ppopen') + ppLink('Change payment method', 'ppchange')) + '</div></div>';
@@ -7557,7 +7576,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const bad = S.ppx === 'failed';
     return '<div class="pp">' + ppHead(null) + '<div class="pp-body pp-mid pp-res">' +
       '<span class="pp-res-ic' + (bad ? ' is-bad' : '') + '">' + (bad ? PP_ICON.bad : PP_ICON.ok) + '</span><h1>' + (bad ? 'Payment failed' : 'Payment successful') + '</h1>' +
-      '<b class="pp-amt2">¥730.00</b><span class="pp-s">NextTrade · Order D20261214000001</span></div>' +
+      '<b class="pp-amt2">' + (BIZ ? ppBig(S.intl) : '¥730.00') + '</b><span class="pp-s">NextTrade · Order ' + ordNo() + '</span></div>' +
       '<div class="pp-foot">' + (bad ? ppBtn('Try another method', 'ppretry') + ppLink('Return to NextTrade', 'ppfail') : ppBtn('Return to NextTrade', 'ppdone') + '<div class="pp-auto">Returning automatically in 5s</div>') + '</div></div>';
   }
   const resetPP = v => { S.ppsc = v; const [pp, x] = SC_PP[v] || SC_PP.PtpCashier; S.pp = pp; S.ppx = x || null; if (v === 'PtpCashier') S.method = 'alipay'; if (v === 'PtpCashierIntl') S.method = 'cardi'; };
@@ -7588,7 +7607,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return '<div class="ky">' + head(null, 'Deposit', ['x', 'close', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + t[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(t[1]) + '</div></div>' +
       '<h1>' + t[2] + '</h1>' + (t[3] ? '<p>' + t[3] + '</p>' : '') +
-      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', '<span class="py-to">' + logo('alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', 'Real 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', '<span class="py-to">' + logo(r.lg || 'alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', r.to || 'Real 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn(t[5], t[6]) + btn('View history', 'hist', 'glass') + '</div></div>';
   }
 
@@ -7605,7 +7624,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function h1Screen() {
     const tabs = [['all', 'All'], ['dep', 'Deposits'], ['wd', 'Withdrawals']].map(([id, l]) =>
       '<div class="r-cb-item k-bubble k-press-neutral' + (S.tab === id ? ' is-on' : '') + '" role="tab" aria-selected="' + (S.tab === id) + '" data-act="tab" data-v="' + id + '"><span class="r-cb-label">' + l + '</span></div>').join('');
-    const rows = (S.hEmpty ? [] : HIST).filter(r => S.tab === 'all' || r.d === S.tab);
+    const rows = (BIZ ? B.tx : S.hEmpty ? [] : HIST).filter(r => S.tab === 'all' || r.d === S.tab);
     const item = r => '<div class="py-h k-press-neutral" role="button" data-act="hrow" data-v="' + r.go + '"><span class="py-h-ic">' + ic(r.d === 'dep' ? 'arrow-down' : 'arrow-up') + '</span>' +
       '<span class="py-h-tx"><b>' + (r.d === 'dep' ? 'Deposit' : 'Withdrawal') + '</b><span>' + r.meta.split(' · ')[0] + '</span><span>' + r.meta.split(' · ')[1] + '</span></span>' +
       '<span class="py-h-r"><b>' + r.amount + '</b><span class="m-tag m-tag-' + r.tag + '"><span class="m-tag-l">' + r.status + '</span></span></span></div>';
@@ -7642,7 +7661,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<span class="py-h-tx"><b>' + r.name + '</b><span>' + r.number + '</span></span>' +
       '<span class="m-tag m-tag-' + r.tag + '"><span class="m-tag-l">' + r.status + '</span></span>' + chev() + '</div>';
     const msg = (cls, icon, title, body) => '<div class="ky-msg"><div class="nt-hero ' + cls + '"><div class="nt-disc k-rim ' + cls + '">' + ic(icon) + '</div></div><h1>' + title + '</h1>' + (body ? '<p>' + body + '</p>' : '') + '</div>';
-    const body = k === 'list' ? '<div class="ky-in py-hin"><div class="py-hl k-box k-rim">' + (S.intl ? ACC_ROWS_I : ACC_ROWS).map(row).join('') + '</div></div>'
+    const body = k === 'list' ? '<div class="ky-in py-hin"><div class="py-hl k-box k-rim">' + (BIZ ? bizRows() : S.intl ? ACC_ROWS_I : ACC_ROWS).map(row).join('') + '</div></div>'
       : k === 'empty' ? msg('is-mute', 'landmark', 'No withdrawal accounts')
       : k === 'kycRequired' ? msg('is-mute', 'id-card', 'Verify your identity first')
       : k === 'kycRejected' ? msg('is-warn', 'lock', NOTV)
@@ -7663,6 +7682,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
 
   // add form: bank card in China / Alipay / outside China; holder name comes from KYC, locked
+  const holderName = () => BIZ && B.named ? (B.nat === 'CN' ? S.ncn.trim() : S.nen.trim()) : S.intl ? 'NGUYEN VAN AN' : '王小明';
   const BANKS = [['ICBC', 'ICBC 工商银行'], ['CCB', 'CCB 建设银行'], ['ABC', 'ABC 农业银行'], ['BOC', 'BOC 中国银行'], ['CMB', 'CMB 招商银行'], ['BOCOM', 'BoCom 交通银行'], ['PSBC', 'PSBC 邮储银行']];
   const CTRY = [['MY', 'Malaysia'], ['SG', 'Singapore'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['PH', 'Philippines'], ['IN', 'India'], ['GB', 'United Kingdom']];
   const clean = x => (x || '').replace(/[\s-]/g, '');
@@ -7712,6 +7732,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic(flag ? 'globe' : d.icon || 'landmark') + '</div><div class="o-title" id="psT">' + d.label + '</div></div></div>' +
       '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div><div class="ps-foot"></div></div></div>';
   }
+  // Business: Add photo opens the KYC photo sheet; both rows give a sample screenshot
+  const photoSheet = () => !BIZ || !S.psheet ? '' : (() => {
+    const row = (icn, l, a) => '<div class="f-sheet k-box k-rim k-bubble k-press-neutral" role="button" data-act="' + a + '"><span class="f-sr-lead">' + ic(icn) + '</span><span class="k-type-list-row f-t1 f-grow">' + l + '</span>' +
+      ic('chevron-right', '--k-icon:16px;color:var(--c-t3)') + '</div>';
+    return '<div class="ky-ov"><div class="o-scrim" data-act="phclose"></div><div class="o-sheet" data-ground="box" role="dialog" aria-label="Add photo"><div class="ky-sh">' +
+      '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div><div class="ky-sh-h"><div class="o-title">Add photo</div><div class="o-hero-t">Proof of account. JPG, PNG or HEIC, up to 10 MB.</div></div>' +
+      '<div class="ky-rows">' + row('camera', 'Take a photo', 'phpick') + row('image', 'Choose from photos', 'phpick') + '</div>' + btn('Cancel', 'phclose', 'glass') + '<div class="ky-sh-foot"></div></div></div></div>'; })();
   const hintOf = d => typeof d.hint === 'function' ? d.hint() : d.hint;
   function b3Screen() {
     const { fields, missing } = fvals(), t = S.ftype;
@@ -7730,11 +7757,11 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       : S.up === 'uploading' ? '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div></div>'
       : S.up === 'done' ? '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b>proof.jpg</b></div>' + act('upremove', 'Remove') + '</div>'
       : '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b></div>' + act('upadd', 'Retry') + '</div>';
-    const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + (S.intl ? 'NGUYEN VAN AN' : '王小明') + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
+    const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + holderName() + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
     const proof = '<div class="ky-grp"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">' + (t === 'alipay' ? 'Screenshot of your Alipay profile showing your name and account.' : t === 'usdt' ? 'Screenshot showing your name and this address.' : 'Screenshot or photo showing the holder name and account number.') + '</div>' + up + '</div>';
     const foot = missing.length ? btn('Continue', null, 'off') + why('Still needed: ' + missing.join(', ') + '.') : btn('Continue', 'fnext');
     return '<div class="ky">' + head(['chevron-left', 'b3back', 'Back'], '<span class="py-ht">' + logo({ cnBank: 'unionpay', alipay: 'alipay', intl: 'bank', usdt: 'usdt' }[t], 'is-22') + '<span>' + { cnBank: 'Bank card in China', alipay: 'Alipay', intl: 'International bank transfer', usdt: 'USDT' }[t] + '</span></span>') +
-      '<div class="ky-scroll"><div class="ky-in">' + holder + fields.map(field).join('') + proof + '</div></div><div class="ky-foot">' + foot + '</div>' + ddSheet() + '</div>';
+      '<div class="ky-scroll"><div class="ky-in">' + holder + fields.map(field).join('') + proof + '</div></div><div class="ky-foot">' + foot + '</div>' + ddSheet() + photoSheet() + '</div>';
   }
 
   // email code for a new account: the approved six-box layout, Payment's copy and states
@@ -7754,7 +7781,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const foot = (busy ? busyBtn(cta) : ok ? btn(cta, wd ? 'wsubmit' : 'osubmit') : btn(cta, null, 'off')) + why(!full && !locked ? 'Still needed: code.' : '');
     const net = wd && S.onet ? '<div class="ky-ban py-ban1" role="alert">' + ic('wifi-off') + '<div><span>Couldn\'t connect. Check your connection.</span></div></div>' : '';
     return '<div class="ky">' + head(['chevron-left', wd ? 'c3back' : 'b4back', 'Back'], wd ? 'Withdraw' : 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' + net +
-      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>' + (wd && S.intl ? 'n' : 'w') + '•••@example.com</b></div></div>' +
+      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>' + ((wd || BIZ) && S.intl ? 'n' : 'w') + '•••@example.com</b></div></div>' +
       '<div class="ot-code"><label class="ky-grp-l" for="otp">6-digit code</label><div class="py-ot">' + '<div class="ot-boxes">' + boxes + '</div>' +
       '<input class="py-ot-in" id="otp" data-f="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + S.code + '"' + (locked ? ' disabled' : '') + ' aria-label="6-digit code"></div>' +
       (err ? '<div class="ot-err" role="alert">' + err + '</div>' : '') + '</div>' + after + '</div></div><div class="ky-foot">' + foot + '</div></div>';
@@ -7764,16 +7791,17 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted', AccountDetailUsdt: 'usdt', AccountDetailSwiftPending: 'swiftPending' };
   const setB5 = v => { S.b5 = v; S.intl = v === 'AccountDetailUsdt' || v === 'AccountDetailSwiftPending'; };
   function b5Screen() {
-    const k = SC_B5[S.b5] || 'approved';
+    const ba = BIZ && B.accts.find(a => a.id === S.bacc), k = ba ? (S.b5 === 'AccountSubmitted' ? 'submitted' : ba.status === 'approved' ? 'approved' : ba.status === 'rejected' ? 'rejected' : 'pending') : SC_B5[S.b5] || 'approved';
     const T = { approved: ['is-ok', 'check', 'Approved', ''], usdt: ['is-ok', 'check', 'Approved', ''], pending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'],
       swiftPending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>n•••@example.com</b>.'],
       rejected: ['is-bad', 'x', 'Rejected', ''], submitted: ['is-warn', 'clock', 'Account submitted', 'You can withdraw to this account once it\'s approved. We\'ll email the result to <b>w•••@example.com</b>.'] }[k];
-    const data = k === 'usdt' ? [['Type', 'USDT'], ['Network', 'TRC20'], ['Wallet address', '•••• 9kQe'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '3 Dec 2026']]
+    const data = ba ? bizData(ba) : k === 'usdt' ? [['Type', 'USDT'], ['Network', 'TRC20'], ['Wallet address', '•••• 9kQe'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '3 Dec 2026']]
       : k === 'swiftPending' ? [['Type', 'International bank transfer'], ['Bank', 'DBS Bank'], ['Bank country', 'Singapore'], ['Account number', '•••• 7781'], ['SWIFT / BIC', 'DBSSSGSG'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '14 Dec 2026']]
       : k === 'pending' ? [['Type', 'Alipay'], ['Alipay account', '•••• 5678'], ['Account holder', '王小明'], ['Added', '13 Dec 2026']]
       : k === 'submitted' ? [['Type', 'Bank card in China'], ['Bank', 'CCB 建设银行'], ['Card number', '•••• 7788'], ['Branch', 'Shanghai Xuhui Branch'], ['Account holder', '王小明']]
       : k === 'rejected' ? [['Type', 'Bank card in China'], ['Bank', 'CMB 招商银行'], ['Card number', '•••• 9012'], ['Branch', 'Beijing Chaoyang Branch'], ['Account holder', '王小明'], ['Added', '10 Dec 2026']]
       : [['Type', 'Bank card in China'], ['Bank', 'ICBC 工商银行'], ['Card number', '•••• 1234'], ['Branch', 'Shanghai Pudong Branch'], ['Account holder', '王小明'], ['Added', '2 Dec 2026']];
+    if (BIZ && S.intl && T[3]) T[3] = T[3].replace('w•••', 'n•••');
     const tone = T[0] === 'is-ok' ? '' : T[0];
     const hd = k === 'submitted' ? '<div class="ky-head ky-head-plain"><h1 class="ky-title">Add account</h1></div>' : head(['chevron-left', 'b5back', 'Back'], 'Account details');
     const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' || k === 'usdt' ? btn('Remove account', 'b5remove', 'glass') : '';
@@ -7791,7 +7819,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // payees in the To sheet: approved accounts only
   const PAYEE = { cn: { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', short: 'ICBC 工商银行 •••• 1234', ccy: 'CNY' },
     intl: { lg: 'usdt', name: 'USDT · TRC20', number: '•••• 9kQe', short: 'USDT · TRC20 •••• 9kQe', ccy: 'USDT' } };
-  const payee = () => PAYEE[S.intl ? 'intl' : 'cn'];
+  const payee = () => BIZ ? bizPayee() : PAYEE[S.intl ? 'intl' : 'cn'];
   const SC_C1 = { Withdraw: 'filled', WithdrawSheetFrom: 'sheetFrom', WithdrawSheetTo: 'sheetTo', WithdrawIntl: 'intl', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable',
     WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawKycRejected: 'kycRejected', WithdrawNotEligible: 'notEligible', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount' };
   const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k; S.wamt = { filled: '100', sheetFrom: '100', sheetTo: '100', intl: '100', overAvailable: '1500', belowMin: '5' }[k] || ''; S.wacc = 'a1';
@@ -7844,28 +7872,118 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     WithdrawStatusIntlSubmitted: ['submitted', 'W20261215000009'], WithdrawStatusIntl: ['completed', 'W20261215000009'] };
   const resetC4 = v => { const x = SC_C4[v] || SC_C4.WithdrawStatus; S.c4 = v; S.wst = x[0]; S.wrec = x[1] || 'W20261214000001'; S.intl = !!(WREC[S.wrec] || {}).intl; };
   function c4Screen() {
-    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>' + (r.intl ? 'n' : 'w') + '•••@example.com</b>.', p = PAYEE[r.intl ? 'intl' : 'cn'];
+    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>' + (r.intl ? 'n' : 'w') + '•••@example.com</b>.', p = r.p || PAYEE[r.intl ? 'intl' : 'cn'];
     const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], processing: ['is-info', 'clock', 'Withdrawal processing', mail], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
-      rejected: ['is-bad', 'x', 'Withdrawal rejected', r.amount + ' has been returned to Real 8800123.'], failed: ['is-bad', 'x', 'Withdrawal failed', r.amount + ' is in Real 8800123.'] }[S.wst];
+      rejected: ['is-bad', 'x', 'Withdrawal rejected', r.amount + ' has been returned to ' + (r.from || 'Real 8800123') + '.'], failed: ['is-bad', 'x', 'Withdrawal failed', r.amount + ' is in ' + (r.from || 'Real 8800123') + '.'] }[S.wst];
     const row = (l, v) => '<div class="py-row"><span>' + l + '</span><b>' + v + '</b></div>';
     const tone = T[0] === 'is-ok' ? '' : T[0];
     return '<div class="ky">' + head(null, 'Withdraw', ['x', 'wclose', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
       (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>Additional checks are needed. Contact support.</b></div>' : '') +
-      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', 'Real 8800123') + row('To', '<span class="py-to">' + logo(p.lg, 'is-20') + p.short + '</span>') +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', r.from || 'Real 8800123') + row('To', '<span class="py-to">' + logo(p.lg, 'is-20') + p.short + '</span>') +
       row('Order no.', S.wrec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn('Done', 'wdone') + btn('View history', 'whist', 'glass') + '</div></div>';
   }
 
   // ---------- Position: the approved page is the way in (its Transaction History / Deposit / Withdrawal tiles) ----------
-  const posScreen = () => '<div class="py-pos"><iframe title="Position" src="position.html?bare=1&hint=off&mode=' + S.mode + '"></iframe></div>';
+  const posScreen = () => '<div class="py-pos"><iframe title="Position" src="position.html?bare=1&hint=off&mode=' + S.mode + '"></iframe>' + (BIZ ? '<div class="py-fake">This is just a fake page of the app.</div>' : '') + '</div>';
   function posHook() {
     const f = root.querySelector('.py-pos iframe'); if (!f) return;
     f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
       d.addEventListener('click', e => { const c = e.target.closest('.n-qa-cell'), l = c && c.querySelector('.n-qa-label'); if (!l) return;
         const go = { 'Deposit': 'go-dep', 'Withdrawal': 'go-wd', 'Transaction History': 'go-hist' }[l.textContent.trim()]; if (!go) return;
         e.preventDefault(); e.stopPropagation(); act(go); render(); }, true); });
+  }
+
+  // ---------- Business (biz only): the viewer's own records ----------
+  const TYPE = { cnBank: ['Bank card in China', 'unionpay', 'CNY'], alipay: ['Alipay', 'alipay', 'CNY'], intl: ['International bank transfer', 'bank', 'USD'], usdt: ['USDT', 'usdt', 'USDT'] };
+  const last4 = x => { const c = clean(x); return '•••• ' + c.slice(-4); };
+  const today = () => '16 Dec 2026';
+  // an account the viewer added: the names, the masked number, the logo, the currency it pays out in
+  function bizAcct(type, fv, status) {
+    const name = type === 'cnBank' ? (BANKS.find(b => b[0] === fv.bank) || ['', 'Bank card'])[1] : type === 'alipay' ? 'Alipay 支付宝' : type === 'intl' ? (fv.bankName || '').trim() : 'USDT · ' + fv.network;
+    const num = type === 'cnBank' ? last4(fv.card) : type === 'alipay' ? last4(fv.alipay) : type === 'intl' ? last4(fv.accountNo) : last4(fv.address);
+    return { id: 'x' + (++B.n), type, fv: Object.assign({}, fv), status, added: today(), holder: holderName(), lg: TYPE[type][1], ccy: TYPE[type][2],
+      name, number: type === 'cnBank' ? 'Bank card ' + num : type === 'intl' ? 'SWIFT · ' + num : num, short: name + ' ' + num };
+  }
+  // "Ready to withdraw" with nothing added yet: the nationality's sample account, in the viewer's name
+  let SAMPLE = null;
+  const sampleAcct = () => SAMPLE || (SAMPLE = Object.assign(B.nat === 'CN' ? bizAcct('cnBank', FILLED.cnBank, 'approved') : bizAcct('usdt', FILLED.usdt, 'approved'), { sample: true }));
+  const approved = () => B.accts.filter(a => a.status === 'approved').pop();
+  const bizPayee = () => approved() || sampleAcct();
+  const TAGS = { approved: ['Approved', 'up'], review: ['Under review', 'warn'], rejected: ['Rejected', 'down'] };
+  const bizRows = () => B.accts.slice().reverse().map(a => ({ lg: a.lg, name: a.name, number: a.number, status: TAGS[a.status][0], tag: TAGS[a.status][1], go: a.id }));
+  function bizData(a) {
+    const f = a.fv, rows = [['Type', TYPE[a.type][0]]];
+    if (a.type === 'cnBank') rows.push(['Bank', a.name], ['Card number', last4(f.card)], ['Branch', f.branch]);
+    else if (a.type === 'alipay') rows.push(['Alipay account', last4(f.alipay)]);
+    else if (a.type === 'intl') rows.push(['Bank', a.name], ['Bank country', (CTRY.find(c => c[0] === f.country) || ['', ''])[1]], ['Account number', last4(f.accountNo)], ['SWIFT / BIC', clean(f.swift).toUpperCase()]);
+    else rows.push(['Network', f.network], ['Wallet address', last4(f.address)]);
+    rows.push(['Account holder', a.holder]); if (S.b5 !== 'AccountSubmitted') rows.push(['Added', a.added]);
+    return rows;
+  }
+  // the customer state picked on the panel → the withdraw screen and the account list
+  const WK = { notVerified: 'kycRequired', review: 'kycPending', volume: 'volume', noAccount: 'noAccount', ready: 'filled' };
+  function bizWd() { S.view = 'wd'; S.c1 = null; S.wk = B.gate === 'noAccount' && approved() ? 'filled' : WK[B.gate]; S.wamt = ''; S.wacc = 'a1'; S.wtouched = false; S.wsheet = ''; }
+  function bizAccs() { S.view = 'wacc'; S.b1 = B.gate === 'notVerified' ? 'AccountsKycRequired' : B.gate === 'review' ? 'AccountsKycPending' : B.accts.length ? 'AccountsList' : 'AccountsEmpty'; }
+  function bizState(v) {
+    if (!WK[v]) return; B.gate = v;
+    if (v === 'ready' && !approved()) { const a = B.accts[B.accts.length - 1]; if (a) a.status = 'approved'; else B.accts.push(sampleAcct()); }
+    if (v === 'noAccount') { B.accts = B.accts.filter(a => !a.sample); B.accts.forEach(a => { if (a.status === 'approved') a.status = 'review'; }); }
+    if (['wd', 'wconf', 'wotpw'].includes(S.view)) bizWd(); else if (['wacc', 'wdet'].includes(S.view)) bizAccs();
+  }
+  // the amount screen: Real 8800123 picked, empty, the first-deposit box until a deposit is paid
+  function bizD1(fromName) { resetD1('DepositEmpty'); S.d1 = null; S.bonus = !B.deposited; S.fromName = !!fromName; }
+  // a deposit or withdrawal the viewer made: kept as a record (status screen, history)
+  function bizDeposit(st) {
+    const usd = depUsd(), intl = S.intl, m = (intl ? METHODS_I : METHODS).find(x => x[0] === S.method) || (intl ? METHODS_I[0] : METHODS[0]);
+    REC[S.ord] = { st, amount: fmt(usd) + ' USD', paid: ppBig(intl) + ' · ' + (intl ? m[2] : m[3]), lg: m[1][0], to: (ACCS.find(a => a.id === S.acc) || ACCS[0]).label, created: '16 Dec 2026, 10:' + String(10 + B.n).slice(-2) };
+    if (!B.tx.some(t => t.go === S.ord)) B.tx.unshift({ d: 'dep', amount: '+' + fmt(usd) + ' USD', meta: S.ord + ' · 16 Dec, 10:' + String(10 + B.n).slice(-2), status: st === 'pending' ? 'Awaiting payment' : 'Processing', tag: st === 'pending' ? 'warn' : 'info', go: S.ord });
+    else B.tx.forEach(t => { if (t.go === S.ord) { t.status = 'Processing'; t.tag = 'info'; } });
+    if (st !== 'pending') B.deposited = true;
+    S.view = 'dep3'; S.st = st; S.rec = S.ord; S.d3 = null; bizSave();
+  }
+  function bizWithdraw() {
+    const v = wvals(), p = bizPayee(), id = 'W20261216' + String(++B.n).padStart(6, '0');
+    WREC[id] = { amount: fmt(v.n) + ' USD', paidOut: p.ccy === 'CNY' ? '¥' + fmt(v.n * 7.1) : p.ccy === 'USDT' ? fmt(v.n) + ' USDT' : fmt(v.n) + ' USD', created: '16 Dec 2026, 11:' + String(10 + B.n).slice(-2), intl: S.intl, p, from: v.cur.label };
+    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Processing', tag: 'info', go: id });
+    S.view = 'wst'; S.wst = 'submitted'; S.wrec = id; S.c4 = null; B.wd = id; bizSave();
+  }
+  // the details stay in this browser only (same origin, a key per walkthrough); nothing goes over the network or into the address
+  const BZK = (q.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
+  function bizSave() {
+    if (!BZK) return;
+    try { localStorage.setItem('ntpay:' + BZK, JSON.stringify({ t: Date.now(), nat: B.nat, ncn: S.ncn, npy: S.npy, nen: S.nen, deposited: B.deposited, accts: B.accts, dep: S.ord && REC[S.ord] ? { id: S.ord, r: REC[S.ord] } : null,
+        wd: B.wd && WREC[B.wd] ? { id: B.wd, r: WREC[B.wd] } : null }));
+      for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (!key || key.indexOf('ntpay:') || key === 'ntpay:' + BZK) continue;
+        let old = true; try { old = Date.now() - JSON.parse(localStorage.getItem(key)).t > 864e5; } catch (e) {} if (old) localStorage.removeItem(key); }
+    } catch (e) {}
+  }
+  // tell the page around the frame where the viewer is (screen, field, nationality, customer state)
+  const AREA = { pos: 'start', dep0: 'dep', usblock: 'dep', dep1: 'dep', ptp: 'ptp', dep3: 'dep', hist: 'hist', wacc: 'acc', wtype: 'acc', wform: 'acc', wotp: 'acc', wdet: 'acc', wd: 'wd', wconf: 'wd', wotpw: 'wd', wst: 'wd' };
+  const TAP = { nopen: 'nationality', pickn: 'nationality', dsheet: 'toAccount', acc: 'toAccount', quick: 'amount', method: 'method', atype: 'accountType', upadd: 'proof', phpick: 'proof', wfrom: 'wfrom', wacc: 'wfrom', wto: 'wto', wmax: 'wamt' };
+  const FOCUS = { ncn: 'ncn', npy: 'npy', nen: 'nen', amount: 'amount', wamt: 'wamt', code: 'code' };
+  let bzKey = null, bzScreen = null;
+  function bizPost() {
+    if (!BIZ || parent === self) return;
+    if (S.view !== bzScreen) { bzScreen = S.view; S.bzField = S.view === 'ptp' ? 'method' : S.view === 'wtype' ? 'accountType' : null; }
+    const field = S.view === 'dep0' && S.natSheet ? 'nationality' : S.view === 'wform' && S.dd ? S.dd : S.bzField || null;
+    const m = { type: 'nt-pay', view: S.view, area: AREA[S.view] || 'dep', field, nat: S.view === 'dep0' ? S.nat : B.nat, named: B.named, intl: !!S.intl, gate: B.gate, wk: S.view === 'wd' ? S.wk : null,
+      ftype: S.view === 'wform' ? S.ftype : null, pp: S.view === 'ptp' ? S.pp : null, st: S.view === 'dep3' ? S.st : S.view === 'wst' ? S.wst : S.view === 'wdet' ? S.b5 : null,
+      done: { dep: B.deposited, acc: B.accts.some(a => !a.sample), wd: !!B.wd } };
+    const key = JSON.stringify(m); if (key === bzKey) return; bzKey = key;
+    parent.postMessage(m, location.origin === 'null' ? '*' : location.origin);
+  }
+  if (BIZ) {
+    root.addEventListener('focusin', e => { const k = FOCUS[e.target.dataset.f] || e.target.dataset.ff; if (k && k !== S.bzField) { S.bzField = k; bizPost(); } });
+    root.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act; if (a === 'dd') S.bzField = el.dataset.dd; else if (TAP[a]) S.bzField = TAP[a]; }, true);
+    // only the page around the frame, same origin, and only these commands
+    addEventListener('message', e => {
+      const m = e.data; if (!m || typeof m !== 'object' || e.source !== parent || (location.origin !== 'null' && e.origin !== location.origin)) return;
+      if (m.cmd === 'state') { bizState(m.v); render(); }
+      else if (m.cmd === 'nat' && NATS.some(c => c[0] === m.v) && S.view === 'dep0') { S.natSheet = true; render(); setTimeout(() => { act('pickn', { dataset: { v: m.v } }); render(); }, 450); }
+    });
   }
 
   // ---------- render ----------
@@ -7875,13 +7993,14 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     if (S.view !== 'wform') S.dd = null;
+    if (BIZ && B.named) S.intl = B.nat !== 'CN';
     root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'usblock' ? usScreen() : S.view === 'pos' ? posScreen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
     scr.classList.toggle('is-ptp', S.view === 'ptp'); scr.classList.toggle('is-pos', S.view === 'pos'); if (S.view === 'pos') posHook();
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
     lastView = S.view;
     if (id) { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} } }
-    marks(); kit();
+    marks(); kit(); bizPost();
   }
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
@@ -7931,10 +8050,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'd1next': {
         if (!dvals().valid || S.dBusy) return false;
         S.dBusy = true; S.dErr = false; S.d1 = null; render();
-        setTimeout(() => { S.dBusy = false; if (S.view === 'dep1') { S.view = 'ptp'; resetPP(S.intl ? 'PtpCashierIntl' : 'PtpCashier'); } render(); }, 1400);
+        setTimeout(() => { S.dBusy = false; if (S.view === 'dep1') { S.view = 'ptp'; resetPP(S.intl ? 'PtpCashierIntl' : 'PtpCashier'); if (BIZ) S.ord = 'D20261216' + String(++B.n).padStart(6, '0'); } render(); }, 1400);
         return false;
       }
-      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; resetD1('DepositEmpty'); S.fromName = true; break;
+      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
       case 'd1back': S.view = 'dep0'; break;
       case 'nopen': S.natSheet = true; S.cq = ''; S.d0 = null; break;
       case 'nclose': S.natSheet = false; break;
@@ -7947,23 +8066,26 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'ppback': case 'ppchange': case 'ppretry': S.pp = 'cashier'; S.ppx = null; S.ppsc = 'PtpCashier'; if (!METHODS.find(x => x[0] === S.method)) S.method = 'alipay'; break;
       case 'ppopen': S.pp = 'result'; S.ppx = null; S.ppsc = 'PtpResult'; break;
       // back in NextTrade: the order status
-      case 'ppclose': S.view = 'dep3'; resetD3('DepositStatusPending'); break;
+      case 'ppclose': if (BIZ) { bizDeposit('pending'); break; } S.view = 'dep3'; resetD3('DepositStatusPending'); break;
       case 'ppexpired': S.view = 'dep3'; resetD3('DepositStatusExpired'); break;
-      case 'ppdone': S.view = 'dep3'; resetD3('DepositStatus'); break;
+      case 'ppdone': if (BIZ) { bizDeposit('processing'); break; } S.view = 'dep3'; resetD3('DepositStatus'); break;
       case 'ppfail': S.view = 'dep3'; resetD3('DepositStatusFailed'); break;
-      case 'payagain': S.view = 'ptp'; resetPP('PtpCashier'); break;
-      case 'close': case 'newdep': case 'done': S.view = 'dep1'; resetD1('Main'); break;
+      case 'payagain': S.view = 'ptp'; resetPP(BIZ && S.intl ? 'PtpCashierIntl' : 'PtpCashier'); if (BIZ) S.ord = S.rec; break;
+      case 'close': case 'newdep': case 'done': if (BIZ) { if (a === 'newdep') { S.view = 'dep1'; bizD1(); } else S.view = 'pos'; break; } S.view = 'dep1'; resetD1('Main'); break;
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
       case 'hback': S.view = S.hFromW ? 'wd' : S.hFromP ? 'pos' : 'dep1'; break;
       case 'tab': S.tab = dv; break;
-      case 'hrow': if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
+      case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = 'submitted'; } else return false; break; }
+        if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
       // withdrawal accounts
-      case 'accrow': S.view = 'wdet'; setB5(dv); break;
+      case 'accrow': if (BIZ) { S.view = 'wdet'; S.bacc = dv; S.b5 = null; break; } S.view = 'wdet'; setB5(dv); break;
       case 'addacc': S.view = 'wtype'; break;
-      case 'b2back': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'b2back': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'atype': S.view = 'wform'; newForm(dv); break;
       case 'b3back': S.view = 'wtype'; break;
-      case 'upadd': S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
+      case 'phclose': S.psheet = false; break;
+      case 'phpick': S.psheet = false; S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
+      case 'upadd': if (BIZ) { S.psheet = true; break; } S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
       case 'upremove': S.up = 'empty'; S.b3 = null; break;
       case 'dd': S.dd = el.dataset.dd; break;
       case 'ddclose': S.dd = null; break;
@@ -7971,32 +8093,35 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); break;
       case 'b4back': S.view = 'wform'; break;
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
-      case 'osubmit': S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
-      case 'b5back': case 'b5done': case 'b5remove': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'osubmit': if (BIZ) { if (S.code === '000000') { S.oerr = 'error'; break; } const x = bizAcct(S.ftype, S.fv, 'review'); B.accts.push(x); S.view = 'wdet'; S.b5 = 'AccountSubmitted'; S.bacc = x.id; bizSave(); break; }
+        S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
+      case 'b5back': case 'b5done': case 'b5remove': if (BIZ) { if (a === 'b5remove') { B.accts = B.accts.filter(x => x.id !== S.bacc); if (B.gate === 'ready' && !approved()) B.gate = 'noAccount'; } bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       // withdraw
       case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; break;
       case 'wfrom': S.wsheet = 'from'; S.c1 = null; break;
       case 'wto': S.wsheet = 'to'; S.c1 = null; break;
       case 'wpayee': case 'wsclose': S.wsheet = ''; S.c1 = null; break;
       case 'wmax': { const c = wvals().cur; S.wamt = (c.max > 5000 ? 5000 : c.max).toFixed(2); S.wtouched = true; S.c1 = null; break; }
-      case 'manage': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'manage': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
       case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; break;
       case 'c2back': S.view = 'wd'; break;
       case 'c2next': { const i = S.intl; S.view = 'wotpw'; resetC3(i ? 'OtpWithdrawIntl' : 'OtpWithdraw'); break; }
       case 'c3back': S.view = 'wconf'; break;
       case 'wsubmit': {
+        if (BIZ && S.code === '000000') { S.oerr = 'error'; break; }
         S.obusy = true; S.onet = false; S.c3 = null; render();
-        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { S.view = 'wst'; resetC4(S.intl ? 'WithdrawStatusIntlSubmitted' : 'WithdrawStatus'); } render(); }, 1400);
+        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { if (BIZ) bizWithdraw(); else { S.view = 'wst'; resetC4(S.intl ? 'WithdrawStatusIntlSubmitted' : 'WithdrawStatus'); } } render(); }, 1400);
         return false;
       }
-      case 'wclose': case 'wdone': { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
+      case 'wclose': case 'wdone': if (BIZ) { S.view = 'pos'; break; } { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
       // Position (the way in) and the ways back to it
       case 'back': case 'funds': S.view = 'pos'; break;
-      case 'go-dep': S.view = 'dep1'; resetD1('Main'); break;
-      case 'go-wd': S.view = 'wd'; resetC1('Withdraw'); break;
-      case 'go-wacc': S.view = 'wacc'; setB1('AccountsList'); break;
+      case 'go-dep': if (BIZ) { if (B.named) { S.view = 'dep1'; bizD1(); } else { S.view = 'dep0'; S.natSheet = false; } break; } S.view = 'dep1'; resetD1('Main'); break;
+      case 'go-wd': if (BIZ) { bizWd(); break; } S.view = 'wd'; resetC1('Withdraw'); break;
+      case 'go-wacc': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1('AccountsList'); break;
       case 'go-hist': S.view = 'hist'; resetH1('History'); S.hFromP = true; break;
+      case 'kyc': case 'kycfix': if (BIZ) window.open('kyc-business.html', '_blank', 'noopener'); return false;
       default: return false;   // kyc: a page of the prototype
     }
   }
@@ -8081,6 +8206,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   [['b1', SC_B1, setB1, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, setB5, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
   if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
+  if (BIZ) { resetD0('DepositName'); S.view = 'pos'; }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
