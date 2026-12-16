@@ -6174,6 +6174,17 @@ html[data-biz] .dev { margin: 0; }
 .ky-dp .dp-foot { flex: none; padding: 16px var(--space-gutter) calc(var(--flow-foot-pad-bottom) + 8px); }
 .scr[data-w="360"] .ky-dp .dp-foot { padding-bottom: var(--flow-foot-pad-bottom); }
 .ky-dd.is-off { cursor: default; }
+
+/* select-all-that-apply pills (source of money, products): wrap onto new lines; chosen = accent tone + tick */
+.ky-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ky-pill { --k-swell: var(--choice-pill-swell); display: inline-flex; align-items: center; gap: 6px; min-height: var(--choice-pill-height); max-width: 100%; box-sizing: border-box;
+  padding: 8px var(--choice-pill-pad-x); border-radius: var(--choice-pill-radius); background: var(--choice-pill-fill-on-page); color: var(--c-t1);
+  font: var(--choice-pill-label); letter-spacing: var(--choice-pill-label-ls); cursor: pointer; user-select: none; }
+.ky-pill span { min-width: 0; }
+.ky-pill.is-on { background: var(--c-accent-soft); color: var(--c-accent-text); box-shadow: inset 0 0 0 1px var(--choice-pill-selected-rim); }
+.ky-pill .k-icon { --k-icon: var(--choice-pill-check-icon); --k-icon-stroke: 2.5; flex: none; margin-left: -2px; }
+
+.ky-pills ~ * { margin-top: 8px; }
 </style>
 </head><body>
 <div class="rv-top">
@@ -8018,13 +8029,16 @@ window.NT_KYC_STR = (() => {
     const leg = (l, sub) => '<span class="ky-grp-l">' + tr(l) + (sub ? ' <span class="ky-opt">' + tr(sub) + '</span>' : '') + '</span>';
     const li = (kind, on, act, code, label) => '<div class="ky-li k-press-neutral" role="' + kind + '" aria-checked="' + on + '" data-act="' + act + '" data-v="' + code + '">' + (kind === 'radio' ? radio(on) : check(on)) + '<span>' + tr(label) + '</span></div>';
     const other = (id, f, val) => tf({ id, f, obj: 'f', label: 'Please specify', value: val, attrs: ' maxlength="100"', after: '<div class="ky-count">' + val.length + '/100</div>' });
+    // select-all-that-apply as pills that wrap; a chosen pill turns to the accent tone with a tick
+    const pill = (on, act, code, label) => '<div class="ky-pill k-bubble k-press-neutral' + (on ? ' is-on' : '') + '" role="checkbox" aria-checked="' + on + '" data-act="' + act + '" data-v="' + code + '">' + (on ? ic('check') : '') + '<span>' + tr(label) + '</span></div>';
+    const pills = (label, sub, rows, extra) => '<div class="f-col ky-grp" role="group">' + leg(label, sub) + '<div class="ky-pills">' + rows + '</div>' + (extra || '') + '</div>';
     const set = (label, sub, rows, extra) => '<div class="f-col ky-grp" role="group">' + leg(label, sub) + '<div class="ky-lst">' + rows + '</div>' + (extra || '') + '</div>';
     const body =
       '<div class="f-col ky-grp">' + tf({ id: 'occupation', f: 'occupation', obj: 'f', select: OCC, label: 'Occupation', value: st.occupation }).replace(/^<div class="f-col ky-grp">|<\/div>$/g, '') + (v.occOther ? other('occOther', 'occOtherText', st.occOtherText) : '') + '</div>' +
       set('Annual income (before tax)', '', INC.map(([c, l]) => li('radio', st.income === c, 'income', c, l)).join('')) +
-      set('Source of the money you deposit', '(select all that apply)', FUN.map(([c, l]) => li('checkbox', st.funds.includes(c), 'fund', c, l)).join(''), v.fundsOther ? other('fundsOther', 'fundsOtherText', st.fundsOtherText) : '') +
+      pills('Source of the money you deposit', '(select all that apply)', FUN.map(([c, l]) => pill(st.funds.includes(c), 'fund', c, l)).join(''), v.fundsOther ? other('fundsOther', 'fundsOtherText', st.fundsOtherText) : '') +
       set('Experience trading leveraged products (forex, CFDs, futures)', '', EXP.map(([c, l]) => li('radio', st.experience === c, 'exp', c, l)).join('')) +
-      set('Products you have invested in', '(optional, select all that apply)', PRO.map(([c, l]) => li('checkbox', st.products.includes(c), 'prod', c, l)).join('')) +
+      pills('Products you have invested in', '(optional, select all that apply)', PRO.map(([c, l]) => pill(st.products.includes(c), 'prod', c, l)).join('')) +
       '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="agree">' + check(st.agreed) + '<span>' + tr('I confirm that the information I\'ve given is true and complete, and that the ID document is mine.') + '</span></div></div>';
     const foot = S.fbusy ? busyBtn('Submitting…') : v.ok ? btn(S.fbanner ? 'Try again' : 'Submit for review', 'submit') : btn('Submit for review', null, 'off') + '<div class="ky-why">' + v.reason + '</div>';
     return '<div class="ky">' + head('chevron-left', 'fback', 'Verify identity', 'Back') +
