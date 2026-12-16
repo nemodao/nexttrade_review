@@ -7316,9 +7316,9 @@ window.NT_KYC_CFG = (() => {
     let tile;
     if (s === 'empty') tile = '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="sheet" data-side="' + k + '">' + ic('camera') + '<span>Add photo</span></div>';
     else if (s === 'uploaded') tile = '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b class="is-ok">' + ic('check') + 'Uploaded</b><span>' + (k === 'back' ? 'id_back.jpg · 2.1 MB' : 'id_front.jpg · 2.4 MB') + '</span></div>' +
-      (S.dfix === 'photo' && k === 'front' ? '' : act('sheet', 'Retake')) + '</div>';
+      (S.dfix === 'photo' && k !== rjSide() ? '' : act('sheet', 'Retake')) + '</div>';
     else if (s === 'rejected') tile = '<div class="ky-up ky-rej k-box k-ring f-ring-err" role="alert"><div class="ky-rej-top">' + thumb() + '<div class="ky-up-tx"><b class="is-bad">Photo is blurry</b><span>Retake it in good light so all text is readable.</span></div></div>' +
-      '<div class="ky-rej-note">Note from our team: "The issue date on the back side cannot be read."</div>' + act('sheet', 'Retake photo') + '</div>';
+      '<div class="ky-rej-note">Note from our team: "' + RJ_NOTE[k] + '"</div>' + act('sheet', 'Retake photo') + '</div>';
     else if (s === 'uploading') tile = '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div>' + act('cancel', 'Cancel') + '</div>';
     else if (s === 'failed') tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b><span>Check your connection and try again.</span></div>' + act('retry', 'Retry') + '</div>';
     else { const big = s === 'tooLarge';
@@ -7334,7 +7334,7 @@ window.NT_KYC_CFG = (() => {
     if (S.banner === 'saveError') banner = ['Couldn\'t save your details', 'Check your connection and try again.'];
     if (S.banner === 'serverError') banner = ['Your ID document has expired', 'Update the expiry date and photos, then submit again.'];
     const fix = S.dfix, fixExp = fix === 'expired';
-    if (fix) banner = fixExp ? ['Your ID document has expired', 'Add a valid document: number, expiry date and new photos.'] : ['Retake the ' + (v.code === 'PASSPORT' ? 'photo page' : 'back side photo'), ''];
+    if (fix) banner = fixExp ? ['Your ID document has expired', 'Add a valid document: number, expiry date and new photos.'] : ['Retake the ' + (rjSide() === 'photo_page' ? 'photo page' : rjSide() + ' side photo'), ''];
     const docs = v.list.map(k => { const on = k === v.code;
       return '<div class="f-opt k-box k-bubble f-po ky-doc ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" style="border-radius:var(--radius-row-card)" role="radio" aria-checked="' + on + '" data-act="doc" data-code="' + k + '">' +
         '<div class="f-oc"><div class="f-oc-head"><div class="ky-doc-tx"><span class="k-type-card-title f-t1">' + T[k].label + '</span><span class="k-type-label f-t2">' + T[k].sub + '</span></div>' +
@@ -7353,10 +7353,10 @@ window.NT_KYC_CFG = (() => {
       '<div class="ky-sides" style="margin-top:6px">' + v.t.sides.map(k => sideTile(k, st.uploads[k] || 'empty')).join('') + '</div></div>';
     if (fix) {
       const ro = (l, x) => '<div class="ky-ro-r"><span>' + l + '</span><b>' + esc(x) + '</b></div>';
-      const expRo = v.t.expiry === 'none' ? 'Not applicable' : (v.longTerm ? v.t.longTermLabel : (st.expiry || '–'));
+      const expRo = v.t.expiry === 'none' ? 'Not applicable' : (v.longTerm ? v.t.longTermLabel : (st.expiry ? fmtDate(st.expiry) : '–'));
       const other = '<div class="ky-ro k-box k-rim"><h2>Your other details</h2>' + ro('Nationality', S.natName) +
         (fixExp ? '' : ro('Document type', v.t.label) + ro('Document number', v.normalized || '–')) + ro(v.enName ? 'Full name in English' : 'Full name', st.fullName || '–') +
-        (v.showLatin ? ro('Name in English letters', st.latinName || '–') : '') + ro('Date of birth', v.dob || '–') + ro('Gender', v.gender === 'male' ? 'Male' : v.gender === 'female' ? 'Female' : '–') +
+        (v.showLatin ? ro('Name in English letters', st.latinName || '–') : '') + ro('Date of birth', v.dob ? fmtDate(v.dob) : '–') + ro('Gender', v.gender === 'male' ? 'Male' : v.gender === 'female' ? 'Female' : '–') +
         (fixExp ? '' : ro('Expiry date', expRo)) + '<div class="ky-ro-n">To change these, contact support.</div></div>';
       return '<div class="ky">' + head('chevron-left', 'dfixback', 'Verify identity', 'Back') + '<div class="ky-scroll"><div class="ky-in">' + ban +
         '<div class="ky-h"><h1>Your ID document</h1><p>Fill this in exactly as it appears on your ID.</p></div>' +
@@ -7645,7 +7645,18 @@ window.NT_KYC_CFG = (() => {
   // ---------- Business: minimal Home with Start KYC (biz only) ----------
   function startScreen() {
     const sub = S.bizSub, row = (i, t) => '<div>' + ic(i) + '<span>' + t + '</span></div>';
-    const card = sub
+    // a result tab: Home shows the result until the client resubmits
+    const out = S.bizOut && !S.resub ? S.bizOut : null, tag = (c, l) => '<span class="m-tag ' + c + '"><span class="m-tag-l">' + l + '</span></span>';
+    const trade = row('check', '<b>Deposit and trade:</b> available now');
+    const card = out === 'ok'
+      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-up', 'Verified') + '<h2>You\'re verified</h2>' + trade + row('check', '<b>Withdraw:</b> available now') + '</div>'
+      : out === 'closed'
+      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-down', 'Not verified') + '<h2>We can\'t verify your account</h2>' + row('lock', '<b>Withdraw:</b> needs a verified account') +
+        row('info', 'If you have funds in your live account, contact support.') + '</div>'
+      : out
+      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-down', 'Action needed') + '<h2>' + rvals().title + '</h2><p>' + rvals().body + '</p>' + trade +
+        row('lock', '<b>Withdraw:</b> available once you\'re verified') + '</div>'
+      : sub
       ? '<div class="ky-ne-box k-box k-rim ky-bz-card"><span class="m-tag m-tag-warn"><span class="m-tag-l">Under review</span></span><h2>We\'re checking your details</h2>' +
         '<p>We\'ll email the result to <b>w•••@example.com</b>.</p>' + row('check', '<b>Deposit and trade:</b> available now') + row('lock', '<b>Withdraw:</b> available once you\'re verified') + '</div>'
       : '<div class="ky-ne-box k-box k-rim ky-bz-card"><h2>Verify your identity</h2><p>3 short steps. You can deposit and trade now; withdrawals open once you\'re verified.</p>' +
@@ -7653,7 +7664,8 @@ window.NT_KYC_CFG = (() => {
     return '<div class="ky">' + headPlain('Home') + '<div class="ky-scroll"><div class="ky-in ky-bz">' +
       '<div class="ky-note ky-bz-fake">' + ic('info') + '<span>This is just a fake home page of the app.</span></div>' +
       '<div class="ky-bz-acct k-box k-rim"><span>Live account · 8800123</span><b>0.00 <small>USD</small></b></div>' + card + '</div></div>' +
-      '<div class="ky-foot">' + (sub ? btn('View status', 'bzstatus', 'glass') : btn(S.bizGo ? 'Continue verification' : 'Start KYC', 'bzstart')) + '</div></div>';
+      (out === 'ok' ? '' : '<div class="ky-foot">' + (out && out !== 'closed' && out !== 'locked' ? btn('Fix and resubmit', 'bzstatus') : sub ? btn('View status', 'bzstatus', 'glass')
+        : btn(S.bizGo ? 'Continue verification' : 'Start KYC', 'bzstart')) + '</div>') + '</div>';
   }
 
   // ---------- results ----------
@@ -7683,6 +7695,11 @@ window.NT_KYC_CFG = (() => {
     expired: { title: 'ID document – expired', reason: 'Your ID document expired while it was under review.', instruction: 'Add a valid document.', kind: 'fix' },
     locked: { title: 'Nationality', reason: 'Doesn\'t match your ID document.', instruction: 'You can\'t change this in the app. Contact support.', kind: 'support' }
   };
+  // the photo to retake: the back side when the document has one, else the front; a passport its photo page (the detailed version: China's back side)
+  const RJ_NOTE = { back: 'The issue date on the back side cannot be read.', front: 'The document number on the front side cannot be read.', photo_page: 'The document number on the photo page cannot be read.' };
+  const bzCode = b => { const list = BY[b.nat] || ['PASSPORT']; return list.includes(b.d.docCode) ? b.d.docCode : list[0]; };
+  const rjSide = () => { const b = BIZ && S.bz; if (!b) return 'back'; const sides = T[bzCode(b)].sides; return sides.includes('back') ? 'back' : sides[0]; };
+  const rjItem = k => k !== 'photo' ? RJ_ITEMS[k] : Object.assign({}, RJ_ITEMS.photo, { title: 'ID document – ' + SIDE_NAMES[rjSide()].toLowerCase(), note: RJ_NOTE[rjSide()] });
   const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], serverError: ['expired'], lockedField: ['locked'] };
   const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []],
     RejectedServerError: ['serverError', []], RejectedLockedField: ['lockedField', []], RejectedSubmitting: ['standard', ['addr', 'photo'], 'busy'], RejectedSubmitError: ['standard', ['addr', 'photo'], 'error'],
@@ -7692,7 +7709,7 @@ window.NT_KYC_CFG = (() => {
     return { c, done: done.slice(), agreed: !!x, busy: x === 'busy', banner: x === 'error' };
   }
   function rvals() {
-    const R = S.rj, items = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, RJ_ITEMS[k]));
+    const R = S.rj, items = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, rjItem(k)));
     const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = items.some(it => it.kind === 'support');
     const allFixed = !left.length && !blocked, fixedCount = items.filter(it => it.done).length, fixable = items.filter(it => it.kind === 'fix').length;
     let title = 'We couldn\'t verify your details';
@@ -7729,15 +7746,24 @@ window.NT_KYC_CFG = (() => {
       '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', 'glass') + '</div></div>';
   }
   // opening a fix screen keeps the step 1 / step 2 answers aside, and puts them back on leaving
+  // Business result tabs (S.bz): the fix screens open on the viewer's own submitted details
   function openFix(key) {
-    if (key === 'addr') { if (!S.a1) S.a1 = { a: S.a, resName: S.resName }; S.afix = true; S.abusy = false; S.abanner = null; S.decl = null; S.resName = 'China'; S.a = addrState('China', 'sample', true); S.view = 'addr'; return; }
+    const b = BIZ && S.bz;
+    if (key === 'addr') { if (!S.a1) S.a1 = { a: S.a, resName: S.resName }; S.afix = true; S.abusy = false; S.abanner = null; S.decl = null;
+      if (b) { S.resName = b.resName; S.a = Object.assign(clone(b.a), { blur: {} }); } else { S.resName = 'China'; S.a = addrState('China', 'sample', true); }
+      S.view = 'addr'; return; }
     if (!S.d1) S.d1 = { d: S.d, nat: S.nat, natName: S.natName, pass: S.pass, sc: S.sc };
-    S.dfix = key === 'expired' ? 'expired' : 'photo'; S.nat = 'CN'; S.natName = 'China'; S.pass = false; S.busy = false; S.banner = null; S.sheet = null; S.pop = null; clearTimers();
-    const d = docState('CN', 'complete', false);
-    d.uploads = S.dfix === 'expired' ? { front: 'empty', back: 'empty', photo_page: 'empty' } : { front: 'uploaded', back: 'rejected', photo_page: 'rejected' };
-    if (S.dfix === 'expired') { d.expiry = '2026-12-10'; d.longTerm = false; }
+    S.dfix = key === 'expired' ? 'expired' : 'photo'; S.busy = false; S.banner = null; S.sheet = null; S.pop = null; clearTimers();
+    let d;
+    if (b) { S.nat = b.nat; S.natName = b.natName; S.pass = b.pass; d = clone(b.d); d.uploads = { front: 'empty', back: 'empty', photo_page: 'empty' };
+      if (S.dfix === 'photo') T[bzCode(b)].sides.forEach(k => { d.uploads[k] = k === rjSide() ? 'rejected' : 'uploaded'; }); }
+    else { S.nat = 'CN'; S.natName = 'China'; S.pass = false; d = docState('CN', 'complete', false);
+      d.uploads = S.dfix === 'expired' ? { front: 'empty', back: 'empty', photo_page: 'empty' } : { front: 'uploaded', back: 'rejected', photo_page: 'rejected' }; }
+    if (S.dfix === 'expired') { d.expiry = b ? daysAgo(2) : '2026-12-10'; d.longTerm = false; d.expTouched = true; }
     S.d = d; S.view = 'doc';
   }
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const daysAgo = n => { const t = new Date(Date.now() - n * 864e5); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
   function leaveFix() {
     if (S.afix) { S.afix = false; if (S.a1) { S.a = S.a1.a; S.resName = S.a1.resName; } S.a1 = null; }
     if (S.dfix) { S.dfix = null; clearTimers(); if (S.d1) { S.d = S.d1.d; S.nat = S.d1.nat; S.natName = S.d1.natName; S.pass = S.d1.pass; S.sc = S.d1.sc; } S.d1 = null; S.busy = false; S.banner = SC_DOC[S.sc]; }
@@ -7777,7 +7803,7 @@ window.NT_KYC_CFG = (() => {
     if (S.dp && S.view === 'doc') wireDate();
     if (id) { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} } }
     scr.classList.toggle('is-cam', S.view === 'camera');
-    marks(); kit(); if (BIZ) { if (S.view === 'submitted') S.bizSub = true; post(); }
+    marks(); kit(); if (BIZ) { if (S.view === 'submitted') { S.bizSub = true; if (!S.bizOut && !S.resub) bzSave(); } post(); }
   }
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
@@ -7841,7 +7867,36 @@ window.NT_KYC_CFG = (() => {
     if (scrn !== bzScreen) { bzScreen = scrn; S.bzField = null; }
     const f = fieldNow(), inForm = ['doc', 'addr', 'fin'].includes(scrn) && !S.dfix && !S.afix, ex = inForm && f ? example(f) : null;
     parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
-      fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null }, '*'); };
+      fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
+      out: S.bizOut || null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
+  // Business results (brief §3.7): the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
+  // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
+  const BZK = q.get('k'), BZO = q.get('o');
+  function bzSave() {
+    if (!BZK) return;
+    try { localStorage.setItem('ntkyc:' + BZK, JSON.stringify({ t: Date.now(), nat: S.nat, natName: S.natName, pass: S.pass, d: S.d, resName: S.resName, a: S.a, f: S.f }));
+      // keep the store small: walkthroughs older than a day go
+      for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (!key || key.indexOf('ntkyc:') || key === 'ntkyc:' + BZK) continue;
+        let old = true; try { old = Date.now() - JSON.parse(localStorage.getItem(key)).t > 864e5; } catch (e) {} if (old) localStorage.removeItem(key); }
+    } catch (e) {}
+  }
+  function bzLoad() {
+    let b = null; try { b = BZK && JSON.parse(localStorage.getItem('ntkyc:' + BZK)); } catch (e) {}
+    if (b && b.d && b.a && b.f) { b.real = true; return b; }
+    const c = country(q.get('n') || 'China'), nat = c[3], ax = ADDR_EX[c[2]] || ADDR_EX.au;
+    const a = Object.assign(addrState(c[0], 'complete'), { province: '', regionText: '', district: '', postal: '' }, ax);
+    return { nat, natName: c[0], pass: nat === 'OTHER', d: docState(nat, 'complete', nat === 'OTHER'), resName: c[0], a, f: finState('complete'), real: false };
+  }
+  const BZ_RJ = { fix: 'Rejected', single: 'RejectedSingle', general: 'RejectedGeneral', expired: 'RejectedServerError', locked: 'RejectedLockedField' };
+  function bzOpen(o) {
+    const b = S.bz = bzLoad();
+    S.nat = b.nat; S.natName = b.natName; S.pass = b.pass; S.d = clone(b.d); S.resName = b.resName; S.a = clone(b.a); S.f = clone(b.f);
+    S.bizGo = true; S.bizSub = true; S.bizOut = o; S.inRes = true; S.aTouchedFlow = true; S.fTouchedFlow = true;
+    if (o === 'ok') { S.view = 'approved'; S.rsc = 'Approved'; }
+    else if (o === 'closed') { S.view = 'ne'; S.neSrc = 'review'; }
+    else if (BZ_RJ[o]) { S.rj = rjState(BZ_RJ[o]); S.xsc = BZ_RJ[o]; S.view = 'rej'; S.inRes = false; }
+    else { S.bizOut = null; S.view = 'start'; }
+  }
   if (BIZ) {
     root.addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; if (!f || f === 'cq') return; const k = FOCUS_FIELD[f] || f; if (k !== S.bzField) { S.bzField = k; post(); } });
     // capture: the field is known before the screen's own click handler renders
@@ -7958,7 +8013,7 @@ window.NT_KYC_CFG = (() => {
       // Business: Start KYC opens with the loading skeleton, then step 1; after Close it continues where the viewer left
       case 'bzstart': if (S.bizGo) { S.view = S.bizAt || 'doc'; break; } S.bizGo = true; S.view = 'load'; S.lst = 'loading'; render();
         setTimeout(() => { if (S.view === 'load') { S.view = 'doc'; render(); } }, 1500); return;
-      case 'bzstatus': S.view = 'submitted'; S.inRes = true; break;
+      case 'bzstatus': S.view = S.resub || !S.bizOut ? 'submitted' : S.bizOut === 'closed' ? 'ne' : S.bizOut === 'ok' ? 'approved' : 'rej'; S.inRes = S.view !== 'rej'; break;
       case 'acontinue': {
         if (!avals().ok) return;
         if (S.afix) { S.abusy = true; render(); setTimeout(() => { S.abusy = false; toHub('addr'); render(); }, 1400); return; }
@@ -8113,6 +8168,7 @@ window.NT_KYC_CFG = (() => {
   const r0 = q.get('rsc'); if (r0) setTimeout(() => document.querySelector('#kr-sc [data-v="' + r0 + '"]').click(), 0);
   const f0 = q.get('fsc'); if (f0 && SC_FIN[f0]) { resetFin(f0); S.view = 'fin'; }
   const a0 = q.get('aux'); if (a0) applyAux(a0);
+  if (BIZ && BZO) bzOpen(BZO);
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();

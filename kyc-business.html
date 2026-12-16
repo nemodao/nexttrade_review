@@ -67,6 +67,17 @@ div.bz-hl .bz-fill { justify-self: start; }
 .bz-inv div { display: flex; flex-wrap: wrap; gap: 6px; }
 .bz-pick { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: #12333A; border: 0; box-shadow: inset 0 0 0 1px #24606B; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
 .bz-pick:hover, .bz-pick.is-on { background: #17B6D3; color: #0B1F24; box-shadow: none; }
+/* after Submitted: the result buttons (links to a new tab) */
+.bz-out { display: grid; gap: 8px; margin-top: 12px; }
+.bz-oa { position: relative; display: grid; gap: 2px; padding: 12px 40px 12px 14px; border-radius: 12px; background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; color: #C7C7CC; text-decoration: none; text-align: left; font: inherit; border: 0; cursor: pointer; }
+.bz-oa b { font-weight: 600; color: #fff; }
+.bz-oa span { font-size: 13px; line-height: 19px; }
+.bz-oa i { position: absolute; top: 12px; right: 14px; font-style: normal; color: #7FD7E6; }
+a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bz-oa.is-off { cursor: default; opacity: .55; }
+.bz-oa.is-again { background: #232327; box-shadow: none; margin-top: 4px; }
+.bz-oa.is-again:hover { background: #2C2C30; }
+.bz-st { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; color: #fff; font-weight: 500; }
 @media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
 @media (max-width: 900px) {
   .bz-top { padding: 12px 16px; }
@@ -105,7 +116,7 @@ div.bz-hl .bz-fill { justify-self: start; }
   <div class="bz-seg" id="bz-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
 </header>
 <main class="bz-main">
-  <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app" src="kyc.html?biz=1"></iframe></div>
+  <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app"></iframe></div>
   <aside class="bz-pan" id="bz-pan"></aside>
 </main>
 <script>/* NextTrade KYC: the country configuration, one source for the KYC screens (kyc.js) and the Business page panel (biz.js).
@@ -321,12 +332,60 @@ window.NT_KYC_HINTS = {
     nowStep: ['Bước {n} / 3', 'Step {n} of 3', '第 {n} 步 / 共 3 步'],
     nowPaused: ['Đang dừng ở bước {n} · bấm Continue verification để làm tiếp', 'Paused at step {n} · tap Continue verification to go on', '停在第 {n} 步 · 点击 Continue verification 继续'],
     nowDone: ['Đã nộp', 'Submitted', '已提交'],
-    nowNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件']
+    nowNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件'],
+    // after Submitted: the results (brief §3.7), each in a new tab
+    outH: ['Sau khi nộp', 'What happens next', '提交之后'],
+    outLead: ['Sau khi duyệt, khách nhận email báo kết quả, mở app sẽ thấy một trong các tình huống dưới. Mỗi nút mở tab mới với dữ liệu bạn vừa nhập.',
+      'After review, the client gets an email with the result and opens the app to one of these. Each button opens a new tab with the details you entered.',
+      '审核后，客户会收到结果邮件，打开 App 会看到以下其中一种情况。每个按钮会用你刚填写的信息打开新标签页。'],
+    again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
+    againD: ['Về Home ở tab này, xoá sạch dữ liệu để điền lại từ đầu.', 'Back to Home in this tab, with everything cleared, to fill it in again.', '在本标签页回到首页并清空数据，重新填写。'],
+    noExp: ['Không áp dụng: giấy tờ bạn nhập không có hạn.', 'Doesn\'t apply: the document you entered has no expiry date.', '不适用：你填写的证件没有有效期。'],
+    outNow: ['Tình huống', 'Scenario', '情况'],
+    tryH: ['Thử gì ở đây', 'What to try', '可以试试'],
+    real: ['Dùng dữ liệu bạn đã nhập ở tab đầu.', 'Uses the details you entered in the first tab.', '使用你在第一个标签页填写的信息。'],
+    sample: ['Không tìm thấy dữ liệu từ tab đầu, nên dùng bộ mẫu của {c}.', 'No details from the first tab were found, so this uses the {c} sample.', '未找到第一个标签页的信息，因此使用{c}的示例数据。'],
+    stRej: ['Cần xử lý', 'Action needed', '需要处理'],
+    stFix: ['Đang sửa một mục', 'Fixing an item', '正在修改'],
+    stResub: ['Đã nộp lại · đang chờ duyệt (lần 2)', 'Resubmitted · under review again (second time)', '已重新提交 · 再次审核中（第 2 次）'],
+    stOk: ['Đã xác minh', 'Verified', '已验证'],
+    stNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件'],
+    stHome: ['Home', 'Home', '首页']
   };
+  // the results: [key, name, when it happens, what to try in its tab]
+  const OUT = [
+    ['ok', ['Duyệt', 'Approved', '已通过'],
+      ['Người duyệt chấp nhận hồ sơ. Rút tiền mở ngay.', 'The reviewer approves the details. Withdrawals open right away.', '审核通过，立即开放出金。'],
+      ['Bấm Done để về Home: rút tiền đã mở.', 'Tap Done to see Home with withdrawals open.', '点击 Done 回到首页：出金已开放。']],
+    ['fix', ['Từ chối: sửa thông tin', 'Rejected: fix details', '被拒：修改信息'],
+      ['Thông tin không khớp giấy tờ hoặc ảnh mờ. Khách sửa địa chỉ và chụp lại 1 ảnh.', 'Details don\'t match the ID, or a photo is blurry. The client fixes the address and retakes one photo.', '信息与证件不符或照片模糊。客户修改地址并重拍一张照片。'],
+      ['Bấm Start fixing: lưu địa chỉ, chụp lại ảnh, tick xác nhận rồi Resubmit. Trạng thái về lại Under review.', 'Tap Start fixing: save the address, retake the photo, tick the box, then Resubmit. The status goes back to Under review.', '点击 Start fixing：保存地址、重拍照片、勾选确认后 Resubmit。状态回到 Under review。']],
+    ['single', ['Từ chối: chụp lại ảnh', 'Rejected: retake a photo', '被拒：重拍照片'],
+      ['Ảnh mờ, loá hoặc mất góc. Khách chỉ chụp lại 1 ảnh.', 'A photo is blurry, has glare or a cut-off corner. The client retakes just that photo.', '照片模糊、反光或缺角。客户只需重拍这一张。'],
+      ['Bấm Fix this item, chụp lại ảnh, tick xác nhận rồi Resubmit.', 'Tap Fix this item, retake the photo, tick the box, then Resubmit.', '点击 Fix this item，重拍照片，勾选确认后 Resubmit。']],
+    ['general', ['Từ chối: yêu cầu chung', 'Rejected: general request', '被拒：一般要求'],
+      ['Một số chi tiết chưa xác nhận được. Khách kiểm lại toàn bộ, tick xác nhận rồi nộp lại.', 'Some details couldn\'t be confirmed. The client checks everything, ticks to confirm and resubmits.', '部分信息无法确认。客户检查全部信息，勾选确认后重新提交。'],
+      ['Chụp lại ảnh được đánh dấu, kiểm lại thông tin, tick xác nhận rồi Resubmit.', 'Retake the flagged photo, check the details, tick the box, then Resubmit.', '重拍被标记的照片，检查信息，勾选确认后 Resubmit。']],
+    ['expired', ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
+      ['Giấy tờ hết hạn trong lúc chờ duyệt. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired while under review. The client resubmits the document part: type, number, expiry, photos.', '证件在审核期间过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
+      ['Bấm Fix this item, nhập giấy tờ còn hạn (số, hạn, ảnh) rồi Resubmit.', 'Tap Fix this item, enter a valid document (number, expiry date, photos), then Resubmit.', '点击 Fix this item，填写有效证件（号码、有效期、照片）后 Resubmit。']],
+    ['locked', ['Liên hệ hỗ trợ để tiếp tục', 'Contact support to continue', '联系客服以继续'],
+      ['Mục cần sửa bị khoá sau lần nộp đầu, ví dụ quốc tịch. Chỉ đội hỗ trợ sửa được.', 'The item to fix is locked after the first submission, for example nationality. Only support can change it.', '需修改的项目在首次提交后已锁定（例如国籍），只能由客服修改。'],
+      ['Không có gì để sửa trong app: chỉ còn Contact support.', 'There is nothing to fix in the app: the only way on is Contact support.', 'App 内无法修改：只能 Contact support。']],
+    ['closed', ['Đóng sau khi duyệt', 'Closed after review', '审核后关闭'],
+      ['Không đủ điều kiện: giấy tờ giả, thực ra là Mỹ hoặc PEP, hoặc dưới 18 tuổi. Chỉ còn liên hệ hỗ trợ.', 'Not eligible: a fake document, actually a US person or PEP, or under 18. Only contacting support is left.', '不符合条件：证件伪造、实为美国人士或政治公众人物，或未满 18 岁。只能联系客服。'],
+      ['Không có gì để sửa trong app: chỉ còn Contact support hoặc Back to home.', 'There is nothing to fix in the app: only Contact support or Back to home.', 'App 内无法修改：只能 Contact support 或 Back to home。']]
+  ];
   const LANGS = ['vi', 'en', 'zh'];
   const h = new URLSearchParams(location.hash.slice(1));
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : 'en';
   let st = { view: 'start', step: 1 };
+  // a result tab (o) reads the walkthrough key (k) of the tab that opened it; the first tab makes its own key
+  const OUTK = OUT.some(o => o[0] === h.get('o')) ? h.get('o') : null;
+  let sid = OUTK ? h.get('k') || '' : null;
+  if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
+  const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (OUTK ? '&o=' + OUTK + '&n=' + encodeURIComponent(h.get('n') || '') : '');
+  const hashOf = () => '#l=' + lang + (OUTK ? '&o=' + OUTK + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
   const t = k => TX[k][LANGS.indexOf(lang)];
   const CFG = window.NT_KYC_CFG, H = window.NT_KYC_HINTS, L = () => LANGS.indexOf(lang);
   const w = k => H.words[k][L()];
@@ -387,6 +446,26 @@ window.NT_KYC_HINTS = {
     if (st.step === 'r') return t('nowDone');
     return t('nowStep').replace('{n}', st.step);
   }
+  // first tab, after Submitted: the result buttons; each is a link to a new tab, so the walkthrough here stays as it is
+  function outCard() {
+    const noExp = st.noExp;
+    const item = o => { const off = o[0] === 'expired' && noExp;
+      const inner = '<b>' + o[1][L()] + '</b><span>' + (off ? t('noExp') : o[2][L()]) + '</span>';
+      return off ? '<div class="bz-oa is-off" aria-disabled="true">' + inner + '</div>'
+        : '<a class="bz-oa" target="_blank" href="kyc-business.html#l=' + lang + '&o=' + o[0] + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(st.natName || '') + '">' + inner + '<i>↗</i></a>'; };
+    return '<section class="bz-card bz-hl"><h2>' + t('outH') + '</h2><p>' + t('outLead') + '</p><div class="bz-out">' + OUT.map(item).join('') +
+      '<button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
+  }
+  // a result tab: which result this is, where the viewer is in it, what to try
+  function outTab() {
+    const o = OUT.find(x => x[0] === OUTK);
+    const where = st.view === 'start' ? t('stHome') : st.view === 'rej' ? t('stRej') : st.fix ? t('stFix') : st.view === 'submitted' ? t('stResub')
+      : st.view === 'approved' ? t('stOk') : st.view === 'ne' ? t('stNe') : '';
+    const src = st.real === false ? t('sample').replace('{c}', esc(cname(st.natName))) : t('real');
+    return '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p>' +
+      (where ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
+      '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + o[3][L()] + '</p><p class="bz-tip">' + src + '</p></section>';
+  }
   function render() {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
@@ -394,9 +473,11 @@ window.NT_KYC_HINTS = {
     const n = st.sub ? 4 : st.view === 'start' ? st.last || 0 : typeof st.step === 'number' ? st.step : st.step === 'r' ? 4 : 0;
     const li = (i, k) => '<li class="' + (n === i ? 'is-on' : n > i ? 'is-done' : '') + '"><b>' + (n > i ? '✓' : i) + '</b>' + t(k) + '</li>';
     const inForm = FORM.includes(st.view) && typeof st.step === 'number';
+    if (OUTK) { $('bz-pan').innerHTML = outTab(); return; }
     $('bz-pan').innerHTML =
       '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
       (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
+        : st.sub ? outCard()
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>');
     const fb = $('bz-fill'); if (fb) fb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'fill', field: st.field }, '*'));
@@ -409,17 +490,20 @@ window.NT_KYC_HINTS = {
       try { navigator.clipboard.writeText(c.dataset.copy).then(() => done('copied'), () => { sel(); done('copyFail'); }); } catch (err) { sel(); done('copyFail'); }
       return; }
     const p = e.target.closest('[data-pick]'); if (p) $('bz-fr').contentWindow.postMessage({ cmd: 'pick', name: p.dataset.pick }, '*');
+    // Try another country: this tab starts again from Home with nothing filled in
+    if (e.target.closest('#bz-again')) { st = { view: 'start', step: 1 }; $('bz-fr').src = frameSrc() + '&r=' + Date.now(); render(); }
   });
   $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v;
-    history.replaceState(null, '', '#l=' + lang); render(); });
+    history.replaceState(null, '', hashOf()); render(); });
   addEventListener('message', e => {
     const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
-    if (m.view === 'submitted') st.sub = true;
+    if (m.view === 'submitted' && !m.out) st.sub = true;
     const key = JSON.stringify(m); if (key === st.key) return; st.key = key;
     if (typeof m.step === 'number' && m.view !== 'start') st.last = m.step;
-    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example });
+    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example, noExp: m.noExp, fix: m.fix, real: m.real });
     render();
   });
+  $('bz-fr').src = frameSrc();
   render();
 })();
 </script>
