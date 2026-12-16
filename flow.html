@@ -13,10 +13,17 @@ html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px
 .bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
 .bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
 .fl { max-width: 1480px; margin: 0 auto; padding: 24px 32px 48px; box-sizing: border-box; }
-.fl-intro { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 0 0 18px; font-size: 13px; line-height: 19px; color: #8E8E93; }
-.fl-intro i { font-style: normal; display: inline-flex; align-items: center; gap: 8px; }
-.fl-intro i::before { content: ''; width: 28px; border-top: 2px solid #8E8E93; }
-.fl-intro i.dash::before { border-top-style: dashed; }
+.fl-intro { margin: 0 0 18px; padding: 14px 18px 16px; background: #161618; border: 1px solid #222225; border-radius: 16px; }
+.fl-intro > p { margin: 0 0 10px; font-size: 14px; line-height: 21px; font-weight: 600; color: #fff; }
+.fl-intro-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+.fl-intro h3 { margin: 0 0 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: #8E8E93; text-transform: uppercase; letter-spacing: .03em; }
+.fl-intro ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 13px; line-height: 19px; color: #C7C7CC; }
+.fl-intro li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.fl-intro .ln { display: inline-flex; align-items: center; gap: 8px; }
+.fl-intro .ln::before { content: ''; width: 28px; border-top: 2px solid #8E8E93; }
+.fl-intro .ln.dash::before { border-top-style: dashed; }
+.fl-intro .fl-b { padding: 3px 9px; cursor: default; }
+@media (max-width: 860px) { .fl-intro-g { grid-template-columns: 1fr; } }
 b { font-weight: 600; color: #7FD7E6; }
 /* buttons */
 .fl-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -129,9 +136,17 @@ b { font-weight: 600; color: #7FD7E6; }
   const T = {
     title: ['Luồng KYC', 'KYC flow', 'KYC 流程'],
     sub: ['Cho business · toàn bộ luồng trên một trang', 'For business · the whole flow on one page', '业务版 · 一页看完整个流程'],
-    solid: ['Mũi tên liền: hồ sơ đi tiếp', 'Solid arrow: the submission moves on', '实线箭头：提交继续流转'],
-    dash: ['Nét đứt: nhánh phụ trên app, hoặc chỉ xảy ra đôi khi', 'Dashed: a side path in the app, or one that only happens sometimes', '虚线：App 中的分支，或只在部分情况下发生'],
-    sep: ['Bản app và bản back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
+    // the intro block (replaces the old legend line)
+    lead: ['Trang này cho thấy khách được xác minh danh tính thế nào, từ lúc nộp trên app tới kết quả cuối.', 'This page shows how a client gets verified, from submitting in the app to the final result.', '这个页面展示客户如何完成身份验证：从在 App 中提交，到最终结果。'],
+    readH: ['Cách đọc', 'How to read', '如何阅读'],
+    read1: ['Hàng trên cùng: khách điền gì trên app.', 'Top row: what the client fills in on the app.', '最上面一行：客户在 App 中填写的内容。'],
+    read2: ['Mỗi hàng bên dưới là một tình huống (A–F). Đọc từ trái sang phải: back office duyệt → khách thấy gì → duyệt lại → kết quả.', 'Each row below is one outcome (A–F). Read it left to right: back office review → what the client sees → second review → result.', '下面每一行是一种结果（A–F）。从左往右读：back office 审核 → 客户看到什么 → 再次审核 → 结果。'],
+    solid: ['Mũi tên liền: hồ sơ đi tiếp.', 'Solid arrow: the submission moves on.', '实线箭头：提交继续流转。'],
+    dash: ['Nét đứt: nhánh phụ, chỉ xảy ra đôi khi.', 'Dashed: a side path that only happens sometimes.', '虚线：只在部分情况下发生的分支。'],
+    tryH: ['Cách trải nghiệm', 'How to try it', '如何体验'],
+    try1: ['mở bản app ở đúng bước đó.', 'opens the app demo at that point.', '在该步骤打开 App 演示。'],
+    try2: ['mở hướng dẫn từng bước cho nhân viên, bên cạnh back office demo.', 'opens the staff steps next to a demo back office.', '打开员工操作步骤，旁边是 back office 演示。'],
+    sep: ['Hai bản demo chạy riêng: thao tác bên này không hiện sang bên kia.', 'The two demos are separate: what you do in one doesn\'t show in the other.', '两个演示相互独立：在一边的操作不会显示在另一边。'],
     f1: ['1 · App: khách nộp hồ sơ', '1 · App: the client submits', '1 · App：客户提交资料'],
     tryApp: ['Thử app ↗', 'Try the app ↗', '试用 App ↗'],
     con: ['Đang chờ duyệt · KYC · Pending', 'Under review · KYC · Pending', '审核中 · KYC · Pending'],
@@ -211,7 +226,7 @@ b { font-weight: 600; color: #7FD7E6; }
   // icons (Lucide smartphone / monitor): the phone = the app demo, the screen = the back-office demo
   const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
   const SCREEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>';
-  const appB = c => btn('app', appUrl(c), PHONE + 'App ↗'), boB = (c, step) => btn('bo', boUrl(c, step), SCREEN + t('boBtn'));
+  const appB = c => btn('app', appUrl(c), PHONE + t('tryApp')), boB = (c, step) => btn('bo', boUrl(c, step), SCREEN + t('boBtn'));
 
   function render() {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
@@ -236,7 +251,10 @@ b { font-weight: 600; color: #7FD7E6; }
         '</div>';
     }).join('');
     document.getElementById('fl').innerHTML =
-      '<p class="fl-intro"><i>' + t('solid') + '</i><i class="dash">' + t('dash') + '</i><span>' + t('sep') + '</span></p>' +
+      '<section class="fl-intro"><p>' + t('lead') + '</p><div class="fl-intro-g">' +
+        '<div><h3>' + t('readH') + '</h3><ul><li>' + t('read1') + '</li><li>' + t('read2') + '</li><li><span class="ln">' + t('solid') + '</span><span class="ln dash">' + t('dash') + '</span></li></ul></div>' +
+        '<div><h3>' + t('tryH') + '</h3><ul><li><span class="fl-b app">' + PHONE + t('tryApp') + '</span>' + t('try1') + '</li><li><span class="fl-b bo">' + SCREEN + t('boBtn') + '</span>' + t('try2') + '</li><li>' + t('sep') + '</li></ul></div>' +
+      '</div></section>' +
       '<section class="fl-f1"><div class="fl-f1-h"><h2 class="fl-h">' + t('f1') + '</h2></div>' +
       '<div class="fl-chain">' + F1.map(n => '<div class="fl-n' + (n.end ? ' end' : '') + '"' + (n.end ? ' id="fl-end"' : '') + '><div><strong>' + x(n.t) + '</strong><small>' + md(x(n.s)) + '</small></div>' +
         (n.try ? '<div class="fl-try">' + btn('big', appUrl(''), PHONE + t('tryApp')) + '</div>' : '') + (n.side ? '<div class="fl-side"><em>' + x(n.side.t) + '</em>' + (n.side.ne ? '<span class="ne">' + x(n.side.ne) + '</span> ' : '') + x(n.side.s) + '</div>' : '') + '</div>').join('') + '</div></section>' +
