@@ -5812,6 +5812,7 @@ body { padding: 0 16px 48px; }
 .rv-top { position: sticky; top: 0; z-index: 60; padding: max(10px, env(safe-area-inset-top, 0px)) 0 10px; margin: 0 -16px 16px; background: #101012;
   display: flex; flex-direction: column; align-items: center; gap: 8px; border-bottom: 1px solid #222225; }
 .rv-title { font-weight: 600; color: #fff; text-align: center; }
+.rv-flow { margin-left: 10px; font-size: 12px; font-weight: 500; color: #7FD7E6; text-decoration: none; white-space: nowrap; }
 .rv-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 1100px; }
 .rv-lab { font-size: 12px; color: #8E8E93; }
 .rv-seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
@@ -6181,7 +6182,7 @@ html[data-biz] .dev { margin: 0; }
 </style>
 </head><body>
 <div class="rv-top">
-  <div class="rv-title">NextTrade · KYC</div>
+  <div class="rv-title">NextTrade · KYC <a class="rv-flow" href="flow.html#l=vi" target="_blank" rel="noopener">Luồng KYC cho business ↗</a></div>
   <div class="rv-row"><div class="rv-seg" id="ky-step"><button data-v="l">Mở KYC · đang tải</button><button data-v="1">Bước 1 · Giấy tờ</button><button data-v="2">Bước 2 · Địa chỉ</button><button data-v="3">Bước 3 · Tài chính</button><button data-v="r">Kết quả</button><button data-v="x">Bị từ chối · sửa và nộp lại</button></div></div>
   <div class="rv-row" data-step="l"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="kl-sc"><button data-v="Loading">Loading · khung xương</button><button data-v="LoadingError">LoadingError · tải lỗi</button></div>

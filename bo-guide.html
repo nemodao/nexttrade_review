@@ -146,6 +146,19 @@ window.NT_BO = {
         { act: 'open_case', id: '100198', find: '100198', open: '#/kyc/submission/100198?demo=1', t: ['Cần biết: nếu giấy tờ hết hạn sau khi đã duyệt, hồ sơ chỉ hiện nhãn [[Expired]] cạnh ngày hết hạn để biết. Khách không phải xác minh lại. Ví dụ: [[ZHAO Lei]] trong [[KYC · All cases]].', 'Good to know: if an ID expires after approval, only an [[Expired]] label shows next to the expiry date, for information. The client isn\'t asked to verify again. Example: [[ZHAO Lei]] in [[KYC · All cases]].', '须知：如果证件在审核通过后过期，只会在有效期旁显示 [[Expired]] 标签作提示，客户无需重新验证。示例：[[KYC · All cases]] 中的 [[ZHAO Lei]]。'] }
       ]
     },
+    resub: {
+      name: ['Duyệt hồ sơ nộp lại', 'Review a resubmission', '审核重新提交'],
+      what: ['Khách được yêu cầu sửa vài mục và đã gửi lại hồ sơ.', 'A client was asked to fix some items and has sent the submission again.', '客户被要求修改部分项目，现已重新提交。'],
+      who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+      steps: [
+        { act: 'open_case', id: '100245', find: '100245', open: '#/kyc/submission/100245?demo=1', t: ['Mở [[KYC · Resubmitted]], rồi mở hồ sơ của [[WANG Xiaoming]]. Hồ sơ cũ nhất nằm trên cùng.', 'Open [[KYC · Resubmitted]], then the submission of [[WANG Xiaoming]]. The oldest is on top.', '打开 [[KYC · Resubmitted]]，再打开 [[WANG Xiaoming]] 的提交。最早的排在最上面。'] },
+        { t: ['Đọc dải thông báo trên cùng: nó cho biết lần trước có bao nhiêu mục bị đánh dấu.', 'Read the banner at the top: it says how many items were flagged last round.', '阅读顶部横幅：它会显示上一轮标记了多少项。'] },
+        { t: ['Kiểm tra [[Items from the rejection]]: mục nào cũng hiện [[Fixed]].', 'Check [[Items from the rejection]]: each item shows [[Fixed]].', '检查 [[Items from the rejection]]：每一项都显示 [[Fixed]]。'] },
+        { t: ['Xem phần đã đổi: [[Street address]] có nhãn [[Changed]]; với ảnh mặt sau, bấm [[Show previous photo]] để so. Các mục khác đã kiểm ở lần trước.', 'Check what changed: [[Street address]] is marked [[Changed]]; for the back photo, click [[Show previous photo]] to compare. Everything else was already checked last round.', '查看改动：[[Street address]] 标为 [[Changed]]；背面照片可点击 [[Show previous photo]] 对比。其他内容上一轮已检查过。'] },
+        { act: 'decide', t: ['Ổn hết: bấm [[Approve]], rồi bấm [[Approve]] lần nữa để xác nhận. Vẫn sai: bấm [[Reject]] và chỉ đánh dấu mục còn sai.', 'All good: click [[Approve]], then [[Approve]] again to confirm. Still wrong: click [[Reject]] and flag only what is still wrong.', '全部无误：点击 [[Approve]]，再点击一次 [[Approve]] 确认。仍有错误：点击 [[Reject]]，只标记仍有问题的项目。'] },
+        { t: ['Xong. Đã duyệt: khách được xác minh, rút tiền được mở. Bị từ chối lại: khách sửa các mục mới rồi nộp lại.', 'Done. Approved: the client is verified and withdrawals unlock. Rejected again: the client fixes the new items and resubmits.', '完成。已通过：客户完成验证，出金开放。再次被拒：客户修改新的项目后重新提交。'] }
+      ]
+    },
     locked: {
       name: ['Liên hệ hỗ trợ để tiếp tục (mục bị khoá)', 'Contact support to continue (locked detail)', '联系客服以继续（锁定项目）'],
       what: ['Quốc tịch không khớp giấy tờ. Quốc tịch bị khoá sau lần nộp đầu, nên khách không sửa được trong app.', 'The nationality doesn\'t match the ID. Nationality is locked after the first submission, so the client can\'t change it in the app.', '国籍与证件不符。国籍在首次提交后锁定，客户无法在 App 中修改。'],
@@ -174,7 +187,7 @@ window.NT_BO = {
     }
   },
   // the CRM demo: folder on this site and the deep link per case (filled in when the CRM demo arrives; null → placeholder)
-  crm: { base: 'crm-demo/index.html', links: { ok: '#/kyc/pending?demo=1', fix: '#/kyc/pending?demo=1', single: '#/kyc/pending?demo=1', general: '#/kyc/pending?demo=1', expired: '#/kyc/all?demo=1', locked: '#/kyc/pending?demo=1', closed: '#/kyc/pending?demo=1' },
+  crm: { base: 'crm-demo/index.html', links: { ok: '#/kyc/pending?demo=1', fix: '#/kyc/pending?demo=1', single: '#/kyc/pending?demo=1', general: '#/kyc/pending?demo=1', expired: '#/kyc/all?demo=1', locked: '#/kyc/pending?demo=1', closed: '#/kyc/pending?demo=1', resub: '#/kyc/resubmitted?demo=1' },
     // the page checks crm-demo/ is on the site first; until then the frame shows the placeholder
   }
 };
@@ -205,11 +218,15 @@ window.NT_BO = {
     find: ['Không thấy ở trang đầu? Gõ {id} vào ô [[Search]] trong [[Filters]], rồi bấm [[Apply]].', 'Not on the first page? Type {id} in [[Search]] under [[Filters]], then [[Apply]].', '第一页没有？在 [[Filters]] 的 [[Search]] 中输入 {id}，然后点击 [[Apply]]。'],
     phT: ['Bản demo CRM sẽ hiện ở đây, mở thẳng hồ sơ của tình huống này. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo will show here, opened straight on this case\'s submission. Meanwhile the steps on the left can be read as they are.', 'CRM 演示将显示在这里，并直接打开此情况的提交。在此之前，可以先阅读左侧的步骤。']
   };
-  const ORDER = ['ok', 'fix', 'single', 'general', 'expired', 'locked', 'closed'];
+  const ORDER = ['ok', 'fix', 'single', 'general', 'expired', 'locked', 'closed', 'resub'];
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
   let cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'ok';
   let done = new Set(), cur = 0;
+  // &step=n opens the walkthrough on step n (the steps before it count as done; the frame opens on that step's submission)
+  const st0 = parseInt(q.get('step') || h.get('step'), 10), nSt = D.cases[cs].steps.length;
+  if (st0 > 1 && st0 <= nSt) { for (let k = 0; k < st0 - 1; k++) done.add(k); cur = st0 - 1; }
+  const startLink = (() => { for (let k = cur; k > 0; k--) if (D.cases[cs].steps[k].open) return D.cases[cs].steps[k].open; return D.crm.links[cs]; })();
   const L = () => LANGS.indexOf(lang), t = k => T[k][L()];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
@@ -218,7 +235,7 @@ window.NT_BO = {
   // the CRM demo, when crm-demo/ is on the site (checked once); else the placeholder
   let live = false;
   function view() {
-    $('bo-view').innerHTML = live ? '<iframe id="bo-fr" title="Back office (CRM)" src="' + esc(D.crm.base + D.crm.links[cs]) + '"></iframe>'
+    $('bo-view').innerHTML = live ? '<iframe id="bo-fr" title="Back office (CRM)" src="' + esc(D.crm.base + startLink) + '"></iframe>'
       : '<div class="bo-ph"><div><b>' + t('phH') + '</b>' + t('phT') + '</div></div>';
   }
   const openIn = link => { const fr = $('bo-fr'); if (fr) fr.src = D.crm.base + link; };
