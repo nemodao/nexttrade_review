@@ -692,6 +692,7 @@ window.NT_KYC_STR = (() => {
   const t = {};
   // Thai has no spaces and Chrome's dictionary splits these compounds across lines (ครบ / ถ้วน). A word joiner (U+2060, invisible) at each | keeps
   // them whole; longer entries first. Add a compound here when the line-break sweep shows it split.
+  // Display trick of this prototype only: the real app's string tables must not copy U+2060 in; kyc.js strips it from search, copy and messages.
   const GLUE_TH = ['ผู้|ใกล้|ชิด', 'วัน|หมด|อายุ', 'ครบ|ถ้วน', 'ไม่|ได้', 'ดัง|กล่าว', 'ฟิว|เจอร์ส', 'วัน|เกิด', 'หมด|อายุ', 'ผู้|พิพากษา',
     'การ|เทรด', 'การ|ติ๊ก', 'รูป|ถ่าย', 'ทุก|อย่าง', 'ทาง|ภาษี'];
   const glue = x => GLUE_TH.reduce((o, g) => o.split(g.replace(/\|/g, '')).join(g.replace(/\|/g, '\u2060')), x);

@@ -7551,6 +7551,7 @@ window.NT_KYC_STR = (() => {
   const t = {};
   // Thai has no spaces and Chrome's dictionary splits these compounds across lines (ครบ / ถ้วน). A word joiner (U+2060, invisible) at each | keeps
   // them whole; longer entries first. Add a compound here when the line-break sweep shows it split.
+  // Display trick of this prototype only: the real app's string tables must not copy U+2060 in; kyc.js strips it from search, copy and messages.
   const GLUE_TH = ['ผู้|ใกล้|ชิด', 'วัน|หมด|อายุ', 'ครบ|ถ้วน', 'ไม่|ได้', 'ดัง|กล่าว', 'ฟิว|เจอร์ส', 'วัน|เกิด', 'หมด|อายุ', 'ผู้|พิพากษา',
     'การ|เทรด', 'การ|ติ๊ก', 'รูป|ถ่าย', 'ทุก|อย่าง', 'ทาง|ภาษี'];
   const glue = x => GLUE_TH.reduce((o, g) => o.split(g.replace(/\|/g, '')).join(g.replace(/\|/g, '\u2060')), x);
@@ -7583,6 +7584,7 @@ window.NT_KYC_STR = (() => {
     let o = ML !== 'en' && STR.t[s] && STR.t[s][ML] || s; if (v) o = o.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m); return o; };
   const trList = a => a.map(x => tr(x)).join(ML === 'zh' ? '、' : ', ');
   const cn = name => tr(name);
+  const noWJ = x => String(x).replace(/\u2060/g, '');   // Thai display glue (strings.js GLUE_TH) never takes part in matching, copying or sending
   const setLang = () => { document.documentElement.lang = ML === 'zh' ? 'zh-Hans' : ML; };
   if (ML !== 'en') setLang();
 
@@ -7827,10 +7829,10 @@ window.NT_KYC_STR = (() => {
     '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div><div class="ps-foot"></div></div></div>';
   function countrySheet() {
     const res = S.view === 'rcountry', sel = res ? S.resName : S.natName;
-    const ql = S.cq.trim().toLowerCase();
+    const ql = noWJ(S.cq.trim()).toLowerCase();
     // English: the name + 中文 under it; 中文: the reverse; ไทย / Melayu: the local name + the English one when it differs
     const names = c => { const loc = ML === 'zh' ? c[1] : cn(c[0]); return ML === 'en' ? [c[0], c[1]] : [loc, loc !== c[0] ? c[0] : '']; };
-    const rows = COUNTRIES.filter(c => !ql || c[0].toLowerCase().indexOf(ql) >= 0 || c[1].indexOf(S.cq.trim()) >= 0 || cn(c[0]).toLowerCase().indexOf(ql) >= 0);
+    const rows = COUNTRIES.filter(c => !ql || c[0].toLowerCase().indexOf(ql) >= 0 || c[1].indexOf(noWJ(S.cq.trim())) >= 0 || noWJ(cn(c[0])).toLowerCase().indexOf(ql) >= 0);
     const list = rows.length ? rows.map(c => { const n = names(c); return optRow(c[0] === sel, 'pickc', c[0], '<img src="' + FL[c[2]] + '" alt=""><span class="ky-cn"><b>' + n[0] + '</b>' + (n[1] ? '<span>' + n[1] + '</span>' : '') + '</span>'); }).join('')
       : '<div class="m-empty ky-empty"><div class="m-orb k-box k-rim">' + ic('search') + '</div><div class="m-empty-msg">' + tr('No country matches “{q}”.', { q: esc(S.cq.trim()) }) + '</div></div>';
     const search = '<div class="ps-sf">' + ic('search') + '<input class="ky-inp" id="search" data-f="cq" type="search" aria-label="' + tr('Search countries') + '" placeholder="' + tr('Search in English or 中文') + '" value="' + esc(S.cq) + '" autocomplete="off"></div>';
@@ -8278,9 +8280,9 @@ window.NT_KYC_STR = (() => {
     const scrn = S.view === 'country' ? 'doc' : S.view === 'rcountry' ? 'addr' : S.view;   // a sheet keeps its screen's field
     if (scrn !== bzScreen) { bzScreen = scrn; S.bzField = null; }
     const f = fieldNow(), inForm = ['doc', 'addr', 'fin'].includes(scrn) && !S.dfix && !S.afix, ex = inForm && f ? example(f) : null;
-    parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
+    parent.postMessage(JSON.parse(noWJ(JSON.stringify({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
       fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
-      out: S.bizOut || null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
+      out: S.bizOut || null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }))), '*'); };
   // Business results (brief §3.7): the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
   // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
   const BZK = q.get('k'), BZO = q.get('o');
@@ -8309,6 +8311,8 @@ window.NT_KYC_STR = (() => {
     else if (BZ_RJ[o]) { S.rj = rjState(BZ_RJ[o]); S.xsc = BZ_RJ[o]; S.view = 'rej'; S.inRes = false; }
     else { S.bizOut = null; S.view = 'start'; }
   }
+  // text selected and copied off the phone leaves the Thai word joiners behind
+  root.addEventListener('copy', e => { const t = String(getSelection()); if (t.includes('\u2060')) { e.clipboardData.setData('text/plain', noWJ(t)); e.preventDefault(); } });
   if (BIZ) {
     root.addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; if (!f || f === 'cq') return; const k = FOCUS_FIELD[f] || f; if (k !== S.bzField) { S.bzField = k; post(); } });
     // capture: the field is known before the screen's own click handler renders
