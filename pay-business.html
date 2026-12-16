@@ -8,7 +8,7 @@ html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px
 body { min-height: 100vh; }
 .bz-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
 .bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
-.bz-brand i { width: 28px; height: 28px; border-radius: 8px; background: #17B6D3; color: #0B1F24; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.bz-brand > svg { width: 28px; height: 28px; flex: none; display: block; }
 .bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
 .bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
 .bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
@@ -129,7 +129,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 </script><!--/rvfit-->
 </head><body>
 <header class="bz-top">
-  <div class="bz-brand"><i>N</i><span><span data-t="title"></span><small data-t="sub"></small></span></div>
+  <div class="bz-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00A8C6"/><g transform="translate(4.120 26.560) scale(0.52800)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="#00181C"/><path d="M19.772 0.000L28.188 0.000A1.200 1.200 0 0 0 29.302 -0.754L44.342 -38.354A1.200 1.200 0 0 0 43.228 -40.000L34.812 -40.000A1.200 1.200 0 0 0 33.698 -39.246L18.658 -1.646A1.200 1.200 0 0 0 19.772 0.000Z" fill="#00181C"/></g></svg><span><span data-t="title"></span><small data-t="sub"></small></span></div>
   <div class="bz-seg" id="bz-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
 </header>
 <main class="bz-main">
