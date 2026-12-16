@@ -8146,7 +8146,7 @@ document.addEventListener('click', e => {
 })();
 </script><!--/rvfit-->
 <!-- ?bare=1: the phone screen only, no frame or review chrome, for a page that shows this screen inside its own phone
-     (the KYC prototype). ?warn={"t","b","c","a"} (or a list of them) adds the problem card(s) at the top, each with its button;
+     (the KYC prototype). ?warn={"t","c","a"} (or a list of them; "b" adds a second, smaller line) adds the problem card(s) at the top, each with its button;
      a: 'fix' (default) or 'cs' (a request only support can clear: headset icon). Taps on the KYC entry points
      tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix' | 'cs'}). Without ?bare nothing here runs. -->
 <style>
@@ -8157,14 +8157,15 @@ html[data-bare] .dev { width: 100vw !important; height: 100vh !important; paddin
 html[data-bare] .scr { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }
 html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibility: hidden; }   /* &sb=1: keep its own status bar */
 /* the problem card: error tone, icon + heading, one line, one button */
-.nt-warn + .nt-warn { margin-top: -8px; }   /* two cards (fix + contact support): 8 apart */
-.nt-warn { margin: 0 var(--space-gutter) 16px; padding: 14px var(--space-card-pad) var(--space-card-pad); border-radius: var(--radius-box); background: var(--c-down-soft); display: grid; gap: 4px; }
-.pf-body > .nt-warn { margin: 0 0 4px; }
-.nt-warn-h { display: flex; align-items: center; gap: 8px; }
-.nt-warn-h svg { width: 20px; height: 20px; flex: none; color: var(--c-down-text); }
-.nt-warn-h b { font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); color: var(--c-t1); font-weight: 600; }
-.nt-warn p { margin: 0 0 8px 28px; font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
-.nt-warn .b-btn { margin-left: 28px; justify-self: start; }
+/* the problem cards (owner 16 Dec: compact, clean): one row each — icon, one short line, small button on the right; error tone; 8 apart */
+.nt-warns { margin: 0 var(--space-gutter) 12px; display: grid; gap: 8px; }
+.pf-body > .nt-warns { margin: 0 0 4px; }
+.nt-warn { padding: 8px 8px 8px 12px; border-radius: var(--radius-box); background: var(--c-down-soft); display: flex; align-items: center; gap: 10px; }
+.nt-warn > svg { width: 18px; height: 18px; flex: none; color: var(--c-down-text); }
+.nt-warn-t { flex: 1; min-width: 0; display: grid; }
+.nt-warn-t b { font: var(--type-label-em); letter-spacing: var(--type-label-em-ls); font-weight: 600; color: var(--c-t1); }
+.nt-warn-t span { font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
+.nt-warn .b-btn { flex: none; }
 </style>
 <script>
 (() => {
@@ -8177,10 +8178,11 @@ html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibil
   const ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
   window.__ntBare = () => {
     const ph = document.getElementById('phone'); if (!W || !ph || ph.querySelector('.nt-warn')) return;
-    const card = [].concat(W).map(w => '<div class="nt-warn" role="alert"><div class="nt-warn-h">' + (w.a === 'cs' ? HEADSET : ALERT) + '<b>' + esc(w.t) + '</b></div><p>' + esc(w.b) + '</p>' +
-      '<span class="b-btn b-md b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button" data-a="' + (w.a === 'cs' ? 'cs' : 'fix') + '"><span class="b-label">' + esc(w.c) + '</span></span></div>').join('');
+    const card = [].concat(W).map(w => '<div class="nt-warn" role="alert">' + (w.a === 'cs' ? HEADSET : ALERT) + '<div class="nt-warn-t"><b>' + esc(w.t) + '</b>' + (w.b ? '<span>' + esc(w.b) + '</span>' : '') + '</div>' +
+      '<span class="b-btn b-sm b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button" data-a="' + (w.a === 'cs' ? 'cs' : 'fix') + '"><span class="b-label">' + esc(w.c) + '</span></span></div>').join('');
+    const box = '<div class="nt-warns">' + card + '</div>';
     const body = ph.querySelector('.pf-body'), s1 = ph.querySelector('.hm-s1');
-    if (body) body.insertAdjacentHTML('afterbegin', card); else if (s1) s1.insertAdjacentHTML('beforebegin', card); else ph.insertAdjacentHTML('afterbegin', card);
+    if (body) body.insertAdjacentHTML('afterbegin', box); else if (s1) s1.insertAdjacentHTML('beforebegin', box); else ph.insertAdjacentHTML('afterbegin', box);
     if (window.hsbKit && hsbKit.rims) hsbKit.rims();
   };
   document.addEventListener('click', e => {

@@ -611,6 +611,9 @@ window.NT_KYC_STR = (() => {
     'Your details': '您的资料',
     'Some details could not be confirmed.': '部分资料无法确认。',
     'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
+    'Fix {n} items to get verified': '修改 {n} 项即可完成验证',
+    'Fix 1 item to get verified': '修改 1 项即可完成验证',
+    'Your ID document has expired': '您的证件已过期',
     'Our team needs to talk to you before we can verify you.': '我们需要先与您沟通，才能完成验证。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
@@ -886,15 +889,16 @@ window.NT_KYC_STR = (() => {
   }
   // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
-  const WARN = { fix: ['Your verification needs attention', '{n} items to fix before we can verify you.', 'Fix now'],
-    single: ['Your verification needs attention', '1 item to fix before we can verify you.', 'Fix now'],
-    // owner 16 Dec: a fix item and a request only support can clear → two cards, one after the other
-    general: [['Your verification needs attention', '1 item to fix before we can verify you.', 'Fix now'], ['Contact support to continue', 'Some details could not be confirmed.', 'View details', 'cs']],
-    expired: ['Your verification needs attention', 'Your ID document expired while it was under review.', 'Fix now'],
-    locked: ['Your verification needs attention', 'Your nationality doesn\'t match your ID document.', 'View details'],
-    closed: ['We can\'t verify your account', 'If you have funds in your live account, contact support.', 'View details'] };
-  const cards = o => Array.isArray(WARN[o][0]) ? WARN[o] : [WARN[o]], btns = o => cards(o).map(w => w[2]).join(']] / [[');
-  const pairSrc = (o, page) => { const j = JSON.stringify(cards(o).map(w => ({ t: ph(w[0]), b: ph(w[1]).replace('{n}', '2'), c: ph(w[2]), a: w[3] || 'fix' })));
+  // owner 16 Dec: compact cards, one short line each (the reason is on the page the button opens); [line, button, 'cs' when only support can clear it]
+  const WARN = { fix: ['Fix {n} items to get verified', 'Fix now'],
+    single: ['Fix 1 item to get verified', 'Fix now'],
+    // a fix item and a request only support can clear → two cards, one after the other
+    general: [['Fix 1 item to get verified', 'Fix now'], ['Contact support to continue', 'View details', 'cs']],
+    expired: ['Your ID document has expired', 'Fix now'],
+    locked: ['Contact support to continue', 'View details', 'cs'],
+    closed: ['We can\'t verify your account', 'View details'] };
+  const cards = o => Array.isArray(WARN[o][0]) ? WARN[o] : [WARN[o]], btns = o => cards(o).map(w => w[1]).join(']] / [[');
+  const pairSrc = (o, page) => { const j = JSON.stringify(cards(o).map(w => ({ t: ph(w[0]).replace('{n}', '2'), c: ph(w[1]), a: w[2] || 'fix' })));
     return page + '.html?bare=1&sb=1&' + (page === 'home' ? 'state=kyc' : 'st=rej') + (ml === 'zh' ? '&lang=zh' : '') + '&warn=' + encodeURIComponent(j); };
   function showPair(o) {
     st.pair = o; st.out = o; $('bz-ph').hidden = true; $('bz-pair').hidden = false;
