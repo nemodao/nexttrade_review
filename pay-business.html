@@ -108,7 +108,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
   .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
 </style><script>
 (() => {
-  if (self !== top) return;   // a page shown inside another review page (Buka Akun's frames) keeps its size
+  if (self !== top) return;   // a page shown inside another review page keeps its size
   const sel = '.dev, .rv-ph, .mo-cell';
   const fit = () => {
     const vw = document.documentElement.clientWidth, vh = innerHeight, touch = matchMedia('(pointer: coarse)').matches;
@@ -296,7 +296,7 @@ window.BZH = (() => {
     const on = st.area === 'dep' || st.area === 'ptp' ? 1 : st.area === 'acc' ? 2 : st.area === 'wd' ? 3 : 0;
     const area = { start: 'aStart', dep: 'aDep', ptp: 'aPtp', acc: 'aAcc', wd: 'aWd', hist: 'aHist' }[st.area] || 'aStart';
     const nat = !st.nat ? t('natNone') : st.nat === 'CN' ? t('natCn') : t('natOther');
-    return '<section class="bz-card"><div class="bz-now">' + t('now') + ': ' + t(area) + ' · ' + nat + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' +
+    return '<section class="bz-card"><div class="bz-now">' + t('now') + (lang === 'zh' ? '：' : ': ') + t(area) + ' · ' + nat + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' +
       journey1(li, d, on) + '</ol></section>';
   }
   const journey1 = (li, d, on) => li(1, 's1', d.dep, on === 1) + li(2, 's2', d.acc, on === 2) + li(3, 's3', d.wd, on === 3);

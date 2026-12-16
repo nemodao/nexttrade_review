@@ -6148,17 +6148,6 @@ html[data-biz] .dev { margin: 0; }
 .ky-ps .o-opt-n { flex: 1; min-width: 0; }
 .ky-ps .ky-empty { padding-top: 8px; }
 
-/* Business page (?biz=1): minimal Home with Start KYC */
-.ky-bz { gap: 16px; padding-top: 8px; }
-.ky-bz .ky-ne-box { margin-top: 0; }
-.ky-bz-acct { padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 4px; }
-.ky-bz-acct span { font: var(--type-meta); letter-spacing: var(--type-meta-ls); color: var(--c-t2); }
-.ky-bz-acct b { font: var(--type-home-hero); letter-spacing: var(--type-home-hero-ls); font-weight: 600; color: var(--c-t1); }
-.ky-bz-acct small { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
-.ky-bz-card p { margin: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
-.ky-bz-card .m-tag { justify-self: start; }
-.ky-bz-card p b { color: var(--c-t1); }
-
 /* date sheet (16 Dec): day / month / year wheels, the chosen row sits in the band, Done below */
 .ky-dp .dp-wheel { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.3fr; gap: 4px; height: 220px; margin: 16px var(--space-gutter) 0; }
 .ky-dp .dp-wheel.is-ymd { grid-template-columns: 1.3fr 1.2fr 1fr; }
@@ -7926,6 +7915,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return { id: 'x' + (++B.n), type, fv: Object.assign({}, fv), status, added: today(), holder: holderName(), lg: TYPE[type][1], ccy: TYPE[type][2],
       name, number: type === 'cnBank' ? 'Bank card ' + num : type === 'intl' ? 'SWIFT · ' + num : num, short: name + ' ' + num };
   }
+  // after "Your name": keep only the accounts this nationality can have, held in the name just entered
+  function bizFit() {
+    const cn = B.nat === 'CN';
+    B.accts = B.accts.filter(x => !x.sample && (x.type === 'cnBank' || x.type === 'alipay') === cn);
+    B.accts.forEach(x => { x.holder = holderName(); });
+  }
   // "Ready to withdraw" with nothing added yet: the nationality's sample account, in the viewer's name
   let SAMPLE = null;
   const sampleAcct = () => SAMPLE || (SAMPLE = Object.assign((B.nat || 'CN') === 'CN' ? bizAcct('cnBank', FILLED.cnBank, 'approved') : bizAcct('usdt', FILLED.usdt, 'approved'), { sample: true }));
@@ -7947,7 +7942,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function bizWd() { S.view = 'wd'; S.c1 = null; S.wk = B.gate === 'noAccount' && approved() ? 'filled' : WK[B.gate]; S.wamt = ''; S.wacc = 'a1'; S.wtouched = false; S.wsheet = ''; }
   function bizAccs() { S.view = 'wacc'; S.b1 = B.gate === 'notVerified' ? 'AccountsKycRequired' : B.gate === 'review' ? 'AccountsKycPending' : B.accts.length ? 'AccountsList' : 'AccountsEmpty'; }
   function bizState(v) {
-    if (!WK[v]) return; B.gate = v;
+    if (!Object.prototype.hasOwnProperty.call(WK, v)) return; B.gate = v;
     if (v === 'ready' && !approved()) { const a = B.accts[B.accts.length - 1]; if (a) a.status = 'approved'; else B.accts.push(sampleAcct()); }
     if (v === 'noAccount') { B.accts = B.accts.filter(a => !a.sample); B.accts.forEach(a => { if (a.status === 'approved') a.status = 'review'; }); }
     if (['wd', 'wconf', 'wotpw'].includes(S.view)) bizWd(); else if (['wacc', 'wdet'].includes(S.view)) bizAccs();
@@ -7972,7 +7967,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // the details stay in this browser only (same origin, a key per walkthrough); nothing goes over the network or into the address
   const BZK = (q.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
   const OUTS = { depOk: 'success', depReview: 'review', depRefund: 'refunded', depExpired: 'expired', accOk: 'approved', accRej: 'rejected', wdOk: 'completed', wdRej: 'rejected', wdFail: 'failed' };
-  const BZO = BIZ && OUTS[q.get('o')] ? q.get('o') : null;
+  const BZO = BIZ && Object.prototype.hasOwnProperty.call(OUTS, q.get('o')) ? q.get('o') : null;
   const DEP_TAG = { success: ['Completed', 'up'], review: ['Under review', 'warn'], refunded: ['Refunded', 'neutral'], expired: ['Expired', 'neutral'] };
   const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Failed', 'down'] };
   // a made-up client name per country, for result tabs with no saved entries
@@ -8004,9 +7999,18 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     B.wd = id; B.tx.unshift({ d: 'wd', amount: '−' + WREC[id].amount, meta: id + ' · 16 Dec, 11:13', status: WD_TAG[dk][0], tag: WD_TAG[dk][1], go: id });
     S.view = 'wst'; S.wst = dk; S.wrec = id;
   }
+  // a reload of the same tab picks up the walkthrough where it was last saved (on Position)
+  function bzResume() {
+    let b = null; try { b = BZK && JSON.parse(localStorage.getItem('ntpay:' + BZK)); } catch (e) {}
+    if (!b || !Array.isArray(b.tx)) return;
+    B.named = !!b.named; B.nat = b.nat || ''; S.nat = B.nat; S.intl = B.named && B.nat !== 'CN';
+    S.ncn = b.ncn || ''; S.npy = b.npy || ''; S.nen = b.nen || ''; B.deposited = !!b.deposited; B.accts = b.accts || []; B.tx = b.tx; B.n = b.n || 10; B.gate = Object.prototype.hasOwnProperty.call(WK, b.gate) ? b.gate : 'noAccount';
+    if (b.dep) { REC[b.dep.id] = b.dep.r; S.ord = b.dep.id; }
+    if (b.wd) { WREC[b.wd.id] = b.wd.r; B.wd = b.wd.id; }
+  }
   function bizSave() {
     if (!BZK || BZO) return; // a result tab only reads the walkthrough it was opened from
-    try { localStorage.setItem('ntpay:' + BZK, JSON.stringify({ t: Date.now(), nat: B.nat, ncn: S.ncn, npy: S.npy, nen: S.nen, deposited: B.deposited, accts: B.accts, dep: S.ord && REC[S.ord] ? { id: S.ord, r: REC[S.ord] } : null,
+    try { localStorage.setItem('ntpay:' + BZK, JSON.stringify({ t: Date.now(), named: B.named, gate: B.gate, n: B.n, tx: B.tx, nat: B.nat, ncn: S.ncn, npy: S.npy, nen: S.nen, deposited: B.deposited, accts: B.accts, dep: S.ord && REC[S.ord] ? { id: S.ord, r: REC[S.ord] } : null,
         wd: B.wd && WREC[B.wd] ? { id: B.wd, r: WREC[B.wd] } : null }));
       for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (!key || key.indexOf('ntpay:') || key === 'ntpay:' + BZK) continue;
         let old = true; try { old = Date.now() - JSON.parse(localStorage.getItem(key)).t > 864e5; } catch (e) {} if (old) localStorage.removeItem(key); }
@@ -8115,13 +8119,21 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     kit(); };
   root.addEventListener('focusin', e => { if (e.target.dataset.f === 'code') { S.ofocus = true; paintCaret(); } });
   root.addEventListener('compositionend', e => { const f = e.target.dataset.f, ff = e.target.dataset.ff; if (f === 'ncn' || f === 'cq') S[f] = e.target.value; else if (ff) S.fv[ff] = e.target.value; else return; render(); });
+  // leaving a field by pressing a button: redraw after the press ends, or the button is replaced under the pointer and the click is lost
+  let pdown = false;
+  root.addEventListener('pointerdown', () => { pdown = true; }, true);
+  const up = () => { pdown = false; };
+  addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  const later = () => { if (!pdown) { setTimeout(render, 0); return; }
+    const go = () => { removeEventListener('pointerup', go, true); removeEventListener('pointercancel', go, true); later(); };
+    addEventListener('pointerup', go, true); addEventListener('pointercancel', go, true); };
   root.addEventListener('focusout', e => {
     if (redraw) return;
-    const nf = e.target.dataset.f; if (nf === 'ncn' || nf === 'npy' || nf === 'nen') { S.nT[nf] = true; setTimeout(render, 0); }
-    else if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); }
-    else if (e.target.dataset.f === 'wamt') { S.wtouched = true; setTimeout(render, 0); }
+    const nf = e.target.dataset.f; if (nf === 'ncn' || nf === 'npy' || nf === 'nen') { S.nT[nf] = true; later(); }
+    else if (e.target.dataset.f === 'amount') { S.touched = true; later(); }
+    else if (e.target.dataset.f === 'wamt') { S.wtouched = true; later(); }
     else if (e.target.dataset.f === 'code') { S.ofocus = false; paintCaret(); }
-    else if (e.target.dataset.ff) { S.ft[e.target.dataset.ff] = true; setTimeout(render, 0); }
+    else if (e.target.dataset.ff) { S.ft[e.target.dataset.ff] = true; later(); }
   });
   root.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
@@ -8141,7 +8153,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         setTimeout(() => { S.dBusy = false; if (S.view === 'dep1') { S.view = 'ptp'; resetPP(S.intl ? 'PtpCashierIntl' : 'PtpCashier'); if (BIZ) S.ord = 'D20261216' + String(++B.n).padStart(6, '0'); } render(); }, 1400);
         return false;
       }
-      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; SAMPLE = null; B.accts = B.accts.filter(x => !x.sample); bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
+      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; SAMPLE = null; bizFit(); bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
       case 'd1back': S.view = 'dep0'; break;
       case 'nopen': S.natSheet = true; S.cq = ''; S.d0 = null; break;
       case 'nclose': S.natSheet = false; break;
@@ -8295,7 +8307,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
   if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
   // Business: one trading account throughout, the one the Position page shows
-  if (BIZ) { ACCS[0].label = WACCS[0].label = 'Real 7100231'; resetD0('DepositName'); S.view = 'pos'; if (BZO) { bzOpen(BZO); if (S.wst && WREC[S.wrec]) WREC[S.wrec].st = S.wst; } }
+  if (BIZ) { ACCS.length = 1; WACCS.length = 1; ACCS[0].label = WACCS[0].label = 'Real 7100231'; resetD0('DepositName'); S.view = 'pos'; if (!BZO) bzResume(); if (BZO) { bzOpen(BZO); if (S.wst && WREC[S.wrec]) WREC[S.wrec].st = S.wst; } }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
