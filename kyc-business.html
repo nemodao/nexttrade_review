@@ -77,7 +77,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-oa.is-off { cursor: default; opacity: .55; }
 .bz-oa.is-again { background: #232327; box-shadow: none; margin-top: 4px; }
 .bz-oa.is-again:hover { background: #2C2C30; }
-/* a result with its two ways in (Nemo 16 Dec): the client's app, and how staff handle it in the back office */
+/* a result with its two ways in: the client's app, and how staff handle it in the back office */
 .bz-oc { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; color: #C7C7CC; }
 .bz-oc b { font-weight: 600; color: #fff; }
 .bz-oc > span { font-size: 13px; line-height: 19px; }
@@ -760,8 +760,8 @@ window.NT_KYC_STR = (() => {
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
     okH: ['Đã xác minh', 'Verified', '已验证'],
     okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
-    // Nemo 16 Dec: the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM
-    // Nemo 16 Dec (spec §1): Home's Welcome Bonus card by KYC status; the tab bar switches Home / Profile in the walkthrough
+    // the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM
+    // Home's Welcome Bonus card by KYC status; the tab bar switches Home / Profile in the walkthrough
     homeH: ['Home', 'Home', '首页'],
     homeRev: ['Thẻ Welcome Bonus hiện [[Under review]]; nút đổi thành [[View status]], bấm vào mở màn đã nộp. Bấm tab Profile để quay lại.', 'The Welcome Bonus card shows [[Under review]]; its button becomes [[View status]], which opens the Submitted screen. Tap the Profile tab to go back.', '迎新奖金卡片显示[[Under review]]；按钮变为[[View status]]，点击打开已提交页面。点击“个人中心”标签返回。'],
     homeOk: ['Đã duyệt: thẻ Welcome Bonus không nhắc xác minh nữa (bỏ nút và dòng nhắc), phần còn lại giữ nguyên. Bấm tab Profile để quay lại.', 'Approved: the Welcome Bonus card no longer asks for verification (no button, no reminder line); the rest stays. Tap the Profile tab to go back.', '已通过：迎新奖金卡片不再提示验证（去掉按钮和提示文字），其余保持不变。点击“个人中心”标签返回。'],
@@ -771,7 +771,7 @@ window.NT_KYC_STR = (() => {
     simD: ['Hỗ trợ đã chuyển hồ sơ về chờ duyệt: Home và Profile hết thông báo, Profile hiện [[Under review]].', 'Support has moved the case back to review: the notices are gone from Home and Profile, and Profile shows [[Under review]].', '客服已将资料转回审核：首页和个人中心的提示消失，个人中心显示[[Under review]]。'],
     pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
     nowProfile: ['Profile', 'Profile', '个人中心'],
-    // Nemo 16 Dec: each result has two ways in — the client's app, and the back office side (bo-guide.html)
+    // each result has two ways in — the client's app, and the back office side (bo-guide.html)
     cx: ['Trải nghiệm của khách', 'Client experience', '客户体验'],
     sx: ['Nhân viên xử lý thế nào', 'How staff handle it', '员工如何处理'],
     sxSub: ['Back office (CRM)', 'Back office (CRM)', 'Back office (CRM)'],

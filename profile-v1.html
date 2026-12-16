@@ -6658,7 +6658,7 @@
 .hm-phone[data-state=ftd] .hm-gr-steps span:nth-child(-n+3) svg { display: inline-block; }
 .hm-gr-steps span:nth-child(4) { transform: none; }
 
-/* Nemo 16 Dec (KYC spec §1): the KYC stage follows the KYC status. rev = waiting for review (first submit, resubmit, or support moved it back):
+/* the KYC stage follows the KYC status. rev = waiting for review (first submit, resubmit, or support moved it back):
    the line gives way to an "Under review" chip and the button reads "View status" (opens the Submitted screen).
    ok = approved: no KYC prompt, no button; Verify ID ticked, the rest of the card as is. */
 .hm-gr-kst, .hm-gr-cta .hm-kst-l { display: none; }
@@ -6669,7 +6669,7 @@
 .hm-phone[data-kst=rev] .hm-gr-cta .hm-kst-l:not([hidden]) { display: inline; }
 .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-t, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-d, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-cta { display: none !important; }
 .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(3) svg { display: block; }
-.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(3) { color: var(--gr-soft); font-weight: 600; }
+.hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(3) { display: flex !important; color: var(--gr-soft); font-weight: 600; }
 .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-steps span:nth-child(4) { color: var(--gr-ink); font-weight: 800; }
 .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-bar i { width: 100%; }
 .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-star, .hm-phone[data-kst=ok][data-state=kyc] .hm-gr-bar::after { display: none; }

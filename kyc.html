@@ -8055,7 +8055,7 @@ window.NT_KYC_STR = (() => {
 
   // ---------- Business: the app's own Home and Profile pages (home.html / profile.html, screen only) ----------
   // Home: the Welcome Bonus card at its Verify ID step; its button starts KYC. Profile: the KYC tag (Under review / Verified).
-  // Nemo 16 Dec (spec §1): Home's Welcome Bonus card follows the KYC status (kst rev: Under review + View status; ok: no KYC prompt)
+  // Home's Welcome Bonus card follows the KYC status (kst rev: Under review + View status; ok: no KYC prompt)
   const appSrc = () => (S.view === 'profile' ? 'profile.html?bare=1&st=' + (S.pst || 'rev') : 'home.html?bare=1&state=kyc' + (S.view === 'home' ? '&kst=' + (S.pst === 'ver' ? 'ok' : 'rev') : '')) +
     '&mode=' + S.mode + (ML === 'zh' ? '&lang=zh' : '');
   const appScreen = () => '<div class="ky ky-app"><iframe class="ky-app-fr" title="NextTrade" src="' + appSrc() + '"></iframe></div>';
@@ -8105,7 +8105,7 @@ window.NT_KYC_STR = (() => {
     // the fix page lists the fixable items only. No fixable item at all: the Contact support page is the only page
     const R = S.rj, all = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, rjItem(k)));
     const cs = R.page === 'cs' || !all.some(it => it.kind === 'fix'), items = all.filter(it => (it.kind === 'support') === cs);
-    // Nemo 16 Dec (spec §7): while a support item is open the client never resubmits (no confirm box, no Resubmit); support moves the
+    // while a support item is open the client never resubmits (no confirm box, no Resubmit); support moves the
     // case back to review in the CRM. Every fixable item done → "All items are fixed. Contact support to finish."
     const sup = all.some(it => it.kind === 'support');
     const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = cs || sup, waitCs = !cs && sup && !left.length;
