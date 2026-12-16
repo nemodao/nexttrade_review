@@ -5873,13 +5873,16 @@ html[data-biz] .dev { margin: 0; }
 .ky-intro { padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 4px; }
 .ky-intro b { font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); color: var(--c-t1); font-weight: 600; }
 .ky-intro span { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
-.ky-prog { display: grid; gap: 8px; margin-top: -8px; }
-.ky-prog:first-child { margin-top: 4px; }
-.ky-prog-l { display: flex; justify-content: space-between; gap: 12px; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
-.ky-prog-l b { font: var(--type-small-em); color: var(--c-t1); }
-.ky-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--flow-progress-gap); }
-.ky-bars i { height: var(--flow-progress-height); border-radius: var(--flow-progress-radius); background: var(--flow-progress-track); }
-.ky-bars i.on { background: var(--flow-progress-fill); }
+.ky-prog { flex: none; padding: 2px var(--space-gutter) var(--flow-header-to-progress); }
+.ky-prog ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ky-prog li { display: grid; gap: 8px; min-width: 0; }
+.ky-prog li i { height: var(--flow-progress-height); border-radius: var(--flow-progress-radius); background: var(--flow-progress-track); }
+.ky-prog li.is-done i, .ky-prog li.is-on i { background: var(--flow-progress-fill); }
+.ky-prog span { display: flex; align-items: center; gap: 4px; min-width: 0; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t3); }
+.ky-prog em { font-style: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ky-prog .k-icon { --k-icon: 12px; --k-icon-stroke: 2.5; flex: none; color: var(--c-accent-text); }
+.ky-prog li.is-done span { color: var(--c-t2); }
+.ky-prog li.is-on span { font: var(--type-small-em); color: var(--c-t1); }
 
 /* page title */
 .ky-h { display: grid; gap: 4px; }
@@ -5897,7 +5900,8 @@ html[data-biz] .dev { margin: 0; }
 .ky-grp { display: flex; flex-direction: column; gap: var(--flow-field-label-gap); }
 .ky-grp-l { font: var(--type-label-em); letter-spacing: var(--type-label-em-ls); color: var(--c-t1); }
 .ky-tf { cursor: text; }
-.ky-tf:focus-within:not(.f-ring-err) { box-shadow: inset 0 0 0 var(--field-focus-rim-width) var(--field-focus-rim); }
+/* focus: the solid focus rim replaces the sweep rim in the same ring (::after), never a second line under it */
+.ky-tf.k-rim:focus-within::after { background: var(--field-focus-rim); padding: var(--field-focus-rim-width); }
 .ky-inp { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0; background: none; color: var(--field-value-color);
   font: var(--type-body); letter-spacing: var(--type-body-ls); font-size: 16px; caret-color: var(--field-caret); }
 .ky-inp::placeholder { color: var(--field-placeholder); }
@@ -7663,6 +7667,10 @@ window.NT_KYC_STR = (() => {
       '<span class="b-label">' + tr(label) + '</span></div>';
   };
   const busyBtn = label => '<div class="b-btn b-lg b-expand b-primary k-rim-primary is-busy" role="button" aria-busy="true"><span class="ky-spin" aria-hidden="true"></span><span class="b-label">' + tr(label) + '</span></div>';
+  // 3-step progress, pinned under the header (outside the scroll): a bar per step with its name under it;
+  // done = filled + tick, current = filled + bold name, next = track + quiet name
+  const prog = n => '<nav class="ky-prog" aria-label="' + tr('Step {n} of 3', { n }) + '"><ol>' + [['ID document', 1], ['Address', 2], ['About you', 3]].map(([l, i]) =>
+    '<li class="' + (i < n ? 'is-done' : i === n ? 'is-on' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '><i></i><span>' + (i < n ? ic('check') : '') + '<em>' + tr(l) + '</em></span></li>').join('') + '</ol></nav>';
   const head = (icon, act, title, label) => '<div class="ky-head"><div class="ky-hbtn k-bubble k-press-neutral" role="button" aria-label="' + tr(label) + '" data-act="' + act + '">' + ic(icon) + '</div><h1 class="ky-title">' + tr(title) + '</h1></div>';
   const err = t => t ? '<div class="ky-err" role="alert"><span>' + tr(t) + '</span></div>' : '';
   const hint = t => t ? '<div class="ky-hint">' + tr(t) + '</div>' : '';
@@ -7746,9 +7754,8 @@ window.NT_KYC_STR = (() => {
         (fixExp ? docFields + exp : '') + photos + other + '</div></div><div class="ky-foot">' + foot + '</div>' + overlay() + '</div>';
     }
     return '<div class="ky">' + head('x', 'close', 'Verify identity', 'Close') +
-      '<div class="ky-scroll"><div class="ky-in">' +
+      prog(1) + '<div class="ky-scroll"><div class="ky-in">' +
       '<div class="ky-intro k-box k-rim"><b>' + tr('Verify your identity') + '</b><span>' + tr('Verification is required before you can withdraw. You can keep depositing and trading in the meantime.') + '</span></div>' +
-      '<div class="ky-prog"><div class="ky-prog-l"><span>' + tr('Step {n} of 3', { n: 1 }) + '</span><b>' + tr('ID document') + '</b></div><div class="ky-bars"><i class="on"></i><i></i><i></i></div></div>' +
       (banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + tr(banner[0]) + '</b><span>' + tr(banner[1]) + '</span></div></div>' : '') +
       '<div class="ky-h"><h1>' + tr('Your ID document') + '</h1><p>' + tr('Fill this in exactly as it appears on your ID.') + '</p></div>' +
       '<div class="f-col ky-grp"><span class="ky-grp-l" id="natL">' + tr('Nationality') + '</span><div class="f-vf k-box k-rim k-bubble f-pf f-pfo ky-pick" role="button" aria-labelledby="natL" data-act="country">' +
@@ -7947,8 +7954,7 @@ window.NT_KYC_STR = (() => {
     const cta = v.fix ? 'Save fix' : 'Continue';
     const foot = S.abusy ? busyBtn('Saving…') : v.ok ? btn(!v.fix && S.abanner === 'saveError' ? 'Try again' : cta, 'acontinue') : btn(cta, null, 'off') + (v.reason ? '<div class="ky-why">' + v.reason + '</div>' : '');
     return '<div class="ky">' + head('chevron-left', v.fix ? 'afixback' : 'aback', 'Verify identity', 'Back') +
-      '<div class="ky-scroll"><div class="ky-in">' +
-      (v.fix ? '' : '<div class="ky-prog"><div class="ky-prog-l"><span>' + tr('Step {n} of 3', { n: 2 }) + '</span><b>' + tr('Address and declaration') + '</b></div><div class="ky-bars"><i class="on"></i><i class="on"></i><i></i></div></div>') +
+      (v.fix ? '' : prog(2)) + '<div class="ky-scroll"><div class="ky-in">' +
       (banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + tr(banner[0]) + '</b>' + (banner[1] ? '<span>' + tr(banner[1]) + '</span>' : '') + '</div></div>' : '') +
       '<div class="ky-h"><h1>' + tr('Home address') + '</h1><p>' + tr('Where you live now. It doesn\'t have to match the address on your ID.') + '</p></div>' + body +
       '</div></div><div class="ky-foot">' + foot + '</div>' + declSheet() + '</div>';
@@ -8022,8 +8028,7 @@ window.NT_KYC_STR = (() => {
       '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="agree">' + check(st.agreed) + '<span>' + tr('I confirm that the information I\'ve given is true and complete, and that the ID document is mine.') + '</span></div></div>';
     const foot = S.fbusy ? busyBtn('Submitting…') : v.ok ? btn(S.fbanner ? 'Try again' : 'Submit for review', 'submit') : btn('Submit for review', null, 'off') + '<div class="ky-why">' + v.reason + '</div>';
     return '<div class="ky">' + head('chevron-left', 'fback', 'Verify identity', 'Back') +
-      '<div class="ky-scroll"><div class="ky-in">' +
-      '<div class="ky-prog"><div class="ky-prog-l"><span>' + tr('Step {n} of 3', { n: 3 }) + '</span><b>' + tr('About you') + '</b></div><div class="ky-bars"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>' +
+      prog(3) + '<div class="ky-scroll"><div class="ky-in">' +
       (S.fbanner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + tr('Couldn\'t submit') + '</b><span>' + tr('Check your connection and try again.') + '</span></div></div>' : '') +
       '<div class="ky-h"><h1>' + tr('About you') + '</h1><p>' + tr('A few questions about your job, income and trading experience.') + '</p></div>' + body +
       '</div></div><div class="ky-foot">' + foot + '</div></div>';
