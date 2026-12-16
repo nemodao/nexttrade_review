@@ -5857,6 +5857,8 @@ html[data-biz] .dev { margin: 0; }
   font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif; padding-top: var(--sb-h, 54px); box-sizing: border-box; }
 .scr[data-w="360"] { --sb-h: 40px; }
 .ky input, .ky button { font-family: inherit; }
+/* Thai has no spaces: let Chrome break by its Thai dictionary, never inside a word (KYC 16 Dec) */
+:lang(th) .ky, :lang(th) .ky * { word-break: normal; line-break: auto; overflow-wrap: break-word; }
 
 /* header: one button (close or back) on the left, so the title sits beside it (TOKENS header rule); the round button
    is the sub-pages' (Your Documents): 40, box fill, chevron / x 22 */
@@ -6832,7 +6834,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
@@ -7547,7 +7549,12 @@ window.NT_KYC_STR = (() => {
     'United States': ['美国', 'สหรัฐอเมริกา', 'Amerika Syarikat']
   };
   const t = {};
-  Object.keys(D).forEach(k => { const v = D[k]; t[k] = { zh: v[0], th: v[1], ms: v[2] }; });
+  // Thai has no spaces and Chrome's dictionary splits these compounds across lines (ครบ / ถ้วน). A word joiner (U+2060, invisible) at each | keeps
+  // them whole; longer entries first. Add a compound here when the line-break sweep shows it split.
+  const GLUE_TH = ['ผู้|ใกล้|ชิด', 'วัน|หมด|อายุ', 'ครบ|ถ้วน', 'ไม่|ได้', 'ดัง|กล่าว', 'ฟิว|เจอร์ส', 'วัน|เกิด', 'หมด|อายุ', 'ผู้|พิพากษา',
+    'การ|เทรด', 'การ|ติ๊ก', 'รูป|ถ่าย', 'ทุก|อย่าง', 'ทาง|ภาษี'];
+  const glue = x => GLUE_TH.reduce((o, g) => o.split(g.replace(/\|/g, '')).join(g.replace(/\|/g, '\u2060')), x);
+  Object.keys(D).forEach(k => { const v = D[k]; t[k] = { zh: v[0], th: glue(v[1]), ms: v[2] }; });
   const mon = {
     zh: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
     th: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],

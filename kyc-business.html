@@ -690,7 +690,12 @@ window.NT_KYC_STR = (() => {
     'United States': ['美国', 'สหรัฐอเมริกา', 'Amerika Syarikat']
   };
   const t = {};
-  Object.keys(D).forEach(k => { const v = D[k]; t[k] = { zh: v[0], th: v[1], ms: v[2] }; });
+  // Thai has no spaces and Chrome's dictionary splits these compounds across lines (ครบ / ถ้วน). A word joiner (U+2060, invisible) at each | keeps
+  // them whole; longer entries first. Add a compound here when the line-break sweep shows it split.
+  const GLUE_TH = ['ผู้|ใกล้|ชิด', 'วัน|หมด|อายุ', 'ครบ|ถ้วน', 'ไม่|ได้', 'ดัง|กล่าว', 'ฟิว|เจอร์ส', 'วัน|เกิด', 'หมด|อายุ', 'ผู้|พิพากษา',
+    'การ|เทรด', 'การ|ติ๊ก', 'รูป|ถ่าย', 'ทุก|อย่าง', 'ทาง|ภาษี'];
+  const glue = x => GLUE_TH.reduce((o, g) => o.split(g.replace(/\|/g, '')).join(g.replace(/\|/g, '\u2060')), x);
+  Object.keys(D).forEach(k => { const v = D[k]; t[k] = { zh: v[0], th: glue(v[1]), ms: v[2] }; });
   const mon = {
     zh: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
     th: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'],
