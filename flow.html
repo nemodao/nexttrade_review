@@ -20,8 +20,10 @@ html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px
 b { font-weight: 600; color: #7FD7E6; }
 /* buttons */
 .fl-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.fl-b { font-size: 12px; line-height: 16px; font-weight: 600; padding: 6px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; background: #232327; color: #C7C7CC; }
-.fl-b:hover { background: #2C2C30; color: #fff; }
+.fl-b { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 600; padding: 6px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
+.fl-b svg { width: 14px; height: 14px; flex: none; }
+.fl-b.bo { background: rgba(232, 162, 59, .14); color: #F0B95E; }
+.fl-b.bo:hover { background: rgba(232, 162, 59, .24); color: #FFD08A; }
 .fl-b.app { background: #12333A; color: #7FD7E6; }
 .fl-b.app:hover { background: #24474F; color: #fff; }
 .fl-b.big { font-size: 13px; padding: 8px 14px; background: #17B6D3; color: #0B1F24; }
@@ -44,12 +46,12 @@ b { font-weight: 600; color: #7FD7E6; }
 .fl-side em { font-style: normal; display: block; color: #E4E4E7; font-weight: 600; margin-bottom: 2px; }
 .fl-side .ne { color: #F06671; }
 /* the step down from frame 1 to the lanes */
-.fl-con { position: relative; height: 58px; }
+.fl-con { position: relative; height: 92px; }
 .fl-con svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .fl-con path { fill: none; stroke: #3A3A3E; stroke-width: 2; }
 .fl-pill { position: absolute; transform: translate(-50%, -50%); font-size: 12px; line-height: 16px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #101012; box-shadow: inset 0 0 0 1px #3A3A3E; color: #E4E4E7; white-space: nowrap; }
 /* frames 2-5: one lane per case */
-.fl-grid { display: grid; grid-template-columns: 158px 26px minmax(0, 1fr) 118px minmax(0, 1fr) 118px minmax(0, 1fr) 118px 168px; position: relative; }
+.fl-grid { display: grid; grid-template-columns: 158px 44px minmax(0, 1fr) 118px minmax(0, 1fr) 118px minmax(0, 1fr) 118px 168px; position: relative; }
 .fl-band { grid-row: 1 / 8; background: #161618; border-radius: 16px; margin: 0 -8px; }
 .fl-band:nth-child(4) { margin-right: 0; }
 .fl-hd { padding: 12px 4px 10px; }
@@ -60,7 +62,8 @@ b { font-weight: 600; color: #7FD7E6; }
 .fl-bus { position: relative; }
 .fl-bus::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 2px solid #3A3A3E; }
 .fl-lane:last-child .fl-bus::before { bottom: 50%; }
-.fl-lane .fl-bus::after { content: ''; position: absolute; left: 6px; right: 2px; top: 50%; border-top: 2px solid #3A3A3E; }
+.fl-lane .fl-bus::after { content: ''; position: absolute; left: 6px; right: 12px; top: 50%; border-top: 2px solid #3A3A3E; }
+.fl-lane .fl-bus > i { position: absolute; right: 4px; top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid #3A3A3E; border-right: 0; }
 .fl-c { position: relative; z-index: 1; margin: 8px 0; padding: 12px 13px; background: #1C1C1F; border-radius: 12px; font-size: 13px; line-height: 19px; color: #E4E4E7; align-self: center; }
 .fl-c p { margin: 0; }
 .fl-c .note { margin-top: 6px; font-size: 12px; line-height: 17px; color: #A6A6AB; }
@@ -85,7 +88,7 @@ b { font-weight: 600; color: #7FD7E6; }
 .fl-know { margin-top: 28px; background: #161618; border: 1px solid #222225; border-radius: 16px; padding: 16px 20px; }
 .fl-know ul { margin: 10px 0 0; padding: 0 0 0 18px; display: grid; gap: 8px; font-size: 13px; line-height: 20px; color: #C7C7CC; }
 .fl-know li::marker { color: #8E8E93; }
-.fl-know .fl-b { margin-left: 8px; display: inline-block; padding: 3px 9px; }
+.fl-know .fl-b { margin-left: 8px; padding: 3px 9px; vertical-align: middle; }
 /* small screens: frame 1 as a list; each lane a card, frames 2 → 5 stacked */
 @media (max-width: 1080px) {
   .fl { padding: 16px 16px 40px; }
@@ -138,7 +141,8 @@ b { font-weight: 600; color: #7FD7E6; }
     f5: ['5 · Kết quả', '5 · Result', '5 · 结果'],
     loopH: ['Giấy tờ hết hạn · vẫn Bị từ chối', 'ID expired · still Rejected', '证件已过期 · 仍为已拒绝'],
     loopT: ['Khi khách nộp lại, hệ thống thấy giấy tờ đã hết hạn nên chặn lại; hồ sơ chưa sang back office. App yêu cầu nộp lại toàn bộ phần giấy tờ, nộp xong mới sang khung 4.', 'When the client resubmits, the system sees the ID has expired and stops it; nothing reaches the back office yet. The app asks for the whole ID section again; once that is sent, it goes on to frame 4.', '客户重新提交时，系统发现证件已过期并拦下，此时还不会进入 back office。App 要求重新提交整个证件部分，提交后才进入第 4 栏。'],
-    know: ['Cần biết', 'Good to know', '须知']
+    know: ['Cần biết', 'Good to know', '须知'],
+    boBtn: ['Trải nghiệm Back Office ↗', 'Experience Back Office ↗', '体验 Back Office ↗']
   };
   const S = {   // status words on the arrows and results, as the app and the business panel say them
     ver: ['Đã xác minh', 'Verified', '已验证'], rej: ['Bị từ chối', 'Rejected', '已拒绝'], resub: ['Đã nộp lại', 'Resubmitted', '已重新提交'],
@@ -203,7 +207,10 @@ b { font-weight: 600; color: #7FD7E6; }
   const appUrl = c => 'kyc-business.html#l=' + lang + (c ? '&o=' + c : '');
   const boUrl = (c, step) => 'bo-guide.html?case=' + c + (step ? '&step=' + step : '') + '#l=' + lang;
   const btn = (cls, href, txt) => '<a class="fl-b ' + cls + '" href="' + href + '" target="_blank" rel="noopener">' + txt + '</a>';
-  const appB = c => btn('app', appUrl(c), 'App ↗'), boB = (c, step) => btn('bo', boUrl(c, step), 'Back office ↗');
+  // icons (Lucide smartphone / monitor): the phone = the app demo, the screen = the back-office demo
+  const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
+  const SCREEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>';
+  const appB = c => btn('app', appUrl(c), PHONE + 'App ↗'), boB = (c, step) => btn('bo', boUrl(c, step), SCREEN + t('boBtn'));
 
   function render() {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
@@ -216,7 +223,7 @@ b { font-weight: 600; color: #7FD7E6; }
       const loop = ln.loop ? '<div class="fl-loop"><em>↺ ' + t('loopH') + '</em>' + t('loopT') + '<div class="fl-btns">' + appB('expired') + '</div></div>' : '';
       return '<div class="fl-lane">' +
         '<div class="fl-lab" style="grid-row:' + row + ';grid-column:1"><i>' + ln.k + '</i><span>' + x(ln.n) + '</span></div>' +
-        '<div class="fl-bus" style="grid-row:' + row + ';grid-column:2"></div>' +
+        '<div class="fl-bus" style="grid-row:' + row + ';grid-column:2"><i></i></div>' +
         '<div class="fl-c" style="grid-row:' + row + ';grid-column:3">' + kTag('f2') + '<p>' + md(x(ln.f2)) + '</p><div class="fl-btns">' + boB(ln.c) + '</div></div>' +
         arrow(row, 4, ln.a23) +
         '<div class="fl-c" style="grid-row:' + row + ';grid-column:5">' + kTag('f3') + '<p>' + md(x(ln.f3)) + '</p><div class="fl-btns">' + appB(ln.c) + '</div>' + loop + '</div>' +
@@ -229,7 +236,7 @@ b { font-weight: 600; color: #7FD7E6; }
     }).join('');
     document.getElementById('fl').innerHTML =
       '<p class="fl-intro"><i>' + t('solid') + '</i><i class="dash">' + t('dash') + '</i><span>' + t('sep') + '</span></p>' +
-      '<section class="fl-f1"><div class="fl-f1-h"><h2 class="fl-h">' + t('f1') + '</h2>' + btn('big', appUrl(''), t('tryApp')) + '</div>' +
+      '<section class="fl-f1"><div class="fl-f1-h"><h2 class="fl-h">' + t('f1') + '</h2>' + btn('big', appUrl(''), PHONE + t('tryApp')) + '</div>' +
       '<div class="fl-chain">' + F1.map(n => '<div class="fl-n' + (n.end ? ' end' : '') + '"' + (n.end ? ' id="fl-end"' : '') + '><div><strong>' + x(n.t) + '</strong><small>' + md(x(n.s)) + '</small></div>' +
         (n.side ? '<div class="fl-side"><em>' + x(n.side.t) + '</em>' + (n.side.ne ? '<span class="ne">' + x(n.side.ne) + '</span> ' : '') + x(n.side.s) + '</div>' : '') + '</div>').join('') + '</div></section>' +
       '<div class="fl-con" id="fl-con"><svg aria-hidden="true"><path id="fl-path"/></svg><span class="fl-pill" id="fl-pill">' + t('con') + '</span></div>' +
@@ -239,7 +246,7 @@ b { font-weight: 600; color: #7FD7E6; }
         '<div class="fl-bus" style="grid-row:1;grid-column:2"></div>' +
         ['f2', 'f3', 'f4', 'f5'].map((f, i) => '<div class="fl-hd" style="grid-row:1;grid-column:' + (3 + i * 2) + '"><h2 class="fl-h">' + t(f) + '</h2></div>').join('') +
         lanes + '</div>' +
-      '<section class="fl-know"><h2 class="fl-h">' + t('know') + '</h2><ul>' + KNOW.map(k => '<li>' + md(x(k.t)) + (k.bo ? btn('bo', boUrl(k.bo), 'Back office ↗') : '') + '</li>').join('') + '</ul></section>';
+      '<section class="fl-know"><h2 class="fl-h">' + t('know') + '</h2><ul>' + KNOW.map(k => '<li>' + md(x(k.t)) + (k.bo ? boB(k.bo) : '') + '</li>').join('') + '</ul></section>';
     draw();
   }
   // the step down: from "Submitted" (end of frame 1) to the lanes' bus on the left
@@ -247,8 +254,9 @@ b { font-weight: 600; color: #7FD7E6; }
     const con = document.getElementById('fl-con'), end = document.getElementById('fl-end'), bus = document.querySelector('#fl-grid > .fl-bus');
     if (!con || !end || !bus || getComputedStyle(bus).display === 'none') return;
     const c = con.getBoundingClientRect(), e = end.getBoundingClientRect(), b = bus.getBoundingClientRect();
-    const sx = e.left + e.width / 2 - c.left, bx = b.left + 7 - c.left, my = 24, hgt = c.height;
-    document.getElementById('fl-path').setAttribute('d', 'M' + sx + ' 0V' + my + 'H' + bx + 'V' + hgt);
+    const box = end.firstElementChild.getBoundingClientRect();
+    const sx = e.left + e.width / 2 - c.left, sy = box.bottom - c.top, bx = b.left + 7 - c.left, my = 40, hgt = c.height;
+    document.getElementById('fl-path').setAttribute('d', 'M' + sx + ' ' + sy + 'V' + my + 'H' + bx + 'V' + hgt);
     const pill = document.getElementById('fl-pill'); pill.style.left = ((sx + bx) / 2) + 'px'; pill.style.top = my + 'px';
   }
   // the bus line runs from the step down through the headers into every lane
