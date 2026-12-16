@@ -7975,11 +7975,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const BZO = BIZ && OUTS[q.get('o')] ? q.get('o') : null;
   const DEP_TAG = { success: ['Completed', 'up'], review: ['Under review', 'warn'], refunded: ['Refunded', 'neutral'], expired: ['Expired', 'neutral'] };
   const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Failed', 'down'] };
+  // a made-up client name per country, for result tabs with no saved entries
+  const SAMPLE_NAME = { VN: 'NGUYEN VAN AN', MY: 'AMIR HAKIM', SG: 'TAN WEI JIE', HK: 'CHAN KA MING', TH: 'SOMCHAI DEE' };
   function bzOpen(o) {
     let b = null; try { b = BZK && JSON.parse(localStorage.getItem('ntpay:' + BZK)); } catch (e) {}
     const n = (q.get('n') || '').toUpperCase(), nat = b && b.nat ? b.nat : NATS.some(c => c[0] === n) && n !== 'US' ? n : 'CN';
     B.real = !!(b && b.nat); B.nat = nat; B.named = true; S.nat = nat; S.intl = nat !== 'CN';
-    S.ncn = b ? b.ncn || '' : nat === 'CN' ? '王小明' : ''; S.npy = b ? b.npy || '' : nat === 'CN' ? 'WANG XIAOMING' : ''; S.nen = b ? b.nen || '' : nat === 'CN' ? '' : 'NGUYEN VAN AN';
+    S.ncn = b ? b.ncn || '' : nat === 'CN' ? '王小明' : ''; S.npy = b ? b.npy || '' : nat === 'CN' ? 'WANG XIAOMING' : ''; S.nen = b ? b.nen || '' : nat === 'CN' ? '' : SAMPLE_NAME[nat] || 'ALEX MORGAN';
     B.deposited = true; B.accts = b && b.accts ? b.accts.filter(a => !a.sample) : []; B.n = 10;
     // the deposit: the viewer's own order, or a 100 USD sample paid by the nationality's first method
     const dep = b && b.dep ? b.dep : { id: 'D20261216000001', r: { amount: '100.00 USD', paid: S.intl ? '$100.00 · Visa / Mastercard' : '¥730.00 · Alipay', lg: S.intl ? 'visa' : 'alipay', to: ACCS[0].label, created: '16 Dec 2026, 10:11' } };
