@@ -5845,6 +5845,7 @@ body { padding: 0 16px 48px; }
 .scr.is-cam .sb { color: #fff; }
 .hb { position: absolute; z-index: 40; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: var(--c-t1); pointer-events: none; }
 .scr.is-cam .hb { background: #fff; }
+.scr.is-pos .sb, .scr.is-pos .hb { display: none; }
 .scr[data-w="360"] .hb { width: 108px; height: 4px; bottom: 7px; margin-left: -54px; }
 </style>
 <style>/* ===== NextTrade KYC (14 Dec). Tokens + kit only; review chrome (rv-*) is fixed dark literals, never tokens. ===== */
@@ -5949,7 +5950,7 @@ body { padding: 0 16px 48px; }
 .ky-thumb.is-dim { opacity: .5; } .ky-thumb.is-dim i { display: none; }
 .ky-up-tx { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .ky-up-tx b { display: flex; align-items: center; gap: 4px; font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); font-weight: 600; color: var(--c-t1); }
-.ky-up-tx b.is-ok { color: var(--c-up-text); } .ky-up-tx b.is-ok .k-icon { --k-icon: 14px; --k-icon-stroke: 2.5; }
+.ky-up-tx b.is-ok { color: var(--c-up-text); white-space: nowrap; } .ky-up-tx b.is-ok .k-icon { --k-icon: 14px; --k-icon-stroke: 2.5; }
 .ky-up-tx b.is-bad { color: var(--c-down-text); }
 .ky-up-tx span { font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
 .ky-up > .k-icon { --k-icon: 22px; flex: none; color: var(--c-down-text); }
@@ -6138,6 +6139,34 @@ body { padding: 0 16px 48px; }
 .ky-ps .o-opt-n { flex: 1; min-width: 0; }
 .ky-ps .ky-empty { padding-top: 8px; }
 
+/* Business page (?biz=1): minimal Home with Start KYC */
+.ky-bz { gap: 16px; padding-top: 8px; }
+.ky-bz .ky-ne-box { margin-top: 0; }
+.ky-bz-acct { padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 4px; }
+.ky-bz-acct span { font: var(--type-meta); letter-spacing: var(--type-meta-ls); color: var(--c-t2); }
+.ky-bz-acct b { font: var(--type-home-hero); letter-spacing: var(--type-home-hero-ls); font-weight: 600; color: var(--c-t1); }
+.ky-bz-acct small { font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
+.ky-bz-card p { margin: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--c-t2); }
+.ky-bz-card .m-tag { justify-self: start; }
+.ky-bz-card p b { color: var(--c-t1); }
+
+/* date sheet (16 Dec): day / month / year wheels, the chosen row sits in the band, Done below */
+.ky-dp .dp-wheel { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1.3fr; gap: 4px; height: 220px; margin: 16px var(--space-gutter) 0; }
+.ky-dp .dp-wheel.is-ymd { grid-template-columns: 1.3fr 1.2fr 1fr; }
+.ky-dp .dp-band { position: absolute; left: 0; right: 0; top: 88px; height: 44px; border-radius: var(--radius-box); pointer-events: none; }
+.ky-dp .dp-col { position: relative; height: 220px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; outline: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); }
+.ky-dp .dp-col::-webkit-scrollbar { display: none; }
+.ky-dp .dp-col:focus-visible { box-shadow: inset 0 0 0 var(--field-focus-rim-width) var(--field-focus-rim); border-radius: var(--radius-box); }
+.ky-dp .dp-pad { display: block; height: 44px; }
+.ky-dp .dp-it { height: 44px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; cursor: pointer;
+  font: var(--type-list-row); letter-spacing: var(--type-list-row-ls); color: var(--c-t2); font-variant-numeric: tabular-nums; }
+.ky-dp .dp-it.is-on { color: var(--c-t1); font-weight: 600; }
+.ky-dp .dp-it.is-x { color: var(--c-t3); }
+.ky-dp .dp-foot { flex: none; padding: 16px var(--space-gutter) calc(var(--flow-foot-pad-bottom) + 8px); }
+.scr[data-w="360"] .ky-dp .dp-foot { padding-bottom: var(--flow-foot-pad-bottom); }
+.ky-dd.is-off { cursor: default; }
+
 /* ===== Deposit and Withdraw: pieces on top of the KYC base ===== */
 /* header with a button on both sides: title centred between them */
 .py-head-c { padding-right: 12px; }
@@ -6313,27 +6342,61 @@ body { padding: 0 16px 48px; }
 .py-note { text-align: center; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
 /* a text button under the main one in a blocking screen's foot */
 .py-foot-link { justify-self: center; }
+
+/* 16 Dec batch: Position as the way in; fields that open a sheet; bonus box; logos */
+.py-pos { position: absolute; inset: 0; overflow: hidden; }
+.py-pos iframe { position: absolute; left: -12px; top: -12px; width: 426px; height: 898px; border: 0; }
+.scr[data-w="360"] .py-pos iframe { left: -12px; top: -12px; }
+.py-af { min-height: 64px; gap: 12px; padding-top: 10px; padding-bottom: 10px; cursor: pointer; }
+.py-af .py-acc-tx { padding-left: 0; }
+.py-own { text-align: center; margin-bottom: 4px; }
+.ky.is-busy .py-amt, .ky.is-busy .py-af, .ky.is-busy .py-quick { opacity: .56; pointer-events: none; }
+.py-bonus { margin-top: 4px; padding: 14px var(--space-card-pad) var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 12px; }
+.py-bonus-h { display: flex; align-items: center; gap: 12px; }
+.py-bonus-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--c-accent-soft); color: var(--c-accent-text); }
+.py-bonus-ic .k-icon { --k-icon: 20px; }
+.py-bonus .py-acc-tx b { font-weight: 600; }
+.py-cd { font: inherit; font-weight: 600; color: var(--c-t1); font-variant-numeric: tabular-nums; }
+.py-q3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.py-tier { min-height: 64px; }
+.py-tier .f-choice { flex-direction: column; gap: 4px; padding-top: 8px; padding-bottom: 8px; }
+.py-tb { font: var(--type-meta-em); letter-spacing: var(--type-meta-em-ls, 0); color: var(--c-accent-text); white-space: nowrap; }
+.py-tb.is-hi { padding: 1px 6px; border-radius: 6px; background: var(--c-accent-soft); }
+.py-lg { flex: none; display: block; width: 24px; height: 24px; object-fit: contain; }
+.py-lg-bank { display: grid; place-items: center; color: var(--c-t2); }
+.py-lg-bank .k-icon { --k-icon: 20px; }
+.py-lg.is-28 { width: 28px; height: 28px; }
+.py-lg.is-22 { width: 22px; height: 22px; }
+.py-lg.is-20 { width: 20px; height: 20px; }
+.py-lg-t { background: transparent; }
+.py-ht { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.py-ht > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.py-to { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.py-row-t { justify-content: flex-start; gap: 10px; }
+.py-row-t b { text-align: left; }
+.py-h-tx > span + span { margin-top: 0; }
+/* Pass to Pay: the brands' logos in the method rows */
+.pp-m-ic { width: auto; min-width: 36px; padding: 0 6px; box-sizing: border-box; gap: 4px; background: #FFFFFF; border: 1px solid #F5F5F4; }
+.pp-lg { display: block; height: 24px; width: auto; max-width: 40px; }
+.pp-lg-bank { display: grid; place-items: center; width: 24px; color: #57534E; } .pp-lg-bank svg { width: 22px; height: 22px; }
+.pp-mt { display: inline-flex; align-items: center; gap: 6px; } .pp-mt .pp-lg { height: 20px; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
 </head><body>
 <div class="rv-top">
   <div class="rv-title">NextTrade · Nạp & rút</div>
-  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="funds">Funds (menu tạm)</button><button data-v="dep0">Nạp · họ tên</button><button data-v="dep1">Nạp · số tiền</button><button data-v="dep2">Nạp · xác nhận</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button><button data-v="wd">Rút · số tiền</button><button data-v="wconf">Rút · xác nhận</button><button data-v="wotpw">Rút · mã email xác nhận</button><button data-v="wst">Rút · trạng thái lệnh</button></div></div>
+  <div class="rv-row"><div class="rv-seg" id="py-step"><button data-v="pos">Position (lối vào)</button><button data-v="dep0">Nạp · họ tên</button><button data-v="dep1">Nạp · số tiền</button><button data-v="ptp">Pass to Pay (trang đối tác)</button><button data-v="dep3">Nạp · trạng thái lệnh</button><button data-v="hist">Lịch sử</button><button data-v="wacc">Rút · tài khoản nhận</button><button data-v="wtype">Rút · chọn loại tài khoản</button><button data-v="wform">Rút · thêm tài khoản</button><button data-v="wotp">Rút · mã email</button><button data-v="wdet">Rút · chi tiết tài khoản</button><button data-v="wd">Rút · số tiền</button><button data-v="wconf">Rút · xác nhận</button><button data-v="wotpw">Rút · mã email xác nhận</button><button data-v="wst">Rút · trạng thái lệnh</button></div></div>
   <div class="rv-row" data-step="dep0"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="d0-sc"><button data-v="DepositName">DepositName · trống</button><button data-v="DepositNameFilled">DepositNameFilled · đã nhập</button><button data-v="DepositNameError">DepositNameError · lỗi</button><button data-v="DepositNameZh">DepositNameZh · app tiếng Trung</button></div>
+    <div class="rv-seg" id="d0-sc"><button data-v="DepositName">DepositName · trống</button><button data-v="DepositNameSheet">DepositNameSheet · chọn quốc tịch</button><button data-v="DepositNameCn">DepositNameCn · Trung Quốc</button><button data-v="DepositNameFilled">DepositNameFilled · nước khác</button><button data-v="DepositNameError">DepositNameError · lỗi</button><button data-v="DepositUsBlocked">DepositUsBlocked · quốc tịch Mỹ</button></div>
   </div>
   <div class="rv-row" data-step="dep1"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
-      <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button></div>
-  </div>
-  <div class="rv-row" data-step="dep2"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="d2-sc"><button data-v="DepositConfirm">DepositConfirm · xác nhận</button><button data-v="DepositConfirmLoading">DepositConfirmLoading · đang mở Pass to Pay</button>
-      <button data-v="DepositConfirmError">DepositConfirmError · không mở được</button><button data-v="DepositConfirmNewAccount">DepositConfirmNewAccount · tài khoản live mới</button></div>
+    <div class="rv-seg" id="d1-sc"><button data-v="Main">Main · đã nhập</button><button data-v="DepositSheet">DepositSheet · chọn tài khoản</button><button data-v="DepositEmpty">DepositEmpty · trống</button><button data-v="DepositBelowMin">DepositBelowMin · dưới mức tối thiểu</button>
+      <button data-v="DepositAboveMax">DepositAboveMax · trên mức tối đa</button><button data-v="DepositNewAccount">DepositNewAccount · chưa có tài khoản live</button><button data-v="DepositBonus">DepositBonus · thưởng nạp lần đầu</button><button data-v="DepositLoading">DepositLoading · đang mở Pass to Pay</button><button data-v="DepositError">DepositError · không mở được</button></div>
   </div>
   <div class="rv-row" data-step="ptp"><span class="rv-partner">Trang của Pass to Pay (đối tác), không phải NextTrade · không theo chế độ tối của app</span></div>
   <div class="rv-row" data-step="ptp"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="pp-sc"><button data-v="PtpCashier">PtpCashier · chọn phương thức</button><button data-v="PtpPay">PtpPay · quét mã / mở ví</button><button data-v="PtpPayExpired">PtpPayExpired · QR hết hạn</button>
+    <div class="rv-seg" id="pp-sc"><button data-v="PtpCashier">PtpCashier · chọn phương thức</button><button data-v="PtpCashierIntl">PtpCashierIntl · khách nước khác</button><button data-v="PtpPay">PtpPay · quét mã / mở ví</button><button data-v="PtpPayExpired">PtpPayExpired · QR hết hạn</button>
       <button data-v="PtpResult">PtpResult · thành công</button><button data-v="PtpResultFailed">PtpResultFailed · thất bại</button></div>
   </div>
   <div class="rv-row" data-step="dep3"><span class="rv-lab">Tình huống</span>
@@ -6344,28 +6407,34 @@ body { padding: 0 16px 48px; }
     <div class="rv-seg" id="h1-sc"><button data-v="History">History · danh sách</button><button data-v="HistoryEmpty">HistoryEmpty · chưa có giao dịch</button><button data-v="HistoryFromWithdraw">HistoryFromWithdraw · mở từ màn Rút</button></div>
   </div>
   <div class="rv-row" data-step="wacc"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="b1-sc"><button data-v="AccountsList">AccountsList · danh sách</button><button data-v="AccountsEmpty">AccountsEmpty · chưa có tài khoản</button><button data-v="AccountsKycRequired">AccountsKycRequired · chưa KYC</button><button data-v="AccountsKycPending">AccountsKycPending · KYC đang duyệt</button><button data-v="AccountsKycRejected">AccountsKycRejected · KYC bị từ chối</button><button data-v="AccountsNotEligible">AccountsNotEligible · không đủ điều kiện</button></div>
+    <div class="rv-seg" id="b1-sc"><button data-v="AccountsList">AccountsList · danh sách</button><button data-v="AccountsListIntl">AccountsListIntl · khách nước khác</button><button data-v="AccountsEmpty">AccountsEmpty · chưa có tài khoản</button><button data-v="AccountsKycRequired">AccountsKycRequired · chưa KYC</button><button data-v="AccountsKycPending">AccountsKycPending · KYC đang duyệt</button><button data-v="AccountsKycRejected">AccountsKycRejected · KYC bị từ chối</button><button data-v="AccountsNotEligible">AccountsNotEligible · không đủ điều kiện</button></div>
+  </div>
+  <div class="rv-row" data-step="wtype"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="b2-sc"><button data-v="AddType">AddType · khách Trung Quốc</button><button data-v="AddTypeIntl">AddTypeIntl · khách nước khác</button></div>
+  </div>
+  <div class="rv-row" data-step="wconf"><span class="rv-lab">Tình huống</span>
+    <div class="rv-seg" id="c2-sc"><button data-v="WithdrawConfirm">WithdrawConfirm · thẻ ngân hàng TQ</button><button data-v="WithdrawConfirmIntl">WithdrawConfirmIntl · USDT</button></div>
   </div>
   <div class="rv-row" data-step="wform"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="b3-sc"><button data-v="AddForm">AddForm · thẻ ngân hàng TQ</button><button data-v="AddFormAlipay">AddFormAlipay · Alipay</button><button data-v="AddFormIntl">AddFormIntl · ngân hàng ngoài TQ</button>
+    <div class="rv-seg" id="b3-sc"><button data-v="AddForm">AddForm · thẻ ngân hàng TQ</button><button data-v="AddFormAlipay">AddFormAlipay · Alipay</button><button data-v="AddFormIntl">AddFormIntl · chuyển khoản quốc tế (SWIFT)</button><button data-v="AddFormUsdt">AddFormUsdt · USDT</button><button data-v="AddFormUsdtErrors">AddFormUsdtErrors · USDT lỗi</button>
       <button data-v="AddFormEmpty">AddFormEmpty · trống</button><button data-v="AddFormErrors">AddFormErrors · lỗi field</button><button data-v="AddFormUploadError">AddFormUploadError · ảnh tải lỗi</button></div>
   </div>
   <div class="rv-row" data-step="wotp"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="b4-sc"><button data-v="Otp">Otp · nhập mã</button><button data-v="OtpError">OtpError · sai mã</button><button data-v="OtpExpired">OtpExpired · mã hết hạn</button><button data-v="OtpLocked">OtpLocked · khoá 30 phút</button></div>
   </div>
   <div class="rv-row" data-step="wdet"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button></div>
+    <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button><button data-v="AccountDetailUsdt">AccountDetailUsdt · USDT đã duyệt</button><button data-v="AccountDetailSwiftPending">AccountDetailSwiftPending · SWIFT đang duyệt</button></div>
   </div>
   <div class="rv-row" data-step="wd"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="c1-sc"><button data-v="Withdraw">Withdraw · đã nhập</button><button data-v="WithdrawEmpty">WithdrawEmpty · trống</button><button data-v="WithdrawBelowMin">WithdrawBelowMin · dưới tối thiểu</button><button data-v="WithdrawOverAvailable">WithdrawOverAvailable · vượt số có thể rút</button>
+    <div class="rv-seg" id="c1-sc"><button data-v="Withdraw">Withdraw · đã nhập</button><button data-v="WithdrawSheetFrom">WithdrawSheetFrom · chọn tài khoản giao dịch</button><button data-v="WithdrawSheetTo">WithdrawSheetTo · chọn tài khoản nhận</button><button data-v="WithdrawIntl">WithdrawIntl · khách nước khác</button><button data-v="WithdrawEmpty">WithdrawEmpty · trống</button><button data-v="WithdrawBelowMin">WithdrawBelowMin · dưới tối thiểu</button><button data-v="WithdrawOverAvailable">WithdrawOverAvailable · vượt số có thể rút</button>
       <button data-v="WithdrawKycRequired">WithdrawKycRequired · chưa KYC</button><button data-v="WithdrawKycPending">WithdrawKycPending · KYC đang duyệt</button><button data-v="WithdrawKycRejected">WithdrawKycRejected · KYC bị từ chối</button><button data-v="WithdrawNotEligible">WithdrawNotEligible · không đủ điều kiện</button><button data-v="WithdrawVolume">WithdrawVolume · chưa đủ khối lượng</button><button data-v="WithdrawNoAccount">WithdrawNoAccount · chưa có tài khoản duyệt</button></div>
   </div>
   <div class="rv-row" data-step="wotpw"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="c3-sc"><button data-v="OtpWithdraw">OtpWithdraw · nhập mã</button><button data-v="OtpSubmitting">OtpSubmitting · đang gửi</button><button data-v="OtpNetworkError">OtpNetworkError · mất mạng</button></div>
+    <div class="rv-seg" id="c3-sc"><button data-v="OtpWithdraw">OtpWithdraw · nhập mã</button><button data-v="OtpWithdrawIntl">OtpWithdrawIntl · khách nước khác</button><button data-v="OtpSubmitting">OtpSubmitting · đang gửi</button><button data-v="OtpNetworkError">OtpNetworkError · mất mạng</button></div>
   </div>
   <div class="rv-row" data-step="wst"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="c4-sc"><button data-v="WithdrawStatus">WithdrawStatus · đã gửi</button><button data-v="WithdrawStatusProcessing">WithdrawStatusProcessing · đang xử lý</button><button data-v="WithdrawStatusCompleted">WithdrawStatusCompleted · hoàn tất</button>
-      <button data-v="WithdrawStatusRejected">WithdrawStatusRejected · bị từ chối</button><button data-v="WithdrawStatusFailed">WithdrawStatusFailed · thất bại</button></div>
+      <button data-v="WithdrawStatusRejected">WithdrawStatusRejected · bị từ chối</button><button data-v="WithdrawStatusFailed">WithdrawStatusFailed · thất bại</button><button data-v="WithdrawStatusIntlSubmitted">WithdrawStatusIntlSubmitted · USDT đã gửi</button><button data-v="WithdrawStatusIntl">WithdrawStatusIntl · USDT hoàn tất</button></div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -6574,7 +6643,7 @@ body { padding: 0 16px 48px; }
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -6965,7 +7034,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
@@ -7246,7 +7315,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 <script>
-const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>", "credit-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" /></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>", "chart-column": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+", "my": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Ik0xNDIgNzhhNzggNzggMCAxIDAgNTggMTM0IDYzIDYzIDAgMCAxLTMwIDcgNjMgNjMgMCAxIDEgMzAtMTE5IDc4IDc4IDAgMCAwLTU4LTIybTQ2IDMzLTExIDI0LTI2LTYgMTIgMjMtMjEgMTcgMjYgNXYyNmwyMC0xNiAyMCAxNnYtMjZsMjYtNS0yMS0xNyAxMi0yMy0yNiA2eiIvPjwvZz48L3N2Zz4=", "sg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjI1NmwtMjU2IDMyTDAgMjU2WiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yMDAgNTZhNzggNzggMCAxIDAgMTcgMTU0IDc4IDc4IDAgMCAxIDAtMTUycS04LTItMTctMm01NiA1LTUgMTdoLTE4bDE0IDExLTUgMTcgMTQtMTEgMTUgMTEtNi0xNyAxNS0xMWgtMTh6bS00MyAzNC02IDE3aC0xOGwxNSAxMC02IDE3IDE1LTEwIDE0IDEwLTUtMTcgMTQtMTBoLTE4em04NiAwLTUgMTdoLTE4bDE0IDEwLTUgMTcgMTQtMTAgMTUgMTAtNi0xNyAxNS0xMGgtMTh6bS03MCA1MC01IDE3aC0xOGwxNCAxMC01IDE3IDE0LTEwIDE1IDEwLTYtMTcgMTUtMTBoLTE4em01NCAwLTYgMTdoLTE4bDE1IDEwLTYgMTcgMTUtMTAgMTQgMTAtNS0xNyAxNC0xMGgtMThaTTAgMjU2djI1Nmg1MTJWMjU2WiIvPjwvZz48L3N2Zz4=", "th": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjg5bC03OS4yIDE2My43TDUxMiA0MjN2ODlIMHYtODlsODIuNy0xNjkuNkwwIDg5eiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDg5aDUxMnY3OGwtNDIuNiA5MS4yTDUxMiAzNDV2NzhIMHYtNzhsNDAtOTIuNUwwIDE2N3oiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMCAxNjdoNTEydjE3OEgweiIvPjwvZz48L3N2Zz4=", "vn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNzYgMzc4IDIwOC0xNTBIMTI4bDIwOCAxNTAtODAtMjQ0WiIvPjwvZz48L3N2Zz4=", "ph": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjI1NmwtMjY1IDQ1LjJ6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTIxMCAyNTZoMzAydjI1NkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDB2NTEybDI1Ni0yNTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTE3NS4zIDI1NiAxNDQgMjQxLjNsMTYuNy0zMC4zLTM0IDYuNS00LjMtMzQuMy0yMy42IDI1LjJMNzUgMTgzLjJsLTQuMyAzNC4zLTM0LTYuNSAxNi43IDMwLjNMMjIuMyAyNTZsMzEuMiAxNC43TDM3IDMwMWwzNC02LjUgNC4yIDM0LjMgMjMuNy0yNS4yIDIzLjYgMjUuMiA0LjMtMzQuMyAzNCA2LjUtMTYuNy0zMC4zem0tMTA3LTE1NS44IDEwLjQgMTQuNSAxNy01LjQtMTAuNiAxNC40IDEwLjQgMTQuNS0xNy01LjZMNjggMTQ3bC4yLTE3LjktMTctNS42IDE3LTUuNHptMCAyNjQuOCAxMC40IDE0LjYgMTctNS40LTEwLjYgMTQuMyAxMC40IDE0LjYtMTctNS43TDY4IDQxMS44bC4yLTE3LjktMTctNS42IDE3LTUuNHptMTQ4LjQtMTMyLjRMMjA2LjMgMjQ3bC0xNy01LjQgMTAuNSAxNC40LTEwLjQgMTQuNiAxNy01LjcgMTAuNiAxNC40LS4xLTE3LjkgMTctNS42LTE3LjEtNS40eiIvPjwvZz48L3N2Zz4=", "in": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDE2MCAyNTYtMzIgMjU2IDMydjE5MmwtMjU2IDMyTDAgMzUyeiIvPjxwYXRoIGZpbGw9IiNmZjk4MTEiIGQ9Ik0wIDBoNTEydjE2MEgwWiIvPjxwYXRoIGZpbGw9IiM2ZGE1NDQiIGQ9Ik0wIDM1Mmg1MTJ2MTYwSDBaIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI3MiIgZmlsbD0iIzAwNTJiNCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDgiIGZpbGw9IiNlZWUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI0IiBmaWxsPSIjMDA1MmI0Ii8+PC9nPjwvc3ZnPg==", "gb": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDAgOCAyMi04IDIzdjIzbDMyIDU0LTMyIDU0djMybDMyIDQ4LTMyIDQ4djMybDMyIDU0LTMyIDU0djY4bDIyLTggMjMgOGgyM2w1NC0zMiA1NCAzMmgzMmw0OC0zMiA0OCAzMmgzMmw1NC0zMiA1NCAzMmg2OGwtOC0yMiA4LTIzdi0yM2wtMzItNTQgMzItNTR2LTMybC0zMi00OCAzMi00OHYtMzJsLTMyLTU0IDMyLTU0VjBsLTIyIDgtMjMtOGgtMjNsLTU0IDMyLTU0LTMyaC0zMmwtNDggMzItNDgtMzJoLTMybC01NCAzMkw2OCAwSDB6Ii8+PHBhdGggZmlsbD0iIzAwNTJiNCIgZD0iTTMzNiAwdjEwOEw0NDQgMFptMTc2IDY4TDQwNCAxNzZoMTA4ek0wIDE3NmgxMDhMMCA2OFpNNjggMGwxMDggMTA4VjBabTEwOCA1MTJWNDA0TDY4IDUxMlpNMCA0NDRsMTA4LTEwOEgwWm01MTItMTA4SDQwNGwxMDggMTA4Wm0tNjggMTc2TDMzNiA0MDR2MTA4eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDB2NDVsMTMxIDEzMWg0NUwwIDB6bTIwOCAwdjIwOEgwdjk2aDIwOHYyMDhoOTZWMzA0aDIwOHYtOTZIMzA0VjBoLTk2em0yNTkgMEwzMzYgMTMxdjQ1TDUxMiAwaC00NXpNMTc2IDMzNiAwIDUxMmg0NWwxMzEtMTMxdi00NXptMTYwIDAgMTc2IDE3NnYtNDVMMzgxIDMzNmgtNDV6Ii8+PC9nPjwvc3ZnPg=="};
+const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" /></svg>", "chevron-left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "chevron-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" />\n  <circle cx=\"12\" cy=\"13\" r=\"3\" /></svg>", "camera-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.564 14.558a3 3 0 1 1-4.122-4.121\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175\" />\n  <path d=\"M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344\" /></svg>", "image": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" /></svg>", "circle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\" /></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "info": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" /></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"M12 5v14\" /></svg>", "history": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />\n  <path d=\"M12 7v5l4 2\" /></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\" />\n  <path d=\"m21 21-4.3-4.3\" /></svg>", "calendar": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\" />\n  <path d=\"M16 2v4\" />\n  <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" />\n  <path d=\"M3 10h18\" /></svg>", "id-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 10h2\" />\n  <path d=\"M16 14h2\" />\n  <path d=\"M6.17 15a3 3 0 0 1 5.66 0\" />\n  <circle cx=\"9\" cy=\"11\" r=\"2\" />\n  <rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" /></svg>", "rotate-ccw": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" /></svg>", "circle-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "triangle-alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" /></svg>", "shield-check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" /></svg>", "ban": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M4.929 4.929 19.07 19.071\" /></svg>", "lock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "wifi-off": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20h.01\" />\n  <path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />\n  <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\" />\n  <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\" />\n  <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\" />\n  <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\" />\n  <path d=\"m2 2 20 20\" /></svg>", "wallet": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" /></svg>", "receipt": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\" />\n  <path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\" />\n  <path d=\"M12 17.5v-11\" /></svg>", "arrow-down": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14\" />\n  <path d=\"m19 12-7 7-7-7\" /></svg>", "arrow-up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" />\n  <path d=\"M12 19V5\" /></svg>", "credit-card": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" />\n  <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "globe": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" /></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\" />\n  <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\" /></svg>", "chart-column": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" /></svg>", "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" />\n  <path d=\"M12 8v13\" />\n  <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" />\n  <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" /></svg>"}, FL = {"cn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNDAuMSAxNTUuOCAyMi4xIDY4aDcxLjVsLTU3LjggNDIuMSAyMi4xIDY4LTU3LjktNDItNTcuOSA0MiAyMi4yLTY4LTU3LjktNDIuMUgxMTh6bTE2My40IDI0MC43LTE2LjktMjAuOC0yNSA5LjcgMTQuNS0yMi41LTE2LjktMjAuOSAyNS45IDYuOSAxNC42LTIyLjUgMS40IDI2LjggMjYgNi45LTI1LjEgOS42em0zMy42LTYxIDgtMjUuNi0yMS45LTE1LjUgMjYuOC0uNCA3LjktMjUuNiA4LjcgMjUuNCAyNi44LS4zLTIxLjUgMTYgOC42IDI1LjQtMjEuOS0xNS41em00NS4zLTE0Ny42TDM3MC42IDIxMmwxOS4yIDE4LjctMjYuNS0zLjgtMTEuOCAyNC00LjYtMjYuNC0yNi42LTMuOCAyMy44LTEyLjUtNC42LTI2LjUgMTkuMiAxOC43em0tNzguMi03My0yIDI2LjcgMjQuOSAxMC4xLTI2LjEgNi40LTEuOSAyNi44LTE0LjEtMjIuOC0yNi4xIDYuNCAxNy4zLTIwLjUtMTQuMi0yMi43IDI0LjkgMTAuMXoiLz48L2c+PC9zdmc+", "hk": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yODIuNCAxOTMuN2MtNS44IDI0LjItMTYuMSAxOS42LTIxLjIgNDAuN2E1NS43IDU1LjcgMCAwIDEgMjYtMTA4LjNjLTEwLjEgNDIuMi40IDQ2LTQuOCA2Ny42ek0yMDUgMjExLjZjMjEuMiAxMyAxMy42IDIxLjQgMzIuMSAzMi44YTU1LjcgNTUuNyAwIDAgMS05NC45LTU4LjJjMzcgMjIuNyA0My44IDEzLjggNjIuOCAyNS40em0tNyA3OS4zYzE5LTE2LjIgMjQuNy02LjQgNDEuMi0yMC40YTU1LjcgNTUuNyAwIDAgMS04NC43IDcyLjJjMzMtMjguMiAyNi42LTM3LjQgNDMuNi01MS44em03My40IDMxYy05LjYtMjMgMS41LTI1LjMtNi44LTQ1LjNhNTUuNyA1NS43IDAgMCAxIDQyLjYgMTAyLjhjLTE2LjYtNDAtMjcuMy0zNi45LTM1LjgtNTcuNHptNTIuMi02MGMtMjQuOSAyLTIzLjctOS4zLTQ1LjMtNy42YTU1LjcgNTUuNyAwIDAgMSAxMTEtOC43Yy00My4zIDMuNC00My42IDE0LjUtNjUuNyAxNi4zeiIvPjwvZz48L3N2Zz4=", "my": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Ik0xNDIgNzhhNzggNzggMCAxIDAgNTggMTM0IDYzIDYzIDAgMCAxLTMwIDcgNjMgNjMgMCAxIDEgMzAtMTE5IDc4IDc4IDAgMCAwLTU4LTIybTQ2IDMzLTExIDI0LTI2LTYgMTIgMjMtMjEgMTcgMjYgNXYyNmwyMC0xNiAyMCAxNnYtMjZsMjYtNS0yMS0xNyAxMi0yMy0yNiA2eiIvPjwvZz48L3N2Zz4=", "sg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjI1NmwtMjU2IDMyTDAgMjU2WiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yMDAgNTZhNzggNzggMCAxIDAgMTcgMTU0IDc4IDc4IDAgMCAxIDAtMTUycS04LTItMTctMm01NiA1LTUgMTdoLTE4bDE0IDExLTUgMTcgMTQtMTEgMTUgMTEtNi0xNyAxNS0xMWgtMTh6bS00MyAzNC02IDE3aC0xOGwxNSAxMC02IDE3IDE1LTEwIDE0IDEwLTUtMTcgMTQtMTBoLTE4em04NiAwLTUgMTdoLTE4bDE0IDEwLTUgMTcgMTQtMTAgMTUgMTAtNi0xNyAxNS0xMGgtMTh6bS03MCA1MC01IDE3aC0xOGwxNCAxMC01IDE3IDE0LTEwIDE1IDEwLTYtMTcgMTUtMTBoLTE4em01NCAwLTYgMTdoLTE4bDE1IDEwLTYgMTcgMTUtMTAgMTQgMTAtNS0xNyAxNC0xMGgtMThaTTAgMjU2djI1Nmg1MTJWMjU2WiIvPjwvZz48L3N2Zz4=", "th": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjg5bC03OS4yIDE2My43TDUxMiA0MjN2ODlIMHYtODlsODIuNy0xNjkuNkwwIDg5eiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDg5aDUxMnY3OGwtNDIuNiA5MS4yTDUxMiAzNDV2NzhIMHYtNzhsNDAtOTIuNUwwIDE2N3oiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMCAxNjdoNTEydjE3OEgweiIvPjwvZz48L3N2Zz4=", "us": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0yNTYgMGgyNTZ2NjRsLTMyIDMyIDMyIDMydjY0bC0zMiAzMiAzMiAzMnY2NGwtMzIgMzIgMzIgMzJ2NjRsLTI1NiAzMkwwIDQ0OHYtNjRsMzItMzItMzItMzJ2LTY0eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0yMjQgNjRoMjg4djY0SDIyNFptMCAxMjhoMjg4djY0SDI1NlpNMCAzMjBoNTEydjY0SDBabTAgMTI4aDUxMnY2NEgwWiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoMjU2djI1NkgwWiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xODcgMjQzIDU3LTQxaC03MGw1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIOTNsNTcgNDEtMjItNjd6bS04MSAwIDU3LTQxSDEybDU3IDQxLTIyLTY3em0xNjItODEgNTctNDFoLTcwbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUg5M2w1NyA0MS0yMi02N3ptLTgxIDAgNTctNDFIMTJsNTcgNDEtMjItNjdabTE2Mi04MiA1Ny00MWgtNzBsNTcgNDEtMjItNjdabS04MSAwIDU3LTQxSDkzbDU3IDQxLTIyLTY3em0tODEgMCA1Ny00MUgxMmw1NyA0MS0yMi02N1oiLz48L2c+PC9zdmc+", "vn": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDBoNTEydjUxMkgwWiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0xNzYgMzc4IDIwOC0xNTBIMTI4bDIwOCAxNTAtODAtMjQ0WiIvPjwvZz48L3N2Zz4=", "ph": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik0wIDBoNTEydjI1NmwtMjY1IDQ1LjJ6Ii8+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0iTTIxMCAyNTZoMzAydjI1NkgweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik0wIDB2NTEybDI1Ni0yNTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTE3NS4zIDI1NiAxNDQgMjQxLjNsMTYuNy0zMC4zLTM0IDYuNS00LjMtMzQuMy0yMy42IDI1LjJMNzUgMTgzLjJsLTQuMyAzNC4zLTM0LTYuNSAxNi43IDMwLjNMMjIuMyAyNTZsMzEuMiAxNC43TDM3IDMwMWwzNC02LjUgNC4yIDM0LjMgMjMuNy0yNS4yIDIzLjYgMjUuMiA0LjMtMzQuMyAzNCA2LjUtMTYuNy0zMC4zem0tMTA3LTE1NS44IDEwLjQgMTQuNSAxNy01LjQtMTAuNiAxNC40IDEwLjQgMTQuNS0xNy01LjZMNjggMTQ3bC4yLTE3LjktMTctNS42IDE3LTUuNHptMCAyNjQuOCAxMC40IDE0LjYgMTctNS40LTEwLjYgMTQuMyAxMC40IDE0LjYtMTctNS43TDY4IDQxMS44bC4yLTE3LjktMTctNS42IDE3LTUuNHptMTQ4LjQtMTMyLjRMMjA2LjMgMjQ3bC0xNy01LjQgMTAuNSAxNC40LTEwLjQgMTQuNiAxNy01LjcgMTAuNiAxNC40LS4xLTE3LjkgMTctNS42LTE3LjEtNS40eiIvPjwvZz48L3N2Zz4=", "in": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDE2MCAyNTYtMzIgMjU2IDMydjE5MmwtMjU2IDMyTDAgMzUyeiIvPjxwYXRoIGZpbGw9IiNmZjk4MTEiIGQ9Ik0wIDBoNTEydjE2MEgwWiIvPjxwYXRoIGZpbGw9IiM2ZGE1NDQiIGQ9Ik0wIDM1Mmg1MTJ2MTYwSDBaIi8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSI3MiIgZmlsbD0iIzAwNTJiNCIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iNDgiIGZpbGw9IiNlZWUiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI0IiBmaWxsPSIjMDA1MmI0Ii8+PC9nPjwvc3ZnPg==", "gb": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PG1hc2sgaWQ9ImEiPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjZmZmIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjYSkiPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0wIDAgOCAyMi04IDIzdjIzbDMyIDU0LTMyIDU0djMybDMyIDQ4LTMyIDQ4djMybDMyIDU0LTMyIDU0djY4bDIyLTggMjMgOGgyM2w1NC0zMiA1NCAzMmgzMmw0OC0zMiA0OCAzMmgzMmw1NC0zMiA1NCAzMmg2OGwtOC0yMiA4LTIzdi0yM2wtMzItNTQgMzItNTR2LTMybC0zMi00OCAzMi00OHYtMzJsLTMyLTU0IDMyLTU0VjBsLTIyIDgtMjMtOGgtMjNsLTU0IDMyLTU0LTMyaC0zMmwtNDggMzItNDgtMzJoLTMybC01NCAzMkw2OCAwSDB6Ii8+PHBhdGggZmlsbD0iIzAwNTJiNCIgZD0iTTMzNiAwdjEwOEw0NDQgMFptMTc2IDY4TDQwNCAxNzZoMTA4ek0wIDE3NmgxMDhMMCA2OFpNNjggMGwxMDggMTA4VjBabTEwOCA1MTJWNDA0TDY4IDUxMlpNMCA0NDRsMTA4LTEwOEgwWm01MTItMTA4SDQwNGwxMDggMTA4Wm0tNjggMTc2TDMzNiA0MDR2MTA4eiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik0wIDB2NDVsMTMxIDEzMWg0NUwwIDB6bTIwOCAwdjIwOEgwdjk2aDIwOHYyMDhoOTZWMzA0aDIwOHYtOTZIMzA0VjBoLTk2em0yNTkgMEwzMzYgMTMxdjQ1TDUxMiAwaC00NXpNMTc2IDMzNiAwIDUxMmg0NWwxMzEtMTMxdi00NXptMTYwIDAgMTc2IDE3NnYtNDVMMzgxIDMzNmgtNDV6Ii8+PC9nPjwvc3ZnPg=="}, LG = {"alipay": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNy4zNDUgMzcuNjY0Ij48ZGVmcyBpZD0iZGVmczQ0NTIiIC8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMuNDUyNDAyLC04NC42NDQyMDgpIiBpZD0ibGF5ZXIxIj48ZyB0cmFuc2Zvcm09Im1hdHJpeCgwLjM1Mjc3Nzc3LDAsMCwtMC4zNTI3Nzc3NywxNy45MTIzNjQsODQuNjQ0MjA4KSIgaWQ9ImczOTg5Ij48cGF0aCBpZD0icGF0aDM5OTEiIHN0eWxlPSJmaWxsOiMxNjc3ZmY7ZmlsbC1vcGFjaXR5OjE7ZmlsbC1ydWxlOm5vbnplcm87c3Ryb2tlOm5vbmUiIGQ9Im0gMCwwIGggLTcxLjk1IGMgLTkuMzcsMCAtMTYuOTU4LC03LjY1NSAtMTYuOTU4LC0xNy4xMDQgdiAtNzIuNTU5IGMgMCwtOS40NDMgNy41ODgsLTE3LjEwMSAxNi45NTgsLTE3LjEwMSBIIDAgYyA5LjM2OCwwIDE2Ljk1Miw3LjY1OCAxNi45NTIsMTcuMTAxIHYgNzIuNTU5IEMgMTYuOTUyLC03LjY1NSA5LjM2OCwwIDAsMCIgLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC4zNTI3Nzc3NywwLDAsLTAuMzUyNzc3NzcsLTMuMzYxNDQyNSwxMTMuNjA4MDEpIiBpZD0iZzM5OTMiPjxwYXRoIGlkPSJwYXRoMzk5NSIgc3R5bGU9ImZpbGw6I2ZmZmZmZjtmaWxsLW9wYWNpdHk6MTtmaWxsLXJ1bGU6bm9uemVybztzdHJva2U6bm9uZSIgZD0ibSAwLDAgYyAtMTYuNDY5LDAgLTIxLjMzOCwxMy4wODMgLTEzLjE5OSwyMC4yNDEgMi43MTYsMi40MTkgNy42NzksMy42IDEwLjMyNSwzLjg2NSA5Ljc4MywwLjk3NSAxOC44MzksLTIuNzg5IDI5LjUyNiwtOC4wNSBDIDE5LjE0LDYuMTczIDkuNTcyLDAgMCwwIG0gNTguNTU0LDE1LjA2NCBjIC00LjIzNiwxLjQzMSAtOS45MiwzLjYxOSAtMTYuMjUxLDUuOTI5IDMuODAyLDYuNjY2IDYuODM5LDE0LjI1NyA4LjgzNSwyMi41MDcgSCAzMC4yNzEgdiA3LjU4IGggMjUuNTYyIHYgNC4yMzEgSCAzMC4yNzEgViA2Ny45NDcgSCAxOS44MzkgYyAtMS44MywwIC0xLjgzLC0xLjgyMiAtMS44MywtMS44MjIgViA1NS4zMTEgSCAtNy44NDQgViA1MS4wOCBIIDE4LjAwOSBWIDQzLjUgSCAtMy4zMzYgViAzOS4yNyBIIDM4LjA2MiBDIDM2LjU0NywzNC4wMDYgMzQuNTEzLDI5LjA2NCAzMi4wOTksMjQuNTc0IDE4LjY2NiwyOS4wNDQgNC4zMzIsMzIuNjY3IC00LjY3MywzMC40MzcgLTEwLjQzMiwyOS4wMDYgLTE0LjE0MSwyNi40NTIgLTE2LjMyLDIzLjc3NiAtMjYuMzIxLDExLjUwNCAtMTkuMTQ4LC03LjEzNiAxLjk3MywtNy4xMzYgYyAxMi40ODgsMCAyNC41MTgsNy4wMjIgMzMuODQyLDE4LjU5NCBDIDQ5LjcyMiw0LjcxNiA3Ny4yNTYsLTYuODYgNzcuMjU2LC02Ljg2IFYgOS42MzggYyAwLDAgLTMuNDU4LDAuMjc4IC0xOC43MDIsNS40MjYiIC8+PC9nPjwvZz48L3N2Zz4K", "wechatpay": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAuOTM5IDAuOTM4IDMzLjI0OSAyOS4zMzUiPjxnIGlkPSJYTUxJRF80ODBfIj48cGF0aCBpZD0iWE1MSURfNDgxXyIgZD0iTTEzLjAzMDQ3MDgsMTkuNDk0Njc2NmMtMC4xNTAyOTA1LDAuMDc1MTc0My0wLjMxOTIxOTYsMC4xMTkyNDU1LTAuNDk4MzIyNSwwLjExOTI0NTUgYy0wLjQxNTgzNjMsMC0wLjc3NzQyOTYtMC4yMjg4MzgtMC45NjcyNjUxLTAuNTY2NzEzM2wtMC4wNzIzMTMzLTAuMTU4NzY1OGwtMy4wMjY2NTQyLTYuNjQxNDE5NCBjLTAuMDMyNzY5Mi0wLjA3MjM0ODYtMC4wNTMxMDYzLTAuMTU0MjQ4Mi0wLjA1MzEwNjMtMC4yMzM5MDY3YzAtMC4zMDU2Njc5LDAuMjQ4MDI3OC0wLjU1MzcxMjgsMC41NTQyNTY0LTAuNTUzNzEyOCBjMC4xMjQ4NTg5LDAsMC4yMzg5ODQxLDAuMDQxMjQyNiwwLjMzMTY0MzEsMC4xMTAxNzdsMy41NzEyOTg2LDIuNTQyNDUyOCBjMC4yNjA0NTg5LDAuMTcwNjI3NiwwLjU3MjkwMzYsMC4yNzA2MzE4LDAuOTA4NTA0NSwwLjI3MDYzMThjMC4xOTk0MzksMCwwLjM5MDQxMjMtMC4wMzY3MjYsMC41Njc4MTY3LTAuMTAxNjk0MSBsMTYuNzk1NDQ2NC03LjQ3NDgwMDFjLTMuMDEwMjY1NC0zLjU0ODcwMjUtNy45Njg2MTQ2LTUuODY4MDA3Ny0xMy41Nzk1MjUtNS44NjgwMDc3IGMtOS4xODE2NDgzLDAtMTYuNjIzNjg5Nyw2LjIwMjQ3MDMtMTYuNjIzNjg5NywxMy44NTQxMDVjMCw0LjE3NDE0MjgsMi4yMzg0OTE4LDcuOTMyNDc2LDUuNzQzNjgzMywxMC40NzIxMDEyIGMwLjI4MTM2NTQsMC4yMDA1NTk2LDAuNDY0OTg1NCwwLjUyOTk1MywwLjQ2NDk4NTQsMC45MDI4NjQ1YzAsMC4xMjMxNDQxLTAuMDI1NDIzNSwwLjIzNTAxMDEtMC4wNTgxOTIzLDAuMzUyNTMzMyBjLTAuMjc5NjY2OSwxLjA0NDY2NDQtMC43Mjc3MDMxLDIuNzE2NDU5My0wLjc0ODYwOTUsMi43OTUwMTUzYy0wLjAzNTAyNywwLjEzMDQ4NzQtMC4wODk4MzE0LDAuMjY3ODAzMi0wLjA4OTgzMTQsMC40MDUwODQ2IGMwLDAuMzA1NjY5OCwwLjI0ODAyNzgsMC41NTM2ODA0LDAuNTU0ODE2NywwLjU1MzY4MDRjMC4xMTk3ODEsMCwwLjIxODA4NzItMC4wNDQ2MjQzLDAuMzE5NzgwOC0wLjEwMjc5ODVsMy42Mzk2NjM3LTIuMTAxNzc4IGMwLjI3MzQ1OTQtMC4xNTc2MjksMC41NjMyOTkyLTAuMjU1MzU1OCwwLjg4MjUxMTEtMC4yNTUzNTU4YzAuMTcwMDY3OCwwLDAuMzM0NDc5MywwLjAyNTk2NjYsMC40ODg3MTksMC4wNzM0MTU4IGMxLjY5Nzc5NTksMC40ODgxNTkyLDMuNTMwMDU1LDAuNzU5Mzc4NCw1LjQyNjE2MTgsMC43NTkzNzg0YzkuMTgxNjM4NywwLDE2LjYyNDgxODgtNi4yMDI0NzA4LDE2LjYyNDgxODgtMTMuODU0MTQxMiBjMC0yLjMxNjk5NDctMC42ODY0Ny00LjQ5OTU2OTktMS44OTM4NDg0LTYuNDE5NDA5OEwxMy4xNTE5NDIzLDE5LjQyNDA1MTNMMTMuMDMwNDcwOCwxOS40OTQ2NzY2eiIgZmlsbD0iIzFBQUQxOSIgLz48L2c+PC9zdmc+Cg==", "unionpay": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMTYwIj48Zz48cGF0aCBkPSJNNTAuMDQxNjMxLDAuMDAwNjY3NTYzMzA1IEwxMTMuODIwMjExLDAuMDAwNjY3NTYzMzA1IEMxMjIuNzIzMTI3LDAuMDAwNjY3NTYzMzA1IDEyOC4yNjA0MzgsNy4yNTczMTM0NSAxMjYuMTgzNTU4LDE2LjE4OTc2NTcgTDk2LjQ5MDA3MTUsMTQzLjY3NTQxNiBDOTQuMzk0NTM2NSwxNTIuNTc2Nzc3IDg1LjQ4MDczOSwxNTkuODM5NjQxIDc2LjU3MTYwNSwxNTkuODM5NjQxIEwxMi43OTkyNDMzLDE1OS44Mzk2NDEgQzMuOTA4NzY0LDE1OS44Mzk2NDEgLTEuNjQwOTg0NDQsMTUyLjU3Njc3NyAwLjQzNTg5NjIwOCwxNDMuNjc1NDE2IEwzMC4xNDE4MTg2LDE2LjE4OTc2NTcgQzMyLjIxODY5OTMsNy4yNTczMTM0NSA0MS4xMjc4MzMzLDAuMDAwNjY3NTYzMzA1IDUwLjA0MTYzMSwwLjAwMDY2NzU2MzMwNSIgZmlsbD0iI0UyMTgzNiIgLz48cGF0aCBkPSJNMTA4LjUxMzI4MywwLjAwMDY2NzU2MzMwNSBMMTgxLjg1NzAxOCwwLjAwMDY2NzU2MzMwNSBDMTkwLjc1ODM3OCwwLjAwMDY2NzU2MzMwNSAxODYuNzQ0NTI3LDcuMjU3MzEzNDUgMTg0LjY1MDU0NiwxNi4xODk3NjU3IEwxNTQuOTYxNzI0LDE0My42NzU0MTYgQzE1Mi44Nzg2MjUsMTUyLjU3Njc3NyAxNTMuNTI4NDI3LDE1OS44Mzk2NDEgMTQ0LjYwODQxMSwxNTkuODM5NjQxIEw3MS4yNjQ2Nzc1LDE1OS44Mzk2NDEgQzYyLjM0NDY2MTUsMTU5LjgzOTY0MSA1Ni44MjQ0NDk1LDE1Mi41NzY3NzcgNTguOTE5OTg1LDE0My42NzU0MTYgTDg4LjYwNzI1MjUsMTYuMTg5NzY1NyBDOTAuNzE1MjI0LDcuMjU3MzEzNDUgOTkuNjA1NzAzNSwwLjAwMDY2NzU2MzMwNSAxMDguNTEzMjgzLDAuMDAwNjY3NTYzMzA1IiBmaWxsPSIjMDA0NDdDIiAvPjxwYXRoIGQ9Ik0xNzguOTQ3ODMsMC4wMDA2Njc1NjMzMDUgTDI0Mi43MjY0MDksMC4wMDA2Njc1NjMzMDUgQzI1MS42NDE3NjIsMC4wMDA2Njc1NjMzMDUgMjU3LjE3OTA3NCw3LjI1NzMxMzQ1IDI1NS4wODUwOTMsMTYuMTg5NzY1NyBMMjI1LjM5NjI3MSwxNDMuNjc1NDE2IEMyMjMuMzAwNzM2LDE1Mi41NzY3NzcgMjE0LjM4MDcxOSwxNTkuODM5NjQxIDIwNS40NjY5MjIsMTU5LjgzOTY0MSBMMTQxLjcxNzg3OSwxNTkuODM5NjQxIEMxMzIuNzk3ODYzLDE1OS44Mzk2NDEgMTI3LjI2NTIxNSwxNTIuNTc2Nzc3IDEyOS4zNTQ1MzIsMTQzLjY3NTQxNiBMMTU5LjA0ODAxNywxNi4xODk3NjU3IEMxNjEuMTI0ODk5LDcuMjU3MzEzNDUgMTcwLjAyNzgxNCwwLjAwMDY2NzU2MzMwNSAxNzguOTQ3ODMsMC4wMDA2Njc1NjMzMDUiIGZpbGw9IiMwMDdCODQiIC8+PHBhdGggZD0iTTY2LjY5ODMzOCw0MC44NTYxNDM0IEM2MC4xMzk2ODYsNDAuOTIyOTg5MSA1OC4yMDI3MTUsNDAuODU2MTQzNCA1Ny41ODQwMDM1LDQwLjcxMDAxNTYgQzU3LjM0NjE1Nyw0MS44NDAxNzQ0IDUyLjkyMDM0OSw2Mi4yNTYwOTggNTIuOTA3OTEyNSw2Mi4yNzMxOTggQzUxLjk1NDk3MjUsNjYuNDAzNjQxIDUxLjI2MTY0Myw2OS4zNDc5NjEgNDguOTA2NDk3NSw3MS4yNDkxNzc1IEM0Ny41Njk1ODMzLDcyLjM1NDQ2MzUgNDYuMDA4ODEzNyw3Mi44ODc2NzQ1IDQ0LjE5OTMxNTksNzIuODg3Njc0NSBDNDEuMjkwNzUwMyw3Mi44ODc2NzQ1IDM5LjU5NjI4OTIsNzEuNDQzNDk2NSAzOS4zMTE4MDYzLDY4LjcwNDM3NyBMMzkuMjU3Mzk3MSw2Ny43NjM4NzM1IEMzOS4yNTczOTcxLDY3Ljc2Mzg3MzUgNDAuMTQzNDkxMyw2Mi4yMzEyMjUgNDAuMTQzNDkxMyw2Mi4yMDAxMzQgQzQwLjE0MzQ5MTMsNjIuMjAwMTM0IDQ0Ljc4ODQ5MDksNDMuNTk1MjYyOSA0NS42MjAxNzU5LDQxLjEzNTk2MjcgQzQ1LjY2MzcwMzMsNDAuOTk2MDUzMSA0NS42NzYxMzk3LDQwLjkyMjk4OTEgNDUuNjg3MDIxNSw0MC44NTYxNDM0IEMzNi42NDU3NTA3LDQwLjkzNTQyNTUgMzUuMDQzMDA4Miw0MC44NTYxNDM0IDM0LjkzMjYzNTEsNDAuNzEwMDE1NiBDMzQuODcyMDA3NSw0MC45MTA1NTI3IDM0LjY0ODE1MjIsNDIuMDY0MDI5OCAzNC42NDgxNTIyLDQyLjA2NDAyOTggTDI5LjkwNTIxNTksNjMuMDMzMzczNSBMMjkuNDk3OTIzNCw2NC44MTE3ODA1IEwyOC43MDk3NjU5LDcwLjYyODkxMTUgQzI4LjcwOTc2NTksNzIuMzU0NDYzNSAyOS4wNDg2NTgxLDczLjc2Mjg4NyAyOS43MjMzMzM0LDc0Ljk1MzY3MzUgQzMxLjg4NDE1OTgsNzguNzI5Njc5IDM4LjA0Nzk1NjEsNzkuMjk1NTM1NSA0MS41MzQ4MTQ4LDc5LjI5NTUzNTUgQzQ2LjAyNzQ2ODMsNzkuMjk1NTM1NSA1MC4yNDE4NTcsNzguMzQxMDQxIDUzLjA4OTc5NSw3Ni41OTgzODkgQzU4LjAzMzI2ODUsNzMuNjc3Mzg3IDU5LjMyNjY1NTUsNjkuMTExNjY5NSA2MC40ODAxMzI1LDY1LjA1NDI5MDUgTDYxLjAxNDg5OCw2Mi45NzI3NDYgQzYxLjAxNDg5OCw2Mi45NzI3NDYgNjUuNzk5ODA3NSw0My42NDk2NzIzIDY2LjYxMjgzNzUsNDEuMTM1OTYyNyBDNjYuNjQzOTI5LDQwLjk5NjA1MzEgNjYuNjU2MzY1LDQwLjkyMjk4OTEgNjYuNjk4MzM4LDQwLjg1NjE0MzQgWiBNODIuOTc4Njg4NSw1Ni40NDQyNTIgQzgxLjgyNTIxMSw1Ni40NDQyNTIgNzkuNzE3MjM5NSw1Ni43MjQwNzEgNzcuODIzNzk2LDU3LjY1MjEzODUgQzc3LjEzNjY4NDUsNTguMDA1MDIxNSA3Ni40ODY4ODIsNTguNDEyMzE0IDc1LjgwMTMyNDUsNTguODE4MDUyIEw3Ni40MjAwMzYsNTYuNTg0MTYxNSBMNzYuMDgxMTQ0LDU2LjIwNzk2IEM3Mi4wNjU3Mzc1LDU3LjAyMDk5MDUgNzEuMTY3MjA3LDU3LjEyOTgwOSA2Ny40NTgwNDc1LDU3LjY1MjEzODUgTDY3LjE0NzEzNyw1Ny44NTg4OTM1IEM2Ni43MTY1MjY1LDYxLjQyOTY5ODUgNjYuMzM0MTA2NSw2NC4xMTQ0MDg1IDY0LjczNzU4MjUsNzEuMTMzMjA4IEM2NC4xMjk3NTMsNzMuNzE5OTgxNSA2My40OTg2MDUsNzYuMzMxNjI4IDYyLjg2NTkwMjUsNzguOTEyMTgzIEw2My4wMzY5MDMsNzkuMjQwMTkzNSBDNjYuODM3NzgxNSw3OS4wMzk2NTY1IDY3Ljk5MTI1ODUsNzkuMDM5NjU2NSA3MS4yOTQ2OCw3OS4wOTQwNjU1IEw3MS41NjIwNjMsNzguODAzMzY0NSBDNzEuOTgxNzkyLDc2LjY1MzQyIDcyLjAzNjIwMSw3Ni4xNDk3NDU1IDcyLjk2NTgyMyw3MS43OTU0NDcgQzczLjQwMjY1Miw2OS43MzEwMDI1IDc0LjMxMzYxOSw2NS4xOTQ4MjE1IDc0Ljc2Mjg4NDUsNjMuNTc5NjQzIEM3NS41ODgzNTEsNjMuMTk3MjIzIDc2LjQwMjkzNiw2Mi44MjEwMjE1IDc3LjE4MDIxMTUsNjIuODIxMDIxNSBDNzkuMDMxNjgyNSw2Mi44MjEwMjE1IDc4LjgwNjI3MjUsNjQuNDM2MjAwNSA3OC43MzQ3NjMsNjUuMDc5Nzg1IEM3OC42NTU0ODEsNjYuMTYwMTk4IDc3Ljk4MDgwNTUsNjkuNjg5MDMgNzcuMjg5MDMwNSw3Mi43MTg4NTA1IEw3Ni44MjczMjg1LDc0LjY3NDQ3NiBDNzYuNTA1NTM2NSw3Ni4xMTg2NTQ1IDc2LjE1MjY1Myw3Ny41MjI0MTQgNzUuODMwODYxLDc4Ljk1NDE1NiBMNzUuOTcwNzcwNSw3OS4yNDAxOTM1IEM3OS43MTcyMzk1LDc5LjAzOTY1NjUgODAuODU5ODM1LDc5LjAzOTY1NjUgODQuMDU5MTAxNSw3OS4wOTQwNjU1IEw4NC40MzUzMDMsNzguODAzMzY0NSBDODUuMDEzNTk2LDc1LjQ0NTUzMzUgODUuMTgzMDQyLDc0LjU0NzAwMyA4Ni4yMDkwNDYsNjkuNjU3OTM4NSBMODYuNzI1MTU3LDY3LjQxMTYxMiBDODcuNzI3ODQzLDYzLjAxNTM0MDUgODguMjMxNTE3NSw2MC43ODYxMTQgODcuNDcyODk2NSw1OC45NzAzOTggQzg2LjY3MDc0OCw1Ni45MzU0OSA4NC43NDYyMTM1LDU2LjQ0NDI1MiA4Mi45Nzg2ODg1LDU2LjQ0NDI1MiBaIE0xMDEuMTY1Njk2LDYxLjA0NzEyMyBDOTkuMTc0MzE1NSw2MS40Mjk1NDMgOTcuOTA0MjQ3LDYxLjY4NDQ4OSA5Ni42NDE5NTE1LDYxLjg0OTI3MTUgQzk1LjM5MDUzNzUsNjIuMDQ5ODA5IDk0LjE3MDIxNDUsNjIuMjMxNjkxNSA5Mi4yNDU2OCw2Mi40OTkwNzQgTDkyLjA5MzMzNCw2Mi42Mzc0MjkgTDkxLjk1MzQyNDUsNjIuNzQ3ODAyNSBDOTEuNzUyODg3NSw2NC4xODEwOTkgOTEuNjEyOTc3NSw2NS40MjAwNzYgOTEuMzQ3MTQ5NSw2Ni44NzY2OTEgQzkxLjEyMTczOTUsNjguMzgzMDUxIDkwLjc3NTA3NDUsNzAuMDk0NjEyIDkwLjIxMDc3MjUsNzIuNTUzOTEyNSBDODkuNzczOTQzNSw3NC40MzY0NzQgODkuNTQ4NTMzNSw3NS4wOTI0OTUgODkuMjk5ODA1LDc1Ljc1NDczNCBDODkuMDU3Mjk1LDc2LjQxNjk3MjUgODguNzg5OTEyNSw3Ny4wNjA1NTcgODguMjk4Njc0LDc4LjkxMjAyNzUgTDg4LjQxMzcxMSw3OS4wODMwMjg1IEw4OC41MTAwOTMsNzkuMjQwMDM4IEM5MC4zMDg3MDksNzkuMTU0NTM3NSA5MS40ODU1MDQ1LDc5LjA5MzkxIDkyLjY5NDk0NTUsNzkuMDgzMDI4NSBDOTMuOTAyODMyLDc5LjAzOTUwMSA5NS4xNTQyNDU1LDc5LjA4MzAyODUgOTcuMDkxMjE2NSw3OS4wOTM5MSBMOTcuMjYwNjYzLDc4Ljk1NTU1NSBMOTcuNDQyNTQ1NSw3OC44MDMyMDkgQzk3LjcyMjM2NDUsNzcuMTMzNjIxIDk3Ljc2NDMzNzUsNzYuNjg0MzU1NSA5Ny45MzUzMzgsNzUuODY5NzcwNSBDOTguMTA0Nzg0LDc0Ljk5NjExMjUgOTguMzk3MDQsNzMuNzg2NjcyIDk5LjExMzY4OCw3MC41NTYzMTQgQzk5LjQ1MjU4MDUsNjkuMDM5MDcyIDk5LjgzMDMzNjUsNjcuNTI2NDkzNSAxMDAuMTgxNjY1LDY1Ljk3ODE2IEMxMDAuNTQ2OTg1LDY0LjQzNjA0NSAxMDAuOTI5NDA0LDYyLjkxNzI0ODUgMTAxLjI5MzE2OSw2MS40MDAwMDY1IEwxMDEuMjM4NzYsNjEuMjE2NTY5NSBMMTAxLjE2NTY5Niw2MS4wNDcxMjMgWiBNMTAxLjIwODEzNSw1NC44NDEwNDMgQzk5LjM5ODYzNzUsNTMuNzczMDY2NSA5Ni4yMjI2ODksNTQuMTExOTU4NSA5NC4wODUxODA1LDU1LjU4NzIyOCBDOTEuOTUzODkxLDU3LjAzMjk2MDUgOTEuNzExMzgxLDU5LjA4NDk2ODUgOTMuNTE0NjYwNSw2MC4xNjY5MzYgQzk1LjI5MzA2Nyw2MS4yMDUzNzY1IDk4LjQ4MTQ1Miw2MC44OTYwMjEgMTAwLjYwMDMwNSw1OS40MDgzMTUgQzEwMi43MjY5MzIsNTcuOTMxNDkxNSAxMDIuOTkyNzYsNTUuODk4MTM4IDEwMS4yMDgxMzUsNTQuODQxMDQzIFogTTExMi4xNTEzOTksNzkuNTc0NzMzIEMxMTUuODEyMzY4LDc5LjU3NDczMyAxMTkuNTY1MDU1LDc4LjU2NTgyOSAxMjIuMzg5Njc1LDc1LjU3MTc2MyBDMTI0LjU2MjkzOCw3My4xNDM1NTQgMTI1LjU1OTQwNSw2OS41MzA3NzY1IDEyNS45MDQ1MTYsNjguMDQzMDcxIEMxMjcuMDI4NDU3LDYzLjExMjAzNCAxMjYuMTUzMjQ0LDYwLjgwOTc0MyAxMjUuMDU0MTc2LDU5LjQwNzUzOCBDMTIzLjM4NDU4OCw1Ny4yNzAwMjk1IDEyMC40MzQwNSw1Ni41ODQ0NzI1IDExNy4zNzMxMzgsNTYuNTg0NDcyNSBDMTE1LjUzMjU0OSw1Ni41ODQ0NzI1IDExMS4xNDg3MTQsNTYuNzY2MzU1IDEwNy43MjQwMzgsNTkuOTIzNjQ5IEMxMDUuMjY0NzM3LDYyLjIwMTA2NjUgMTA0LjEyODM2LDY1LjI5MTUxNSAxMDMuNDQyODAzLDY4LjI1NDQ4OTUgQzEwMi43NTEwMjgsNzEuMjczNDI4NSAxMDEuOTU1MDk3LDc2LjcwODE0IDEwNi45NTI5OCw3OC43MzA2MTE1IEMxMDguNDk1MDk1LDc5LjM5Mjg1MDUgMTEwLjcxODEwNCw3OS41NzQ3MzMgMTEyLjE1MTM5OSw3OS41NzQ3MzMgWiBNMTExLjg2NTM2Miw2OC40Nzk4OTk1IEMxMTIuNzA5NDg0LDY0Ljc0NTg2NzUgMTEzLjcwNTk1MSw2MS42MTE4OTE1IDExNi4yNDkxOTcsNjEuNjExODkxNSBDMTE4LjI0MjEzMiw2MS42MTE4OTE1IDExOC4zODY3MDUsNjMuOTQzNzE5IDExNy41MDA2MTEsNjcuNjkwMTg3NSBDMTE3LjM0MjA0Nyw2OC41MjE4NzI1IDExNi42MTQ1MTcsNzEuNjEzODc1NSAxMTUuNjMwNDg2LDcyLjkzMDU4MDUgQzExNC45NDMzNzQsNzMuOTAyMTc1IDExNC4xMzAzNDQsNzQuNDkxMzUgMTEzLjIzMTgxMyw3NC40OTEzNSBDMTEyLjk2NDQzLDc0LjQ5MTM1IDExMS4zNzQxMjQsNzQuNDkxMzUgMTExLjM0OTI1MSw3Mi4xMjk5ODY1IEMxMTEuMzM2ODE1LDcwLjk2NDA3MyAxMTEuNTc0NjYxLDY5Ljc3MzI4NjUgMTExLjg2NTM2Miw2OC40Nzk4OTk1IFogTTEzNS4wNTYxNiw3OS4wOTQ1MzIgTDEzNS4zNDIxOTcsNzguODAzODMxIEMxMzUuNzQ3OTM1LDc2LjY1Mzg4NjUgMTM1LjgxNDc4MSw3Ni4xNDg2NTcgMTM2LjcxMzMxMiw3MS43OTU5MTM1IEMxMzcuMTYyNTc3LDY5LjczMTQ2OSAxMzguMDkyMTk4LDY1LjE5NTI4OCAxMzguNTI5MDI4LDYzLjU4MDEwOSBDMTM5LjM1NjA0OSw2My4xOTYxMzUgMTQwLjE1NjY0Myw2Mi44MTk5MzM1IDE0MC45NTg3OTEsNjIuODE5OTMzNSBDMTQyLjc5NzgyNSw2Mi44MTk5MzM1IDE0Mi41NzM5Nyw2NC40MzUxMTI1IDE0Mi41MDA5MDcsNjUuMDc4Njk2NSBDMTQyLjQzNDA2LDY2LjE2MDY2NDUgMTQxLjc1OTM4Niw2OS42ODc5NDE1IDE0MS4wNTUxNzMsNzIuNzE3NzYyIEwxNDAuNjE4MzQ1LDc0LjY3MzM4OCBDMTQwLjI4NDExNiw3Ni4xMTkxMjA1IDEzOS45MjAzNTEsNzcuNTIxMzI2IDEzOS41OTg1NTksNzguOTU0NjIyNSBMMTM5LjczODQ2OSw3OS4yNDA2NiBDMTQzLjQ5NzM3NCw3OS4wNDAxMjI1IDE0NC41OTY0NDEsNzkuMDQwMTIyNSAxNDcuODE0MzYzLDc5LjA5NDUzMiBMMTQ4LjIwMzAwMSw3OC44MDM4MzEgQzE0OC43NjczMDMsNzUuNDQ0NDQ1NSAxNDguOTE5NjQ5LDc0LjU0NTkxNDUgMTQ5Ljk3Njc0NCw2OS42NTg0MDUgTDE1MC40ODA0MTksNjcuNDEwNTI0IEMxNTEuNDg3NzY4LDYzLjAxNDI1MjUgMTUxLjk5NzY2LDYwLjc4NjU4MDUgMTUxLjI1MTQ3Niw1OC45NzA4NjQ1IEMxNTAuNDI2MDA5LDU2LjkzNTk1NjUgMTQ4LjQ4OTAzOCw1Ni40NDQ3MTg1IDE0Ni43NDYzODYsNTYuNDQ0NzE4NSBDMTQ1LjU5MTM1NCw1Ni40NDQ3MTg1IDE0My40NzI1MDEsNTYuNzIyOTgzIDE0MS41ODk5MzksNTcuNjUyNjA1IEMxNDAuOTE2ODE5LDU4LjAwNTQ4OCAxNDAuMjQyMTQzLDU4LjQxMTIyNiAxMzkuNTc5OTA0LDU4LjgxODUxODUgTDE0MC4xNTY2NDMsNTYuNTg0NjI4IEwxMzkuODQ3Mjg3LDU2LjIwNjg3MiBDMTM1LjgzMzQzNiw1Ny4wMjE0NTcgMTM0LjkxNjI1LDU3LjEzMDI3NTUgMTMxLjIxMTc1NCw1Ny42NTI2MDUgTDEzMC45MjcyNzEsNTcuODU5MzYgQzEzMC40NzgwMDYsNjEuNDMwMTY0NSAxMzAuMTEyNjg2LDY0LjExMzMyMDUgMTI4LjUxNjE2Miw3MS4xMzM2NzQ1IEMxMjcuOTA4MzMzLDczLjcyMDQ0OCAxMjcuMjc3MTg1LDc2LjMzMjA5NCAxMjYuNjQ2MDM3LDc4LjkxMjY0OTUgTDEyNi44MTU0ODMsNzkuMjQwNjYgQzEzMC42MjI1NzksNzkuMDQwMTIyNSAxMzEuNzU4OTU3LDc5LjA0MDEyMjUgMTM1LjA1NjE2LDc5LjA5NDUzMiBaIE0xNjIuNjczNTQyLDc5LjIzOTg4MjUgQzE2Mi45MDk4MzQsNzguMDg2NDA1NSAxNjQuMzEzNTk0LDcxLjI0OTQ4ODUgMTY0LjMyNjAzLDcxLjI0OTQ4ODUgQzE2NC4zMjYwMyw3MS4yNDk0ODg1IDE2NS41MjE0OCw2Ni4yMzI5NTEgMTY1LjU5NDU0NSw2Ni4wNTEwNjg1IEMxNjUuNTk0NTQ1LDY2LjA1MTA2ODUgMTY1Ljk3MDc0Niw2NS41Mjg3Mzk1IDE2Ni4zNDY5NDcsNjUuMzIxOTg0IEwxNjYuOTAwMzY3LDY1LjMyMTk4NCBDMTcyLjEyMjEwNiw2NS4zMjE5ODQgMTc4LjAxODUxOSw2NS4zMjE5ODQgMTgyLjY0MDIsNjEuOTIyMTggQzE4NS43ODUwNTgsNTkuNTkwMzUzIDE4Ny45MzUwMDIsNTYuMTQ3MDIxNSAxODguODk0MTYsNTEuOTYyMTY5NSBDMTg5LjE0Mjg4OSw1MC45MzYxNjU1IDE4OS4zMjYzMjYsNDkuNzE1ODQyNiAxODkuMzI2MzI2LDQ4LjQ5NTUxOTkgQzE4OS4zMjYzMjYsNDYuODkyNzc3NCAxODkuMDA0NTM0LDQ1LjMwNzEzNDkgMTg4LjA3NDkxMiw0NC4wNjgxNTc1IEMxODUuNzE4MjEyLDQwLjc3MDk1NCAxODEuMDI1MDIyLDQwLjcxMDMyNjUgMTc1LjYwNzQxLDQwLjY4NTQ1MzYgQzE3NS41OTAzMSw0MC42ODU0NTM2IDE3Mi45MzY2OSw0MC43MTAzMjY1IDE3Mi45MzY2OSw0MC43MTAzMjY1IEMxNjYuMDAxODM3LDQwLjc5NTgyNjggMTYzLjIyMDc0NCw0MC43NzA5NTQgMTYyLjA3ODE0OSw0MC42MzEwNDQ0IEMxNjEuOTgxNzY3LDQxLjEzNjI3MzUgMTYxLjc5OTg4NCw0Mi4wMzQ4MDQzIDE2MS43OTk4ODQsNDIuMDM0ODA0MyBDMTYxLjc5OTg4NCw0Mi4wMzQ4MDQzIDE1OS4zMTU3MTEsNTMuNTQ3ODEyIDE1OS4zMTU3MTEsNTMuNTY2NDY2NSBDMTU5LjMxNTcxMSw1My41NjY0NjY1IDE1My4zNzExMDcsNzguMDQ0NDMyNSAxNTMuMDkxMjg3LDc5LjE5NzkwOTUgQzE1OS4xNDYyNjUsNzkuMTI0ODQ2IDE2MS42Mjg4ODQsNzkuMTI0ODQ2IDE2Mi42NzM1NDIsNzkuMjM5ODgyNSBaIE0xNjcuMjc2NTY5LDU4Ljc4ODIwNDUgQzE2Ny4yNzY1NjksNTguNzg4MjA0NSAxNjkuOTE3NzUyLDQ3LjI5ODUxNTMgMTY5LjkwNTMxNiw0Ny4zNDIwNDI3IEwxNjkuOTkwODE1LDQ2Ljc1Mjg2NzggTDE3MC4wMjgxMjUsNDYuMzAzNjAyNCBMMTcxLjA4MzY2NSw0Ni40MTI0MjA5IEMxNzEuMDgzNjY1LDQ2LjQxMjQyMDkgMTc2LjUzMDgxMyw0Ni44ODAzNDA5IDE3Ni42NTgyODcsNDYuODkyNzc3NCBDMTc4LjgwODIzMSw0Ny43MjQ0NjI0IDE3OS42OTQzMjUsNDkuODY4MTg4NyAxNzkuMDc1NjE0LDUyLjY2NjM4MSBDMTc4LjUxMTMxMiw1NS4yMjM2MTggMTc2Ljg1MjYwNiw1Ny4zNzM1NjMgMTc0LjcyMTMxNiw1OC40MTIwMDMgQzE3Mi45NjYyMjcsNTkuMjkxODc5IDE3MC44MTYyODIsNTkuMzY0OTQzIDE2OC42MDEwNDcsNTkuMzY0OTQzIEwxNjcuMTY3NzUxLDU5LjM2NDk0MyBMMTY3LjI3NjU2OSw1OC43ODgyMDQ1IFogTTE4My43MjEyMzYsNjguNjkyNzE4IEMxODMuMDIzMjQyLDcxLjY2ODEyOSAxODIuMjIxMDkzLDc3LjEwMjg0MSAxODcuMTk0MTAzLDc5LjAzOTgxMiBDMTg4Ljc3OTc0NSw3OS43MTQ0ODcgMTkwLjIwMDYwNSw3OS45MTUwMjQgMTkxLjY0NDc4NCw3OS44NDE5NjA1IEMxOTMuMTY5Nzk5LDc5Ljc1OTU2OSAxOTQuNTgyODg2LDc4Ljk5NDczIDE5NS44OTE4MTgsNzcuODk0MTA3NSBDMTk1Ljc3MzY3Myw3OC4zNDY0ODIgMTk1LjY1NTUyNyw3OC43OTg4NTY1IDE5NS41MzczODEsNzkuMjUyNzg1NSBMMTk1Ljc2Mjc5LDc5LjU0MzQ4NjUgQzE5OS4zMzk4MTMsNzkuMzkyNjk1IDIwMC40NDk3NjMsNzkuMzkyNjk1IDIwNC4zMjUyNTksNzkuNDIyMjMxNSBMMjA0LjY3NjU4OCw3OS4xNTQ4NDg1IEMyMDUuMjQyNDQ1LDc1LjgyODEwODUgMjA1Ljc3NTY1Niw3Mi41OTc3NTEgMjA3LjI0NjI2Miw2Ni4yMzM0MTc1IEMyMDcuOTYyOTA5LDYzLjE4NDk0MiAyMDguNjc4MDAzLDYwLjE2NjAwMzUgMjA5LjQxMzMwNiw1Ny4xMjk5NjQ1IEwyMDkuMjk4MjcsNTYuNzk1NzM2IEMyMDUuMjk2ODU0LDU3LjUzNzI1NyAyMDQuMjI3MzIzLDU3LjY5NTgyMTUgMjAwLjM3ODI1Myw1OC4yNDE0NjkgTDIwMC4wODU5OTgsNTguNDc5MzE1IEMyMDAuMDQ3MTM0LDU4Ljc4ODY3MSAyMDAuMDA2NzE2LDU5LjA4NTU5IDE5OS45Njk0MDYsNTkuMzgyNTA5NSBDMTk5LjM3MDkwNCw1OC40MTU1Nzg1IDE5OC41MDM0NjUsNTcuNTkwMTEyIDE5Ny4xNjQ5OTYsNTcuMDc1NTU1NSBDMTk1LjQ1MzQzNCw1Ni40MDI0MzQ1IDE5MS40MzMzNjUsNTcuMjY5ODc0IDE4Ny45Nzc1OTcsNjAuNDE2Mjg2IEMxODUuNTQ5Mzg4LDYyLjY2MjYxMyAxODQuMzgzNDc1LDY1Ljc0MDYyNDUgMTgzLjcyMTIzNiw2OC42OTI3MTggWiBNMTkyLjEyNTE0LDY4Ljg3NDYwMDUgQzE5Mi45ODE2OTgsNjUuMjA3NDEzNSAxOTMuOTY1NzI5LDYyLjEwNDUyOSAxOTYuNTE1MTk0LDYyLjEwNDUyOSBDMTk4LjEyNzI2Myw2Mi4xMDQ1MjkgMTk4Ljk3NjA0OCw2My41OTIyMzQ1IDE5OC44MDM0OTMsNjYuMTI5MjYyNSBDMTk4LjY2NjY5Myw2Ni43NjE5NjUgMTk4LjUxOTAxLDY3LjQyODg2NzUgMTk4LjM0MzM0NSw2OC4xODI4MjUgQzE5OC4wODg0LDY5LjI3MjU2NTUgMTk3LjgxMTY4OSw3MC4zNTI5Nzg1IDE5Ny41NDI3NTIsNzEuNDM0OTQ2NSBDMTk3LjI2OTE1LDcyLjE3NDkxMyAxOTYuOTUwNDY4LDcyLjg3MjkwNjUgMTk2LjYwMDY5NCw3My4zMzc3MTc1IEMxOTUuOTQ0NjczLDc0LjI2NzMzOSAxOTQuMzgzOTA0LDc0Ljg0NDA3NzUgMTkzLjQ4NTM3Myw3NC44NDQwNzc1IEMxOTMuMjMwNDI2LDc0Ljg0NDA3NzUgMTkxLjY1NzIyLDc0Ljg0NDA3NzUgMTkxLjYwMjgxMSw3Mi41MjQ2ODcgQzE5MS41OTAzNzQsNzEuMzY5NjU1NSAxOTEuODI4MjIxLDcwLjE4MDQyMzUgMTkyLjEyNTE0LDY4Ljg3NDYwMDUgWiBNMjM2LjAxMDkwMyw1Ni43NjYwNDQgTDIzNS43MDE1NDgsNTYuNDEzMTYxIEMyMzEuNzQyMTA1LDU3LjIxNTMwOTUgMjMxLjAyNTQ1Niw1Ny4zNDI3ODI1IDIyNy4zODc4MDcsNTcuODM0MDIxIEwyMjcuMTIwNDIzLDU4LjEwMTQwMzUgQzIyNy4xMDc5ODgsNTguMTQ0OTMxIDIyNy4wOTcxMDUsNTguMjExNzc3IDIyNy4wNzg0NTEsNTguMjcyNDA0NSBMMjI3LjA2NjAxNCw1OC4yMTE3NzcgQzIyNC4zNTc5ODYsNjQuNDU5NTE5IDIyNC40MzcyNjgsNjMuMTExNzIzIDIyMi4yMzI5MTQsNjguMDMwMzIzNSBDMjIyLjIyMDQ3Nyw2Ny44MDY0NjggMjIyLjIyMDQ3Nyw2Ny42NjY1NTg1IDIyMi4yMDgwNDIsNjcuNDI4NzEyIEwyMjEuNjU2MTc1LDU2Ljc2NjA0NCBMMjIxLjMwOTUxLDU2LjQxMzE2MSBDMjE3LjE2MTk2OCw1Ny4yMTUzMDk1IDIxNy4wNjQwMzEsNTcuMzQyNzgyNSAyMTMuMjMzNjE2LDU3LjgzNDAyMSBMMjEyLjkzNTE0Myw1OC4xMDE0MDM1IEMyMTIuODkzMTY5LDU4LjIyODg3NyAyMTIuODkzMTY5LDU4LjM2ODc4NjUgMjEyLjg2ODI5Nyw1OC41MjExMzI1IEwyMTIuODkzMTY5LDU4LjU3NTU0MiBDMjEzLjM3MTk3MSw2MS4wMjI0MDYgMjEzLjI1NjkzNCw2MC40NzY3NTg1IDIxMy43MzcyOTEsNjQuMzM4MjY0IEMyMTMuOTYxMTQ2LDY2LjIzMzI2MiAyMTQuMjU5NjIsNjguMTM5MTQyIDIxNC40ODM0NzUsNzAuMDEwODIyIEMyMTQuODYxMjMyLDczLjE0MzI0MyAyMTUuMDcyNjUxLDc0LjY4NTM1OCAyMTUuNTM0MzUyLDc5LjQ2NTYwMzUgQzIxMi45NDc1NzgsODMuNzM0NDAxNSAyMTIuMzM1MDg1LDg1LjM0OTU4MDUgMjA5Ljg0NDY5NCw4OS4wOTYwNDk1IEwyMDkuODYxNzk0LDg5LjEzMzM1ODUgTDIwOC4xMDgyNiw5MS45MDY2NzggQzIwNy45MDc3MjMsOTIuMTk4OTM0IDIwNy43MjU4NDEsOTIuMzk5NDcxIDIwNy40NzA4OTQsOTIuNDg0OTcxNSBDMjA3LjE5MTA3NSw5Mi42MjMzMjY1IDIwNi44MjczMSw5Mi42NDgxOTkgMjA2LjMyMjA4LDkyLjY0ODE5OSBMMjA1LjM1MDQ4Niw5Mi42NDgxOTkgTDIwMy45MDYzMDgsOTcuNDUxNzYzIEwyMDguODYwNjYzLDk3LjUzNzI2MzUgQzIxMS43NjkyMjgsOTcuNTI0ODI3IDIxMy41OTczODEsOTYuMTY0NTk0NSAyMTQuNTgxNDEyLDk0LjMzNjQ0MiBMMjE3LjY5NjczMyw4OC45OTgxMTI1IEwyMTcuNjQ2OTg3LDg4Ljk5ODExMjUgTDIxNy45NzQ5OTgsODguNjIxOTExIEMyMjAuMDcwNTMzLDg0LjExMDYwMyAyMzYuMDEwOTAzLDU2Ljc2NjA0NCAyMzYuMDEwOTAzLDU2Ljc2NjA0NCBaIE0xODMuNzIxMDgsMTE5Ljg1MzYyNSBMMTgxLjYxOTMyNiwxMTkuODUzNjI1IEwxODkuMzk4MzAyLDk0LjEyNDI0NTUgTDE5MS45Nzg4NTcsOTQuMTI0MjQ1NSBMMTkyLjc5ODEwNSw5MS40NzM3MzU1IEwxOTIuODc3Mzg3LDk0LjQyMTE2NSBDMTkyLjc4MTAwNSw5Ni4yNDMwOTkgMTk0LjIxNDMwMiw5Ny44NTgyNzggMTk3Ljk3OTQyNSw5Ny41OTA4OTU1IEwyMDIuMzMzNzIzLDk3LjU5MDg5NTUgTDIwMy44MzIzMTEsOTIuNjM2NTQgTDIwMi4xOTM4MTQsOTIuNjM2NTQgQzIwMS4yNTE3NTYsOTIuNjM2NTQgMjAwLjgxNDkyNyw5Mi4zOTg2OTM1IDIwMC44NjkzMzcsOTEuODg4ODAxIEwyMDAuNzkwMDU0LDg4Ljg5MDA3MSBMMTkyLjcyNjU5Niw4OC44OTAwNzEgTDE5Mi43MjY1OTYsODguOTA1NjE2NSBDMTkwLjExOTYxNCw4OC45NjAwMjYgMTgyLjMzNDQyLDg5LjE1NTg5OTUgMTgwLjc1ODEwNSw4OS41NzU2Mjg1IEMxNzguODUwNjcxLDkwLjA2Njg2NjUgMTc2Ljg0MDYzNSw5MS41MTI1OTk1IDE3Ni44NDA2MzUsOTEuNTEyNTk5NSBMMTc3LjYzMDM0Nyw4OC44NTg5OCBMMTcwLjA4NzY2NCw4OC44NTg5OCBMMTY4LjUxNjAxMyw5NC4xMjQyNDU1IEwxNjAuNjMyODgzLDEyMC4yNDY5MjcgTDE1OS4xMDMyMDQsMTIwLjI0NjkyNyBMMTU3LjYwMzA2MiwxMjUuMTY1NTI4IEwxNzIuNjI2MjQ3LDEyNS4xNjU1MjggTDE3Mi4xMjI1NzIsMTI2LjgwNTU3OSBMMTc5LjUyNTM0NSwxMjYuODA1NTc5IEwxODAuMDE2NTg0LDEyNS4xNjU1MjggTDE4Mi4wOTM0NjUsMTI1LjE2NTUyOCBMMTgzLjcyMTA4LDExOS44NTM2MjUgWiBNMTc3LjU1NzI4NCw5OS4zNTIyMDIgQzE3Ni4zNDkzOTgsOTkuNjg2NDMwNSAxNzQuMTAxNTE2LDEwMC42OTk5OTggMTc0LjEwMTUxNiwxMDAuNjk5OTk4IEwxNzYuMTAwNjY5LDk0LjEyNDI0NTUgTDE4Mi4wOTM0NjUsOTQuMTI0MjQ1NSBMMTgwLjY0NzczMiw5OC45MTUzNzMgQzE4MC42NDc3MzIsOTguOTE1MzczIDE3OC43OTYyNjEsOTkuMDI0MTkxNSAxNzcuNTU3Mjg0LDk5LjM1MjIwMiBaIE0xNzcuNjcyMzIxLDEwOC43NDYzNTYgQzE3Ny42NzIzMjEsMTA4Ljc0NjM1NiAxNzUuNzg5NzU5LDEwOC45ODI2NDggMTc0LjU1MDc4MSwxMDkuMjYyNDY3IEMxNzMuMzMwNDU4LDEwOS42MzI0NTEgMTcxLjA0MjE1OSwxMTAuNzk4MzY0IDE3MS4wNDIxNTksMTEwLjc5ODM2NCBMMTczLjEwNjYwMywxMDMuOTU1MjI5IEwxNzkuMTMwNDksMTAzLjk1NTIyOSBMMTc3LjY3MjMyMSwxMDguNzQ2MzU2IFogTTE3NC4zMTQ0OSwxMTkuOTE0MjUzIEwxNjguMzAzMDQsMTE5LjkxNDI1MyBMMTcwLjA0NTY5MiwxMTQuMTM5MDk1IEwxNzYuMDM4NDg3LDExNC4xMzkwOTUgTDE3NC4zMTQ0OSwxMTkuOTE0MjUzIFogTTE4OC43OTE0MDQsMTAzLjk1NTIyOSBMMTk3LjQ1NjQ3NCwxMDMuOTU1MjI5IEwxOTYuMjExMjc4LDEwNy45ODc3MzUgTDE4Ny40MzExNzMsMTA3Ljk4NzczNSBMMTg2LjExMjkxMiwxMTIuMzk2NDQzIEwxOTMuNzk1NTA1LDExMi4zOTY0NDMgTDE4Ny45NzgzNzUsMTIwLjU4NzM3NCBDMTg3LjU3MTA4MiwxMjEuMTg4OTg2IDE4Ny4yMDU3NjIsMTIxLjQwMTk1OSAxODYuODAwMDI1LDEyMS41NzE0MDUgQzE4Ni4zOTI3MzIsMTIxLjc3ODE2IDE4NS44NTc5NjcsMTIyLjAyMDY3IDE4NS4yMzkyNTUsMTIyLjAyMDY3IEwxODMuMTA3OTY1LDEyMi4wMjA2NyBMMTgxLjY0MzU3NywxMjYuODQ5MTA3IEwxODcuMjE4MTk4LDEyNi44NDkxMDcgQzE5MC4xMTU4ODIsMTI2Ljg0OTEwNyAxOTEuODI3NDQzLDEyNS41MzA4NDcgMTkzLjA5MTI5NCwxMjMuODAwNjMxIEwxOTcuMDgwMjczLDExOC4zNDEwNDcgTDE5Ny45MzY4MzEsMTIzLjg4NDU3OCBDMTk4LjExODcxMywxMjQuOTIzMDE3IDE5OC44NjQ4OTgsMTI1LjUzMDg0NyAxOTkuMzcwMTI3LDEyNS43NjcxMzkgQzE5OS45MjgyMTEsMTI2LjA0Njk1OCAyMDAuNTA0OTUsMTI2LjUyNzMxNSAyMDEuMzE5NTM1LDEyNi41OTg4MjQgQzIwMi4xOTMxOTIsMTI2LjYzNjEzMyAyMDIuODI0MzQsMTI2LjY2NTY3IDIwMy4yNDQwNjksMTI2LjY2NTY3IEwyMDUuOTgzMTg5LDEyNi42NjU2NyBMMjA3LjYyNzkwNCwxMjEuMjYyMDQ5IEwyMDYuNTQ3NDkxLDEyMS4yNjIwNDkgQzIwNS45MjcyMjQsMTIxLjI2MjA0OSAyMDQuODU5MjQ4LDEyMS4xNTc4OTQgMjA0LjY3NzM2NiwxMjAuOTYzNTc1IEMyMDQuNDk1NDgzLDEyMC43MjcyODMgMjA0LjQ5NTQ4MywxMjAuMzYzNTE4IDIwNC4zOTc1NDYsMTE5LjgxMDA5OCBMMjAzLjUyODU1MiwxMTQuMjU0MTMxIEwxOTkuOTcwMTgzLDExNC4yNTQxMzEgTDIwMS41MzA5NTQsMTEyLjM5NjQ0MyBMMjEwLjI5Mzk1OSwxMTIuMzk2NDQzIEwyMTEuNjQxNzU1LDEwNy45ODc3MzUgTDIwMy41Mjg1NTIsMTA3Ljk4NzczNSBMMjA0Ljc5MjQwMiwxMDMuOTU1MjI5IEwyMTIuODgwNzMzLDEwMy45NTUyMjkgTDIxNC4zODA4NzUsOTguOTgyMjE5IEwxOTAuMjY2Njc0LDk4Ljk4MjIxOSBMMTg4Ljc5MTQwNCwxMDMuOTU1MjI5IFogTTExNS42MDU5MjQsMTIxLjAzNzEwNiBMMTE3LjYyODM5NSwxMTQuMzA5MDA4IEwxMjUuOTQwNTgyLDExNC4zMDkwMDggTDEyNy40NTkzNzgsMTA5LjMwNDkwNyBMMTE5LjEzOTQxOSwxMDkuMzA0OTA3IEwxMjAuNDA5NDg4LDEwNS4xNjM1ODIgTDEyOC41Mzk3OTEsMTA1LjE2MzU4MiBMMTMwLjA0NjE1MiwxMDAuMzE4MDQ1IEwxMDkuNzAzMjkyLDEwMC4zMTgwNDUgTDEwOC4yMjgwMjMsMTA1LjE2MzU4MiBMMTEyLjg0OTcwNCwxMDUuMTYzNTgyIEwxMTEuNjE2OTQ1LDEwOS4zMDQ5MDcgTDEwNi45ODI4MjcsMTA5LjMwNDkwNyBMMTA1LjQ0NjkzMSwxMTQuMzk0NTA4IEwxMTAuMDY3MDU3LDExNC4zOTQ1MDggTDEwNy4zNzE0NjUsMTIzLjI5NTg2OSBDMTA3LjAwNzcsMTI0LjQ3NDIxOSAxMDcuNTQyNDY2LDEyNC45MjM0ODQgMTA3Ljg4MTM1OCwxMjUuNDcwNjg2IEMxMDguMjI4MDIzLDEyNi4wMDM4OTcgMTA4LjU3OTM1MiwxMjYuMzU2NzggMTA5LjM2OTA2NCwxMjYuNTU3MzE3IEMxMTAuMTgzNjQ5LDEyNi43MzkyIDExMC43NDE3MzMsMTI2Ljg0ODAxOCAxMTEuNTAwMzU0LDEyNi44NDgwMTggTDEyMC44NzExOSwxMjYuODQ4MDE4IEwxMjIuNTQwNzc4LDEyMS4zMDQ0ODggTDExOC4zODcwMTYsMTIxLjg3NTAwOSBDMTE3LjU4NDg2OCwxMjEuODc1MDA5IDExNS4zNjM0MTQsMTIxLjc3ODYyNyAxMTUuNjA1OTI0LDEyMS4wMzcxMDYgWiBNMTE2LjU1OTMzLDg4LjgyODY2NjUgTDExNC40NTI5MTMsOTIuNjM1NzYzIEMxMTQuMDAyMDkzLDkzLjQ2NzQ0NzUgMTEzLjU5NjM1NSw5My45ODM1NTkgMTEzLjIzMTAzNiw5NC4yMjE0MDUgQzExMi45MDkyNDQsOTQuNDIxOTQyNSAxMTIuMjcxODc4LDk0LjUwNTg4OCAxMTEuMzQ4NDc0LDk0LjUwNTg4OCBMMTEwLjI0OTQwNiw5NC41MDU4ODggTDEwOC43ODAzNTUsOTkuMzc2Mjk3NSBMMTEyLjQzMDQ0Miw5OS4zNzYyOTc1IEMxMTQuMTg1NTMsOTkuMzc2Mjk3NSAxMTUuNTMzMzI2LDk4LjczMjcxMzUgMTE2LjE3NjkxMSw5OC40MTA5MjEgQzExNi44Njg2ODYsOTguMDQwOTM4IDExNy4wNTA1NjgsOTguMjUyMzU3IDExNy41ODUzMzQsOTcuNzM2MjQ2IEwxMTguODE4MDk0LDk2LjY2ODI2OSBMMTMwLjIxNjA2NCw5Ni42NjgyNjkgTDEzMS43Mjg2NDMsOTEuNTk3MzIyNSBMMTIzLjM4NTM2NSw5MS41OTczMjI1IEwxMjQuODQxOTgsODguODI4NjY2NSBMMTE2LjU1OTMzLDg4LjgyODY2NjUgWiBNMTMzLjM4NjQxNiwxMjEuMTM0ODg3IEMxMzMuMTkyMDk3LDEyMC44NTUwNjcgMTMzLjMzMjAwNywxMjAuMzYyMjc1IDEzMy42Mjg5MjYsMTE5LjMzNjI3MSBMMTM2Ljc0NDI0NywxMDkuMDI0OTMyIEwxNDcuODI2NjQ0LDEwOS4wMjQ5MzIgQzE0OS40NDE4MjMsMTA5LjAwMTYxNCAxNTAuNjA3NzM2LDEwOC45ODI5NTkgMTUxLjM2NjM1NywxMDguOTI4NTUgQzE1Mi4xODA5NDIsMTA4Ljg0MzA0OSAxNTMuMDY3MDM3LDEwOC41NTIzNDggMTU0LjAzMjQxMywxMDguMDMwMDE5IEMxNTUuMDI4ODgxLDEwNy40ODI4MTcgMTU1LjUzODc3MywxMDYuOTA2MDc4IDE1NS45NjkzODQsMTA2LjI0MzgzOSBDMTU2LjQ0OTc0LDEwNS41ODMxNTUgMTU3LjIyMDc5OCwxMDQuMTM3NDIyIDE1Ny44ODMwMzcsMTAxLjkwODE5NiBMMTYxLjc5ODk1Miw4OC44NTkyOTEgTDE1MC4yOTgzODEsODguOTI2MTM3IEMxNTAuMjk4MzgxLDg4LjkyNjEzNyAxNDYuNzU3MTEzLDg5LjQ0ODQ2NiAxNDUuMTk3ODk4LDkwLjAyNTIwNDUgQzE0My42MjQ2OTIsOTAuNjY4Nzg5IDE0MS4zNzY4MSw5Mi40NjU4NTA1IDE0MS4zNzY4MSw5Mi40NjU4NTA1IEwxNDIuNDE1MjUxLDg4Ljg4ODgyNzUgTDEzNS4zMTA5NSw4OC44ODg4Mjc1IEwxMjUuMzY0OTMxLDEyMS44NzQ4NTQgQzEyNS4wMTIwNDgsMTIzLjE1NTgwMyAxMjQuNzc1NzU2LDEyNC4wODU0MjUgMTI0LjcyMTM0NywxMjQuNjQzNTA5IEMxMjQuNzAyNjkyLDEyNS4yNDUxMjEgMTI1LjQ3OTk2OCwxMjUuODQwNTE0IDEyNS45ODM2NDMsMTI2LjI4OTc3OSBDMTI2LjU3OTAzNiwxMjYuNzM5MDQ1IDEyNy40NTg5MTEsMTI2LjY2NTk4MSAxMjguMzAzMDMzLDEyNi43MzkwNDUgQzEyOS4xOTA2ODIsMTI2LjgwNTg5MSAxMzAuNDUyOTc4LDEyNi44NDc4NjMgMTMyLjE5NTYyOSwxMjYuODQ3ODYzIEwxMzcuNjU1MjE0LDEyNi44NDc4NjMgTDEzOS4zMzEwMiwxMjEuMTg5Mjk2IEwxMzQuNDQzNTExLDEyMS42NTA5OTggQzEzMy45MjExODIsMTIxLjY1MDk5OCAxMzMuNTQzNDI2LDEyMS4zNzExNzggMTMzLjM4NjQxNiwxMjEuMTM0ODg3IFogTTEzOC43NTQyODIsMTAyLjA2MDU0MSBMMTUwLjM5NDc2MywxMDIuMDYwNTQxIEwxNDkuNjU0Nzk3LDEwNC4zNzk5MzIgQzE0OS41NTA2NDIsMTA0LjQzNDM0MSAxNDkuMzAxOTEzLDEwNC4yNjQ4OTUgMTQ4LjExNzM0NSwxMDQuNDA0ODA1IEwxMzguMDM3NjM0LDEwNC40MDQ4MDUgTDEzOC43NTQyODIsMTAyLjA2MDU0MSBaIE0xNDEuMDg2MTA5LDk0LjI4MTU2NjUgTDE1Mi44MjQ1MjYsOTQuMjgxNTY2NSBMMTUxLjk4MDQwNSw5Ny4wNzUwOTUgQzE1MS45ODA0MDUsOTcuMDc1MDk1IDE0Ni40NDc3NTcsOTcuMDIwNjg2IDE0NS41NjE2NjMsOTcuMTgzOTEzNSBDMTQxLjY2Mjg0Nyw5Ny44NTg1ODkgMTM5LjM4NTQzLDk5Ljk0MTY4OCAxMzkuMzg1NDMsOTkuOTQxNjg4IEwxNDEuMDg2MTA5LDk0LjI4MTU2NjUgWiBNMTQ5LjkxNTMzOSwxMTIuMTQ2OTM3IEMxNDkuODE4OTU3LDExMi40OTM2MDIgMTQ5LjY2NjYxMSwxMTIuNzA1MDIxIDE0OS40NTM2MzgsMTEyLjg2MzU4NSBDMTQ5LjIxNzM0NSwxMTMuMDE1OTMxIDE0OC44MzQ5MjYsMTEzLjA3MDM0IDE0OC4yNjQ0MDYsMTEzLjA3MDM0IEwxNDYuNjA1Njk5LDExMy4wNzAzNCBMMTQ2LjcwMzYzNiwxMTAuMjQ1NzIxIEwxMzkuODA0NTM3LDExMC4yNDU3MjEgTDEzOS41MjQ3MTgsMTI0LjA1NDgwMSBDMTM5LjUxMzgzNiwxMjUuMDUxMjY4IDEzOS42MTAyMTgsMTI1LjYyODAwNyAxNDAuMzM5MzAzLDEyNi4wODk3MDkgQzE0MS4wNjgzODcsMTI2LjY2NjQ0NyAxNDMuMzE0NzE0LDEyNi43Mzk1MTEgMTQ2LjMzODMxNiwxMjYuNzM5NTExIEwxNTAuNjYxNTI0LDEyNi43Mzk1MTEgTDE1Mi4yMjIyOTQsMTIxLjU3MDYyOCBMMTQ4LjQ1ODcyNCwxMjEuNzc3MzgzIEwxNDcuMjA3MzExLDEyMS44NTA0NDcgQzE0Ny4wMzYzMSwxMjEuNzc3MzgzIDE0Ni44NzMwODIsMTIxLjcxMDUzNyAxNDYuNjkxMiwxMjEuNTI4NjU1IEMxNDYuNTMyNjM1LDEyMS4zNzE2NDUgMTQ2LjI2NTI1MywxMjEuNDY4MDI4IDE0Ni4zMDg3OCwxMjAuNDcxNTYgTDE0Ni4zMzgzMTYsMTE2LjkzMTg0NyBMMTUwLjI4NTMyMywxMTYuNzY4NjE5IEMxNTIuNDE2NjEzLDExNi43Njg2MTkgMTUzLjMyNzU4LDExNi4wNzUyODggMTU0LjEwNDg1NSwxMTUuNDE0NjA0IEMxNTQuODQ2Mzc2LDExNC43ODE5MDIgMTU1LjA4ODg4NiwxMTQuMDU0MzcyIDE1NS4zNjg3MDYsMTEzLjA3MDM0IEwxNTYuMDMwOTQ1LDEwOS45MzYzNjUgTDE1MC42MDcxMTQsMTA5LjkzNjM2NSBMMTQ5LjkxNTMzOSwxMTIuMTQ2OTM3IFoiIGZpbGw9IiNGRUZFRkUiIC8+PC9nPjwvc3ZnPgo=", "visa": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDMyNC42OCI+PHBhdGggZmlsbD0iIzE0MzRjYiIgZD0ibTY1MS4xOS41Yy03MC45MywwLTEzNC4zMiwzNi43Ny0xMzQuMzIsMTA0LjY5LDAsNzcuOSwxMTIuNDIsODMuMjgsMTEyLjQyLDEyMi40MiwwLDE2LjQ4LTE4Ljg4LDMxLjIzLTUxLjE0LDMxLjIzLTQ1Ljc3LDAtNzkuOTgtMjAuNjEtNzkuOTgtMjAuNjFsLTE0LjY0LDY4LjU1czM5LjQxLDE3LjQxLDkxLjczLDE3LjQxYzc3LjU1LDAsMTM4LjU4LTM4LjU3LDEzOC41OC0xMDcuNjYsMC04Mi4zMi0xMTIuODktODcuNTQtMTEyLjg5LTEyMy44NiwwLTEyLjkxLDE1LjUtMjcuMDUsNDcuNjYtMjcuMDUsMzYuMjksMCw2NS44OSwxNC45OSw2NS44OSwxNC45OWwxNC4zMy02Ni4yUzY5Ni42MS41LDY1MS4xOC41aDBaTTIuMjIsNS41TC41LDE1LjQ5czI5Ljg0LDUuNDYsNTYuNzIsMTYuMzZjMzQuNjEsMTIuNDksMzcuMDcsMTkuNzcsNDIuOSw0Mi4zNWw2My41MSwyNDQuODNoODUuMTRMMzc5LjkzLDUuNWgtODQuOTRsLTg0LjI4LDIxMy4xNy0zNC4zOS0xODAuN2MtMy4xNS0yMC42OC0xOS4xMy0zMi40OC0zOC42OC0zMi40OCwwLDAtMTM1LjQxLDAtMTM1LjQxLDBabTQxMS44NywwbC02Ni42MywzMTMuNTNoODFMNDk0Ljg1LDUuNWgtODAuNzZabTQ1MS43NiwwYy0xOS41MywwLTI5Ljg4LDEwLjQ2LTM3LjQ3LDI4LjczbC0xMTguNjcsMjg0LjhoODQuOTRsMTYuNDMtNDcuNDdoMTAzLjQ4bDkuOTksNDcuNDdoNzQuOTVMOTM0LjEyLDUuNWgtNjguMjdabTExLjA1LDg0LjcxbDI1LjE4LDExNy42NWgtNjcuNDVsNDIuMjgtMTE3LjY1aDBaIiAvPjwvc3ZnPgo=", "mastercard": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYxOCI+PHBhdGggZmlsbD0iI0VCMDAxQiIgZD0ibTMwOCwwYTMwOSwzMDkgMCAxLDAgMiwweiIgLz48cGF0aCBmaWxsPSIjRjc5RTFCIiBkPSJtNjkwLDBhMzA5LDMwOSAwIDEsMCAyLDB6IiAvPjxwYXRoIGZpbGw9IiNGRjVGMDAiIGQ9Im01MDAsNjZhMzA5LDMwOSAwIDAsMCAwLDQ4NiAzMDksMzA5IDAgMCwwIDAtNDg2IiAvPjwvc3ZnPgo=", "usdt": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQuNDY1IDEzLjY5MyAxMjQuNCAxMjQuNCI+PGNpcmNsZSBjeD0iNjYuNjY1IiBjeT0iNzUuODkzIiByPSI2Mi4yIiBmaWxsPSIjMjZhMTdiIiAvPjxnIGZpbGw9IiNmZmYiPjxwYXRoIGQ9Im03My4yOTUgODEuNjMzdi0uMDFjLS40My4wMy0yLjY1LjE2LTcuNTkuMTYtMy45NSAwLTYuNzItLjExLTcuNy0uMTZ2LjAxYy0xNS4xOS0uNjctMjYuNTItMy4zMS0yNi41Mi02LjQ4IDAtMy4xNiAxMS4zNC01LjgxIDI2LjUyLTYuNDh2MTAuMzNjLjk5LjA3IDMuODQuMjQgNy43Ny4yNCA0LjcyIDAgNy4wOC0uMiA3LjUyLS4yNHYtMTAuMzJjMTUuMTYuNjggMjYuNDYgMy4zMiAyNi40NiA2LjQ4cy0xMS4zMSA1LjgtMjYuNDYgNi40OG0wLTE0LjAzdi05LjI0aDIxLjE1di0xNC4wOWgtNTcuNTh2MTQuMDloMjEuMTV2OS4yNGMtMTcuMTkuNzktMzAuMTEgNC4xOS0zMC4xMSA4LjI3czEyLjkzIDcuNDggMzAuMTEgOC4yOHYyOS42MmgxNS4yOXYtMjkuNjJjMTcuMTYtLjc5IDMwLjA2LTQuMTkgMzAuMDYtOC4yNyAwLTQuMDctMTIuOS03LjQ4LTMwLjA2LTguMjciIC8+PC9nPjwvc3ZnPgo="};
 </script>
 <script>(() => {
   // NextTrade Deposit and Withdraw prototype. The phone is live.
@@ -7267,48 +7336,83 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const head = (l, title, r) => '<div class="ky-head' + (l && r ? ' py-head-c' : r ? ' py-head-r' : '') + '">' + (l ? hbtn(l[0], l[1], l[2]) : '') + '<h1 class="ky-title">' + title + '</h1>' + (r ? hbtn(r[0], r[1], r[2]) : '') + '</div>';
   const radio = on => '<span class="f-radio' + (on ? ' is-on"><svg viewBox="0 0 24 24" class="f-tick"><path d="M5 12l5 5l10 -10"/></svg>' : '">') + '</span>';
   const why = t => t ? '<div class="ky-why">' + t + '</div>' : '';
+  // the picker sheet (approved country-code sheet, as KYC): grip, icon + title, optional search, radio rows
+  const optRow = (on, act, v, inner) => '<div class="o-opt k-bubble k-press-neutral' + (on ? ' is-on' : ' k-rim') + '" role="radio" aria-checked="' + on + '" data-act="' + act + '" data-v="' + esc(v) + '">' +
+    inner + '<span class="o-radio' + (on ? ' is-on">' + tick : '">') + '</span></div>';
+  const pickSheet = (icon, title, close, search, rows, tall) => '<div class="ky-ov ky-ps"><div class="o-scrim" data-act="' + close + '"></div>' +
+    '<div class="o-sheet' + (tall ? ' is-tall' : '') + '" data-ground="box" role="dialog" aria-labelledby="psT"><div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
+    '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic(icon) + '</div><div class="o-title" id="psT">' + title + '</div></div>' + (search || '') + '</div>' +
+    '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div><div class="ps-foot"></div></div></div>';
+  // official payment-method logos (LG, from build_pay.py); bank = a neutral bank icon
+  const logo = (k, cls) => k === 'bank' ? '<span class="py-lg py-lg-bank' + (cls ? ' ' + cls : '') + '">' + ic('landmark') + '</span>' : '<img class="py-lg' + (cls ? ' ' + cls : '') + '" src="' + LG[k] + '" alt="">';
 
   // ---------- sample data (fake) ----------
   const ACCS = [{ id: 'a1', label: 'Live 8800123', sub: 'Standard', balance: '1,250.00 USD' }, { id: 'a2', label: 'Live 8800456', sub: 'Pro', balance: '0.00 USD' }];
   const QUICK = [50, 100, 500, 1000];
   const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const SC_D1 = { Main: 'filled', DepositEmpty: 'empty', DepositBelowMin: 'belowMin', DepositAboveMax: 'aboveMax', DepositNewAccount: 'newAccount' };
-  const SC_D2 = { DepositConfirm: 'default', DepositConfirmLoading: 'loading', DepositConfirmError: 'error', DepositConfirmNewAccount: 'newAccount' };
-  const S = { mode: q.get('mode') === 'dark' ? 'dark' : 'light', w: q.get('w') === '360' ? '360' : '402', view: 'dep1', d1: 'Main', d2: 'DepositConfirm' };
+  const TIERS = [[100, '10'], [500, '50'], [3500, '350', true]];
+  const SC_D1 = { Main: 'filled', DepositSheet: 'sheet', DepositEmpty: 'empty', DepositBelowMin: 'belowMin', DepositAboveMax: 'aboveMax', DepositNewAccount: 'newAccount', DepositBonus: 'bonus', DepositLoading: 'loading', DepositError: 'error' };
+  const S = { mode: q.get('mode') === 'dark' ? 'dark' : 'light', w: q.get('w') === '360' ? '360' : '402', view: 'dep1', d1: 'Main' };
 
   function resetD1(sc) {
     const k = SC_D1[sc] || 'filled';
-    S.d1 = sc; S.noAcc = k === 'newAccount'; S.fromName = false;
-    S.amount = { filled: '100', empty: '', belowMin: '10', aboveMax: '15000', newAccount: '' }[k];
-    S.acc = 'a1'; S.touched = k === 'belowMin' || k === 'aboveMax';
-  }
-  function resetD2(sc) {
-    const k = SC_D2[sc] || 'default';
-    S.d2 = sc; S.dBusy = k === 'loading'; S.dErr = k === 'error';
-    if (k === 'newAccount') S.noAcc = true; else if (sc !== null) S.noAcc = false;
+    S.d1 = sc; S.noAcc = k === 'newAccount' || k === 'bonus'; S.bonus = k === 'bonus'; S.fromName = false;
+    S.amount = { filled: '100', sheet: '100', empty: '', belowMin: '10', aboveMax: '15000', newAccount: '', bonus: '500', loading: '100', error: '100' }[k];
+    S.acc = 'a1'; S.touched = k === 'belowMin' || k === 'aboveMax'; S.accSheet = k === 'sheet'; S.dBusy = k === 'loading'; S.dErr = k === 'error';
   }
 
   // ---------- D0 · your name (first deposit only, before the amount) ----------
-  const SC_D0 = { DepositName: 'empty', DepositNameFilled: 'filled', DepositNameError: 'error', DepositNameZh: 'zh' };
-  const resetD0 = v => { const k = SC_D0[v] || 'empty'; S.d0 = v; S.nm = { filled: 'WANG XIAOMING', error: 'NGUYỄN VĂN AN', zh: 'WANG XIAOMING' }[k] || ''; S.cn = k === 'zh' ? '王小明' : ''; S.nmT = k === 'error'; S.zh = k === 'zh'; };
-  function nvals() {
-    const t = (S.nm || '').trim();
-    const err = !t ? '' : !/^[A-Za-z][A-Za-z '\-]*$/.test(t) ? 'Use English letters (A–Z) only.' : t.length < 2 ? 'Enter your full name in English.' : '';
-    return { err, show: !!err && S.nmT, ok: t.length >= 2 && !err };
+  // nationality first (sheet with search, as KYC); CN: name in 中文 + Pinyin, others: full name in English
+  const NATS = [['CN', 'China', '中国'], ['HK', 'Hong Kong SAR', '中国香港'], ['MY', 'Malaysia', '马来西亚'], ['SG', 'Singapore', '新加坡'], ['TH', 'Thailand', '泰国'], ['US', 'United States', '美国'], ['VN', 'Vietnam', '越南']];
+  const SC_D0 = { DepositName: 'empty', DepositNameSheet: 'sheet', DepositNameCn: 'cn', DepositNameFilled: 'row', DepositNameError: 'error' };
+  const resetD0 = v => { const k = SC_D0[v] || 'empty'; S.d0 = v;
+    const st = { cn: ['CN', '王小明', 'WANG XIAOMING', ''], row: ['VN', '', '', 'NGUYEN VAN AN'], error: ['CN', 'Wang', 'WÁNG XIǍOMÍNG', ''] }[k] || ['', '', '', ''];
+    [S.nat, S.ncn, S.npy, S.nen] = st; S.nT = k === 'error' ? { ncn: true, npy: true } : {}; S.natSheet = k === 'sheet'; S.cq = ''; };
+  const LATIN = /^[A-Za-z][A-Za-z '\-]*$/, HAN = /^[\p{Script=Han}·]+$/u;
+  function ncheck(key, v) {
+    const t = (v || '').trim(); if (!t) return '';
+    if (key === 'ncn') { const c = t.replace(/\s/g, ''); return !HAN.test(c) ? 'Use Chinese characters only.' : Array.from(c).length < 2 ? 'Enter your full name in Chinese.' : ''; }
+    if (!LATIN.test(t)) return 'Use English letters (A–Z) only.';
+    return t.length < 2 ? (key === 'npy' ? 'Enter your full name in English letters.' : 'Enter your full name in English.') : '';
   }
+  function nvals() {
+    const defs = !S.nat ? [] : S.nat === 'CN'
+      ? [['ncn', 'Name in Chinese (中文姓名)', 'name in Chinese', 'off'], ['npy', 'Name in English letters (Pinyin)', 'name in English letters', 'characters']]
+      : [['nen', 'Full name in English', 'full name in English', 'characters']];
+    const missing = S.nat ? [] : ['nationality'];
+    const fields = defs.map(([key, label, need, cap]) => { const v = S[key] || '', e = ncheck(key, v), ok = Array.from(v.trim()).length >= 2 && !e;
+      if (!ok) missing.push(need); return { key, label, cap, v, e, show: !!e && !!S.nT[key] }; });
+    return { fields, missing, ok: !missing.length };
+  }
+  function natSheet() {
+    if (!S.natSheet) return '';
+    const qv = S.cq.trim(), ql = qv.toLowerCase(), rows = NATS.filter(c => !ql || c[1].toLowerCase().indexOf(ql) >= 0 || c[2].indexOf(qv) >= 0);
+    const list = rows.length ? rows.map(c => optRow(c[0] === S.nat, 'pickn', c[0], '<img src="' + FL[c[0].toLowerCase()] + '" alt=""><span class="ky-cn"><b>' + c[1] + '</b><span>' + c[2] + '</span></span>')).join('')
+      : '<div class="m-empty ky-empty"><div class="m-orb k-box k-rim">' + ic('search') + '</div><div class="m-empty-msg">No country matches “' + esc(qv) + '”.</div></div>';
+    const search = '<div class="ps-sf">' + ic('search') + '<input class="ky-inp" id="search" data-f="cq" type="search" aria-label="Search countries" placeholder="Search in English or 中文" value="' + esc(S.cq) + '" autocomplete="off"></div>';
+    return pickSheet('globe', 'Nationality', 'nclose', search, list, true);
+  }
+  // a field that opens a sheet (no system menu)
+  const ddField = (id, label, inner, act, bad) => '<div class="f-col ky-grp"><span class="ky-grp-l" id="' + id + 'L">' + label + '</span><div class="f-tf k-box k-bubble f-pf ky-tf ky-dd ' + (bad ? 'k-ring f-ring-err' : 'k-rim') +
+    '" role="button" aria-haspopup="dialog" aria-labelledby="' + id + 'L" data-act="' + act + '"><span class="f-tf-in">' + inner + '</span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span></div></div>';
   function d0Screen() {
-    const v = nvals();
-    const cn = S.zh ? '<div class="f-col ky-grp"><label class="ky-grp-l" for="cn">Name in Chinese (中文姓名) <span class="py-opt-l">Optional</span></label>' +
-      '<div class="f-tf k-box k-bubble f-pf ky-tf k-rim"><span class="f-tf-in"><input class="ky-inp" id="cn" data-f="cn" type="text" value="' + esc(S.cn) + '" autocomplete="off"></span></div></div>' : '';
-    const foot = '<div class="py-note">To change it later, contact support.</div>' + (v.ok ? btn('Continue', 'd0next') : btn('Continue', null, 'off') + why('Still needed: full name in English.'));
+    const v = nvals(), cur = NATS.find(c => c[0] === S.nat);
+    const nat = ddField('nat', 'Nationality', '<span class="ky-inp' + (cur ? '' : ' is-empty') + '"><span>' + (cur ? cur[1] : '') + '</span></span>', 'nopen');
+    const field = f => '<div class="f-col ky-grp"><label class="ky-grp-l" for="' + f.key + '">' + f.label + '</label>' +
+      '<div class="f-tf k-box k-bubble f-pf ky-tf ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp" id="' + f.key + '" data-f="' + f.key + '" type="text" value="' + esc(f.v) + '"' +
+      ' autocapitalize="' + f.cap + '" autocomplete="off" spellcheck="false" aria-invalid="' + f.show + '"' + (f.show ? ' aria-describedby="' + f.key + '-err"' : '') + '></span></div>' +
+      (f.show ? '<div class="ky-err" id="' + f.key + '-err" role="alert"><span>' + f.e + '</span></div>' : '') + '</div>';
+    const foot = v.ok ? btn('Continue', 'd0next') : btn('Continue', null, 'off') + why('Still needed: ' + v.missing.join(', ') + '.');
     return '<div class="ky">' + head(['chevron-left', 'back', 'Back'], 'Deposit') +
-      '<div class="ky-scroll"><div class="ky-in"><div class="ky-h"><h1>Your name</h1></div>' +
-      '<div class="f-col ky-grp"><label class="ky-grp-l" for="nm">Full name in English</label>' +
-      '<div class="f-tf k-box k-bubble f-pf ky-tf ' + (v.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp" id="nm" data-f="nm" type="text" value="' + esc(S.nm) + '"' +
-      ' autocapitalize="characters" autocomplete="name" spellcheck="false" aria-invalid="' + v.show + '" aria-describedby="' + (v.show ? 'nm-err' : 'nm-help') + '"></span></div>' +
-      (v.show ? '<div class="ky-err" id="nm-err" role="alert"><span>' + v.err + '</span></div>' : '<div class="ky-hint" id="nm-help">As on your passport.</div>') + '</div>' + cn +
-      '</div></div><div class="ky-foot">' + foot + '</div></div>';
+      '<div class="ky-scroll"><div class="ky-in"><div class="ky-h"><h1>Your name</h1></div>' + nat + v.fields.map(field).join('') +
+      '</div></div><div class="ky-foot">' + foot + '</div>' + natSheet() + '</div>';
+  }
+  // the nationality says US: no deposit
+  function usScreen() {
+    return '<div class="ky">' + head(['chevron-left', 'usback', 'Back'], 'Deposit') +
+      '<div class="ky-scroll py-b1"><div class="ky-msg"><div class="nt-hero is-warn"><div class="nt-disc k-rim is-warn">' + ic('ban') + '</div></div><h1>We can\'t verify your account</h1>' +
+      '<p>We don\'t accept US citizens, US tax residents or politically exposed persons.</p></div></div><div class="ky-foot">' + btn('Contact support', 'support') + '</div></div>';
   }
 
   // ---------- D1 · deposit amount ----------
@@ -7320,44 +7424,39 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     else if (raw !== '' && n > 10000) error = 'Maximum is 10,000.00 USD';
     return { raw, n, error, valid: raw !== '' && !error, showError: !!error && S.touched };
   }
+  // an account field: one box, tapping opens a sheet
+  const accField = (id, label, inner, act, extra) => '<div class="ky-grp">' + (extra || '<span class="ky-grp-l" id="' + id + 'L">' + label + '</span>') +
+    '<div class="f-tf k-box k-bubble f-pf ky-tf ky-dd py-af k-rim" role="button" aria-haspopup="dialog" aria-labelledby="' + id + 'L" data-act="' + act + '">' + inner + '<span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span></div></div>';
+  const accTx = (b, s) => '<span class="py-acc-tx"><b>' + b + '</b><span>' + s + '</span></span>';
   function d1Screen() {
-    const v = dvals();
-    const acc = a => { const on = a.id === S.acc;
-      return '<div class="f-opt k-box k-bubble f-po py-acc ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" role="radio" aria-checked="' + on + '" data-act="acc" data-v="' + a.id + '">' +
-        radio(on) + '<span class="py-acc-tx"><b>' + a.label + '</b><span>' + a.sub + '</span></span><span class="py-acc-bal">' + a.balance + '</span></div>'; };
+    const v = dvals(), busy = S.dBusy, cur = ACCS.find(a => a.id === S.acc) || ACCS[0];
     const accs = S.noAcc
-      ? '<div class="py-acc py-acc-new k-box k-rim"><span class="py-plus">' + ic('plus') + '</span><span class="py-acc-tx"><b>New live account · USD</b><span>Opened with your first deposit</span></span></div>'
-      : ACCS.map(acc).join('');
-    const chips = QUICK.map(x => { const on = v.n === x;
-      return '<div class="f-opt k-box k-bubble f-po f-choice-o ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" role="button" aria-pressed="' + on + '" data-act="quick" data-v="' + x + '"><span class="f-choice"><span class="k-type-label-em f-t1">' + x.toLocaleString('en-US') + '</span></span></div>'; }).join('');
-    const foot = v.valid ? btn('Continue', 'd1next') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : '');
-    return '<div class="ky">' + head(['chevron-left', S.fromName ? 'd1back' : 'back', 'Back'], 'Deposit', ['history', 'history', 'History']) +
-      '<div class="ky-scroll"><div class="ky-in">' +
-      '<div class="ky-grp" role="radiogroup" aria-label="To account"><span class="ky-grp-l">To account</span><div class="py-accs">' + accs + '</div></div>' +
+      ? '<div class="ky-grp"><span class="ky-grp-l">To account</span><div class="py-acc py-acc-new k-box k-rim">' + accTx('New live account · USD', 'Opened with your first deposit') + '</div></div>'
+      : accField('dacc', 'To account', accTx(cur.label, cur.sub + ' · ' + cur.balance), 'dsheet');
+    const chip = (x, on, sub) => '<div class="f-opt k-box k-bubble f-po f-choice-o ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + (sub ? ' py-tier' : '') + '" role="button" aria-pressed="' + on + '" data-act="quick" data-v="' + x + '">' +
+      '<span class="f-choice"><span class="k-type-label-em f-t1">' + x.toLocaleString('en-US') + '</span>' + (sub || '') + '</span></div>';
+    const chips = S.bonus
+      ? '<div class="py-bonus k-box k-rim"><div class="py-bonus-h"><span class="py-bonus-ic">' + ic('gift') + '</span><span class="py-acc-tx"><b>First deposit bonus up to 350 USD</b><span>Ends in <b class="py-cd">23:41:08</b></span></span></div>' +
+        '<div class="py-quick py-q3">' + TIERS.map(([x, b, hi]) => chip(x, v.n === x, '<span class="py-tb' + (hi ? ' is-hi' : '') + '">Bonus ' + b + ' USD</span>')).join('') + '</div></div>'
+      : '<div class="py-quick">' + QUICK.map(x => chip(x, v.n === x)).join('') + '</div>';
+    const foot = '<p class="py-p py-own">Pay from an account in your own name.</p>' +
+      (busy ? busyBtn('Opening Pass to Pay…') : v.valid ? btn(S.dErr ? 'Try again' : 'Continue', 'd1next') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : ''));
+    const sheet = S.accSheet && !S.noAcc ? pickSheet('wallet', 'To account', 'dclose', '', ACCS.map(a => optRow(a.id === S.acc, 'acc', a.id, accTx(a.label, a.sub + ' · ' + a.balance))).join('')) : '';
+    return '<div class="ky' + (busy ? ' is-busy' : '') + '">' + head(['chevron-left', S.fromName ? 'd1back' : 'back', 'Back'], 'Deposit', ['history', 'history', 'History']) +
+      '<div class="ky-scroll"><div class="ky-in">' + accs +
       '<div class="f-col ky-grp"><label class="ky-grp-l" for="amt">Amount</label>' +
-      '<div class="f-tf k-box k-bubble f-pf ky-tf py-amt ' + (v.showError ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp py-amt-in" id="amt" data-f="amount" type="text" inputmode="decimal" placeholder="0.00" value="' + esc(S.amount) + '" autocomplete="off"></span><span class="py-cur">USD</span></div>' +
-      (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 20.00 · Max 10,000.00 USD</div>') +
-      '<div class="py-quick">' + chips + '</div></div>' +
-      '</div></div><div class="ky-foot">' + foot + '</div></div>';
-  }
-
-  // ---------- D2 · confirm ----------
-  function d2Screen() {
-    const v = dvals(), amt = v.valid ? fmt(v.n) : '100.00';
-    const row = (l, r, cls) => '<div class="py-row"><span>' + l + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + r + '</b></div>';
-    const foot = S.dBusy ? busyBtn('Opening Pass to Pay…') : btn(S.dErr ? 'Try again' : 'Continue to Pass to Pay', 'd2next');
-    return '<div class="ky">' + head(['chevron-left', 'd2back', 'Back'], 'Confirm deposit') +
-      '<div class="ky-scroll"><div class="ky-in">' +
-      '<div class="py-big"><span>You deposit</span><b>' + amt + ' USD</b></div>' +
-      '<div class="py-rows k-box k-rim">' + row('To account', S.noAcc ? 'New live account' : (ACCS.find(a => a.id === S.acc) || ACCS[0]).label) + row('Pay with', 'Pass to Pay · CNY') + row('Fee', 'Free', 'is-up') + '</div>' +
-      '<p class="py-p">Pay from an account in your own name.</p>' +
+      '<div class="f-tf k-box k-bubble f-pf ky-tf py-amt ' + (v.showError ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp py-amt-in" id="amt" data-f="amount" type="text" inputmode="decimal" placeholder="0.00" value="' + esc(S.amount) + '" autocomplete="off"' + (busy ? ' disabled' : '') + '></span><span class="py-cur">USD</span></div>' +
+      (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 20.00 · Max 10,000.00 USD</div>') + chips + '</div>' +
       (S.dErr ? '<div class="ky-ban py-ban1" role="alert">' + ic('circle-alert') + '<div><span>Couldn\'t open Pass to Pay. Check your connection.</span></div></div>' : '') +
-      '</div></div><div class="ky-foot">' + foot + '</div></div>';
+      '</div></div><div class="ky-foot">' + foot + '</div>' + sheet + '</div>';
   }
 
   // ---------- Pass to Pay: the partner's own pages (orange, their look, light only) ----------
-  const METHODS = [['alipay', '支', 'Alipay 支付宝', 'Alipay'], ['wechat', '微', 'WeChat Pay 微信支付', 'WeChat Pay'], ['unionpay', '云', 'UnionPay 云闪付', 'UnionPay'], ['card', '卡', 'Bank card 银行卡', 'your bank app']];
-  const SC_PP = { PtpCashier: ['cashier'], PtpPay: ['pay'], PtpPayExpired: ['pay', 'expired'], PtpResult: ['result'], PtpResultFailed: ['result', 'failed'] };
+  // [id, logos, label, "Open …"]; the logos are the brands' own
+  const METHODS = [['alipay', ['alipay'], 'Alipay 支付宝', 'Alipay'], ['wechat', ['wechatpay'], 'WeChat Pay 微信支付', 'WeChat Pay'], ['unionpay', ['unionpay'], 'UnionPay 云闪付', 'UnionPay'], ['card', ['bank'], 'Bank card 银行卡', 'your bank app']];
+  const METHODS_I = [['cardi', ['visa', 'mastercard'], 'Visa / Mastercard', ''], ['usdt', ['usdt'], 'USDT', '']];
+  const ppLogo = k => k === 'bank' ? '<span class="pp-lg pp-lg-bank">' + PP_ICON.bank + '</span>' : '<img class="pp-lg pp-lg-' + k + '" src="' + LG[k] + '" alt="">';
+  const SC_PP = { PtpCashier: ['cashier'], PtpCashierIntl: ['cashier', 'intl'], PtpPay: ['pay'], PtpPayExpired: ['pay', 'expired'], PtpResult: ['result'], PtpResultFailed: ['result', 'failed'] };
   const PP_ICON = {
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
@@ -7365,6 +7464,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
     bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+    bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>',
     redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'
   };
   // a made-up QR pattern (fixed seed), only to read as "a code to scan"
@@ -7380,17 +7480,19 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function ppScreen() {
     const m = METHODS.find(x => x[0] === S.method) || METHODS[0];
     if (S.pp === 'cashier') {
+      const intl = S.ppx === 'intl', big = intl ? '$100.00' : '¥730.00';
       const row = x => { const on = x[0] === S.method;
-        return '<div class="pp-m' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-act="method" data-v="' + x[0] + '"><span class="pp-m-ic">' + x[1] + '</span><span class="pp-m-l">' + x[2] + '</span><span class="pp-dot"><i></i></span></div>'; };
+        return '<div class="pp-m' + (on ? ' is-on' : '') + '" role="radio" aria-checked="' + on + '" data-act="method" data-v="' + x[0] + '"><span class="pp-m-ic">' + x[1].map(ppLogo).join('') + '</span><span class="pp-m-l">' + x[2] + '</span><span class="pp-dot"><i></i></span></div>'; };
       return '<div class="pp">' + ppHead('ppclose', 'x') + '<div class="pp-body">' +
-        '<div class="pp-card"><span class="pp-s">NextTrade · Order D20261214000001</span><b class="pp-amt">¥730.00</b><span class="pp-s">100.00 USD · 1 USD = 7.3000 CNY</span><span class="pp-timer">' + PP_ICON.clock + 'Pay within 14:52</span></div>' +
-        '<div class="pp-list"><div class="pp-lab">Payment method</div>' + METHODS.map(row).join('') + '</div></div>' +
-        '<div class="pp-foot">' + ppBtn('Pay ¥730.00', 'pppay') + '</div></div>';
+        '<div class="pp-card"><span class="pp-s">NextTrade · Order D20261214000001</span><b class="pp-amt">' + big + '</b>' + (intl ? '' : '<span class="pp-s">100.00 USD · 1 USD = 7.3000 CNY</span>') + '<span class="pp-timer">' + PP_ICON.clock + 'Pay within 14:52</span></div>' +
+        '<div class="pp-list"><div class="pp-lab">Payment method</div>' + (intl ? METHODS_I : METHODS).map(row).join('') + '</div></div>' +
+        // other nationalities: the card / USDT payment page isn't drawn yet
+        '<div class="pp-foot">' + ppBtn('Pay ' + big, intl ? 'ppnone' : 'pppay') + '</div></div>';
     }
     if (S.pp === 'pay') {
       const exp = S.ppx === 'expired';
       return '<div class="pp">' + ppHead('ppback', 'back') + '<div class="pp-body pp-mid">' +
-        '<div class="pp-top"><span class="pp-s2">' + m[2] + '</span><b class="pp-amt2">¥730.00</b></div>' +
+        '<div class="pp-top"><span class="pp-s2 pp-mt">' + m[1].map(ppLogo).join('') + m[2] + '</span><b class="pp-amt2">¥730.00</b></div>' +
         '<div class="pp-qr">' + QR + (exp ? '<div class="pp-qr-x"><span class="pp-redo">' + PP_ICON.redo + '</span><b>QR code expired</b></div>' : '') + '</div>' +
         (exp ? '' : '<div class="pp-wait"><span class="pp-spin"></span>Waiting for payment</div><div class="pp-timer2">Pay within 14:31</div>') + '</div>' +
         '<div class="pp-foot">' + (exp ? ppBtn('Return to NextTrade', 'ppexpired') : ppBtn('Open ' + m[3], 'ppopen') + ppLink('Change payment method', 'ppchange')) + '</div></div>';
@@ -7401,7 +7503,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<b class="pp-amt2">¥730.00</b><span class="pp-s">NextTrade · Order D20261214000001</span></div>' +
       '<div class="pp-foot">' + (bad ? ppBtn('Try another method', 'ppretry') + ppLink('Return to NextTrade', 'ppfail') : ppBtn('Return to NextTrade', 'ppdone') + '<div class="pp-auto">Returning automatically in 5s</div>') + '</div></div>';
   }
-  const resetPP = v => { S.ppsc = v; const [pp, x] = SC_PP[v] || SC_PP.PtpCashier; S.pp = pp; S.ppx = x || null; if (v === 'PtpCashier') S.method = 'alipay'; };
+  const resetPP = v => { S.ppsc = v; const [pp, x] = SC_PP[v] || SC_PP.PtpCashier; S.pp = pp; S.ppx = x || null; if (v === 'PtpCashier') S.method = 'alipay'; if (v === 'PtpCashierIntl') S.method = 'cardi'; };
 
   // ---------- D3 · deposit order status ----------
   const REC = {
@@ -7429,7 +7531,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return '<div class="ky">' + head(null, 'Deposit', ['x', 'close', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + t[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(t[1]) + '</div></div>' +
       '<h1>' + t[2] + '</h1>' + (t[3] ? '<p>' + t[3] + '</p>' : '') +
-      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', r.paid) : '') + row('To account', 'Live 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', '<span class="py-to">' + logo('alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', 'Live 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn(t[5], t[6]) + btn('View history', 'hist', 'glass') + '</div></div>';
   }
 
@@ -7442,7 +7544,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     { d: 'wd', amount: '−300.00 USD', meta: 'W20261201000002 · 1 Dec, 16:48', status: 'Completed', tag: 'up', go: 'WithdrawStatusCompleted' }
   ];
   const SC_H1 = { History: 'default', HistoryEmpty: 'empty', HistoryFromWithdraw: 'default' };
-  const resetH1 = v => { S.h1 = v; S.hEmpty = SC_H1[v] === 'empty'; S.tab = 'all'; S.hFromW = v === 'HistoryFromWithdraw'; };
+  const resetH1 = v => { S.h1 = v; S.hEmpty = SC_H1[v] === 'empty'; S.tab = 'all'; S.hFromW = v === 'HistoryFromWithdraw'; S.hFromP = false; };
   function h1Screen() {
     const tabs = [['all', 'All'], ['dep', 'Deposits'], ['wd', 'Withdrawals']].map(([id, l]) =>
       '<div class="r-cb-item k-bubble k-press-neutral' + (S.tab === id ? ' is-on' : '') + '" role="tab" aria-selected="' + (S.tab === id) + '" data-act="tab" data-v="' + id + '"><span class="r-cb-label">' + l + '</span></div>').join('');
@@ -7461,22 +7563,29 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const tile = x => '<span class="py-h-ic">' + (x.length === 1 ? '<b class="py-glyph">' + x + '</b>' : ic(x)) + '</span>';
   const chev = () => '<span class="py-chev">' + ic('chevron-right') + '</span>';
   const ACC_ROWS = [
-    { mark: '工', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', status: 'Approved', tag: 'up', go: 'AccountDetail' },
-    { mark: '支', name: 'Alipay 支付宝', number: '•••• 5678', status: 'Under review', tag: 'warn', go: 'AccountDetailPending' },
-    { mark: '招', name: 'CMB 招商银行', number: 'Bank card •••• 9012', status: 'Rejected', tag: 'down', go: 'AccountDetailRejected' }
+    { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', status: 'Approved', tag: 'up', go: 'AccountDetail' },
+    { lg: 'alipay', name: 'Alipay 支付宝', number: '•••• 5678', status: 'Under review', tag: 'warn', go: 'AccountDetailPending' },
+    { lg: 'unionpay', name: 'CMB 招商银行', number: 'Bank card •••• 9012', status: 'Rejected', tag: 'down', go: 'AccountDetailRejected' }
   ];
-  const SC_B1 = { AccountsList: 'list', AccountsEmpty: 'empty', AccountsKycRequired: 'kycRequired', AccountsKycPending: 'kycPending', AccountsKycRejected: 'kycRejected', AccountsNotEligible: 'notEligible' };
+  // other nationalities (from KYC): SWIFT and USDT
+  const ACC_ROWS_I = [
+    { lg: 'bank', name: 'DBS Bank', number: 'SWIFT · •••• 7781', status: 'Under review', tag: 'warn', go: 'AccountDetailSwiftPending' },
+    { lg: 'usdt', name: 'USDT · TRC20', number: '•••• 9kQe', status: 'Approved', tag: 'up', go: 'AccountDetailUsdt' }
+  ];
+  const lgTile = k => '<span class="py-h-ic py-lg-t">' + logo(k, 'is-28') + '</span>';
+  const setB1 = v => { S.b1 = v; S.intl = v === 'AccountsListIntl'; };
+  const SC_B1 = { AccountsList: 'list', AccountsListIntl: 'list', AccountsEmpty: 'empty', AccountsKycRequired: 'kycRequired', AccountsKycPending: 'kycPending', AccountsKycRejected: 'kycRejected', AccountsNotEligible: 'notEligible' };
   // KYC rejected / not eligible: same frame as "under review"; shared title from KYC
   const NOTV = 'Withdrawals need a verified account';
   const supLink = '<span class="b-link k-bubble k-press-brand py-44 py-foot-link" role="button" data-act="support"><span>Contact support</span></span>';
   const gateFoot = k => k === 'kycRejected' ? '<div class="ky-foot">' + btn('Fix verification', 'kycfix') + supLink + '</div>' : k === 'notEligible' ? '<div class="ky-foot">' + btn('Contact support', 'support') + '</div>' : null;
   function b1Screen() {
     const k = SC_B1[S.b1] || 'list';
-    const row = r => '<div class="py-h k-press-neutral" role="button" data-act="accrow" data-v="' + r.go + '">' + tile(r.mark) +
+    const row = r => '<div class="py-h k-press-neutral" role="button" data-act="accrow" data-v="' + r.go + '">' + lgTile(r.lg) +
       '<span class="py-h-tx"><b>' + r.name + '</b><span>' + r.number + '</span></span>' +
       '<span class="m-tag m-tag-' + r.tag + '"><span class="m-tag-l">' + r.status + '</span></span>' + chev() + '</div>';
     const msg = (cls, icon, title, body) => '<div class="ky-msg"><div class="nt-hero ' + cls + '"><div class="nt-disc k-rim ' + cls + '">' + ic(icon) + '</div></div><h1>' + title + '</h1>' + (body ? '<p>' + body + '</p>' : '') + '</div>';
-    const body = k === 'list' ? '<div class="ky-in py-hin"><div class="py-hl k-box k-rim">' + ACC_ROWS.map(row).join('') + '</div></div>'
+    const body = k === 'list' ? '<div class="ky-in py-hin"><div class="py-hl k-box k-rim">' + (S.intl ? ACC_ROWS_I : ACC_ROWS).map(row).join('') + '</div></div>'
       : k === 'empty' ? msg('is-mute', 'landmark', 'No withdrawal accounts')
       : k === 'kycRequired' ? msg('is-mute', 'id-card', 'Verify your identity first')
       : k === 'kycRejected' ? msg('is-warn', 'lock', NOTV)
@@ -7487,17 +7596,22 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
   const btnIc = (icon, label, act) => '<div class="b-btn b-lg b-expand k-bubble b-primary k-press-brand k-held-drift k-rim-primary" role="button" data-act="' + act + '">' + ic(icon, '--k-icon:20px') + '<span class="b-label">' + label + '</span></div>';
 
+  // the types follow the KYC nationality: China → bank card + Alipay; others → SWIFT + USDT
   function b2Screen() {
-    const row = (icon, label, type) => '<div class="py-h k-press-neutral" role="button" data-act="atype" data-v="' + type + '">' + tile(icon) + '<span class="py-h-tx"><b>' + label + '</b></span>' + chev() + '</div>';
+    const row = (lg, label, sub, type) => '<div class="py-h k-press-neutral" role="button" data-act="atype" data-v="' + type + '">' + lgTile(lg) + '<span class="py-h-tx"><b>' + label + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' + chev() + '</div>';
+    const rows = S.intl ? row('bank', 'International bank transfer', 'SWIFT · USD', 'intl') + row('usdt', 'USDT', 'TRC20 or ERC20', 'usdt')
+      : row('unionpay', 'Bank card in China 中国银行卡', '', 'cnBank') + row('alipay', 'Alipay 支付宝', '', 'alipay');
     return '<div class="ky">' + head(['chevron-left', 'b2back', 'Back'], 'Add account') + '<div class="ky-scroll"><div class="ky-in py-hin">' +
-      '<h2 class="py-h2">Choose account type</h2><div class="py-hl k-box k-rim">' +
-      row('credit-card', 'Bank card in China 中国银行卡', 'cnBank') + row('支', 'Alipay 支付宝', 'alipay') + row('globe', 'Bank account outside China', 'intl') + '</div></div></div></div>';
+      '<h2 class="py-h2">Choose account type</h2><div class="py-hl k-box k-rim">' + rows + '</div></div></div></div>';
   }
 
   // add form: bank card in China / Alipay / outside China; holder name comes from KYC, locked
   const BANKS = [['ICBC', 'ICBC 工商银行'], ['CCB', 'CCB 建设银行'], ['ABC', 'ABC 农业银行'], ['BOC', 'BOC 中国银行'], ['CMB', 'CMB 招商银行'], ['BOCOM', 'BoCom 交通银行'], ['PSBC', 'PSBC 邮储银行']];
   const CTRY = [['MY', 'Malaysia'], ['SG', 'Singapore'], ['TH', 'Thailand'], ['VN', 'Vietnam'], ['PH', 'Philippines'], ['IN', 'India'], ['GB', 'United Kingdom']];
   const clean = x => (x || '').replace(/[\s-]/g, '');
+  const NETS = [['TRC20', 'TRC20 (Tron)'], ['ERC20', 'ERC20 (Ethereum)']];
+  const ADDR = { TRC20: { re: /^T[1-9A-HJ-NP-Za-km-z]{33}$/, hint: 'Starts with T, 34 characters', err: 'Enter a TRC20 address: starts with T, 34 characters.' },
+    ERC20: { re: /^0x[0-9a-fA-F]{40}$/, hint: 'Starts with 0x, 42 characters', err: 'Enter an ERC20 address: starts with 0x, 42 characters.' } };
   const DEFS = {
     cnBank: [
       { id: 'bank', label: 'Bank', select: BANKS, ph: 'Select bank', check: x => x ? '' : 'Select a bank.', need: 'bank' },
@@ -7509,18 +7623,21 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       { id: 'country', label: 'Bank country', select: CTRY, ph: 'Select country', check: x => x ? '' : 'Select a country.', need: 'bank country' },
       { id: 'bankName', label: 'Bank name', ph: 'e.g. Maybank', check: x => (x || '').trim().length >= 2 ? '' : 'Enter the bank name.', need: 'bank name' },
       { id: 'accountNo', label: 'Account number or IBAN', ph: '', check: x => /^[A-Za-z0-9]{5,34}$/.test(clean(x)) ? '' : 'Enter 5–34 letters or digits.', need: 'account number' },
-      { id: 'swift', label: 'SWIFT / BIC', ph: 'e.g. MBBEMYKL', hint: '8 or 11 characters', check: x => /^[A-Za-z0-9]{8}([A-Za-z0-9]{3})?$/.test(clean(x)) ? '' : 'Enter 8 or 11 characters.', need: 'SWIFT / BIC' }]
+      { id: 'swift', label: 'SWIFT / BIC', ph: 'e.g. MBBEMYKL', hint: '8 or 11 characters', check: x => /^[A-Za-z0-9]{8}([A-Za-z0-9]{3})?$/.test(clean(x)) ? '' : 'Enter 8 or 11 characters.', need: 'SWIFT / BIC' }],
+    usdt: [
+      { id: 'network', label: 'Network', select: NETS, ph: 'Select network', icon: 'wallet', check: x => x ? '' : 'Select a network.', need: 'network' },
+      { id: 'address', label: 'Wallet address', ph: '', hint: () => (ADDR[S.fv.network] || {}).hint || '', check: x => { const r = ADDR[S.fv.network]; return !r ? 'Select a network first.' : r.re.test((x || '').trim()) ? '' : r.err; }, need: 'wallet address' }]
   };
-  const FILLED = { cnBank: { bank: 'CCB', card: '6217 0012 3456 7788', branch: 'Shanghai Xuhui Branch' }, alipay: { alipay: '13812345678' }, intl: { country: 'MY', bankName: 'Maybank', accountNo: '5140 1234 5678', swift: 'MBBEMYKL' } };
-  const BAD = { cnBank: { bank: 'ICBC', card: '6222 0212 34', branch: '' }, alipay: { alipay: '1381234' }, intl: { country: 'MY', bankName: '', accountNo: '51', swift: 'MBBEMY' } };
-  const SC_B3 = { AddForm: ['cnBank', 'filled'], AddFormAlipay: ['alipay', 'filled'], AddFormIntl: ['intl', 'filled'], AddFormEmpty: ['cnBank', 'empty'], AddFormErrors: ['cnBank', 'errors'], AddFormUploadError: ['cnBank', 'uploadError'] };
+  const FILLED = { cnBank: { bank: 'CCB', card: '6217 0012 3456 7788', branch: 'Shanghai Xuhui Branch' }, alipay: { alipay: '13812345678' }, intl: { country: 'SG', bankName: 'DBS Bank', accountNo: '072 345 7781', swift: 'DBSSSGSG' }, usdt: { network: 'TRC20', address: 'TXa3bH7mQp2LwR5sNcV8yKdE4fGjZt9kQe' } };
+  const BAD = { cnBank: { bank: 'ICBC', card: '6222 0212 34', branch: '' }, alipay: { alipay: '1381234' }, intl: { country: 'MY', bankName: '', accountNo: '51', swift: 'MBBEMY' }, usdt: { network: 'TRC20', address: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' } };
+  const SC_B3 = { AddForm: ['cnBank', 'filled'], AddFormAlipay: ['alipay', 'filled'], AddFormIntl: ['intl', 'filled'], AddFormEmpty: ['cnBank', 'empty'], AddFormErrors: ['cnBank', 'errors'], AddFormUploadError: ['cnBank', 'uploadError'], AddFormUsdt: ['usdt', 'filled'], AddFormUsdtErrors: ['usdt', 'errors'] };
   function resetB3(v) {
-    const [type, sc] = SC_B3[v] || SC_B3.AddForm; S.b3 = v; S.ftype = type; S.dd = null;
+    const [type, sc] = SC_B3[v] || SC_B3.AddForm; S.b3 = v; S.ftype = type; S.dd = null; S.intl = type === 'intl' || type === 'usdt';
     S.fv = Object.assign({}, sc === 'empty' ? {} : sc === 'errors' ? BAD[type] : FILLED[type]);
     S.ft = {}; S.freq = sc === 'errors'; if (S.freq) Object.keys(S.fv).forEach(k => { S.ft[k] = true; });
     S.up = sc === 'filled' ? 'done' : sc === 'uploadError' ? 'error' : 'empty'; clearTimeout(S.upT);
   }
-  const newForm = type => { resetB3({ cnBank: 'AddFormEmpty', alipay: 'AddFormAlipay', intl: 'AddFormIntl' }[type]); S.ftype = type; S.fv = {}; S.ft = {}; S.freq = false; S.up = 'empty'; S.b3 = null; };
+  const newForm = type => { resetB3({ cnBank: 'AddFormEmpty', alipay: 'AddFormAlipay', intl: 'AddFormIntl', usdt: 'AddFormUsdt' }[type]); S.ftype = type; S.fv = {}; S.ft = {}; S.freq = false; S.up = 'empty'; S.b3 = null; };
   function fvals() {
     const missing = [], fields = DEFS[S.ftype].map(d => { const v = S.fv[d.id] || '', e = d.check(v); if (e) missing.push(d.need);
       return { d, v, e, show: !!e && !!S.ft[d.id] && (v !== '' || S.freq) }; });
@@ -7535,9 +7652,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       return '<div class="o-opt k-bubble k-press-neutral' + (on ? ' is-on' : ' k-rim') + '" role="radio" aria-checked="' + on + '" data-act="ddpick" data-v="' + v + '">' +
         (flag && FL[v.toLowerCase()] ? '<img src="' + FL[v.toLowerCase()] + '" alt="">' : '') + '<span class="o-opt-n">' + l + '</span><span class="o-radio' + (on ? ' is-on">' + tick : '">') + '</span></div>'; }).join('');
     return '<div class="ky-ov ky-ps"><div class="o-scrim" data-act="ddclose"></div><div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="psT"><div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
-      '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic(flag ? 'globe' : 'landmark') + '</div><div class="o-title" id="psT">' + d.label + '</div></div></div>' +
+      '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic(flag ? 'globe' : d.icon || 'landmark') + '</div><div class="o-title" id="psT">' + d.label + '</div></div></div>' +
       '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div><div class="ps-foot"></div></div></div>';
   }
+  const hintOf = d => typeof d.hint === 'function' ? d.hint() : d.hint;
   function b3Screen() {
     const { fields, missing } = fvals(), t = S.ftype;
     const field = f => { const d = f.d;
@@ -7545,28 +7663,28 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       if (d.select) { const on = d.select.find(x => x[0] === f.v);
         return '<div class="f-col ky-grp"><span class="ky-grp-l" id="f-' + d.id + 'L">' + d.label + '</span><div class="f-tf k-box k-bubble f-pf ky-tf ky-dd ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '" role="button" aria-haspopup="dialog" aria-labelledby="f-' + d.id + 'L" data-act="dd" data-dd="' + d.id + '">' +
           '<span class="f-tf-in"><span class="ky-inp' + (on ? '' : ' is-empty') + '"><span>' + (on ? on[1] : d.ph) + '</span></span></span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span></div>' +
-          (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : d.hint ? '<div class="ky-hint">' + d.hint + '</div>' : '') + '</div>'; }
+          (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : hintOf(d) ? '<div class="ky-hint">' + hintOf(d) + '</div>' : '') + '</div>'; }
       const inner = '<input class="ky-inp" id="f-' + d.id + '" data-ff="' + d.id + '" type="text" inputmode="' + (d.mode || 'text') + '" placeholder="' + d.ph + '" value="' + esc(f.v) + '" autocomplete="off"></span>';
       return '<div class="f-col ky-grp"><label class="ky-grp-l" for="f-' + d.id + '">' + d.label + '</label><div class="f-tf k-box k-bubble f-pf ky-tf ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in">' + inner + '</div>' +
-        (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : d.hint ? '<div class="ky-hint">' + d.hint + '</div>' : '') + '</div>'; };
+        (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : hintOf(d) ? '<div class="ky-hint">' + hintOf(d) + '</div>' : '') + '</div>'; };
     const act = (a, l) => '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="' + a + '">' + l + '</span>';
     const thumb = dim => '<div class="ky-thumb' + (dim ? ' is-dim' : '') + '" aria-hidden="true"><i style="width:70%"></i><i style="width:50%"></i><i style="width:60%"></i></div>';
     const up = S.up === 'empty' ? '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="upadd">' + ic('camera') + '<span>Add photo</span></div>'
       : S.up === 'uploading' ? '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div></div>'
       : S.up === 'done' ? '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b>proof.jpg</b></div>' + act('upremove', 'Remove') + '</div>'
       : '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b></div>' + act('upadd', 'Retry') + '</div>';
-    const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + (t === 'intl' ? 'WANG XIAOMING' : '王小明') + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
-    const proof = '<div class="ky-grp"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">' + (t === 'alipay' ? 'Screenshot of your Alipay profile showing your name and account.' : 'Screenshot or photo showing the holder name and account number.') + '</div>' + up + '</div>';
+    const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + (S.intl ? 'NGUYEN VAN AN' : '王小明') + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
+    const proof = '<div class="ky-grp"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">' + (t === 'alipay' ? 'Screenshot of your Alipay profile showing your name and account.' : t === 'usdt' ? 'Screenshot showing your name and this address.' : 'Screenshot or photo showing the holder name and account number.') + '</div>' + up + '</div>';
     const foot = missing.length ? btn('Continue', null, 'off') + why('Still needed: ' + missing.join(', ') + '.') : btn('Continue', 'fnext');
-    return '<div class="ky">' + head(['chevron-left', 'b3back', 'Back'], { cnBank: 'Bank card in China', alipay: 'Alipay', intl: 'Bank account' }[t]) +
+    return '<div class="ky">' + head(['chevron-left', 'b3back', 'Back'], '<span class="py-ht">' + logo({ cnBank: 'unionpay', alipay: 'alipay', intl: 'bank', usdt: 'usdt' }[t], 'is-22') + '<span>' + { cnBank: 'Bank card in China', alipay: 'Alipay', intl: 'International bank transfer', usdt: 'USDT' }[t] + '</span></span>') +
       '<div class="ky-scroll"><div class="ky-in">' + holder + fields.map(field).join('') + proof + '</div></div><div class="ky-foot">' + foot + '</div>' + ddSheet() + '</div>';
   }
 
   // email code for a new account: the approved six-box layout, Payment's copy and states
   const SC_B4 = { Otp: '', OtpError: 'error', OtpExpired: 'expired', OtpLocked: 'locked' };
   const resetB4 = v => { S.b4 = v; S.oerr = SC_B4[v] || ''; S.code = S.oerr ? '482913' : ''; };
-  const SC_C3 = { OtpWithdraw: '', OtpSubmitting: 'busy', OtpNetworkError: 'net' };
-  const resetC3 = v => { S.c3 = v; const k = SC_C3[v] || ''; S.oerr = ''; S.obusy = k === 'busy'; S.onet = k === 'net'; S.code = k ? '482913' : ''; };
+  const SC_C3 = { OtpWithdraw: '', OtpWithdrawIntl: '', OtpSubmitting: 'busy', OtpNetworkError: 'net' };
+  const resetC3 = v => { S.c3 = v; if (v === 'OtpWithdrawIntl') S.intl = true; else if (v) S.intl = false; const k = SC_C3[v] || ''; S.oerr = ''; S.obusy = k === 'busy'; S.onet = k === 'net'; S.code = k ? '482913' : ''; };
   function b4Screen() {
     const wd = S.view === 'wotpw', busy = wd && S.obusy;
     const full = /^\d{6}$/.test(S.code), locked = S.oerr === 'locked' || busy, ok = full && !S.oerr && !busy;
@@ -7579,37 +7697,48 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const foot = (busy ? busyBtn(cta) : ok ? btn(cta, wd ? 'wsubmit' : 'osubmit') : btn(cta, null, 'off')) + why(!full && !locked ? 'Still needed: code.' : '');
     const net = wd && S.onet ? '<div class="ky-ban py-ban1" role="alert">' + ic('wifi-off') + '<div><span>Couldn\'t connect. Check your connection.</span></div></div>' : '';
     return '<div class="ky">' + head(['chevron-left', wd ? 'c3back' : 'b4back', 'Back'], wd ? 'Withdraw' : 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' + net +
-      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>w•••@example.com</b></div></div>' +
+      '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>' + (wd && S.intl ? 'n' : 'w') + '•••@example.com</b></div></div>' +
       '<div class="ot-code"><label class="ky-grp-l" for="otp">6-digit code</label><div class="py-ot">' + '<div class="ot-boxes">' + boxes + '</div>' +
       '<input class="py-ot-in" id="otp" data-f="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + S.code + '"' + (locked ? ' disabled' : '') + ' aria-label="6-digit code"></div>' +
       (err ? '<div class="ot-err" role="alert">' + err + '</div>' : '') + '</div>' + after + '</div></div><div class="ky-foot">' + foot + '</div></div>';
   }
 
   // account detail · submitted
-  const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted' };
+  const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted', AccountDetailUsdt: 'usdt', AccountDetailSwiftPending: 'swiftPending' };
+  const setB5 = v => { S.b5 = v; S.intl = v === 'AccountDetailUsdt' || v === 'AccountDetailSwiftPending'; };
   function b5Screen() {
     const k = SC_B5[S.b5] || 'approved';
-    const T = { approved: ['is-ok', 'check', 'Approved', ''], pending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'],
+    const T = { approved: ['is-ok', 'check', 'Approved', ''], usdt: ['is-ok', 'check', 'Approved', ''], pending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'],
+      swiftPending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>n•••@example.com</b>.'],
       rejected: ['is-bad', 'x', 'Rejected', ''], submitted: ['is-warn', 'clock', 'Account submitted', 'You can withdraw to this account once it\'s approved. We\'ll email the result to <b>w•••@example.com</b>.'] }[k];
-    const data = k === 'pending' ? [['Type', 'Alipay'], ['Alipay account', '•••• 5678'], ['Account holder', '王小明'], ['Added', '13 Dec 2026']]
+    const data = k === 'usdt' ? [['Type', 'USDT'], ['Network', 'TRC20'], ['Wallet address', '•••• 9kQe'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '3 Dec 2026']]
+      : k === 'swiftPending' ? [['Type', 'International bank transfer'], ['Bank', 'DBS Bank'], ['Bank country', 'Singapore'], ['Account number', '•••• 7781'], ['SWIFT / BIC', 'DBSSSGSG'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '14 Dec 2026']]
+      : k === 'pending' ? [['Type', 'Alipay'], ['Alipay account', '•••• 5678'], ['Account holder', '王小明'], ['Added', '13 Dec 2026']]
       : k === 'submitted' ? [['Type', 'Bank card in China'], ['Bank', 'CCB 建设银行'], ['Card number', '•••• 7788'], ['Branch', 'Shanghai Xuhui Branch'], ['Account holder', '王小明']]
       : k === 'rejected' ? [['Type', 'Bank card in China'], ['Bank', 'CMB 招商银行'], ['Card number', '•••• 9012'], ['Branch', 'Beijing Chaoyang Branch'], ['Account holder', '王小明'], ['Added', '10 Dec 2026']]
       : [['Type', 'Bank card in China'], ['Bank', 'ICBC 工商银行'], ['Card number', '•••• 1234'], ['Branch', 'Shanghai Pudong Branch'], ['Account holder', '王小明'], ['Added', '2 Dec 2026']];
     const tone = T[0] === 'is-ok' ? '' : T[0];
     const hd = k === 'submitted' ? '<div class="ky-head ky-head-plain"><h1 class="ky-title">Add account</h1></div>' : head(['chevron-left', 'b5back', 'Back'], 'Account details');
-    const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' ? btn('Remove account', 'b5remove', 'glass') : '';
+    const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' || k === 'usdt' ? btn('Remove account', 'b5remove', 'glass') : '';
+    const lg = { USDT: 'usdt', Alipay: 'alipay', 'Bank card in China': 'unionpay' }[data[0][1]] || 'bank';
+    const typeRow = '<div class="py-row py-row-t">' + logo(lg) + '<b>' + data[0][1] + '</b></div>';
     return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
       (k === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>The screenshot doesn\'t show the account holder name.</b></div>' : '') +
-      '<div class="py-rows k-box k-rim">' + data.map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div></div></div>' +
+      '<div class="py-rows k-box k-rim">' + typeRow + data.slice(1).map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div></div></div>' +
       (foot ? '<div class="ky-foot">' + foot + '</div>' : '') + '</div>';
   }
 
   // ---------- C · withdraw ----------
   const WACCS = [{ id: 'a1', label: 'Live 8800123', avail: '1,250.00 USD', max: 1250 }, { id: 'a2', label: 'Live 8800456', avail: '0.00 USD', max: 0 }];
-  const SC_C1 = { Withdraw: 'filled', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable',
+  // payees in the To sheet: approved accounts only
+  const PAYEE = { cn: { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', short: 'ICBC 工商银行 •••• 1234', ccy: 'CNY' },
+    intl: { lg: 'usdt', name: 'USDT · TRC20', number: '•••• 9kQe', short: 'USDT · TRC20 •••• 9kQe', ccy: 'USDT' } };
+  const payee = () => PAYEE[S.intl ? 'intl' : 'cn'];
+  const SC_C1 = { Withdraw: 'filled', WithdrawSheetFrom: 'sheetFrom', WithdrawSheetTo: 'sheetTo', WithdrawIntl: 'intl', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable',
     WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawKycRejected: 'kycRejected', WithdrawNotEligible: 'notEligible', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount' };
-  const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k; S.wamt = { filled: '100', overAvailable: '1500', belowMin: '5' }[k] || ''; S.wacc = 'a1'; S.wtouched = k === 'overAvailable' || k === 'belowMin'; };
+  const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k; S.wamt = { filled: '100', sheetFrom: '100', sheetTo: '100', intl: '100', overAvailable: '1500', belowMin: '5' }[k] || ''; S.wacc = 'a1';
+    S.wtouched = k === 'overAvailable' || k === 'belowMin'; S.wsheet = k === 'sheetFrom' ? 'from' : k === 'sheetTo' ? 'to' : ''; S.intl = k === 'intl'; };
   function wvals() {
     const cur = WACCS.find(a => a.id === S.wacc) || WACCS[0], raw = (S.wamt || '').replace(/,/g, ''), n = parseFloat(raw);
     let error = '';
@@ -7629,36 +7758,36 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       return '<div class="ky">' + hd + '<div class="ky-scroll py-b1"><div class="ky-msg"><div class="nt-hero ' + G[0] + '"><div class="nt-disc k-rim ' + G[0] + '">' + ic(G[1]) + '</div></div><h1>' + G[2] + '</h1>' + (G[3] ? '<p>' + G[3] + '</p>' : '') + prog + '</div></div>' +
         (gateFoot(S.wk) || (G[4] ? '<div class="ky-foot">' + btn(G[4], G[5]) + '</div>' : '')) + '</div>';
     }
-    const v = wvals();
-    const acc = a => { const on = a.id === S.wacc;
-      return '<div class="f-opt k-box k-bubble f-po py-acc ' + (on ? 'k-ring f-ring-sel-o' : 'k-rim') + '" role="radio" aria-checked="' + on + '" data-act="wacc" data-v="' + a.id + '">' +
-        radio(on) + '<span class="py-acc-tx"><b>' + a.label + '</b><span>Available ' + a.avail + '</span></span></div>'; };
-    const payee = '<div class="f-opt k-box k-bubble f-po py-acc k-ring f-ring-sel-o" role="radio" aria-checked="true">' + tile('工') +
-      '<span class="py-acc-tx"><b>ICBC 工商银行</b><span>Bank card •••• 1234</span></span>' + radio(true) + '</div>';
+    const v = wvals(), p = payee();
+    const from = accField('wfrom', 'From account', accTx(v.cur.label, 'Available ' + v.cur.avail), 'wfrom');
+    const to = accField('wto', 'To account', logo(p.lg) + accTx(p.name, p.number), 'wto',
+      '<div class="py-lrow"><span class="ky-grp-l" id="wtoL">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div>');
+    const sheet = S.wsheet === 'from' ? pickSheet('wallet', 'From account', 'wsclose', '', WACCS.map(a => optRow(a.id === S.wacc, 'wacc', a.id, accTx(a.label, 'Available ' + a.avail))).join(''))
+      : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', optRow(true, 'wpayee', 'p', logo(p.lg) + accTx(p.name, p.number))) : '';
     const foot = v.valid ? btn('Continue', 'wnext') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : '');
-    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' +
-      '<div class="ky-grp" role="radiogroup" aria-label="From account"><span class="ky-grp-l">From account</span><div class="py-accs">' + WACCS.map(acc).join('') + '</div></div>' +
-      '<div class="ky-grp" role="radiogroup" aria-label="To account"><div class="py-lrow"><span class="ky-grp-l">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div><div class="py-accs">' + payee + '</div></div>' +
+    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' + from + to +
       '<div class="f-col ky-grp"><label class="ky-grp-l" for="wamt">Amount</label>' +
       '<div class="f-tf k-box k-bubble f-pf ky-tf py-amt ' + (v.showError ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp py-amt-in" id="wamt" data-f="wamt" type="text" inputmode="decimal" placeholder="0.00" value="' + esc(S.wamt) + '" autocomplete="off"></span><span class="py-cur py-cur-s">USD</span>' +
       '<span class="b-btn b-sm b-glass k-bubble k-press-neutral k-rim py-max" role="button" data-act="wmax"><span class="b-label">Max</span></span></div>' +
       (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 10.00 · Max 5,000.00 USD</div>') + '</div>' +
-      '</div></div><div class="ky-foot">' + foot + '</div></div>';
+      '</div></div><div class="ky-foot">' + foot + '</div>' + sheet + '</div>';
   }
   function c2Screen() {
     const v = wvals(), amt = v.valid ? fmt(v.n) : '100.00';
     const row = (l, r, cls) => '<div class="py-row"><span>' + l + '</span><b' + (cls ? ' class="' + cls + '"' : '') + '>' + r + '</b></div>';
     return '<div class="ky">' + head(['chevron-left', 'c2back', 'Back'], 'Confirm withdrawal') + '<div class="ky-scroll"><div class="ky-in">' +
       '<div class="py-big"><span>You withdraw</span><b>' + amt + ' USD</b></div>' +
-      '<div class="py-rows k-box k-rim">' + row('From account', v.cur.label) + row('To', 'ICBC 工商银行 •••• 1234') + row('Paid out in', 'CNY') + row('Fee', 'Free', 'is-up') + '</div>' +
+      '<div class="py-rows k-box k-rim">' + row('From account', v.cur.label) + row('To', '<span class="py-to">' + logo(payee().lg, 'is-20') + payee().short + '</span>') + row('Paid out in', payee().ccy) + row('Fee', 'Free', 'is-up') + '</div>' +
       '</div></div><div class="ky-foot">' + btn('Continue', 'c2next') + '</div></div>';
   }
   const WREC = { W20261214000001: { amount: '100.00 USD', paidOut: '¥710.00', created: '14 Dec 2026, 22:05' }, W20261213000004: { amount: '100.00 USD', paidOut: '¥710.00', created: '13 Dec 2026, 10:05' },
-    W20261201000002: { amount: '300.00 USD', paidOut: '¥2,130.00', created: '1 Dec 2026, 16:48' } };
-  const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusProcessing: ['processing', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected'], WithdrawStatusFailed: ['failed'] };
-  const resetC4 = v => { const x = SC_C4[v] || SC_C4.WithdrawStatus; S.c4 = v; S.wst = x[0]; S.wrec = x[1] || 'W20261214000001'; };
+    W20261201000002: { amount: '300.00 USD', paidOut: '¥2,130.00', created: '1 Dec 2026, 16:48' },
+    W20261215000009: { amount: '100.00 USD', paidOut: '100.00 USDT', created: '15 Dec 2026, 09:30', intl: true } };
+  const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusProcessing: ['processing', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected'], WithdrawStatusFailed: ['failed'],
+    WithdrawStatusIntlSubmitted: ['submitted', 'W20261215000009'], WithdrawStatusIntl: ['completed', 'W20261215000009'] };
+  const resetC4 = v => { const x = SC_C4[v] || SC_C4.WithdrawStatus; S.c4 = v; S.wst = x[0]; S.wrec = x[1] || 'W20261214000001'; S.intl = !!(WREC[S.wrec] || {}).intl; };
   function c4Screen() {
-    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>w•••@example.com</b>.';
+    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>' + (r.intl ? 'n' : 'w') + '•••@example.com</b>.', p = PAYEE[r.intl ? 'intl' : 'cn'];
     const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], processing: ['is-info', 'clock', 'Withdrawal processing', mail], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
       rejected: ['is-bad', 'x', 'Withdrawal rejected', r.amount + ' has been returned to Live 8800123.'], failed: ['is-bad', 'x', 'Withdrawal failed', r.amount + ' is in Live 8800123.'] }[S.wst];
     const row = (l, v) => '<div class="py-row"><span>' + l + '</span><b>' + v + '</b></div>';
@@ -7667,16 +7796,19 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
       (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>Additional checks are needed. Contact support.</b></div>' : '') +
-      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', 'Live 8800123') + row('To', 'ICBC 工商银行 •••• 1234') +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', 'Live 8800123') + row('To', '<span class="py-to">' + logo(p.lg, 'is-20') + p.short + '</span>') +
       row('Order no.', S.wrec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn('Done', 'wdone') + btn('View history', 'whist', 'glass') + '</div></div>';
   }
 
-  // ---------- Funds: a plain stand-in menu to move around ----------
-  function fundsScreen() {
-    const row = (label, act) => '<div class="py-h py-fm k-press-neutral" role="button" data-act="' + act + '"><span class="py-h-tx"><b>' + label + '</b></span>' + chev() + '</div>';
-    return '<div class="ky"><div class="ky-head ky-head-plain"><h1 class="ky-title">Funds</h1></div><div class="ky-scroll"><div class="ky-in py-hin"><div class="py-hl k-box k-rim">' +
-      row('Deposit', 'go-dep') + row('Withdraw', 'go-wd') + row('Withdrawal accounts', 'go-wacc') + row('History', 'go-hist') + '</div></div></div></div>';
+  // ---------- Position: the approved page is the way in (its Transaction History / Deposit / Withdrawal tiles) ----------
+  const posScreen = () => '<div class="py-pos"><iframe title="Position" src="position.html?bare=1&hint=off&mode=' + S.mode + '"></iframe></div>';
+  function posHook() {
+    const f = root.querySelector('.py-pos iframe'); if (!f) return;
+    f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
+      d.addEventListener('click', e => { const c = e.target.closest('.n-qa-cell'), l = c && c.querySelector('.n-qa-label'); if (!l) return;
+        const go = { 'Deposit': 'go-dep', 'Withdrawal': 'go-wd', 'Transaction History': 'go-hist' }[l.textContent.trim()]; if (!go) return;
+        e.preventDefault(); e.stopPropagation(); act(go); render(); }, true); });
   }
 
   // ---------- render ----------
@@ -7686,8 +7818,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     if (S.view !== 'wform') S.dd = null;
-    root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'funds' ? fundsScreen() : S.view === 'dep2' ? d2Screen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
-    scr.classList.toggle('is-ptp', S.view === 'ptp');
+    root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'usblock' ? usScreen() : S.view === 'pos' ? posScreen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
+    scr.classList.toggle('is-ptp', S.view === 'ptp'); scr.classList.toggle('is-pos', S.view === 'pos'); if (S.view === 'pos') posHook();
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
     lastView = S.view;
@@ -7697,7 +7829,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
     document.documentElement.dataset.mode = S.mode; scr.dataset.mode = S.mode; scr.dataset.w = S.w; dev.dataset.w = S.w;
-    const on = { 'py-step': S.view, 'd0-sc': S.d0, 'd1-sc': S.d1, 'd2-sc': S.d2, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, 'b1-sc': S.b1, 'b3-sc': S.b3, 'b4-sc': S.b4, 'b5-sc': S.b5, 'c1-sc': S.c1, 'c3-sc': S.c3, 'c4-sc': S.c4, modes: S.mode, 'ky-w': S.w };
+    const on = { 'b2-sc': S.intl ? 'AddTypeIntl' : 'AddType', 'c2-sc': S.intl ? 'WithdrawConfirmIntl' : 'WithdrawConfirm', 'py-step': S.view === 'usblock' ? 'dep0' : S.view, 'd0-sc': S.view === 'usblock' ? 'DepositUsBlocked' : S.d0, 'd1-sc': S.d1, 'pp-sc': S.ppsc, 'd3-sc': S.d3, 'h1-sc': S.h1, 'b1-sc': S.b1, 'b3-sc': S.b3, 'b4-sc': S.b4, 'b5-sc': S.b5, 'c1-sc': S.c1, 'c3-sc': S.c3, 'c4-sc': S.c4, modes: S.mode, 'ky-w': S.w };
     document.querySelectorAll('.rv-row[data-step]').forEach(r => { r.hidden = r.dataset.step !== S.view; });
     Object.keys(on).forEach(g => document.querySelectorAll('#' + g + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === on[g]))));
   }
@@ -7705,8 +7837,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // ---------- events ----------
   root.addEventListener('input', e => {
     const f = e.target.dataset.f, ff = e.target.dataset.ff;
-    if (f === 'nm') { S.nm = e.target.value.toUpperCase(); S.d0 = null; render(); }
-    else if (f === 'cn') { S.cn = e.target.value; S.d0 = null; }
+    if (f === 'npy' || f === 'nen') { S[f] = e.target.value.toUpperCase(); S.d0 = null; render(); }
+    else if (f === 'ncn') { S.ncn = e.target.value; S.d0 = null; render(); }
+    else if (f === 'cq') { S.cq = e.target.value; render(); }
     else if (f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); }
     else if (f === 'wamt') { S.wamt = e.target.value; S.c1 = null; render(); }
     else if (f === 'code') { S.code = e.target.value.replace(/\D/g, '').slice(0, 6); if (S.oerr !== 'locked') S.oerr = ''; S.b4 = null; render(); }
@@ -7720,7 +7853,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     kit(); };
   root.addEventListener('focusin', e => { if (e.target.dataset.f === 'code') { S.ofocus = true; paintCaret(); } });
   root.addEventListener('focusout', e => {
-    if (e.target.dataset.f === 'nm') { S.nmT = true; setTimeout(render, 0); }
+    const nf = e.target.dataset.f; if (nf === 'ncn' || nf === 'npy' || nf === 'nen') { S.nT[nf] = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'wamt') { S.wtouched = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'code') { S.ofocus = false; paintCaret(); }
@@ -7728,23 +7861,33 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   });
   root.addEventListener('click', e => {
     const el = e.target.closest('[data-act]'); if (!el || !root.contains(el)) return;
-    switch (el.dataset.act) {
-      case 'acc': S.acc = el.dataset.v; break;
-      case 'quick': S.amount = el.dataset.v; S.touched = true; S.d1 = null; break;
-      case 'd1next': if (!dvals().valid) return; S.view = 'dep2'; resetD2(S.noAcc ? 'DepositConfirmNewAccount' : 'DepositConfirm'); break;
-      case 'd2back': S.view = 'dep1'; if (S.noAcc) S.d1 = 'DepositNewAccount'; break;
-      case 'd0next': if (!nvals().ok) return; S.view = 'dep1'; resetD1('DepositNewAccount'); S.fromName = true; break;
-      case 'd1back': S.view = 'dep0'; break;
-      case 'support': return;
-      case 'd2next': {
-        S.dBusy = true; S.dErr = false; S.d2 = null; render();
-        // opened: the Pass to Pay cashier
-        setTimeout(() => { S.dBusy = false; if (S.view === 'dep2') { S.view = 'ptp'; resetPP('PtpCashier'); } render(); }, 1400);
-        return;
+    if (act(el.dataset.act, el) !== false) render();
+  });
+  function act(a, el) {
+    const dv = el ? el.dataset.v : null;
+    switch (a) {
+      case 'acc': S.acc = dv; S.accSheet = false; S.d1 = null; break;
+      case 'dsheet': if (S.dBusy) return false; S.accSheet = true; S.d1 = null; break;
+      case 'dclose': S.accSheet = false; S.d1 = null; break;
+      case 'quick': if (S.dBusy) return false; S.amount = dv; S.touched = true; S.d1 = null; break;
+      // Continue: the order is made, then Pass to Pay opens (no confirm screen)
+      case 'd1next': {
+        if (!dvals().valid || S.dBusy) return false;
+        S.dBusy = true; S.dErr = false; S.d1 = null; render();
+        setTimeout(() => { S.dBusy = false; if (S.view === 'dep1') { S.view = 'ptp'; resetPP(S.intl ? 'PtpCashierIntl' : 'PtpCashier'); } render(); }, 1400);
+        return false;
       }
-      case 'method': S.method = el.dataset.v; S.ppsc = null; break;
+      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; resetD1('DepositNewAccount'); S.fromName = true; break;
+      case 'd1back': S.view = 'dep0'; break;
+      case 'nopen': S.natSheet = true; S.cq = ''; S.d0 = null; break;
+      case 'nclose': S.natSheet = false; break;
+      case 'pickn': S.natSheet = false; S.d0 = null; if (dv === 'US') { S.view = 'usblock'; break; } if (dv !== S.nat) { S.nat = dv; S.nT = {}; } break;
+      case 'usback': S.view = 'dep0'; break;
+      case 'support': return false;
+      case 'method': S.method = dv; S.ppsc = null; break;
+      case 'ppnone': return false;
       case 'pppay': S.pp = 'pay'; S.ppx = null; S.ppsc = 'PtpPay'; break;
-      case 'ppback': case 'ppchange': case 'ppretry': S.pp = 'cashier'; S.ppx = null; S.ppsc = 'PtpCashier'; break;
+      case 'ppback': case 'ppchange': case 'ppretry': S.pp = 'cashier'; S.ppx = null; S.ppsc = 'PtpCashier'; if (!METHODS.find(x => x[0] === S.method)) S.method = 'alipay'; break;
       case 'ppopen': S.pp = 'result'; S.ppx = null; S.ppsc = 'PtpResult'; break;
       // back in NextTrade: the order status
       case 'ppclose': S.view = 'dep3'; resetD3('DepositStatusPending'); break;
@@ -7754,105 +7897,116 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'payagain': S.view = 'ptp'; resetPP('PtpCashier'); break;
       case 'close': case 'newdep': case 'done': S.view = 'dep1'; resetD1('Main'); break;
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
-      case 'hback': S.view = S.hFromW ? 'wd' : 'dep1'; break;
-      case 'tab': S.tab = el.dataset.v; break;
-      case 'hrow': if (SC_D3[el.dataset.v]) { S.view = 'dep3'; resetD3(el.dataset.v); } else if (SC_C4[el.dataset.v]) { S.view = 'wst'; resetC4(el.dataset.v); } else return; break;
+      case 'hback': S.view = S.hFromW ? 'wd' : S.hFromP ? 'pos' : 'dep1'; break;
+      case 'tab': S.tab = dv; break;
+      case 'hrow': if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
       // withdrawal accounts
-      case 'accrow': S.view = 'wdet'; S.b5 = el.dataset.v; break;
+      case 'accrow': S.view = 'wdet'; setB5(dv); break;
       case 'addacc': S.view = 'wtype'; break;
-      case 'b2back': S.view = 'wacc'; break;
-      case 'atype': S.view = 'wform'; newForm(el.dataset.v); break;
+      case 'b2back': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'atype': S.view = 'wform'; newForm(dv); break;
       case 'b3back': S.view = 'wtype'; break;
       case 'upadd': S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
       case 'upremove': S.up = 'empty'; S.b3 = null; break;
       case 'dd': S.dd = el.dataset.dd; break;
       case 'ddclose': S.dd = null; break;
-      case 'ddpick': S.fv[S.dd] = el.dataset.v; S.ft[S.dd] = true; S.b3 = null; S.dd = null; break;
-      case 'fnext': if (fvals().missing.length) return; S.view = 'wotp'; resetB4('Otp'); break;
+      case 'ddpick': S.fv[S.dd] = dv; S.ft[S.dd] = true; S.b3 = null; S.dd = null; break;
+      case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); break;
       case 'b4back': S.view = 'wform'; break;
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
       case 'osubmit': S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
-      case 'b5back': case 'b5done': case 'b5remove': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
+      case 'b5back': case 'b5done': case 'b5remove': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       // withdraw
-      case 'wacc': S.wacc = el.dataset.v; S.c1 = null; break;
+      case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; break;
+      case 'wfrom': S.wsheet = 'from'; S.c1 = null; break;
+      case 'wto': S.wsheet = 'to'; S.c1 = null; break;
+      case 'wpayee': case 'wsclose': S.wsheet = ''; S.c1 = null; break;
       case 'wmax': { const c = wvals().cur; S.wamt = (c.max > 5000 ? 5000 : c.max).toFixed(2); S.wtouched = true; S.c1 = null; break; }
-      case 'manage': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
+      case 'manage': S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
-      case 'wnext': if (!wvals().valid) return; S.view = 'wconf'; break;
+      case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; break;
       case 'c2back': S.view = 'wd'; break;
-      case 'c2next': S.view = 'wotpw'; resetC3('OtpWithdraw'); break;
+      case 'c2next': { const i = S.intl; S.view = 'wotpw'; resetC3(i ? 'OtpWithdrawIntl' : 'OtpWithdraw'); break; }
       case 'c3back': S.view = 'wconf'; break;
       case 'wsubmit': {
         S.obusy = true; S.onet = false; S.c3 = null; render();
-        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { S.view = 'wst'; resetC4('WithdrawStatus'); } render(); }, 1400);
-        return;
+        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { S.view = 'wst'; resetC4(S.intl ? 'WithdrawStatusIntlSubmitted' : 'WithdrawStatus'); } render(); }, 1400);
+        return false;
       }
-      case 'wclose': case 'wdone': S.view = 'wd'; resetC1('Withdraw'); break;
-      // Funds menu and the ways back to it
-      case 'back': case 'funds': S.view = 'funds'; break;
+      case 'wclose': case 'wdone': { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
+      // Position (the way in) and the ways back to it
+      case 'back': case 'funds': S.view = 'pos'; break;
       case 'go-dep': S.view = 'dep1'; resetD1('Main'); break;
       case 'go-wd': S.view = 'wd'; resetC1('Withdraw'); break;
-      case 'go-wacc': S.view = 'wacc'; S.b1 = 'AccountsList'; break;
-      case 'go-hist': S.view = 'hist'; resetH1('History'); break;
-      default: return;   // kyc: a page of the prototype
+      case 'go-wacc': S.view = 'wacc'; setB1('AccountsList'); break;
+      case 'go-hist': S.view = 'hist'; resetH1('History'); S.hFromP = true; break;
+      default: return false;   // kyc: a page of the prototype
     }
-    render();
-  });
+  }
 
   // ---------- review controls ----------
   const bind = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (b) { fn(b.dataset.v); render(); } });
   bind('py-step', v => { S.view = v; });
-  bind('d0-sc', v => { S.view = 'dep0'; resetD0(v); });
+  bind('d0-sc', v => { if (v === 'DepositUsBlocked') { S.view = 'usblock'; return; } S.view = 'dep0'; resetD0(v); });
   bind('d1-sc', v => { S.view = 'dep1'; resetD1(v); });
-  bind('d2-sc', v => { S.view = 'dep2'; resetD1('Main'); resetD2(v); if (v !== 'DepositConfirmNewAccount') S.noAcc = false; });
   bind('pp-sc', v => { S.view = 'ptp'; resetPP(v); });
   bind('d3-sc', v => { S.view = 'dep3'; resetD3(v); });
   bind('h1-sc', v => { S.view = 'hist'; resetH1(v); });
-  bind('b1-sc', v => { S.view = 'wacc'; S.b1 = v; });
+  bind('b1-sc', v => { S.view = 'wacc'; setB1(v); });
+  bind('b2-sc', v => { S.view = 'wtype'; S.intl = v === 'AddTypeIntl'; });
   bind('b3-sc', v => { S.view = 'wform'; resetB3(v); });
   bind('b4-sc', v => { S.view = 'wotp'; resetB4(v); });
-  bind('b5-sc', v => { S.view = 'wdet'; S.b5 = v; });
+  bind('b5-sc', v => { S.view = 'wdet'; setB5(v); });
   bind('c1-sc', v => { S.view = 'wd'; resetC1(v); });
+  bind('c2-sc', v => { S.view = 'wconf'; S.intl = v === 'WithdrawConfirmIntl'; S.wacc = 'a1'; S.wamt = '100'; });
   bind('c3-sc', v => { S.view = 'wotpw'; resetC3(v); });
   bind('c4-sc', v => { S.view = 'wst'; resetC4(v); });
   bind('modes', v => { S.mode = v; });
   bind('ky-w', v => { S.w = v; });
 
   const MAP = [
-    ['Họ tên trước lần nạp đầu: ô "Full name in English" (tự viết hoa, chỉ A–Z), gợi ý, lỗi khi rời ô, Continue → tài khoản live mới · DepositName, DepositNameFilled, DepositNameError', '<code>Nạp · họ tên</code>, tình huống tương ứng; gõ "Nguyễn" hoặc 1 chữ rồi rời ô'],
-    ['App tiếng Trung: thêm ô "Name in Chinese (中文姓名)", không bắt buộc · DepositNameZh', 'Tình huống <code>DepositNameZh</code>'],
-    ['Nhập số USD, chọn tài khoản live, chip số nhanh · Main', '<code>Nạp · số tiền</code>, tình huống <code>Main</code>'],
+    ['Lối vào: trang Position, nút Deposit / Withdrawal / Transaction History; Back ở các màn Nạp, Rút, danh sách tài khoản và "Trade now" quay về Position', '<code>Position (lối vào)</code>; bấm một trong 3 nút'],
+    ['Họ tên trước lần nạp đầu: ô Nationality mở sheet có ô tìm · DepositName, DepositNameSheet', '<code>Nạp · họ tên</code>, tình huống tương ứng; gõ "sing" hoặc "新" trong ô tìm'],
+    ['Trung Quốc: "Name in Chinese (中文姓名)" + "Name in English letters (Pinyin)", cả hai bắt buộc · DepositNameCn', 'Tình huống <code>DepositNameCn</code>; hoặc chọn China'],
+    ['Nước khác: "Full name in English" · DepositNameFilled', 'Tình huống <code>DepositNameFilled</code>; hoặc chọn Vietnam'],
+    ['Lỗi ô tên khi rời ô · DepositNameError', 'Tình huống <code>DepositNameError</code>; gõ chữ Latin vào ô 中文 hoặc chữ có dấu vào ô Pinyin rồi rời ô'],
+    ['Quốc tịch Mỹ: chặn nạp · DepositUsBlocked', 'Tình huống <code>DepositUsBlocked</code>; hoặc chọn United States trong sheet'],
+    ['Nhập số USD, tài khoản live là 1 ô mở sheet, chip số nhanh, "Pay from an account in your own name." · Main, DepositSheet', '<code>Nạp · số tiền</code>, tình huống tương ứng; bấm ô To account'],
     ['Trống, nút khoá + "Still needed: amount." · DepositEmpty', 'Tình huống <code>DepositEmpty</code>'],
     ['Dưới mức tối thiểu / trên mức tối đa · DepositBelowMin, DepositAboveMax', 'Tình huống tương ứng; hoặc gõ 10 / 15000 rồi rời ô'],
-    ['Chưa có tài khoản live · DepositNewAccount → DepositConfirmNewAccount', 'Tình huống <code>DepositNewAccount</code>, gõ số rồi Continue'],
-    ['Xác nhận trước khi sang Pass to Pay · DepositConfirm', '<code>Nạp · xác nhận</code>; hoặc Continue ở màn số tiền'],
-    ['Đang mở Pass to Pay / không mở được · DepositConfirmLoading, DepositConfirmError', 'Tình huống tương ứng; bấm "Continue to Pass to Pay" để xem đang mở'],
-    ['Pass to Pay: chọn phương thức (số CNY, tỷ giá, đồng hồ đếm ngược) · PtpCashier', '<code>Pass to Pay</code>, tình huống <code>PtpCashier</code>; hoặc ở màn xác nhận bấm "Continue to Pass to Pay"'],
+    ['Chưa có tài khoản live: "New live account · USD", không mở sheet · DepositNewAccount', 'Tình huống <code>DepositNewAccount</code>; hoặc Continue ở màn họ tên'],
+    ['Thưởng nạp lần đầu: tiêu đề + đếm ngược, chip mức nạp kèm "Bonus … USD" · DepositBonus', 'Tình huống <code>DepositBonus</code>'],
+    ['Đang mở Pass to Pay / không mở được, ngay trên màn số tiền · DepositLoading, DepositError', 'Tình huống tương ứng; hoặc bấm Continue'],
+    ['Pass to Pay: chọn phương thức (logo thật, số CNY, tỷ giá, đồng hồ đếm ngược) · PtpCashier', '<code>Pass to Pay</code>, tình huống <code>PtpCashier</code>; hoặc Continue ở màn số tiền'],
+    ['Pass to Pay, khách nước khác: Visa / Mastercard và USDT, tính bằng USD · PtpCashierIntl', 'Tình huống <code>PtpCashierIntl</code>'],
     ['Quét QR / mở ví · PtpPay', 'Tình huống <code>PtpPay</code>; hoặc bấm "Pay ¥730.00"'],
     ['QR hết hạn · PtpPayExpired', 'Tình huống <code>PtpPayExpired</code>'],
     ['Thanh toán thành công / thất bại · PtpResult, PtpResultFailed', 'Tình huống tương ứng; hoặc bấm "Open Alipay"'],
     ['Chờ thanh toán, có "Continue payment" · DepositStatusPending', '<code>Nạp · trạng thái lệnh</code>, tình huống <code>DepositStatusPending</code>; hoặc bấm X ở trang chọn phương thức của Pass to Pay'],
-    ['Đang xử lý · DepositStatus', 'Tình huống <code>DepositStatus</code>; hoặc "Return to NextTrade" khi thanh toán thành công'],
+    ['Đang xử lý (dòng Paid có logo) · DepositStatus', 'Tình huống <code>DepositStatus</code>; hoặc "Return to NextTrade" khi thanh toán thành công'],
     ['Thất bại · DepositStatusFailed', 'Tình huống <code>DepositStatusFailed</code>; hoặc "Return to NextTrade" khi thanh toán thất bại'],
     ['Hết hạn · DepositStatusExpired', 'Tình huống <code>DepositStatusExpired</code>; hoặc "Return to NextTrade" khi QR hết hạn'],
     ['Hoàn tất / đang xem xét / đã hoàn tiền · DepositStatusSuccess, DepositStatusReview, DepositStatusRefunded', 'Tình huống tương ứng'],
-    ['Lịch sử, tab All / Deposits / Withdrawals, bấm dòng mở chi tiết · History', '<code>Lịch sử</code>; hoặc nút lịch sử ở màn số tiền, "View history" ở màn trạng thái'],
+    ['Lịch sử, tab All / Deposits / Withdrawals, bấm dòng mở chi tiết · History', '<code>Lịch sử</code>; hoặc Transaction History ở Position, nút lịch sử ở màn số tiền'],
     ['Chưa có giao dịch · HistoryEmpty', 'Tình huống <code>HistoryEmpty</code>'],
-    ['Tài khoản nhận tiền rút: đã duyệt / đang duyệt / bị từ chối · AccountsList', '<code>Rút · tài khoản nhận</code>, tình huống <code>AccountsList</code>; bấm dòng mở chi tiết'],
+    ['Tài khoản nhận tiền rút có logo: đã duyệt / đang duyệt / bị từ chối · AccountsList', '<code>Rút · tài khoản nhận</code>, tình huống <code>AccountsList</code>; bấm dòng mở chi tiết'],
+    ['Khách nước khác: SWIFT đang duyệt, USDT đã duyệt · AccountsListIntl', 'Tình huống <code>AccountsListIntl</code>'],
     ['Chưa có tài khoản · chưa KYC · KYC đang duyệt · AccountsEmpty, AccountsKycRequired, AccountsKycPending', 'Tình huống tương ứng'],
     ['KYC bị từ chối ("Fix verification" + "Contact support") / không đủ điều kiện (chỉ "Contact support") · AccountsKycRejected, AccountsNotEligible', 'Tình huống tương ứng'],
-    ['Chọn loại tài khoản · AddType', '<code>Rút · chọn loại tài khoản</code>; hoặc "Add account"'],
-    ['Form thẻ ngân hàng TQ / Alipay / ngân hàng ngoài TQ, tên chủ tài khoản khoá · AddForm, AddFormAlipay, AddFormIntl', '<code>Rút · thêm tài khoản</code>, tình huống tương ứng; hoặc chọn loại ở màn trước'],
+    ['Chọn loại tài khoản theo quốc tịch: thẻ TQ + Alipay / SWIFT + USDT · AddType, AddTypeIntl', '<code>Rút · chọn loại tài khoản</code>, tình huống tương ứng; hoặc "Add account"'],
+    ['Form thẻ ngân hàng TQ / Alipay / chuyển khoản quốc tế, logo ở tiêu đề, tên chủ tài khoản khoá · AddForm, AddFormAlipay, AddFormIntl', '<code>Rút · thêm tài khoản</code>, tình huống tương ứng'],
+    ['Form USDT: mạng TRC20 / ERC20, địa chỉ ví kiểm theo mạng, ảnh chứng minh · AddFormUsdt, AddFormUsdtErrors', 'Tình huống tương ứng; đổi mạng sang ERC20 để địa chỉ 0x… hợp lệ'],
     ['Form trống / lỗi field / ảnh tải lỗi · AddFormEmpty, AddFormErrors, AddFormUploadError', 'Tình huống tương ứng; gõ sai rồi rời ô để thấy lỗi'],
     ['Mã email: nhập / sai / hết hạn / khoá 30 phút · Otp, OtpError, OtpExpired, OtpLocked', '<code>Rút · mã email</code>, tình huống tương ứng; hoặc Continue ở form'],
     ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
-    ['Chi tiết: đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
-    ['Menu tạm Funds: Deposit / Withdraw / Withdrawal accounts / History · AppHome', '<code>Funds (menu tạm)</code>; hoặc Back ở màn Nạp, Rút, danh sách tài khoản, nút "Trade now"'],
-    ['Rút: tài khoản giao dịch (số Available), tài khoản nhận đã duyệt, nút Max · Withdraw', '<code>Rút · số tiền</code>, tình huống <code>Withdraw</code>'],
+    ['Chi tiết (dòng loại có logo): đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
+    ['Chi tiết khách nước khác: USDT đã duyệt / SWIFT đang duyệt · AccountDetailUsdt, AccountDetailSwiftPending', 'Tình huống tương ứng; hoặc bấm dòng ở <code>AccountsListIntl</code>'],
+    ['Rút: tài khoản giao dịch và tài khoản nhận là 2 ô mở sheet (chỉ tài khoản đã duyệt), nút Max · Withdraw, WithdrawSheetFrom, WithdrawSheetTo', '<code>Rút · số tiền</code>, tình huống tương ứng'],
+    ['Khách nước khác: nhận USDT → xác nhận → mã email → đã gửi → hoàn tất · WithdrawIntl, WithdrawConfirmIntl, OtpWithdrawIntl, WithdrawStatusIntlSubmitted, WithdrawStatusIntl', 'Tình huống <code>WithdrawIntl</code>, bấm Continue đi hết luồng'],
     ['Trống / dưới tối thiểu / vượt số có thể rút · WithdrawEmpty, WithdrawBelowMin, WithdrawOverAvailable', 'Tình huống tương ứng; hoặc gõ 5 / 1500 rồi rời ô'],
     ['Chặn: chưa KYC / KYC đang duyệt / chưa đủ khối lượng / chưa có tài khoản duyệt · WithdrawKycRequired, WithdrawKycPending, WithdrawVolume, WithdrawNoAccount', 'Tình huống tương ứng'],
     ['Chặn: KYC bị từ chối ("Fix verification" + "Contact support") / không đủ điều kiện (chỉ "Contact support") · WithdrawKycRejected, WithdrawNotEligible', 'Tình huống tương ứng'],
-    ['Xác nhận · WithdrawConfirm', '<code>Rút · xác nhận</code>; hoặc Continue ở màn số tiền'],
+    ['Xác nhận (dòng To có logo) · WithdrawConfirm, WithdrawConfirmIntl', '<code>Rút · xác nhận</code>, tình huống tương ứng; hoặc Continue ở màn số tiền'],
     ['Mã email, đang gửi, mất mạng · OtpWithdraw, OtpSubmitting, OtpNetworkError', '<code>Rút · mã email xác nhận</code>, tình huống tương ứng'],
     ['Đã gửi / đang xử lý (báo kết quả qua email) · WithdrawStatus, WithdrawStatusProcessing', '<code>Rút · trạng thái lệnh</code>, tình huống tương ứng; hoặc "Confirm withdrawal"'],
     ['Hoàn tất / bị từ chối (có lý do) / thất bại · WithdrawStatusCompleted, WithdrawStatusRejected, WithdrawStatusFailed', 'Tình huống tương ứng'],
@@ -7860,23 +8014,22 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   ];
   document.getElementById('ky-map').innerHTML = '<h2>Nạp · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
 
-  resetD0('DepositName'); resetD1('Main'); resetD2('DepositConfirm'); resetD3('DepositStatus'); resetH1('History'); S.b1 = 'AccountsList'; resetB3('AddForm'); resetB4('Otp'); S.b5 = 'AccountDetail'; resetC1('Withdraw'); resetC3('OtpWithdraw'); resetC4('WithdrawStatus'); S.view = 'dep1';
-  const v0 = q.get('d0'); if (v0 && SC_D0[v0]) { resetD0(v0); S.view = 'dep0'; }
+  resetD0('DepositName'); resetD1('Main'); resetD3('DepositStatus'); resetH1('History'); setB1('AccountsList'); resetB3('AddForm'); resetB4('Otp'); S.b5 = 'AccountDetail'; resetC1('Withdraw'); resetC3('OtpWithdraw'); resetC4('WithdrawStatus'); S.view = 'dep1';
+  const v0 = q.get('d0'); if (v0 && SC_D0[v0]) { resetD0(v0); S.view = 'dep0'; } if (v0 === 'DepositUsBlocked') S.view = 'usblock';
   const v1 = q.get('d1'); if (v1 && SC_D1[v1]) { resetD1(v1); S.view = 'dep1'; }
   resetPP('PtpCashier');
   const v3 = q.get('pp'); if (v3 && SC_PP[v3]) { resetPP(v3); S.view = 'ptp'; }
-  const v2 = q.get('d2'); if (v2 && SC_D2[v2]) { resetD2(v2); S.view = 'dep2'; }
   const v4 = q.get('d3'); if (v4 && SC_D3[v4]) { resetD3(v4); S.view = 'dep3'; }
   const v5 = q.get('h1'); if (v5 && SC_H1[v5]) { resetH1(v5); S.view = 'hist'; }
-  [['b1', SC_B1, v => { S.b1 = v; }, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, v => { S.b5 = v; }, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
+  [['b1', SC_B1, setB1, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, setB5, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
-  if (['wtype', 'wconf', 'funds'].includes(q.get('view'))) S.view = q.get('view');
+  if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
 </script>
 <!--rvfit--><style>
-/* owner 10 Dec: on a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+/* On a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
 @media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
   .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
 </style><script>
