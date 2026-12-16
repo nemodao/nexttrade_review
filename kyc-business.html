@@ -82,12 +82,15 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-ml > span { font-size: 13px; line-height: 18px; color: #A6A6AB; }
 .bz-ml .bz-seg { background: #232327; }
 .bz-ml .bz-seg button { padding: 7px 10px; }
+/* narrow screens: the panel sits under the phone, so say so at the top */
+.bz-below { display: none; margin: 0; font-size: 13px; line-height: 18px; color: #A6A6AB; text-align: center; }
 .bz-st { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; color: #fff; font-weight: 500; }
 @media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
 @media (max-width: 900px) {
   .bz-top { padding: 12px 16px; }
   .bz-main { flex-direction: column; align-items: center; gap: 20px; padding: 16px 12px 40px; }
   .bz-pan { width: 100%; max-width: 426px; position: static; }
+  .bz-below { display: block; margin-bottom: -8px; }
 }
 </style>
 <!--rvfit--><style>
@@ -121,6 +124,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
   <div class="bz-seg" id="bz-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
 </header>
 <main class="bz-main">
+  <p class="bz-below" data-t="below"></p>
   <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app"></iframe></div>
   <aside class="bz-pan" id="bz-pan"></aside>
 </main>
@@ -683,6 +687,7 @@ window.NT_KYC_STR = (() => {
   const $ = id => document.getElementById(id);
   const TX = {
     title: ['Xác minh danh tính · bản trải nghiệm', 'Identity verification walkthrough', '身份验证体验版'],
+    below: ['Gợi ý ở bên dưới ↓', 'Tips are below ↓', '提示在下方 ↓'],
     sub: ['Tự điền như một khách hàng thật', 'Fill it in as a real client would', '像真实客户一样填写'],
     introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
     intro1: ['Bấm [[Start KYC]] trên điện thoại và tự điền 3 bước tới khi nộp xong. Mọi nút đều hoạt động như app thật.',
