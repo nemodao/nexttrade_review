@@ -9625,7 +9625,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -9868,7 +9868,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec.classList || document.documentElement.classList).toggle('l-frozen', frozen());
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);

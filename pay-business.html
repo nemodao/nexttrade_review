@@ -137,7 +137,92 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
   <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app"></iframe></div>
   <aside class="bz-pan" id="bz-pan"></aside>
 </main>
-<script></script>
+<script>/* Panel text for the deposit and withdrawal walkthrough: field tips, values to try, the nationality block and the results that can
+   follow a submit. VI / EN / ZH; field names stay in English because the phone is in English. Sample values are made up. */
+window.BZH = (() => {
+  // field key (as the phone reports it) → [name on the phone, tip VI/EN/ZH, values to try]
+  // values to try: { ok, bad, why: [VI, EN, ZH] }
+  const F = {
+    nationality: ['Nationality', ['Quyết định ô tên, cách thanh toán và loại tài khoản nhận tiền.', 'Decides the name fields, the payment methods and the withdrawal account types.', '决定姓名栏位、支付方式以及收款账户类型。']],
+    ncn: ['Name in Chinese', ['Chỉ khách Trung Quốc. Chữ Hán, như trên giấy tờ tuỳ thân.', 'China only. Chinese characters, as on the ID.', '仅限中国客户。使用汉字，与身份证件一致。'],
+      { ok: '王小明', bad: 'Wang', why: ['Không phải chữ Hán', 'Not Chinese characters', '不是汉字'] }],
+    npy: ['Name in English letters (Pinyin)', ['Chỉ khách Trung Quốc. Chữ Latin như trên hộ chiếu.', 'China only. Latin letters as on the passport.', '仅限中国客户。使用拉丁字母，与护照一致。'],
+      { ok: 'WANG XIAOMING', bad: 'WÁNG XIǍOMÍNG', why: ['Có dấu thanh', 'Has tone marks', '带有声调符号'] }],
+    nen: ['Full name in English', ['Nước khác. Chữ tiếng Anh không dấu, như trên hộ chiếu.', 'Other countries. English letters without accents, as on the passport.', '其他国家。使用不带重音符号的英文字母，与护照一致。'],
+      { ok: 'NGUYEN VAN AN', bad: 'NGUYỄN VĂN AN', why: ['Có dấu', 'Has accents', '带有重音符号'] }],
+    toAccount: ['To account', ['Tài khoản giao dịch Real nhận tiền nạp.', 'Real trading account that receives the deposit.', '接收入金的 Real 交易账户。']],
+    amount: ['Amount', ['Bằng USD. Tối thiểu 20, tối đa 10.000 mỗi lần nạp (mức mẫu).', 'In USD. Min 20, max 10,000 per deposit (sample limits).', '以美元计。每笔入金最低 20、最高 10,000（示例限额）。'],
+      { ok: '100', bad: '10', why: ['Dưới mức tối thiểu', 'Below minimum', '低于最低金额'] }],
+    method: ['Payment method', ['Do đối tác thanh toán hiển thị. Trả từ tài khoản đứng tên chính bạn.', 'Shown by the payment partner. Pay from an account in your own name.', '由支付合作方显示。请使用本人名下的账户付款。']],
+    accountType: ['Account type', ['Trung Quốc: thẻ ngân hàng hoặc Alipay. Nước khác: chuyển khoản quốc tế (USD) hoặc USDT.', 'China: bank card or Alipay. Other countries: international bank transfer (USD) or USDT.', '中国：银行卡或支付宝。其他国家：国际银行转账（美元）或 USDT。']],
+    bank: ['Bank', ['Ngân hàng phát hành thẻ.', 'The bank that issued the card.', '发卡银行。']],
+    card: ['Card number', ['16–19 chữ số.', '16–19 digits.', '16–19 位数字。'],
+      { ok: '6217 0012 3456 7788', bad: '6222 0212 34', why: ['Quá ngắn', 'Too short', '位数太少'] }],
+    branch: ['Branch', ['Chi nhánh mở thẻ.', 'The branch where the card was opened.', '开户支行。']],
+    alipay: ['Alipay account', ['Số điện thoại hoặc email.', 'Phone number or email.', '手机号或邮箱。'], { ok: '13812345678' }],
+    country: ['Bank country', ['Nước của ngân hàng nhận tiền.', 'The country of the receiving bank.', '收款银行所在国家。']],
+    bankName: ['Bank name', ['Như ngân hàng ghi.', 'As given by the bank.', '以银行提供的为准。']],
+    accountNo: ['Account number or IBAN', ['Như ngân hàng ghi.', 'As given by the bank.', '以银行提供的为准。']],
+    swift: ['SWIFT / BIC', ['Như ngân hàng ghi. 8 hoặc 11 ký tự.', 'As given by the bank. 8 or 11 characters.', '以银行提供的为准。8 位或 11 位。'],
+      { ok: 'DBSSSGSG', bad: 'DBS1', why: ['Sai độ dài', 'Wrong length', '长度不对'] }],
+    network: ['Network', ['Địa chỉ TRC20 bắt đầu bằng T (34 ký tự). Địa chỉ ERC20 bắt đầu bằng 0x (42 ký tự).', 'TRC20 address starts with T (34 characters). ERC20 address starts with 0x (42 characters).', 'TRC20 地址以 T 开头（34 位）。ERC20 地址以 0x 开头（42 位）。']],
+    address: ['Wallet address', ['Địa chỉ TRC20 bắt đầu bằng T (34 ký tự). Địa chỉ ERC20 bắt đầu bằng 0x (42 ký tự).', 'TRC20 address starts with T (34 characters). ERC20 address starts with 0x (42 characters).', 'TRC20 地址以 T 开头（34 位）。ERC20 地址以 0x 开头（42 位）。']],
+    proof: ['Proof of account', ['Ảnh chụp có tên chủ tài khoản và tài khoản. Mọi tài khoản mới đều được kiểm tra.', 'Screenshot showing the holder name and the account. Every new account is reviewed.', '能看到户名和账户信息的截图。每个新账户都会经过审核。']],
+    code: ['Email code', ['6 chữ số gửi qua email. Trong bản thử, 6 chữ số bất kỳ đều được; 000000 sẽ báo lỗi.', '6 digits sent by email. In this demo any 6 digits work; 000000 shows an error.', '通过邮件发送的 6 位数字。本演示中任意 6 位数字均可；000000 会显示错误。'],
+      { ok: '123456', bad: '000000', why: ['Mã sai để thử', 'Demo wrong code', '演示用错误验证码'] }],
+    wfrom: ['From account', ['Tài khoản giao dịch Real bị trừ tiền.', 'The Real trading account the money comes from.', '扣款的 Real 交易账户。']],
+    wto: ['To', ['Tài khoản nhận tiền đã được duyệt.', 'An approved withdrawal account.', '已审核通过的收款账户。']],
+    wamt: ['Withdraw amount', ['Bằng USD, tối đa số dư có thể rút. Tối thiểu 10, tối đa 5.000 mỗi lần rút (mức mẫu).', 'In USD, up to the available balance. Min 10, max 5,000 per withdrawal (sample limits).', '以美元计，不超过可用余额。每笔出金最低 10、最高 5,000（示例限额）。'],
+      { ok: '100', bad: '1500', why: ['Vượt số có thể rút (1.250)', 'More than available (1,250)', '超过可用余额（1,250）'] }]
+  };
+  const TRC = 'TXa3bH7mQp2LwR5sNcV8yKdE4fGjZt9kQe', ERC = '0x52908400098527886E0F7030069857D2E4169EE7';
+  // the wallet address values follow the network picked on the phone
+  const samples = (field, net) => field !== 'address' ? (F[field] || [])[2] || null
+    : net === 'ERC20' ? { ok: ERC, bad: TRC, why: ['Địa chỉ TRC20 trên mạng ERC20', 'TRC20 address on ERC20', '在 ERC20 网络上填了 TRC20 地址'] }
+      : { ok: TRC, bad: ERC, why: ['Địa chỉ ERC20 trên mạng TRC20', 'ERC20 address on TRC20', '在 TRC20 网络上填了 ERC20 地址'] };
+
+  const T = {
+    fieldH: ['Ô đang chọn', 'This field', '当前栏位'],
+    ok: ['Đúng', 'Valid', '正确'], bad: ['Sai', 'Invalid', '错误'],
+    copy: ['Chép', 'Copy', '复制'], copied: ['Đã chép', 'Copied', '已复制'],
+    fill: ['Điền mẫu', 'Fill example', '填入示例'],
+    tryTip: ['Dán giá trị sai vào ô rồi rời ô để thấy lỗi.', 'Paste the invalid value into the field and leave it to see the error.', '把错误值粘贴到栏位后离开该栏位，即可看到错误提示。'],
+    pick: ['Bấm vào một ô trên điện thoại để xem gợi ý.', 'Tap a field on the phone to see its tip.', '点击手机上的栏位查看提示。'],
+    bonusH: ['Thưởng nạp lần đầu', 'First-deposit bonus', '首次入金奖励'],
+    bonus: ['Ví dụ về một khuyến mãi nạp lần đầu. Số tiền là mẫu.', 'Example of a first-deposit promotion. Amounts are samples.', '首次入金促销示例。金额均为示例。'],
+    natH: ['Quốc tịch quyết định phần sau', 'Nationality decides what comes next', '国籍决定后续流程'],
+    cCn: ['Trung Quốc', 'China', '中国'], cOt: ['Nước khác', 'Other countries', '其他国家'],
+    rName: ['Tên', 'Name', '姓名'], rPay: ['Cách nạp', 'Deposit with', '入金方式'], rAcc: ['Nhận tiền rút về', 'Withdraw to', '出金到'],
+    cnName: ['Tên chữ Hán + Pinyin', 'Chinese characters + Pinyin', '汉字 + 拼音'], otName: ['Tên tiếng Anh', 'Name in English', '英文姓名'],
+    cnPay: ['Alipay, WeChat Pay, UnionPay, thẻ ngân hàng', 'Alipay, WeChat Pay, UnionPay, bank card', '支付宝、微信支付、云闪付、银行卡'], otPay: ['Visa / Mastercard, USDT', 'Visa / Mastercard, USDT', 'Visa / Mastercard、USDT'],
+    cnAcc: ['Thẻ ngân hàng, Alipay', 'Bank card, Alipay', '银行卡、支付宝'], otAcc: ['Chuyển khoản quốc tế (USD), USDT', 'International bank transfer (USD), USDT', '国际银行转账（美元）、USDT'],
+    inv: ['Thử như khách đến từ:', 'Try as a client from:', '以下列国家客户身份体验：'],
+    us: ['Hoa Kỳ: không nạp được.', 'United States: deposits are not available.', '美国：暂不支持入金。'],
+    natLater: ['Quốc tịch được chọn ở màn “Your name” khi nạp lần đầu. Trước đó, điện thoại hiển thị một khách từ Trung Quốc.', 'Nationality is set on “Your name” at your first deposit. Until then the phone shows a client from China.', '国籍在首次入金时的 “Your name” 页面设置。在此之前，手机显示的是一位来自中国的客户。'],
+    outH: ['Tiếp theo có thể xảy ra', 'What can happen next', '接下来可能发生'],
+    outLead: ['Mỗi nút mở một tab mới với dữ liệu bạn vừa nhập. Kết quả được báo cho khách qua email.', 'Each button opens a new tab with what you just entered. The client gets the result by email.', '每个按钮都会在新标签页中打开，并使用你刚填写的内容。结果会通过邮件通知客户。'],
+    outNow: ['Tab này đang mở', 'This tab shows', '本标签页显示'],
+    outSample: ['Tab này không tìm thấy dữ liệu bạn nhập, nên điện thoại dùng khách mẫu.', 'This tab has no entries of yours, so the phone uses a sample client.', '本标签页没有你填写的内容，因此手机使用示例客户。'],
+    when: ['Khi', 'When', '何时'], open: ['đang xem', 'open here', '正在查看'],
+    nextAcc: ['Tiếp theo: bấm Withdrawal để thêm tài khoản nhận tiền.', 'Next: tap Withdrawal to add an account.', '下一步：点击 Withdrawal 添加收款账户。'],
+    nextWd: ['Tiếp theo: bấm Withdrawal để rút tiền.', 'Next: tap Withdrawal to withdraw.', '下一步：点击 Withdrawal 出金。'],
+    nextDone: ['Bạn đã đi hết hành trình. Mở một kết quả ở trên, hoặc thử quốc gia khác.', 'You\'ve done the whole journey. Open a result, or try another country.', '你已完成整个流程。可以查看结果，或换一个国家试试。']
+  };
+  // the results after a submit: key → [group, name on the phone, what the client sees VI/EN/ZH, when it happens VI/EN/ZH]
+  const OUT = [
+    ['depOk', 'dep', 'Deposit completed', ['Tiền vào tài khoản Real.', 'The money is in the Real account.', '资金已到 Real 账户。'], ['Thanh toán xong.', 'The payment went through.', '付款成功。']],
+    ['depReview', 'dep', 'Under review', ['Đã trả tiền, lệnh chờ kiểm tra.', 'Paid; the order is being checked.', '已付款，订单正在审核。'], ['Tên người trả không khớp tên khách.', 'The payer\'s name doesn\'t match the client\'s.', '付款人姓名与客户姓名不一致。']],
+    ['depRefund', 'dep', 'Deposit refunded', ['Tiền trả về tài khoản đã trả.', 'The money goes back to the account it was paid from.', '资金退回付款账户。'], ['Kiểm tra xong, không nhận.', 'Checked and not accepted.', '审核后未被接受。']],
+    ['depExpired', 'dep', 'Deposit expired', ['Hết hạn, có nút New deposit.', 'Expired, with a New deposit button.', '已过期，可点击 New deposit 重新入金。'], ['Không trả trong thời gian cho phép.', 'Not paid in time.', '未在规定时间内付款。']],
+    ['accOk', 'acc', 'Account approved', ['Dùng được để rút.', 'Ready to use for withdrawals.', '可用于出金。'], ['Đã duyệt.', 'Approved.', '审核通过。']],
+    ['accRej', 'acc', 'Account rejected', ['Lý do và nút thêm tài khoản mới.', 'The reason, and a button to add a new account.', '显示原因，并可添加新账户。'], ['Ảnh không đủ thông tin.', 'The photo doesn\'t show enough.', '截图信息不足。']],
+    ['wdOk', 'wd', 'Withdrawal completed', ['Đã chi, có số tiền nhận.', 'Paid out, with the amount received.', '已出款，显示到账金额。'], ['Đã chuyển.', 'The transfer is sent.', '转账已发出。']],
+    ['wdRej', 'wd', 'Withdrawal rejected', ['Tiền trả về tài khoản Real, có lý do.', 'The money returns to the Real account, with a reason.', '资金退回 Real 账户，并说明原因。'], ['Cần kiểm tra thêm.', 'More checks are needed.', '需要进一步审核。']],
+    ['wdFail', 'wd', 'Withdrawal failed', ['Tiền vẫn ở tài khoản Real.', 'The money stays in the Real account.', '资金仍在 Real 账户。'], ['Chuyển không thành.', 'The transfer didn\'t go through.', '转账未成功。']]
+  ];
+  return { F, T, OUT, samples };
+})();
+</script>
 <script>/* NextTrade deposit and withdrawal walkthrough for business viewers. The phone is pay.html?biz=1 (the same screens and rules as the
    detailed Pay prototype); this page only listens to where the viewer is and explains it. Panel text in VI / EN / ZH; the phone is English. */
 (() => {
@@ -192,11 +277,17 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
   const L = () => LANGS.indexOf(lang), t = k => TX[k][L()];
   const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // a walkthrough key for this tab (letters and digits only); the phone keeps the viewer's entries under it in this browser
+  const H = window.BZH, qs = new URLSearchParams(location.search);
+  let OUT = H.OUT.some(o => o[0] === qs.get('o')) ? qs.get('o') : null;
+  const K0 = (qs.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16), N0 = /^[A-Z]{2}$/.test(qs.get('n') || '') ? qs.get('n') : '';
   let sid = null; try { sid = sessionStorage.getItem('ntpay-sid'); } catch (e) {}
   const newSid = () => { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntpay-sid', sid); } catch (e) {} };
-  if (!sid || !/^[a-z0-9]{1,16}$/.test(sid)) newSid();
-  const frameSrc = () => 'pay.html?biz=1&k=' + encodeURIComponent(sid);
+  if (OUT || !sid || !/^[a-z0-9]{1,16}$/.test(sid)) newSid();
+  // the walkthrough a result tab reads: the one it was opened from
+  const dataKey = () => OUT && K0 ? K0 : sid;
+  const frameSrc = () => 'pay.html?biz=1&k=' + encodeURIComponent(dataKey()) + (OUT ? '&o=' + OUT + (N0 ? '&n=' + N0 : '') : '');
   const hashOf = () => '#l=' + lang;
+  const ht = k => H.T[k][L()];
   let st = { area: 'start', view: 'pos', gate: 'noAccount', done: {} };
   const fr = $('bz-fr');
 
@@ -211,29 +302,77 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
   const journey1 = (li, d, on) => li(1, 's1', d.dep, on === 1) + li(2, 's2', d.acc, on === 2) + li(3, 's3', d.wd, on === 3);
   function stateCard() {
     const b = s => '<button class="bz-sb" data-state="' + s[0] + '" aria-pressed="' + (st.gate === s[0]) + '"><b>' + s[1][L()] + '</b><span>' + esc(s[2][L()]) + '</span></button>';
-    return '<section class="bz-card bz-hl"><h2>' + t('stateH') + '</h2><p>' + t('stateLead') + '</p><div class="bz-states">' + STATES.map(b).join('') + '</div></section>';
+    return '<section class="bz-card bz-hl"><h2>' + t('stateH') + '</h2><p>' + t('stateLead') + '</p>' + (st.named ? '' : '<p class="bz-hl-tip">' + ht('natLater') + '</p>') +
+      '<div class="bz-states">' + STATES.map(b).join('') + '</div></section>';
+  }
+  // the field the viewer is on: its tip, the values to try (Copy), and Fill example when the phone has one
+  function fieldCard() {
+    const f = st.field && H.F[st.field];
+    if (!f) return '';
+    const x = H.samples(st.field, st.network), num = (k, v, why) => '<div class="bz-num"><span>' + ht(k) + (why ? ' · ' + esc(why[L()]) : '') + '</span><code>' + esc(v) + '</code>' +
+      '<button class="bz-copy" data-copy="' + esc(v) + '">' + ht('copy') + '</button></div>';
+    return '<section class="bz-card"><div class="bz-now">' + ht('fieldH') + '</div><h2>' + esc(f[0]) + '</h2><p>' + esc(f[1][L()]) + '</p>' +
+      (x ? '<div class="bz-out">' + num('ok', x.ok) + (x.bad ? num('bad', x.bad, x.why) : '') + '</div>' + (x.bad ? '<p class="bz-tip">' + ht('tryTip') + '</p>' : '') : '') +
+      (st.example ? '<div class="bz-ex"><span><code>' + esc(st.example) + '</code></span><button class="bz-fill" data-fill="' + esc(st.field) + '">' + ht('fill') + '</button></div>' : '') + '</section>';
+  }
+  const bonusCard = () => st.bonus && !st.field ? '<section class="bz-card"><h2>' + ht('bonusH') + '</h2><p>' + ht('bonus') + '</p></section>' : '';
+  // "Your name": China or another country, and a quick pick on the phone
+  function natCard() {
+    const tr = (k, a, b) => '<tr><td>' + ht(k) + '</td><td>' + ht(a) + '</td><td>' + ht(b) + '</td></tr>';
+    const pick = (c, n) => '<button class="bz-pick' + (st.nat === c ? ' is-on' : '') + '" data-nat="' + c + '">' + n[L()] + '</button>';
+    return '<section class="bz-card bz-hl"><h2>' + ht('natH') + '</h2><table class="bz-tb"><tr><th></th><th>' + ht('cCn') + '</th><th>' + ht('cOt') + '</th></tr>' +
+      tr('rName', 'cnName', 'otName') + tr('rPay', 'cnPay', 'otPay') + tr('rAcc', 'cnAcc', 'otAcc') + '</table>' +
+      '<div class="bz-inv"><p>' + ht('inv') + '</p><div>' + pick('CN', ['Trung Quốc', 'China', '中国']) + pick('VN', ['Việt Nam', 'Vietnam', '越南']) + pick('MY', ['Malaysia', 'Malaysia', '马来西亚']) +
+      pick('SG', ['Singapore', 'Singapore', '新加坡']) + '</div></div><p class="bz-hl-tip">' + ht('us') + '</p></section>';
+  }
+  // after a submit (or in a result tab): what can happen next, each in a new tab with this walkthrough's data
+  function outCard() {
+    const g = OUT ? H.OUT.find(o => o[0] === OUT)[1] : st.view === 'dep3' ? 'dep' : st.view === 'wdet' && st.st === 'AccountSubmitted' ? 'acc' : st.view === 'wst' && st.st === 'submitted' ? 'wd' : null;
+    if (!g) return '';
+    const href = k => 'pay-business.html?o=' + k + '&k=' + encodeURIComponent(dataKey()) + (st.nat ? '&n=' + st.nat : '') + '#l=' + lang;
+    const a = o => {
+      const body = '<b>' + esc(o[2]) + '</b><span>' + esc(o[3][L()]) + '</span><span>' + ht('when') + (lang === 'zh' ? '：' : ': ') + esc(o[4][L()]) + '</span>';
+      return o[0] === OUT ? '<div class="bz-oa is-off">' + body + '<i>' + ht('open') + '</i></div>' : '<a class="bz-oa" href="' + href(o[0]) + '" target="_blank" rel="noopener">' + body + '<i>↗</i></a>';
+    };
+    return '<section class="bz-card bz-hl"><h2>' + ht(OUT ? 'outNow' : 'outH') + '</h2><p>' + ht('outLead') + '</p>' + (OUT && st.real === false ? '<p class="bz-hl-tip">' + ht('outSample') + '</p>' : '') +
+      '<div class="bz-out">' + H.OUT.filter(o => o[1] === g).map(a).join('') + '</div></section>';
   }
   const againCard = () => '<section class="bz-card"><div class="bz-out"><button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
   function render() {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
-    const intro = '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
+    const d = st.done || {}, next = d.wd ? 'nextDone' : d.acc ? 'nextWd' : d.dep ? 'nextAcc' : null;
+    const intro = '<section class="bz-card"><h2>' + t('introH') + '</h2>' + (next ? '<p class="bz-st">' + ht(next) + '</p>' : '<p>' + t('intro1') + '</p><p>' + t('intro2') + '</p>') + '</section>' +
       '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li><li>' + t('rule3') + '</li><li>' + t('rule4') + '</li></ul></section>';
-    $('bz-pan').innerHTML = journey() + (st.area === 'acc' || st.area === 'wd' ? stateCard() : st.area === 'start' ? intro : '') + againCard();
+    const wdPart = st.area === 'acc' || st.area === 'wd';
+    $('bz-pan').innerHTML = journey() + outCard() + (st.view === 'dep0' ? natCard() : '') + fieldCard() + bonusCard() + (wdPart ? stateCard() : st.area === 'start' ? intro : '') + againCard();
   }
   // only to the phone frame, same origin
   const send = m => { try { fr.contentWindow.postMessage(m, location.origin === 'null' ? '*' : location.origin); } catch (e) {} };
   $('bz-pan').addEventListener('click', e => {
     const s = e.target.closest('[data-state]'); if (s) { st.gate = s.dataset.state; send({ cmd: 'state', v: st.gate }); render(); return; }
+    const f = e.target.closest('[data-fill]'); if (f) { send({ cmd: 'fill', field: f.dataset.fill }); return; }
+    const n = e.target.closest('[data-nat]'); if (n) { send({ cmd: 'nat', v: n.dataset.nat }); return; }
+    const c = e.target.closest('[data-copy]'); if (c) { copy(c); return; }
     // Try another country: this tab starts again on Position with nothing filled in, under a new key
-    if (e.target.closest('#bz-again')) { try { localStorage.removeItem('ntpay:' + sid); } catch (err) {} newSid(); st = { area: 'start', view: 'pos', gate: 'noAccount', done: {} }; fr.src = frameSrc(); render(); }
+    if (e.target.closest('#bz-again')) {
+      try { localStorage.removeItem('ntpay:' + sid); } catch (err) {} newSid(); OUT = null; history.replaceState(null, '', location.pathname + hashOf());
+      st = { area: 'start', view: 'pos', gate: 'noAccount', done: {} }; fr.src = frameSrc(); render();
+    }
   });
+  // Copy: the clipboard where allowed, else select the value so the viewer can copy it
+  function copy(b) {
+    const v = b.dataset.copy, done = () => { b.textContent = ht('copied'); setTimeout(() => { b.textContent = ht('copy'); }, 1400); };
+    const sel = () => { const c = b.parentNode.querySelector('code'); const r = document.createRange(); r.selectNodeContents(c); const w = getSelection(); w.removeAllRanges(); w.addRange(r); };
+    try { navigator.clipboard.writeText(v).then(done, sel); } catch (e) { sel(); }
+  }
   $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', hashOf()); render(); });
   // only the phone frame, same origin, only its own message type
   addEventListener('message', e => {
     const m = e.data; if (!m || typeof m !== 'object' || m.type !== 'nt-pay' || e.source !== fr.contentWindow || (location.origin !== 'null' && e.origin !== location.origin)) return;
-    Object.assign(st, { area: m.area, view: m.view, field: m.field, nat: m.nat, named: m.named, intl: m.intl, gate: m.gate, wk: m.wk, ftype: m.ftype, pp: m.pp, st: m.st, done: m.done || {} });
+    Object.assign(st, { area: m.area, view: m.view, field: m.field, nat: m.nat, named: m.named, intl: m.intl, gate: m.gate, wk: m.wk, ftype: m.ftype, pp: m.pp, st: m.st, done: m.done || {},
+      bonus: m.bonus, network: m.network, example: typeof m.example === 'string' ? m.example : null, real: m.real });
     render();
   });
   fr.src = frameSrc();

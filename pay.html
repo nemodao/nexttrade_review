@@ -5874,13 +5874,16 @@ html[data-biz] .dev { margin: 0; }
 .ky-intro { padding: var(--space-card-pad); border-radius: var(--radius-box); display: grid; gap: 4px; }
 .ky-intro b { font: var(--type-card-title); letter-spacing: var(--type-card-title-ls); color: var(--c-t1); font-weight: 600; }
 .ky-intro span { font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
-.ky-prog { display: grid; gap: 8px; margin-top: -8px; }
-.ky-prog:first-child { margin-top: 4px; }
-.ky-prog-l { display: flex; justify-content: space-between; gap: 12px; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); }
-.ky-prog-l b { font: var(--type-small-em); color: var(--c-t1); }
-.ky-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--flow-progress-gap); }
-.ky-bars i { height: var(--flow-progress-height); border-radius: var(--flow-progress-radius); background: var(--flow-progress-track); }
-.ky-bars i.on { background: var(--flow-progress-fill); }
+.ky-prog { flex: none; padding: 2px var(--space-gutter) var(--flow-header-to-progress); }
+.ky-prog ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ky-prog li { display: grid; gap: 8px; min-width: 0; }
+.ky-prog li i { height: var(--flow-progress-height); border-radius: var(--flow-progress-radius); background: var(--flow-progress-track); }
+.ky-prog li.is-done i, .ky-prog li.is-on i { background: var(--flow-progress-fill); }
+.ky-prog span { display: flex; align-items: center; gap: 4px; min-width: 0; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t3); }
+.ky-prog em { font-style: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ky-prog .k-icon { --k-icon: 12px; --k-icon-stroke: 2.5; flex: none; color: var(--c-accent-text); }
+.ky-prog li.is-done span { color: var(--c-t2); }
+.ky-prog li.is-on span { font: var(--type-small-em); color: var(--c-t1); }
 
 /* page title */
 .ky-h { display: grid; gap: 4px; }
@@ -5898,7 +5901,8 @@ html[data-biz] .dev { margin: 0; }
 .ky-grp { display: flex; flex-direction: column; gap: var(--flow-field-label-gap); }
 .ky-grp-l { font: var(--type-label-em); letter-spacing: var(--type-label-em-ls); color: var(--c-t1); }
 .ky-tf { cursor: text; }
-.ky-tf:focus-within:not(.f-ring-err) { box-shadow: inset 0 0 0 var(--field-focus-rim-width) var(--field-focus-rim); }
+/* focus: the solid focus rim replaces the sweep rim in the same ring (::after), never a second line under it */
+.ky-tf.k-rim:focus-within::after { background: var(--field-focus-rim); padding: var(--field-focus-rim-width); }
 .ky-inp { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; padding: 0; background: none; color: var(--field-value-color);
   font: var(--type-body); letter-spacing: var(--type-body-ls); font-size: 16px; caret-color: var(--field-caret); }
 .ky-inp::placeholder { color: var(--field-placeholder); }
@@ -6171,6 +6175,21 @@ html[data-biz] .dev { margin: 0; }
 .ky-dp .dp-foot { flex: none; padding: 16px var(--space-gutter) calc(var(--flow-foot-pad-bottom) + 8px); }
 .scr[data-w="360"] .ky-dp .dp-foot { padding-bottom: var(--flow-foot-pad-bottom); }
 .ky-dd.is-off { cursor: default; }
+
+/* select-all-that-apply pills (source of money, products): wrap onto new lines; chosen = accent tone + tick */
+.ky-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ky-pill { --k-swell: var(--choice-pill-swell); display: inline-flex; align-items: center; gap: 6px; min-height: var(--choice-pill-height); max-width: 100%; box-sizing: border-box;
+  padding: 8px var(--choice-pill-pad-x); border-radius: var(--choice-pill-radius); background: var(--choice-pill-fill-on-page); color: var(--c-t1);
+  font: var(--choice-pill-label); letter-spacing: var(--choice-pill-label-ls); cursor: pointer; user-select: none; }
+.ky-pill span { min-width: 0; }
+.ky-pill.is-on { background: var(--c-accent-soft); color: var(--c-accent-text); box-shadow: inset 0 0 0 1px var(--choice-pill-selected-rim); }
+.ky-pill .k-icon { --k-icon: var(--choice-pill-check-icon); --k-icon-stroke: 2.5; flex: none; margin-left: -2px; }
+
+.ky-pills ~ * { margin-top: 8px; }
+
+/* Business: the app's own Home / Profile page fills the screen (its status bar is hidden; this phone's own stays on top) */
+.ky.ky-app { padding-top: 0; }
+.ky-app-fr { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--c-bg); }
 
 /* ===== Deposit and Withdraw: pieces on top of the KYC base ===== */
 /* header with a button on both sides: title centred between them */
@@ -6849,7 +6868,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -7606,7 +7625,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const tone = t[0] === 'is-ok' ? '' : t[0];
     return '<div class="ky">' + head(null, 'Deposit', ['x', 'close', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + t[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(t[1]) + '</div></div>' +
-      '<h1>' + t[2] + '</h1>' + (t[3] ? '<p>' + t[3] + '</p>' : '') +
+      '<h1>' + t[2] + '</h1>' + (t[3] ? '<p>' + (BIZ && S.intl ? t[3].replace('w•••', 'n•••') : t[3]) + '</p>' : '') +
       '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', '<span class="py-to">' + logo(r.lg || 'alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', r.to || 'Real 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn(t[5], t[6]) + btn('View history', 'hist', 'glass') + '</div></div>';
   }
@@ -7909,7 +7928,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
   // "Ready to withdraw" with nothing added yet: the nationality's sample account, in the viewer's name
   let SAMPLE = null;
-  const sampleAcct = () => SAMPLE || (SAMPLE = Object.assign(B.nat === 'CN' ? bizAcct('cnBank', FILLED.cnBank, 'approved') : bizAcct('usdt', FILLED.usdt, 'approved'), { sample: true }));
+  const sampleAcct = () => SAMPLE || (SAMPLE = Object.assign((B.nat || 'CN') === 'CN' ? bizAcct('cnBank', FILLED.cnBank, 'approved') : bizAcct('usdt', FILLED.usdt, 'approved'), { sample: true }));
   const approved = () => B.accts.filter(a => a.status === 'approved').pop();
   const bizPayee = () => approved() || sampleAcct();
   const TAGS = { approved: ['Approved', 'up'], review: ['Under review', 'warn'], rejected: ['Rejected', 'down'] };
@@ -7947,18 +7966,75 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function bizWithdraw() {
     const v = wvals(), p = bizPayee(), id = 'W20261216' + String(++B.n).padStart(6, '0');
     WREC[id] = { amount: fmt(v.n) + ' USD', paidOut: p.ccy === 'CNY' ? '¥' + fmt(v.n * 7.1) : p.ccy === 'USDT' ? fmt(v.n) + ' USDT' : fmt(v.n) + ' USD', created: '16 Dec 2026, 11:' + String(10 + B.n).slice(-2), intl: S.intl, p, from: v.cur.label };
-    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Processing', tag: 'info', go: id });
+    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Submitted', tag: 'warn', go: id });
     S.view = 'wst'; S.wst = 'submitted'; S.wrec = id; S.c4 = null; B.wd = id; bizSave();
   }
   // the details stay in this browser only (same origin, a key per walkthrough); nothing goes over the network or into the address
   const BZK = (q.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
+  const OUTS = { depOk: 'success', depReview: 'review', depRefund: 'refunded', depExpired: 'expired', accOk: 'approved', accRej: 'rejected', wdOk: 'completed', wdRej: 'rejected', wdFail: 'failed' };
+  const BZO = BIZ && OUTS[q.get('o')] ? q.get('o') : null;
+  const DEP_TAG = { success: ['Completed', 'up'], review: ['Under review', 'warn'], refunded: ['Refunded', 'neutral'], expired: ['Expired', 'neutral'] };
+  const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Failed', 'down'] };
+  function bzOpen(o) {
+    let b = null; try { b = BZK && JSON.parse(localStorage.getItem('ntpay:' + BZK)); } catch (e) {}
+    const n = (q.get('n') || '').toUpperCase(), nat = b && b.nat ? b.nat : NATS.some(c => c[0] === n) && n !== 'US' ? n : 'CN';
+    B.real = !!(b && b.nat); B.nat = nat; B.named = true; S.nat = nat; S.intl = nat !== 'CN';
+    S.ncn = b ? b.ncn || '' : nat === 'CN' ? '王小明' : ''; S.npy = b ? b.npy || '' : nat === 'CN' ? 'WANG XIAOMING' : ''; S.nen = b ? b.nen || '' : nat === 'CN' ? '' : 'NGUYEN VAN AN';
+    B.deposited = true; B.accts = b && b.accts ? b.accts.filter(a => !a.sample) : []; B.n = 10;
+    // the deposit: the viewer's own order, or a 100 USD sample paid by the nationality's first method
+    const dep = b && b.dep ? b.dep : { id: 'D20261216000001', r: { amount: '100.00 USD', paid: S.intl ? '$100.00 · Visa / Mastercard' : '¥730.00 · Alipay', lg: S.intl ? 'visa' : 'alipay', to: ACCS[0].label, created: '16 Dec 2026, 10:11' } };
+    REC[dep.id] = dep.r; S.ord = dep.id;
+    const dk = OUTS[o];
+    B.tx = [{ d: 'dep', amount: '+' + dep.r.amount, meta: dep.id + ' · 16 Dec, 10:11', status: 'Processing', tag: 'info', go: dep.id }];
+    if (o.indexOf('dep') === 0) {
+      REC[dep.id].st = dk; B.tx[0].status = DEP_TAG[dk][0]; B.tx[0].tag = DEP_TAG[dk][1]; if (dk === 'expired') B.deposited = false;
+      S.view = 'dep3'; S.st = dk; S.rec = dep.id; return;
+    }
+    // an account or a withdrawal: the deposit went through, and there is an account (the viewer's last, or the sample)
+    B.tx[0].status = 'Completed'; B.tx[0].tag = 'up'; REC[dep.id].st = 'success';
+    const acc = B.accts[B.accts.length - 1] || Object.assign(sampleAcct(), { sample: false, status: 'review' });
+    if (!B.accts.includes(acc)) B.accts.push(acc);
+    if (o.indexOf('acc') === 0) { acc.status = dk; if (dk === 'approved') B.gate = 'ready'; S.view = 'wdet'; S.bacc = acc.id; S.b5 = null; return; }
+    // a withdrawal: to an approved account
+    acc.status = 'approved'; B.gate = 'ready';
+    const wd = b && b.wd ? b.wd : null, id = wd ? wd.id : 'W20261216000003';
+    WREC[id] = wd ? wd.r : { amount: '100.00 USD', paidOut: acc.ccy === 'CNY' ? '¥710.00' : acc.ccy === 'USDT' ? '100.00 USDT' : '100.00 USD', created: '16 Dec 2026, 11:13', intl: S.intl, p: acc, from: ACCS[0].label };
+    B.wd = id; B.tx.unshift({ d: 'wd', amount: '−' + WREC[id].amount, meta: id + ' · 16 Dec, 11:13', status: WD_TAG[dk][0], tag: WD_TAG[dk][1], go: id });
+    S.view = 'wst'; S.wst = dk; S.wrec = id;
+  }
   function bizSave() {
-    if (!BZK) return;
+    if (!BZK || BZO) return; // a result tab only reads the walkthrough it was opened from
     try { localStorage.setItem('ntpay:' + BZK, JSON.stringify({ t: Date.now(), nat: B.nat, ncn: S.ncn, npy: S.npy, nen: S.nen, deposited: B.deposited, accts: B.accts, dep: S.ord && REC[S.ord] ? { id: S.ord, r: REC[S.ord] } : null,
         wd: B.wd && WREC[B.wd] ? { id: B.wd, r: WREC[B.wd] } : null }));
       for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (!key || key.indexOf('ntpay:') || key === 'ntpay:' + BZK) continue;
         let old = true; try { old = Date.now() - JSON.parse(localStorage.getItem(key)).t > 864e5; } catch (e) {} if (old) localStorage.removeItem(key); }
     } catch (e) {}
+  }
+  // "Fill example" on the panel: [the value it shows, how the phone puts it in]; the same rules as the screen check it
+  const ERC = '0x52908400098527886E0F7030069857D2E4169EE7';
+  function example(f) {
+    const fv = (k, v) => () => { S.fv[k] = v; S.ft[k] = true; S.b3 = null; S.dd = null; };
+    switch (f) {
+      case 'ncn': return S.nat === 'CN' ? ['王小明', () => { S.ncn = '王小明'; S.nT.ncn = true; }] : null;
+      case 'npy': return S.nat === 'CN' ? ['WANG XIAOMING', () => { S.npy = 'WANG XIAOMING'; S.nT.npy = true; }] : null;
+      case 'nen': return S.nat && S.nat !== 'CN' ? ['NGUYEN VAN AN', () => { S.nen = 'NGUYEN VAN AN'; S.nT.nen = true; }] : null;
+      case 'amount': return ['100', () => { S.amount = '100'; S.touched = true; }];
+      case 'bank': return ['CCB 建设银行', fv('bank', 'CCB')];
+      case 'card': return ['6217 0012 3456 7788', fv('card', '6217 0012 3456 7788')];
+      case 'branch': return ['Shanghai Xuhui Branch', fv('branch', 'Shanghai Xuhui Branch')];
+      case 'alipay': return ['13812345678', fv('alipay', '13812345678')];
+      case 'country': return ['Singapore', fv('country', 'SG')];
+      case 'bankName': return ['DBS Bank', fv('bankName', 'DBS Bank')];
+      case 'accountNo': return ['072 345 7781', fv('accountNo', '072 345 7781')];
+      case 'swift': return ['DBSSSGSG', fv('swift', 'DBSSSGSG')];
+      case 'network': return ['TRC20 (Tron)', fv('network', 'TRC20')];
+      case 'address': { const erc = S.fv.network === 'ERC20', x = erc ? ERC : FILLED.usdt.address;
+        return [x, () => { if (!S.fv.network) S.fv.network = 'TRC20'; fv('address', x)(); }]; }
+      case 'proof': return ['proof.jpg', () => { S.psheet = false; S.up = 'done'; S.b3 = null; }];
+      case 'code': return ['123456', () => { S.code = '123456'; S.oerr = ''; S.b4 = null; }];
+      case 'wamt': return ['100', () => { S.wamt = '100'; S.wtouched = true; S.c1 = null; }];
+      default: return null;
+    }
   }
   // tell the page around the frame where the viewer is (screen, field, nationality, customer state)
   const AREA = { pos: 'start', dep0: 'dep', usblock: 'dep', dep1: 'dep', ptp: 'ptp', dep3: 'dep', hist: 'hist', wacc: 'acc', wtype: 'acc', wform: 'acc', wotp: 'acc', wdet: 'acc', wd: 'wd', wconf: 'wd', wotpw: 'wd', wst: 'wd' };
@@ -7971,7 +8047,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const field = S.view === 'dep0' && S.natSheet ? 'nationality' : S.view === 'wform' && S.dd ? S.dd : S.bzField || null;
     const m = { type: 'nt-pay', view: S.view, area: AREA[S.view] || 'dep', field, nat: S.view === 'dep0' ? S.nat : B.nat, named: B.named, intl: !!S.intl, gate: B.gate, wk: S.view === 'wd' ? S.wk : null,
       ftype: S.view === 'wform' ? S.ftype : null, pp: S.view === 'ptp' ? S.pp : null, st: S.view === 'dep3' ? S.st : S.view === 'wst' ? S.wst : S.view === 'wdet' ? S.b5 : null,
-      done: { dep: B.deposited, acc: B.accts.some(a => !a.sample), wd: !!B.wd } };
+      done: { dep: B.deposited, acc: B.accts.some(a => !a.sample), wd: !!B.wd }, bonus: S.view === 'dep1' && !!S.bonus, network: S.view === 'wform' ? S.fv.network || null : null,
+      example: (() => { const x = field && example(field); return x ? x[0] : null; })(), out: BZO || null, real: B.real == null ? null : B.real };
     const key = JSON.stringify(m); if (key === bzKey) return; bzKey = key;
     parent.postMessage(m, location.origin === 'null' ? '*' : location.origin);
   }
@@ -7982,24 +8059,29 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     addEventListener('message', e => {
       const m = e.data; if (!m || typeof m !== 'object' || e.source !== parent || (location.origin !== 'null' && e.origin !== location.origin)) return;
       if (m.cmd === 'state') { bizState(m.v); render(); }
+      else if (m.cmd === 'fill' && typeof m.field === 'string') { const x = example(m.field); if (x) { S.bzField = m.field; x[1](); render(); } }
       else if (m.cmd === 'nat' && NATS.some(c => c[0] === m.v) && S.view === 'dep0') { S.natSheet = true; render(); setTimeout(() => { act('pickn', { dataset: { v: m.v } }); render(); }, 450); }
     });
   }
 
   // ---------- render ----------
-  let lastView = null;
+  let lastView = null, redraw = false;
   function render() {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     if (S.view !== 'wform') S.dd = null;
-    if (BIZ && B.named) S.intl = B.nat !== 'CN';
+    // no nationality yet (withdraw before any deposit): a client from China, as the panel says
+    if (BIZ) S.intl = B.named ? B.nat !== 'CN' : false;
+    // replacing the screen removes the focused field: Chrome then fires focusout, which is not the viewer leaving it
+    redraw = true;
     root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'usblock' ? usScreen() : S.view === 'pos' ? posScreen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : d1Screen();
     scr.classList.toggle('is-ptp', S.view === 'ptp'); scr.classList.toggle('is-pos', S.view === 'pos'); if (S.view === 'pos') posHook();
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
     lastView = S.view;
     if (id) { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} } }
+    redraw = false;
     marks(); kit(); bizPost();
   }
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
@@ -8013,6 +8095,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // ---------- events ----------
   root.addEventListener('input', e => {
     const f = e.target.dataset.f, ff = e.target.dataset.ff;
+    // pinyin and other input methods: keep the value, redraw only when the word is composed (a redraw mid-word breaks the composition)
+    if (e.isComposing) { if (f === 'ncn' || f === 'cq') S[f] = e.target.value; else if (ff) S.fv[ff] = e.target.value; return; }
     if (f === 'npy' || f === 'nen') { S[f] = e.target.value.toUpperCase(); S.d0 = null; render(); }
     else if (f === 'ncn') { S.ncn = e.target.value; S.d0 = null; render(); }
     else if (f === 'cq') { S.cq = e.target.value; render(); }
@@ -8028,7 +8112,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       const c = b.querySelector('.f-caret'); if (f && !c && !b.textContent) b.innerHTML = '<i class="f-caret"></i>'; if (!f && c) c.remove(); });
     kit(); };
   root.addEventListener('focusin', e => { if (e.target.dataset.f === 'code') { S.ofocus = true; paintCaret(); } });
+  root.addEventListener('compositionend', e => { const f = e.target.dataset.f, ff = e.target.dataset.ff; if (f === 'ncn' || f === 'cq') S[f] = e.target.value; else if (ff) S.fv[ff] = e.target.value; else return; render(); });
   root.addEventListener('focusout', e => {
+    if (redraw) return;
     const nf = e.target.dataset.f; if (nf === 'ncn' || nf === 'npy' || nf === 'nen') { S.nT[nf] = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'amount') { S.touched = true; setTimeout(render, 0); }
     else if (e.target.dataset.f === 'wamt') { S.wtouched = true; setTimeout(render, 0); }
@@ -8053,7 +8139,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         setTimeout(() => { S.dBusy = false; if (S.view === 'dep1') { S.view = 'ptp'; resetPP(S.intl ? 'PtpCashierIntl' : 'PtpCashier'); if (BIZ) S.ord = 'D20261216' + String(++B.n).padStart(6, '0'); } render(); }, 1400);
         return false;
       }
-      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
+      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; SAMPLE = null; B.accts = B.accts.filter(x => !x.sample); bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
       case 'd1back': S.view = 'dep0'; break;
       case 'nopen': S.natSheet = true; S.cq = ''; S.d0 = null; break;
       case 'nclose': S.natSheet = false; break;
@@ -8075,7 +8161,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
       case 'hback': S.view = S.hFromW ? 'wd' : S.hFromP ? 'pos' : 'dep1'; break;
       case 'tab': S.tab = dv; break;
-      case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = 'submitted'; } else return false; break; }
+      case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = WREC[dv].st || 'submitted'; } else return false; break; }
         if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
       // withdrawal accounts
       case 'accrow': if (BIZ) { S.view = 'wdet'; S.bacc = dv; S.b5 = null; break; } S.view = 'wdet'; setB5(dv); break;
@@ -8206,7 +8292,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   [['b1', SC_B1, setB1, 'wacc'], ['b3', SC_B3, resetB3, 'wform'], ['b4', SC_B4, resetB4, 'wotp'], ['b5', SC_B5, setB5, 'wdet'], ['c1', SC_C1, resetC1, 'wd'], ['c3', SC_C3, resetC3, 'wotpw'], ['c4', SC_C4, resetC4, 'wst']]
     .forEach(([k, sc, fn, view]) => { const v = q.get(k); if (v && v in sc) { fn(v); S.view = view; } });
   if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
-  if (BIZ) { resetD0('DepositName'); S.view = 'pos'; }
+  // Business: one trading account throughout, the one the Position page shows
+  if (BIZ) { ACCS[0].label = WACCS[0].label = 'Real 7100231'; resetD0('DepositName'); S.view = 'pos'; if (BZO) { bzOpen(BZO); if (S.wst && WREC[S.wrec]) WREC[S.wrec].st = S.wst; } }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
