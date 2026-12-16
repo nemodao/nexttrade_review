@@ -610,6 +610,8 @@ window.NT_KYC_STR = (() => {
     'The document number on the photo page cannot be read.': '资料页上的证件号码无法辨认。',
     'Your details': '您的资料',
     'Some details could not be confirmed.': '部分资料无法确认。',
+    'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
+    'Our team needs to talk to you before we can verify you.': '我们需要先与您沟通，才能完成验证。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
     'Add a valid document.': '请提供有效证件。',
@@ -766,8 +768,9 @@ window.NT_KYC_STR = (() => {
       ['Ảnh mờ, loá hoặc mất góc. Khách chỉ chụp lại 1 ảnh.', 'A photo is blurry, has glare or a cut-off corner. The client retakes just that photo.', '照片模糊、反光或缺角。客户只需重拍这一张。'],
       ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。']],
     ['general', ['Từ chối: yêu cầu chung', 'Rejected: general request', '被拒：一般要求'],
-      ['Một số chi tiết chưa xác nhận được. Khách kiểm lại toàn bộ, tick xác nhận rồi nộp lại.', 'Some details couldn\'t be confirmed. The client checks everything, ticks to confirm and resubmits.', '部分资料无法确认。客户检查全部资料，勾选确认后重新提交。'],
-      ['Chụp lại ảnh được đánh dấu, kiểm lại thông tin, tick xác nhận rồi [[Resubmit for review]].', 'Retake the flagged photo, check the details, tick the box, then [[Resubmit for review]].', '重拍被标记的照片，检查资料，勾选确认后点击[[Resubmit for review]]。']],
+      ['Một ảnh cần chụp lại, và một số chi tiết đội hỗ trợ cần trao đổi với khách. Home và Profile hiện 2 thẻ: một thẻ để sửa, một thẻ để liên hệ hỗ trợ.', 'A photo to retake, and some details our team needs to discuss with the client. Home and Profile show two cards: one to fix, one to contact support.', '有一张照片需要重拍，另有部分资料需要客服与客户沟通。首页和个人中心显示两张卡片：一张用于修改，一张用于联系客服。'],
+      ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。'],
+      ['Trang này giải thích lý do. Không có gì để sửa trong app: nút duy nhất là [[Contact support]].', 'This page explains the reason. There is nothing to fix in the app: the only button is [[Contact support]].', '此页说明原因。App 内无可修改项：唯一的按钮是[[Contact support]]。']],
     ['expired', ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
       ['Giấy tờ hết hạn trong lúc chờ duyệt. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired while under review. The client resubmits the document part: type, number, expiry, photos.', '证件在审核期间过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
       ['Bấm [[Fix this item]], nhập giấy tờ còn hạn (số, hạn, ảnh) rồi [[Resubmit for review]].', 'Tap [[Fix this item]], enter a valid document (number, expiry date, photos), then [[Resubmit for review]].', '点击[[Fix this item]]，填写有效证件（号码、有效期、照片）后点击[[Resubmit for review]]。']],
@@ -794,8 +797,8 @@ window.NT_KYC_STR = (() => {
   const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => '“' + esc(ph(k).replace('{n}', '2')) + '”');
   let sid = OUTK ? h.get('k') || '' : null;
   if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
-  const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (ml !== 'en' ? '&ml=' + ml : '') + (OUTK ? '&o=' + OUTK + '&n=' + encodeURIComponent(h.get('n') || '') : '');
-  const hashOf = () => '#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + (OUTK ? '&o=' + OUTK + (h.get('go') ? '&go=1' : '') + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
+  const frameSrc = () => 'kyc.html?biz=1&k=' + encodeURIComponent(sid) + (ml !== 'en' ? '&ml=' + ml : '') + (OUTK ? '&o=' + OUTK + (h.get('go') === 'cs' ? '&v=cs' : '') + '&n=' + encodeURIComponent(h.get('n') || '') : '');
+  const hashOf = () => '#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + (OUTK ? '&o=' + OUTK + (h.get('go') ? '&go=' + (h.get('go') === 'cs' ? 'cs' : '1') : '') + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || '') : '');
   const t = k => TX[k][LANGS.indexOf(lang)];
   const CFG = window.NT_KYC_CFG, H = window.NT_KYC_HINTS, L = () => LANGS.indexOf(lang);
   // panel words and hints may quote a phone label as [[label]]: it reads as on the phone, in the phone's language
@@ -876,7 +879,7 @@ window.NT_KYC_STR = (() => {
     const where = st.view === 'start' ? t('stHome') : st.view === 'profile' ? (st.pst === 'ver' ? t('stOk') : t('stResub')) : st.view === 'rej' ? t('stRej') : st.fix ? t('stFix')
       : st.view === 'submitted' ? t('stResub') : st.view === 'ne' ? t('stNe') : '';
     const src = st.real === false ? t('sample').replace('{c}', esc(cname(st.natName))) : t('real');
-    const tryT = OUTK === 'ok' ? fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) : st.pair ? fx(t('pairT').replace('{c}', WARN[OUTK][2])) : fx(o[3][L()]);
+    const tryT = OUTK === 'ok' ? fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) : st.pair ? fx(t('pairT').replace('{c}', btns(OUTK))) : fx((h.get('go') === 'cs' && o[4] ? o[4] : o[3])[L()]);
     return '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p>' +
       (where && !st.pair ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
       '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + tryT + '</p><p class="bz-tip">' + src + '</p></section>';
@@ -885,27 +888,29 @@ window.NT_KYC_STR = (() => {
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
   const WARN = { fix: ['Your verification needs attention', '{n} items to fix before we can verify you.', 'Fix now'],
     single: ['Your verification needs attention', '1 item to fix before we can verify you.', 'Fix now'],
-    general: ['Your verification needs attention', 'Some details could not be confirmed.', 'Fix now'],
+    // owner 16 Dec: a fix item and a request only support can clear → two cards, one after the other
+    general: [['Your verification needs attention', '1 item to fix before we can verify you.', 'Fix now'], ['Contact support to continue', 'Some details could not be confirmed.', 'View details', 'cs']],
     expired: ['Your verification needs attention', 'Your ID document expired while it was under review.', 'Fix now'],
     locked: ['Your verification needs attention', 'Your nationality doesn\'t match your ID document.', 'View details'],
     closed: ['We can\'t verify your account', 'If you have funds in your live account, contact support.', 'View details'] };
-  const pairSrc = (o, page) => { const w = WARN[o], j = JSON.stringify({ t: ph(w[0]), b: ph(w[1]).replace('{n}', '2'), c: ph(w[2]) });
+  const cards = o => Array.isArray(WARN[o][0]) ? WARN[o] : [WARN[o]], btns = o => cards(o).map(w => w[2]).join(']] / [[');
+  const pairSrc = (o, page) => { const j = JSON.stringify(cards(o).map(w => ({ t: ph(w[0]), b: ph(w[1]).replace('{n}', '2'), c: ph(w[2]), a: w[3] || 'fix' })));
     return page + '.html?bare=1&sb=1&' + (page === 'home' ? 'state=kyc' : 'st=rej') + (ml === 'zh' ? '&lang=zh' : '') + '&warn=' + encodeURIComponent(j); };
   function showPair(o) {
     st.pair = o; st.out = o; $('bz-ph').hidden = true; $('bz-pair').hidden = false;
     $('bz-p1').src = pairSrc(o, 'home'); $('bz-p2').src = pairSrc(o, 'profile'); dispatchEvent(new Event('resize')); render();
   }
   // the flow opens in its own tab (go=1), so this tab keeps Home + Profile and the viewer can come back to it
-  const flowUrl = o => 'kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o + '&go=1&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || st.natName || '');
-  window.__ntApp = (m, win) => { if (!st.pair || (win !== $('bz-p1').contentWindow && win !== $('bz-p2').contentWindow)) return false; window.open(flowUrl(st.pair), '_blank'); return true; };
-  function endPair(open) {
+  const flowUrl = (o, m) => 'kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o + '&go=' + (m === 'cs' ? 'cs' : '1') + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(h.get('n') || st.natName || '');
+  window.__ntApp = (m, win) => { if (!st.pair || (win !== $('bz-p1').contentWindow && win !== $('bz-p2').contentWindow)) return false; window.open(flowUrl(st.pair, m), '_blank'); return true; };
+  function endPair(open, v) {
     const o = st.pair; if (!o) return; st.pair = null; $('bz-pair').hidden = true; $('bz-ph').hidden = false; $('bz-p1').src = $('bz-p2').src = 'about:blank';
-    if (open) $('bz-fr').contentWindow.postMessage({ cmd: 'out', o }, '*'); dispatchEvent(new Event('resize')); render();
+    if (open) $('bz-fr').contentWindow.postMessage({ cmd: 'out', o, v: v === 'cs' ? 'cs' : null }, '*'); dispatchEvent(new Event('resize')); render();
   }
   const outNow = o => '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p></section>';
   function resultCards() {
     const o = OUT.find(x => x[0] === st.out);
-    if (st.pair) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(t('pairT').replace('{c}', WARN[st.pair][2])) + '</p></section>' + outCard();
+    if (st.pair) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(t('pairT').replace('{c}', btns(st.pair))) + '</p></section>' + outCard();
     if (st.view === 'submitted') return '<section class="bz-card bz-hl"><h2>' + t('subH') + '</h2><p>' + fx(t('subT')) + '</p></section>';
     if (st.view === 'profile') return (st.pst === 'ver' ? '<section class="bz-card bz-hl"><h2>' + t('okH') + '</h2><p>' + fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) + '</p></section>' : '') + outCard();
     if (o) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(o[3][L()]) + '</p></section>';
@@ -949,7 +954,7 @@ window.NT_KYC_STR = (() => {
   $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v;
     history.replaceState(null, '', hashOf()); render(); });
   addEventListener('message', e => {
-    const m0 = e.data; if (m0 && m0.ntApp && st.pair && (e.source === $('bz-p1').contentWindow || e.source === $('bz-p2').contentWindow)) { endPair(true); return; }
+    const m0 = e.data; if (m0 && m0.ntApp && st.pair && (e.source === $('bz-p1').contentWindow || e.source === $('bz-p2').contentWindow)) { endPair(true, m0.ntApp); return; }
     const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
     if (m.view === 'submitted' && !m.out) st.sub = true;
     const key = JSON.stringify(m); if (key === st.key) return; st.key = key;

@@ -8146,8 +8146,9 @@ document.addEventListener('click', e => {
 })();
 </script><!--/rvfit-->
 <!-- ?bare=1: the phone screen only, no frame or review chrome, for a page that shows this screen inside its own phone
-     (the KYC prototype). ?warn={"t","b","c"} adds the problem card at the top with its button. Taps on the KYC entry points
-     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix'}). Without ?bare nothing here runs. -->
+     (the KYC prototype). ?warn={"t","b","c","a"} (or a list of them) adds the problem card(s) at the top, each with its button;
+     a: 'fix' (default) or 'cs' (a request only support can clear: headset icon). Taps on the KYC entry points
+     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix' | 'cs'}). Without ?bare nothing here runs. -->
 <style>
 html[data-bare], html[data-bare] body { background: transparent !important; }
 html[data-bare] body { padding: 0 !important; margin: 0 !important; overflow: hidden; }
@@ -8156,6 +8157,7 @@ html[data-bare] .dev { width: 100vw !important; height: 100vh !important; paddin
 html[data-bare] .scr { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }
 html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibility: hidden; }   /* &sb=1: keep its own status bar */
 /* the problem card: error tone, icon + heading, one line, one button */
+.nt-warn + .nt-warn { margin-top: -8px; }   /* two cards (fix + contact support): 8 apart */
 .nt-warn { margin: 0 var(--space-gutter) 16px; padding: 14px var(--space-card-pad) var(--space-card-pad); border-radius: var(--radius-box); background: var(--c-down-soft); display: grid; gap: 4px; }
 .pf-body > .nt-warn { margin: 0 0 4px; }
 .nt-warn-h { display: flex; align-items: center; gap: 8px; }
@@ -8171,17 +8173,18 @@ html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibil
   document.documentElement.dataset.bare = '1'; if (q.get('sb')) document.documentElement.dataset.sb = '1';
   let W = null; try { W = q.get('warn') ? JSON.parse(q.get('warn')) : null; } catch (e) {}
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const HEADSET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>';
   const ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
   window.__ntBare = () => {
     const ph = document.getElementById('phone'); if (!W || !ph || ph.querySelector('.nt-warn')) return;
-    const card = '<div class="nt-warn" role="alert"><div class="nt-warn-h">' + ALERT + '<b>' + esc(W.t) + '</b></div><p>' + esc(W.b) + '</p>' +
-      '<span class="b-btn b-md b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button"><span class="b-label">' + esc(W.c) + '</span></span></div>';
+    const card = [].concat(W).map(w => '<div class="nt-warn" role="alert"><div class="nt-warn-h">' + (w.a === 'cs' ? HEADSET : ALERT) + '<b>' + esc(w.t) + '</b></div><p>' + esc(w.b) + '</p>' +
+      '<span class="b-btn b-md b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button" data-a="' + (w.a === 'cs' ? 'cs' : 'fix') + '"><span class="b-label">' + esc(w.c) + '</span></span></div>').join('');
     const body = ph.querySelector('.pf-body'), s1 = ph.querySelector('.hm-s1');
     if (body) body.insertAdjacentHTML('afterbegin', card); else if (s1) s1.insertAdjacentHTML('beforebegin', card); else ph.insertAdjacentHTML('afterbegin', card);
     if (window.hsbKit && hsbKit.rims) hsbKit.rims();
   };
   document.addEventListener('click', e => {
-    const t = e.target; const m = t.closest('.nt-warn-btn') ? 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
+    const t = e.target, wb = t.closest('.nt-warn-btn'); const m = wb ? wb.dataset.a || 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
     if (!m) return; e.preventDefault(); e.stopPropagation();
     // the page around may open a new tab for it (same origin, called inside the tap so the browser allows the tab)
     let done = false; try { done = !!(parent !== window && parent.__ntApp && parent.__ntApp(m, window)); } catch (err) {}

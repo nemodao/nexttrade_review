@@ -6237,7 +6237,7 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="x"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="kx-sc">
       <button data-v="Rejected">Rejected · nhiều mục, chưa sửa</button><button data-v="RejectedProgress">RejectedProgress · sửa một phần</button><button data-v="RejectedReady">RejectedReady · sửa hết, nộp lại</button>
-      <button data-v="RejectedSingle">RejectedSingle · 1 mục</button><button data-v="RejectedGeneral">RejectedGeneral · có mục chung</button>
+      <button data-v="RejectedSingle">RejectedSingle · 1 mục</button><button data-v="RejectedGeneral">RejectedGeneral · có mục chung</button><button data-v="RejectedGeneralSupport">RejectedGeneralSupport · trang liên hệ hỗ trợ</button>
       <button data-v="AddressFix">AddressFix · sửa địa chỉ</button><button data-v="DocumentFix">DocumentFix · chụp lại mặt sau</button>
       <button data-v="RejectedServerError">RejectedServerError · server báo hết hạn</button><button data-v="DocumentFixExpired">DocumentFixExpired · mở lại phần giấy tờ</button>
       <button data-v="RejectedLockedField">RejectedLockedField · field bị khoá</button><button data-v="RejectedSubmitting">RejectedSubmitting · đang nộp lại</button><button data-v="RejectedSubmitError">RejectedSubmitError · nộp lại lỗi</button>
@@ -7465,6 +7465,8 @@ window.NT_KYC_STR = (() => {
     'The document number on the photo page cannot be read.': '资料页上的证件号码无法辨认。',
     'Your details': '您的资料',
     'Some details could not be confirmed.': '部分资料无法确认。',
+    'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
+    'Our team needs to talk to you before we can verify you.': '我们需要先与您沟通，才能完成验证。',
     'Check that everything matches your ID, then tick the box below.': '请确认所有信息与证件一致，然后勾选下方选项。',
     'Your ID document expired while it was under review.': '您的证件在审核期间已过期。',
     'Add a valid document.': '请提供有效证件。',
@@ -8075,7 +8077,7 @@ window.NT_KYC_STR = (() => {
   const RJ_ITEMS = {
     addr: { title: 'Address – street address', reason: 'Incomplete.', instruction: 'Add your building and unit number.', kind: 'fix' },
     photo: { title: 'ID document – back side', reason: 'Photo is blurry.', instruction: 'Retake it in good light so all text is readable.', note: 'The issue date on the back side cannot be read.', kind: 'fix' },
-    general: { title: 'Your details', reason: 'Some details could not be confirmed.', instruction: 'Check that everything matches your ID, then tick the box below.', kind: 'general' },
+    general: { title: 'Your details', reason: 'Some details could not be confirmed.', instruction: 'Our team needs to check them with you.', kind: 'support' },
     expired: { title: 'ID document – expired', reason: 'Your ID document expired while it was under review.', instruction: 'Add a valid document.', kind: 'fix' },
     locked: { title: 'Nationality', reason: 'Doesn\'t match your ID document.', instruction: 'You can\'t change this in the app. Contact support.', kind: 'support' }
   };
@@ -8085,30 +8087,33 @@ window.NT_KYC_STR = (() => {
   const rjSide = () => { const b = BIZ && S.bz; if (!b) return 'back'; const sides = T[bzCode(b)].sides; return sides.includes('back') ? 'back' : sides[0]; };
   const rjItem = k => k !== 'photo' ? RJ_ITEMS[k] : Object.assign({}, RJ_ITEMS.photo, { title: 'ID document – ' + SIDE_NAMES[rjSide()].toLowerCase(), note: RJ_NOTE[rjSide()] });
   const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], serverError: ['expired'], lockedField: ['locked'] };
-  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []],
+  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []], RejectedGeneralSupport: ['general', [], null, 'cs'],
     RejectedServerError: ['serverError', []], RejectedLockedField: ['lockedField', []], RejectedSubmitting: ['standard', ['addr', 'photo'], 'busy'], RejectedSubmitError: ['standard', ['addr', 'photo'], 'error'],
     AddressFix: ['standard', []], DocumentFix: ['standard', ['addr']], DocumentFixExpired: ['serverError', []] };
   function rjState(name) {
-    const [c, done, x] = SC_RJ[name] || SC_RJ.Rejected;
-    return { c, done: done.slice(), agreed: !!x, busy: x === 'busy', banner: x === 'error' };
+    const [c, done, x, pg] = SC_RJ[name] || SC_RJ.Rejected;
+    return { c, done: done.slice(), agreed: !!x, busy: x === 'busy', banner: x === 'error', page: pg || null };
   }
   function rvals() {
-    const R = S.rj, items = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, rjItem(k)));
-    const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = items.some(it => it.kind === 'support');
+    // owner 16 Dec: items with nothing to fix in the app (support) live on their own Contact support page, never in the fix list;
+    // the fix page lists the fixable items only. No fixable item at all: the Contact support page is the only page
+    const R = S.rj, all = RJ_KEYS[R.c].map(k => Object.assign({ key: k, done: R.done.includes(k) }, rjItem(k)));
+    const cs = R.page === 'cs' || !all.some(it => it.kind === 'fix'), items = all.filter(it => (it.kind === 'support') === cs);
+    const left = items.filter(it => !it.done && it.kind === 'fix'), blocked = cs;
     const allFixed = !left.length && !blocked, fixedCount = items.filter(it => it.done).length, fixable = items.filter(it => it.kind === 'fix').length;
     let title = 'We couldn\'t verify your details';
     let body = fixable > 1 ? 'Fix the items below, then resubmit.' : fixable === 1 ? 'Fix the item below, then resubmit.' : 'Check the item below, then resubmit.';
     if (R.c === 'serverError') { title = 'One more thing to fix'; body = 'Fix the item below, then resubmit.'; }
-    if (R.c === 'lockedField') { title = 'Contact support to continue'; body = 'This item can only be changed by our team.'; }
+    if (cs) { title = 'Contact support to continue'; body = R.c === 'lockedField' ? 'This item can only be changed by our team.' : 'Our team needs to talk to you before we can verify you.'; }
     if (fixedCount > 0 && !allFixed) { title = 'Fix and resubmit'; body = fixedCount + ' of ' + fixable + ' items fixed.'; }
-    if (allFixed && fixedCount > 0) { title = 'Fix and resubmit'; body = R.c === 'general' ? 'Check your details, then resubmit.' : 'All items are fixed.'; }
+    if (allFixed && fixedCount > 0) { title = 'Fix and resubmit'; body = 'All items are fixed.'; }
     title = tr(title); body = fixedCount > 0 && !allFixed ? tr('{a} of {b} items fixed.', { a: fixedCount, b: fixable }) : tr(body);
-    return { items, left, blocked, allFixed, fixedCount, title, body };
+    return { items, left, blocked, allFixed, fixedCount, title, body, cs };
   }
   // the hub state that matches what has been fixed so far (keeps the review buttons in step)
   const rjName = () => { const R = S.rj, d = R.done;
     if (R.c === 'standard') return R.busy ? 'RejectedSubmitting' : R.banner ? 'RejectedSubmitError' : d.length === 2 ? 'RejectedReady' : d.includes('addr') ? 'RejectedProgress' : d.length ? null : 'Rejected';
-    return d.length ? null : { single: 'RejectedSingle', general: 'RejectedGeneral', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
+    return d.length ? null : { single: 'RejectedSingle', general: R.page === 'cs' ? 'RejectedGeneralSupport' : 'RejectedGeneral', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
   function rejScreen() {
     const R = S.rj, v = rvals();
     const card = it => '<div class="ky-rj k-box k-rim"><div class="ky-rj-h"><h2>' + tr(it.title) + '</h2><span class="m-tag ' + (it.done ? 'm-tag-up' : 'm-tag-down') + '"><span class="m-tag-l">' +
@@ -8127,9 +8132,9 @@ window.NT_KYC_STR = (() => {
       '<h1>' + v.title + '</h1><p>' + v.body + '</p></div>' +
       (R.banner ? '<div class="ky-ban" role="alert">' + ic('circle-alert') + '<div><b>' + tr('Couldn\'t resubmit') + '</b><span>' + tr('Check your connection and try again.') + '</span></div></div>' : '') +
       v.items.map(card).join('') +
-      '<div class="ky-else">' + ic('check') + '<span>' + tr('To change anything else, contact support.') + '</span></div>' +
+      (v.cs ? '' : '<div class="ky-else">' + ic('check') + '<span>' + tr('To change anything else, contact support.') + '</span></div>') +
       (v.allFixed ? '<div class="ky-agree k-box k-rim"><div class="ky-chk" role="button" data-act="ragree">' + check(R.agreed) + '<span>' + tr('I confirm that the information I\'ve given is true and complete, and that the ID document is mine.') + '</span></div></div>' : '') +
-      '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', 'glass') + '</div></div>';
+      '</div></div><div class="ky-foot">' + fixCta + resub + btn('Contact support', 'support', v.cs ? undefined : 'glass') + '</div></div>';
   }
   // opening a fix screen keeps the step 1 / step 2 answers aside, and puts them back on leaving
   // Business result tabs (S.bz): the fix screens open on the viewer's own submitted details
@@ -8276,13 +8281,13 @@ window.NT_KYC_STR = (() => {
     return { nat, natName: c[0], pass: nat === 'OTHER', d: docState(nat, 'complete', nat === 'OTHER'), resName: c[0], a, f: finState('complete'), real: false };
   }
   const BZ_RJ = { fix: 'Rejected', single: 'RejectedSingle', general: 'RejectedGeneral', expired: 'RejectedServerError', locked: 'RejectedLockedField' };
-  function bzOpen(o) {
+  function bzOpen(o, v) {   // v 'cs': the Contact support page of a result that has both a fix and a support item
     const b = S.bz = bzLoad();
     S.nat = b.nat; S.natName = b.natName; S.pass = b.pass; S.d = clone(b.d); S.resName = b.resName; S.a = clone(b.a); S.f = clone(b.f);
     S.bizGo = true; S.bizSub = true; S.bizOut = o; S.inRes = true; S.aTouchedFlow = true; S.fTouchedFlow = true;
     if (o === 'ok') { S.view = 'profile'; S.pst = 'ver'; S.inRes = false; }   // Approved: Profile, the KYC tag now Verified
     else if (o === 'closed') { S.view = 'ne'; S.neSrc = 'review'; }
-    else if (BZ_RJ[o]) { S.rj = rjState(BZ_RJ[o]); S.xsc = BZ_RJ[o]; S.view = 'rej'; S.inRes = false; }
+    else if (BZ_RJ[o]) { S.rj = rjState(BZ_RJ[o]); if (v === 'cs') S.rj.page = 'cs'; S.xsc = rjName() || BZ_RJ[o]; S.view = 'rej'; S.inRes = false; }
     else { S.bizOut = null; S.view = 'start'; }
   }
   if (BIZ) {
@@ -8299,7 +8304,7 @@ window.NT_KYC_STR = (() => {
         const x = root.querySelector('span[data-act][hidden]'); if (x) x.click(); return; }
       if (e.source !== parent) return;
       // the panel's results: Approved turns the Profile tag to Verified here; the others open their flow (after the viewer taps the card's button)
-      if (m.cmd === 'out') { if (m.o === 'ok') { S.bizOut = 'ok'; S.resub = false; S.view = 'profile'; S.pst = 'ver'; S.inRes = false; } else bzOpen(m.o); render(); return; }
+      if (m.cmd === 'out') { if (m.o === 'ok') { S.bizOut = 'ok'; S.resub = false; S.view = 'profile'; S.pst = 'ver'; S.inRes = false; } else bzOpen(m.o, m.v); render(); return; }
       // the panel's phone-language switch: everything re-renders in the new language, the details filled in stay
       if (m.cmd === 'lang' && MLS.includes(m.v) && m.v !== ML) { ML = m.v; setLang(); render(); return; }
       if (m.cmd === 'fill') { const ex = example(m.field); if (ex) { S.bzField = m.field; ex[1](); render(); } }
@@ -8552,7 +8557,8 @@ window.NT_KYC_STR = (() => {
     ['Đã sửa một phần, nút nộp lại khoá · RejectedProgress', 'Tình huống <code>RejectedProgress</code>; hoặc sửa địa chỉ xong bấm Save fix'],
     ['Đã sửa hết: tick xác nhận, nộp lại · RejectedReady', 'Tình huống <code>RejectedReady</code>; tick ô xác nhận → Resubmit for review → SubmittedResubmit'],
     ['Chỉ 1 mục cần sửa · RejectedSingle', 'Tình huống <code>RejectedSingle</code>'],
-    ['Có mục chung (không có Fix this, xử lý bằng tick xác nhận) · RejectedGeneral', 'Tình huống <code>RejectedGeneral</code>'],
+    ['Có yêu cầu chung: trang sửa chỉ còn ảnh cần chụp lại; yêu cầu chung nằm ở trang Contact support riêng · RejectedGeneral', 'Tình huống <code>RejectedGeneral</code>'],
+    ['Trang Contact support của yêu cầu chung: lý do + một nút Contact support · RejectedGeneralSupport', 'Tình huống <code>RejectedGeneralSupport</code>'],
     ['Sửa địa chỉ: chỉ mở street, phần khác chỉ xem · AddressFix', 'Tình huống <code>AddressFix</code>; hoặc "Fix this" ở mục địa chỉ'],
     ['Sửa ảnh: chỉ chụp lại mặt bị đánh dấu · DocumentFix', 'Tình huống <code>DocumentFix</code>; Save fix khoá tới khi ảnh mới tải xong'],
     ['Nộp lại bị server báo giấy tờ hết hạn · RejectedServerError → DocumentFixExpired', 'Tình huống <code>RejectedServerError</code>, rồi "Fix this item"; hoặc <code>DocumentFixExpired</code>'],
@@ -8575,7 +8581,7 @@ window.NT_KYC_STR = (() => {
   const r0 = q.get('rsc'); if (r0) setTimeout(() => document.querySelector('#kr-sc [data-v="' + r0 + '"]').click(), 0);
   const f0 = q.get('fsc'); if (f0 && SC_FIN[f0]) { resetFin(f0); S.view = 'fin'; }
   const a0 = q.get('aux'); if (a0) applyAux(a0);
-  if (BIZ && BZO) bzOpen(BZO);
+  if (BIZ && BZO) bzOpen(BZO, q.get('v'));
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
