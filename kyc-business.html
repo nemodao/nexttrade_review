@@ -30,6 +30,43 @@ body { min-height: 100vh; }
 .bz-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
 .bz-rules { margin: 0; padding-left: 18px; color: #C7C7CC; }
 .bz-rules li + li { margin-top: 4px; }
+.bz-card code { font: 500 13px/20px ui-monospace, 'SF Mono', Menlo, monospace; color: #7FD7E6; }
+.bz-ex { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #232327; color: #C7C7CC; }
+p.bz-ex { display: block; }
+.bz-fill { flex: none; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
+.bz-fill:hover { background: #3CC6DE; }
+.bz-cbox { margin-top: 12px; padding: 12px; border-radius: 12px; background: #17171A; box-shadow: inset 0 0 0 1px #2C2C30; display: grid; gap: 6px; }
+.bz-cbox h3 { margin: 0 0 2px; font-size: 13px; line-height: 18px; font-weight: 600; color: #fff; }
+.bz-cbox div { display: grid; grid-template-columns: 110px 1fr; gap: 8px; font-size: 13px; line-height: 19px; }
+.bz-cbox span { color: #8E8E93; }
+.bz-cbox b { font-weight: 500; color: #E4E4E7; }
+.bz-tip { margin-top: 12px !important; font-size: 13px; line-height: 19px; color: #8E8E93 !important; }
+.bz-rules small { color: #8E8E93; }
+.bz-tb { width: 100%; border-collapse: collapse; font-size: 12px; line-height: 17px; margin-top: 4px; }
+.bz-tb th { text-align: left; font-weight: 600; color: #8E8E93; padding: 6px 6px 6px 0; border-bottom: 1px solid #2C2C30; }
+.bz-tb td { vertical-align: top; padding: 7px 6px 7px 0; border-bottom: 1px solid #2C2C30; color: #C7C7CC; }
+.bz-tb td:first-child { color: #fff; }
+.bz-tb small { display: block; color: #8E8E93; }
+.bz-tb tr.is-on td { color: #7FD7E6; }
+/* highlight blocks (nationality sheet, ID number): the brand ring, a step above the plain cards */
+.bz-hl { background: linear-gradient(180deg, #11323A 0%, #15191C 100%); box-shadow: inset 0 0 0 1px #17B6D3, 0 10px 30px rgba(23,182,211,.12); }
+div.bz-hl { margin-top: 12px; padding: 14px; border-radius: 16px; display: grid; gap: 8px; }
+div.bz-hl p { margin: 0; }
+.bz-hl h3 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
+.bz-hl .bz-tb { margin: 4px 0 10px; }
+.bz-hl .bz-tb td, .bz-hl .bz-tb th { border-color: #24474F; }
+.bz-hl-tip { font-size: 13px; line-height: 19px; color: #9FC9D2 !important; }
+.bz-num { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; }
+.bz-num span { grid-column: 1 / -1; font-size: 12px; line-height: 16px; color: #8FB4BC; }
+.bz-num code { font-size: 15px; letter-spacing: .02em; color: #fff; overflow-wrap: anywhere; }
+.bz-copy { font: 600 12px/1 'Plus Jakarta Sans', sans-serif; color: #E4E4E7; background: #2C2C30; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; min-width: 64px; }
+.bz-copy:hover { background: #3A3A3E; }
+div.bz-hl .bz-fill { justify-self: start; }
+.bz-inv { margin: 10px 0; padding: 12px; border-radius: 12px; background: #0E1E22; }
+.bz-inv p { margin: 0 0 8px !important; color: #fff !important; font-weight: 500; }
+.bz-inv div { display: flex; flex-wrap: wrap; gap: 6px; }
+.bz-pick { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: #12333A; border: 0; box-shadow: inset 0 0 0 1px #24606B; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+.bz-pick:hover, .bz-pick.is-on { background: #17B6D3; color: #0B1F24; box-shadow: none; }
 @media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
 @media (max-width: 900px) {
   .bz-top { padding: 12px 16px; }
@@ -71,6 +108,193 @@ body { min-height: 100vh; }
   <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app" src="kyc.html?biz=1"></iframe></div>
   <aside class="bz-pan" id="bz-pan"></aside>
 </main>
+<script>/* NextTrade KYC: the country configuration, one source for the KYC screens (kyc.js) and the Business page panel (biz.js).
+   In the product this is back-office settings: adding a country = one entry in BY + COUNTRIES (+ T if it has its own ID card)
+   + its sample data; the hint text for the Business page lives in biz_hints.js. */
+window.NT_KYC_CFG = (() => {
+  // document types per nationality
+  const T = {
+    CN_RIC: { label: 'Resident Identity Card', sub: '居民身份证 · front and back', pattern: '^[0-9]{17}[0-9X]$', hint: '18 digits, or 17 digits followed by X.', sides: ['front', 'back'], expiry: 'optional', longTermLabel: 'Long-term (长期), no expiry date', derive: 'CN' },
+    VN_CCCD: { label: 'Citizen ID card (Căn cước / CCCD)', sub: 'Front and back', pattern: '^[0-9]{12}$', hint: '12 digits.', sides: ['front', 'back'], expiry: 'optional', longTermLabel: 'No expiry date (Không thời hạn)' },
+    ID_KTP: { label: 'Identity card (KTP)', sub: 'Kartu Tanda Penduduk · front only', pattern: '^[0-9]{16}$', hint: '16 digits (NIK).', sides: ['front'], expiry: 'optional', longTermLabel: 'Valid for life (Seumur hidup)' },
+    MY_MYKAD: { label: 'MyKad', sub: 'Malaysian identity card · front and back', pattern: '^[0-9]{12}$', hint: '12 digits, e.g. 900512-14-5677.', sides: ['front', 'back'], expiry: 'none', longTermLabel: '', derive: 'MY' },
+    TH_ID: { label: 'Thai national ID card', sub: 'บัตรประจำตัวประชาชน · front only', pattern: '^[0-9]{13}$', hint: '13 digits.', sides: ['front'], expiry: 'optional', longTermLabel: 'Lifelong (ตลอดชีพ), no expiry date', nameHint: 'Use the English name printed on your card.' },
+    PH_PHILID: { label: 'PhilID or ePhilID', sub: 'National ID · front and back', pattern: '^[0-9]{16}$', hint: '16-digit PhilSys Card Number (PCN) on the front.', sides: ['front', 'back'], expiry: 'none', longTermLabel: '' },
+    IN_PAN: { label: 'PAN card', sub: 'Permanent Account Number · front only', pattern: '^[A-Z]{5}[0-9]{4}[A-Z]$', hint: '10 characters, e.g. ABCDE1234F.', sides: ['front'], expiry: 'none', longTermLabel: '' },
+    PASSPORT: { label: 'Passport', sub: 'Photo page only', pattern: '^[A-Z0-9]{6,9}$', hint: '6 to 9 letters or digits, as on the photo page.', sides: ['photo_page'], expiry: 'required', longTermLabel: '' }
+  };
+  const BY = { CN: ['CN_RIC', 'PASSPORT'], VN: ['VN_CCCD', 'PASSPORT'], ID: ['ID_KTP', 'PASSPORT'], MY: ['MY_MYKAD', 'PASSPORT'], TH: ['TH_ID', 'PASSPORT'], PH: ['PH_PHILID', 'PASSPORT'], IN: ['IN_PAN', 'PASSPORT'], OTHER: ['PASSPORT'] };
+  // country list: name, local name, flag, configured group (unconfigured countries = passport only)
+  const COUNTRIES = [['China', '中国', 'cn', 'CN'], ['Hong Kong SAR', '中国香港', 'hk', 'OTHER'], ['Macao SAR', '中国澳门', 'mo', 'OTHER'], ['Malaysia', '马来西亚', 'my', 'MY'],
+    ['Singapore', '新加坡', 'sg', 'OTHER'], ['Thailand', '泰国', 'th', 'TH'], ['Vietnam', '越南', 'vn', 'VN'], ['Indonesia', '印度尼西亚', 'id', 'ID'], ['Philippines', '菲律宾', 'ph', 'PH'],
+    ['India', '印度', 'in', 'IN'], ['Japan', '日本', 'jp', 'OTHER'], ['South Korea', '韩国', 'kr', 'OTHER'], ['Australia', '澳大利亚', 'au', 'OTHER'], ['United States', '美国', 'us', 'OTHER']];
+  const GROUP_NAME = { CN: 'China', VN: 'Vietnam', ID: 'Indonesia', MY: 'Malaysia', TH: 'Thailand', PH: 'Philippines', IN: 'India', OTHER: 'Australia' };
+  const SAMPLES = {
+    CN: { number: '44030519900512123X', fullName: '王小明', latinName: 'WANG XIAOMING', expiry: '2036-05-12' },
+    VN: { number: '079090001234', fullName: 'NGUYEN VAN AN', latinName: '', expiry: '2035-03-15' },
+    ID: { number: '3171021505900001', fullName: 'BUDI SANTOSO', latinName: '', expiry: '' },
+    MY: { number: '900512145677', fullName: 'TAN WEI MING', latinName: '', expiry: '' },
+    TH: { number: '1103700012345', fullName: 'SOMCHAI JAIDEE', latinName: '', expiry: '2031-05-11' },
+    PH: { number: '1234567890123456', fullName: 'MARIA SANTOS REYES', latinName: '', expiry: '', gender: 'female' },
+    IN: { number: 'ABCPK1234F', fullName: 'RAHUL KUMAR SHARMA', latinName: '', expiry: '' },
+    OTHER: { number: 'PA1234567', fullName: 'OLIVIA SMITH', latinName: '', expiry: '2033-08-20', gender: 'female' }
+  };
+  const PASS_SAMPLE = { number: 'E12345678', expiry: '2033-08-20' };
+  // Business page "Fill example" (fake data): passport number + expiry, and the address step by country of residence (flag code)
+  const PASS_EXAMPLE = { number: 'PA1234567', expiry: '2033-08-20' };
+  const ADDR_EX = {
+    cn: { province: 'CN-GD', city: 'Shenzhen', street: 'Keyuan Road 88, Unit 1203', district: 'Nanshan', postal: '518057' },
+    hk: { regionText: 'Hong Kong Island', city: 'Hong Kong', street: '18 Harbour Road, Flat 12A', district: 'Wan Chai', postal: '' },
+    mo: { regionText: 'Macao Peninsula', city: 'Macao', street: '25 Avenida da Praia Grande, Flat 6B', district: '', postal: '' },
+    my: { regionText: 'Selangor', city: 'Petaling Jaya', street: '12 Jalan SS 2/24, Unit 5-3', district: '', postal: '47300' },
+    sg: { regionText: 'Singapore', city: 'Singapore', street: '10 Orchard Road, #08-12', district: '', postal: '238841' },
+    th: { regionText: 'Bangkok', city: 'Bangkok', street: '99 Sukhumvit Road, Unit 12', district: 'Khlong Toei', postal: '10110' },
+    vn: { regionText: 'Ho Chi Minh City', city: 'Ho Chi Minh City', street: '12 Nguyen Hue Street, Unit 5', district: 'District 1', postal: '700000' },
+    id: { regionText: 'DKI Jakarta', city: 'Jakarta', street: 'Jalan Sudirman 25, Unit 8', district: 'Tanah Abang', postal: '10220' },
+    ph: { regionText: 'Metro Manila', city: 'Makati', street: '8 Ayala Avenue, Unit 1504', district: '', postal: '1226' },
+    in: { regionText: 'Maharashtra', city: 'Mumbai', street: '21 Marine Drive, Flat 4B', district: '', postal: '400020' },
+    jp: { regionText: 'Tokyo', city: 'Minato', street: '1-2-3 Roppongi, Room 405', district: '', postal: '106-0032' },
+    kr: { regionText: 'Seoul', city: 'Gangnam-gu', street: '123 Teheran-ro, Unit 1502', district: '', postal: '06133' },
+    au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' },
+    us: { regionText: 'California', city: 'San Jose', street: '100 Example Street, Apt 4', district: '', postal: '95110' }
+  };
+  return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX };
+})();
+</script>
+<script>/* NextTrade KYC Business page: the hint text only (VI / EN / ZH; EN is the source). Document types, number patterns, photo
+   sides, expiry rules and examples come from countries.js, so the panel always matches what the screens check.
+   Adding a country: its entry in countries.js, then a line in docFmt / notes / names here. */
+window.NT_KYC_HINTS = {
+  // field: [title, what to enter] × [vi, en, zh]
+  fields: {
+    nationality: [['Quốc tịch', 'Nationality', '国籍'], ['Nước ghi trên hộ chiếu hoặc căn cước. Quốc tịch quyết định giấy tờ nào được chấp nhận.',
+      'Country on the passport or national ID. It decides which ID documents are accepted.', '护照或身份证上的国家。它决定可以使用哪些证件。']],
+    docType: [['Loại giấy tờ', 'Document type', '证件类型'], ['Căn cước của nước đó, hoặc Passport. Passport dùng được cho mọi nước.',
+      'National ID of that country, or Passport. Passport works for every country.', '该国的身份证，或护照。护照适用于所有国家。']],
+    number: [['Số giấy tờ', 'ID number', '证件号码'], ['Nhập đúng như in trên giấy tờ. Định dạng tuỳ theo nước (xem bên dưới).',
+      'Exactly as printed on the document. Format depends on the country (see below).', '与证件上印的完全一致。格式因国家而异（见下方）。']],
+    photos: [['Ảnh giấy tờ', 'Photos', '证件照片'], ['Ảnh rõ, thấy đủ 4 góc, không loá. JPG, PNG hoặc HEIC, tối đa 10 MB.',
+      'Clear photo, all four corners visible, no glare. JPG, PNG or HEIC, up to 10 MB.', '照片清晰，四角完整，无反光。JPG、PNG 或 HEIC，最大 10 MB。']],
+    fullName: [['Họ tên', 'Full name', '姓名'], ['Trung Quốc: viết bằng chữ Hán, như trên căn cước. Các nước khác: chữ tiếng Anh không dấu, như trên hộ chiếu (ví dụ NGUYEN VAN AN).',
+      'China: in Chinese characters, as on the ID. All other countries: in English letters without accents, as on the passport (e.g. NGUYEN VAN AN).',
+      '中国：使用汉字，与身份证一致。其他国家：使用不带重音符号的英文字母，与护照一致（例如 NGUYEN VAN AN）。']],
+    latinName: [['Tên Pinyin', 'Name in Pinyin', '拼音姓名'], ['Chỉ với Trung Quốc. Chữ Latin như trên hộ chiếu (ví dụ WANG XIAOMING).',
+      'China only. Latin letters as on the passport (e.g. WANG XIAOMING).', '仅限中国。与护照一致的拉丁字母（例如 WANG XIAOMING）。']],
+    dob: [['Ngày sinh', 'Date of birth', '出生日期'], ['Phải đủ 18 tuổi.', 'Must be 18 or older.', '必须年满 18 岁。']],
+    gender: [['Giới tính', 'Gender', '性别'], ['Như trên giấy tờ.', 'As on the document.', '与证件一致。']],
+    expiry: [['Ngày hết hạn', 'Expiry date', '有效期至'], ['Như trên giấy tờ. Một số căn cước không có hạn: tick ô "không thời hạn". Passport luôn cần ngày.',
+      'As on the document. Some national IDs have no expiry; tick the "no expiry" option. Passport always needs a date.',
+      '与证件一致。部分身份证没有有效期，请勾选"无有效期"。护照必须填写日期。']],
+    residence: [['Nước cư trú', 'Country of residence', '居住国家'], ['Nơi khách đang sống. Tự điền theo quốc tịch, đổi được. Người cư trú ở Mỹ không tiếp tục được.',
+      'Where the client lives now. Pre-filled from nationality, can be changed. US residents can\'t continue.', '客户目前居住的国家。默认与国籍相同，可以更改。美国居民无法继续。']],
+    province: [['Tỉnh / bang', 'Province / state', '省 / 州'], ['Trung Quốc: chọn trong danh sách. Các nước khác: tự gõ.',
+      'China: pick from the list. Other countries: type it.', '中国：从列表中选择。其他国家：自行输入。']],
+    city: [['Thành phố', 'City', '城市'], ['Thành phố hoặc thị trấn.', 'City or town.', '城市或城镇。']],
+    street: [['Địa chỉ đường', 'Street address', '街道地址'], ['Đường, toà nhà, căn hộ. Ít nhất 5 ký tự.', 'Street, building, unit. At least 5 characters.', '街道、楼栋、单元。至少 5 个字符。']],
+    district: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
+    postal: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
+    declaration: [['Cam kết', 'Declaration', '声明'], ['Khách xác nhận không phải công dân Mỹ / người nộp thuế tại Mỹ và không phải người có ảnh hưởng chính trị (PEP). Nếu có một mục đúng, luồng dừng lại (không đủ điều kiện).',
+      'Client confirms they are not a US citizen / US tax resident and not a politically exposed person. If one applies, the flow stops (not eligible).',
+      '客户确认自己不是美国公民 / 美国税务居民，也不是政治公众人物（PEP）。如有任一情况，流程将停止（不符合条件）。']],
+    occupation: [['Nghề nghiệp', 'Occupation', '职业'], ['Chọn một. "Other" cần mô tả ngắn.', 'Pick one. "Other" needs a short description.', '选择一项。选 "Other" 需简短说明。']],
+    income: [['Thu nhập năm', 'Annual income', '年收入'], ['Tính bằng USD. Tài khoản chỉ dùng USD.', 'In USD. Accounts are USD only.', '以美元计。账户仅支持美元。']],
+    funds: [['Nguồn tiền', 'Source of funds', '资金来源'], ['Chọn mọi mục phù hợp. "Other" cần mô tả ngắn.', 'Pick all that apply. "Other" needs a short description.', '选择所有适用项。选 "Other" 需简短说明。']],
+    experience: [['Kinh nghiệm giao dịch đòn bẩy', 'Leveraged trading experience', '杠杆交易经验'], ['Chọn một.', 'Pick one.', '选择一项。']],
+    products: [['Sản phẩm đã giao dịch', 'Products traded', '交易过的产品'], ['Không bắt buộc. "None" bỏ chọn các mục khác.', 'Optional. "None" clears the others.', '选填。选 "None" 会清除其他选项。']],
+    consent: [['Xác nhận', 'Consent', '确认'], ['Bắt buộc trước khi nộp.', 'Required before submitting.', '提交前必须勾选。']]
+  },
+  // step overview when no field is chosen yet: title, required fields, optional fields
+  steps: {
+    1: [['Bước 1 · Giấy tờ tùy thân', 'Step 1 · ID document', '第 1 步 · 身份证件'], ['nationality', 'docType', 'number', 'fullName', 'latinName', 'dob', 'gender', 'expiry', 'photos'], []],
+    2: [['Bước 2 · Địa chỉ', 'Step 2 · Address', '第 2 步 · 地址'], ['residence', 'province', 'city', 'street', 'declaration'], ['district']],
+    3: [['Bước 3 · Hồ sơ tài chính', 'Step 3 · Financial profile', '第 3 步 · 财务信息'], ['occupation', 'income', 'funds', 'experience', 'consent'], ['products']]
+  },
+  // which fields apply only sometimes (shown in the step overview with this note)
+  when: {
+    latinName: ['chỉ Trung Quốc', 'China only', '仅限中国'],
+    expiry: ['nếu giấy tờ có hạn', 'if the document has one', '如证件有有效期'],
+    gender: ['nếu không tự điền từ số giấy tờ', 'unless it fills in from the ID number', '除非由证件号码自动填写']
+  },
+  // number format per document type (the pattern itself is in countries.js)
+  docFmt: {
+    CN_RIC: ['18 ký tự: 17 chữ số + 1 chữ số hoặc X', '18 characters: 17 digits + digit or X', '18 位：17 位数字 + 1 位数字或 X'],
+    VN_CCCD: ['12 chữ số', '12 digits', '12 位数字'],
+    ID_KTP: ['16 chữ số (NIK)', '16 digits (NIK)', '16 位数字（NIK）'],
+    MY_MYKAD: ['12 chữ số', '12 digits', '12 位数字'],
+    TH_ID: ['13 chữ số', '13 digits', '13 位数字'],
+    PH_PHILID: ['16 chữ số', '16 digits', '16 位数字'],
+    IN_PAN: ['10 ký tự, ví dụ ABCPK1234F', '10 characters, e.g. ABCPK1234F', '10 个字符，例如 ABCPK1234F'],
+    PASSPORT: ['6–9 chữ cái hoặc chữ số', '6–9 letters or digits', '6–9 位字母或数字']
+  },
+  // a number in the wrong format per document type, to try the error: [number, why]
+  badNum: {
+    CN_RIC: ['4403051990051212', ['16 chữ số (cần 18)', '16 digits (needs 18)', '16 位数字（需要 18 位）']],
+    VN_CCCD: ['07909000123', ['11 chữ số (cần 12)', '11 digits (needs 12)', '11 位数字（需要 12 位）']],
+    ID_KTP: ['317102150590', ['12 chữ số (cần 16)', '12 digits (needs 16)', '12 位数字（需要 16 位）']],
+    MY_MYKAD: ['90051214567', ['11 chữ số (cần 12)', '11 digits (needs 12)', '11 位数字（需要 12 位）']],
+    TH_ID: ['110370001234', ['12 chữ số (cần 13)', '12 digits (needs 13)', '12 位数字（需要 13 位）']],
+    PH_PHILID: ['12345678901', ['11 chữ số (cần 16)', '11 digits (needs 16)', '11 位数字（需要 16 位）']],
+    IN_PAN: ['ABCP1234F', ['9 ký tự (cần 10)', '9 characters (needs 10)', '9 个字符（需要 10 个）']],
+    PASSPORT: ['PA12', ['Quá ngắn (cần 6–9)', 'Too short (needs 6–9)', '太短（需要 6–9 位）']]
+  },
+  // the nationality sheet invites these (group codes)
+  invite: ['VN', 'ID', 'MY', 'TH', 'PH', 'IN'],
+  // a wrong full name per nationality (group code), to try the error: [name, why]; latin = the Pinyin field (China)
+  badName: {
+    CN: ['王', ['Quá ngắn', 'Too short', '太短']],
+    VN: ['Nguyễn Văn An', ['Có dấu', 'Has accents', '带变音符号']],
+    ID: ['A', ['Quá ngắn', 'Too short', '太短']],
+    MY: ['陈伟明', ['Chữ Hán', 'Chinese characters', '汉字']],
+    TH: ['สมชาย ใจดี', ['Chữ Thái', 'Thai script', '泰文']],
+    PH: ['María Santos Reyes', ['Có dấu', 'Has accents', '带变音符号']],
+    IN: ['राहुल शर्मा', ['Chữ Hindi', 'Hindi script', '印地文']],
+    OTHER: ['Zoë Smith', ['Có dấu', 'Has accents', '带变音符号']],
+    latin: ['WANG 小明', ['Có chữ Hán', 'Contains Chinese characters', '含汉字']]
+  },
+  // per-country note (group code from countries.js)
+  notes: {
+    CN: ['Ngày sinh và giới tính tự điền từ số căn cước. Tên bằng chữ Hán + Pinyin.', 'Date of birth and gender fill in from the number. Name in Chinese + Pinyin.', '出生日期和性别根据号码自动填写。姓名填写汉字 + 拼音。'],
+    VN: ['Tên viết không dấu.', 'Name without accents.', '姓名不带重音符号。'],
+    MY: ['Ngày sinh tự điền từ số căn cước.', 'Date of birth fills in from the number.', '出生日期根据号码自动填写。'],
+    TH: ['Dùng tên tiếng Anh in trên thẻ.', 'Use the English name printed on the card.', '使用卡上印的英文姓名。'],
+    IN: ['Thẻ không in giới tính; khách tự chọn.', 'Gender is not printed; the client picks it.', '卡上没有性别信息，由客户自行选择。'],
+    OTHER: ['Chỉ dùng Passport.', 'Passport only.', '仅限护照。']
+  },
+  // country names in Vietnamese (English and Chinese come from countries.js)
+  namesVi: { China: 'Trung Quốc', 'Hong Kong SAR': 'Hồng Kông', 'Macao SAR': 'Ma Cao', Malaysia: 'Malaysia', Singapore: 'Singapore', Thailand: 'Thái Lan', Vietnam: 'Việt Nam',
+    Indonesia: 'Indonesia', Philippines: 'Philippines', India: 'Ấn Độ', Japan: 'Nhật Bản', 'South Korea': 'Hàn Quốc', Australia: 'Úc', 'United States': 'Mỹ' },
+  words: {
+    front: ['mặt trước', 'front', '正面'], back: ['mặt sau', 'back', '背面'], photo_page: ['trang ảnh', 'photo page', '照片页'],
+    expOptional: ['Có ngày, hoặc tick "{l}"', 'Date, or tick "{l}"', '填写日期，或勾选"{l}"'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
+    forCountry: ['Với {c}', 'For {c}', '{c}的证件要求'], doc: ['Giấy tờ', 'Document', '证件'], fmt: ['Định dạng số', 'Number format', '号码格式'], sides: ['Ảnh', 'Photos', '照片'],
+    exp: ['Hạn', 'Expiry', '有效期'], note: ['Lưu ý', 'Note', '提示'], example: ['Ví dụ', 'Example', '示例'], fill: ['Điền ví dụ', 'Fill example', '填入示例'],
+    photosEx: ['ảnh mẫu cho mọi mặt cần chụp', 'sample photos for every side needed', '为所有需要的面添加示例照片'],
+    fromId: ['Tự điền từ số giấy tờ; không cần nhập.', 'Fills in from the ID number; nothing to type.', '根据证件号码自动填写，无需输入。'],
+    required: ['Bắt buộc', 'Required', '必填'], optional: ['Không bắt buộc', 'Optional', '选填'],
+    overviewTip: ['Chạm vào một ô trên điện thoại để xem gợi ý và ví dụ của ô đó.', 'Tap a field on the phone to see what goes in it, with an example.', '点击手机上的任一字段，查看填写说明和示例。'],
+    scaleH: ['Quốc gia và giấy tờ', 'Countries and documents', '国家与证件'],
+    scaleLead: ['Mỗi nước đã cấu hình nhận một loại giấy tờ riêng.', 'Each configured country accepts its own ID document.', '每个已配置的国家接受各自的身份证件。'],
+    inviteLead: ['Quan tâm thị trường ngoài Trung Quốc? Thử một trong các nước này:', 'Interested in markets beyond China? Try one of these:', '对中国以外的市场感兴趣？试试以下国家：'],
+    otherPass: ['Nước khác: dùng Passport.', 'Any other country: Passport.', '其他国家：使用护照。'],
+    future: ['Bước tiếp theo, chúng tôi dự định thử một công cụ quét giấy tờ của khách và tự điền thông tin.', 'Next, we plan to try a tool that scans the client\'s ID and fills in the details automatically.',
+      '下一步，我们计划试用一款扫描客户证件并自动填写信息的工具。'],
+    numH: ['Thử kiểm tra số giấy tờ', 'Try the number check', '试一试号码校验'],
+    numLead: ['Copy một số rồi dán vào ô "Document number" trên điện thoại.', 'Copy a number and paste it into "Document number" on the phone.', '复制一个号码，粘贴到手机上的 "Document number" 输入框。'],
+    nameH: ['Thử kiểm tra họ tên', 'Try the name check', '试一试姓名校验'],
+    nameLead: ['Copy một tên rồi dán vào ô tên trên điện thoại.', 'Copy a name and paste it into the name field on the phone.', '复制一个姓名，粘贴到手机上的姓名输入框。'],
+    validName: ['Tên hợp lệ', 'Valid name', '有效姓名'], invalidName: ['Tên sai', 'Wrong name', '错误姓名'],
+    valid: ['Số hợp lệ', 'Valid number', '有效号码'], invalid: ['Sai định dạng', 'Wrong format', '格式错误'],
+    invalidTip: ['Dán xong, rời ô để thấy lỗi.', 'After pasting, leave the field to see the error.', '粘贴后离开输入框，即可看到错误提示。'],
+    copy: ['Copy', 'Copy', '复制'], copied: ['Đã copy', 'Copied', '已复制'], copyFail: ['Không copy được', 'Couldn\'t copy', '无法复制'],
+    country: ['Nước', 'Country', '国家'], nationalId: ['Căn cước', 'National ID', '身份证'],
+    others: ['Nước khác (ví dụ Úc)', 'Any other country (e.g. Australia)', '其他国家（例如澳大利亚）'], passOnly: ['Chỉ Passport', 'Passport only', '仅限护照'],
+    passAll: ['Passport (mọi nước)', 'Passport (all countries)', '护照（所有国家）'],
+    scaleNote: ['Thêm một quốc gia là đổi cài đặt trong back office (loại giấy tờ, định dạng số, mặt ảnh cần chụp). Không cần ra bản app mới.',
+      'Adding a country is a settings change in the back office (document type, number format, photo sides). No app release needed.',
+      '新增国家只需在后台修改设置（证件类型、号码格式、需拍摄的面），无需发布新版 App。']
+  }
+};
+</script>
 <script>/* NextTrade KYC walkthrough for business viewers. The phone is kyc.html?biz=1 (the same screens and rules as the detailed
    KYC prototype); this page only listens to what the viewer is on and explains it. Panel text in VI / EN / ZH. */
 (() => {
@@ -104,7 +328,58 @@ body { min-height: 100vh; }
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : 'en';
   let st = { view: 'start', step: 1 };
   const t = k => TX[k][LANGS.indexOf(lang)];
+  const CFG = window.NT_KYC_CFG, H = window.NT_KYC_HINTS, L = () => LANGS.indexOf(lang);
+  const w = k => H.words[k][L()];
+  const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const cname = name => { const c = CFG.COUNTRIES.find(x => x[0] === name); return lang === 'vi' ? (H.namesVi[name] || name) : lang === 'zh' && c ? c[1] : name; };
+  const sidesOf = code => CFG.T[code].sides.map(k => w(k)).join(' + ');
+  const expOf = (code, short) => { const d = CFG.T[code]; return d.expiry === 'none' ? w('expNone') : d.expiry === 'required' ? w('expRequired') : short ? w('expShort') : w('expOptional').replace('{l}', d.longTermLabel); };
+  const FORM = ['doc', 'addr', 'fin', 'country', 'rcountry'];
+  const STEP1 = ['docType', 'number', 'photos', 'fullName', 'latinName', 'dob', 'gender', 'expiry'];
 
+  // hint for the field the viewer is on, with the example and "Fill example"
+  function hintCard() {
+    const f = H.fields[st.field]; if (!f) return '';
+    const exTxt = st.example == null ? '' : st.field === 'photos' ? esc(w('photosEx')) : '<code>' + esc(st.example) + '</code>';
+    const ex = st.field === 'dob' && st.fromId ? '<p class="bz-ex">' + w('fromId') + '</p>'
+      : exTxt ? '<div class="bz-ex"><span>' + w('example') + ': ' + exTxt + '</span><button class="bz-fill" id="bz-fill">' + w('fill') + '</button></div>' : '';
+    const bad = st.example == null ? null : st.field === 'number' ? H.badNum[st.docCode] : st.field === 'fullName' ? H.badName[st.nat] || H.badName.OTHER : st.field === 'latinName' ? H.badName.latin : null;
+    return '<section class="bz-card"><div class="bz-now">' + H.steps[st.step][0][L()] + '</div><h2>' + f[0][L()] + '</h2><p>' + f[1][L()] + '</p>' + (bad ? tryBlock(bad) : ex) +
+      (st.step === 1 && STEP1.includes(st.field) ? countryBox() : '') + '</section>';
+  }
+  // ID number, full name, Pinyin: a valid and a wrong value to copy and paste, and Fill example (highlight)
+  function tryBlock(bad) {
+    const num = st.field === 'number', cp = (v, k, why) => '<div class="bz-num"><span>' + w(k) + (why ? ' · ' + why : '') + '</span><code>' + esc(v) + '</code>' +
+      '<button class="bz-copy" data-copy="' + esc(v) + '">' + w('copy') + '</button></div>';
+    return '<div class="bz-hl"><h3>' + w(num ? 'numH' : 'nameH') + '</h3><p>' + w(num ? 'numLead' : 'nameLead') + '</p>' +
+      cp(st.example, num ? 'valid' : 'validName') + cp(bad[0], num ? 'invalid' : 'invalidName', bad[1][L()]) +
+      '<p class="bz-hl-tip">' + w('invalidTip') + '</p><button class="bz-fill" id="bz-fill">' + w('fill') + '</button></div>';
+  }
+  // what the chosen nationality and document mean
+  function countryBox() {
+    const code = st.docCode, note = H.notes[st.nat], row = (k, v) => '<div><span>' + w(k) + '</span><b>' + v + '</b></div>';
+    return '<div class="bz-cbox"><h3>' + w('forCountry').replace('{c}', esc(cname(st.natName))) + '</h3>' + row('doc', esc(CFG.T[code].label)) + row('fmt', H.docFmt[code][L()]) +
+      row('sides', sidesOf(code)) + row('exp', esc(expOf(code))) + (note ? row('note', note[L()]) : '') + '</div>';
+  }
+  // no field yet: the step, what is required
+  function overviewCard() {
+    const s = H.steps[st.step]; if (!s) return '';
+    const li = k => '<li>' + H.fields[k][0][L()] + (H.when[k] ? ' <small>(' + H.when[k][L()] + ')</small>' : '') + '</li>';
+    return '<section class="bz-card"><h2>' + s[0][L()] + '</h2><div class="bz-now">' + w('required') + '</div><ul class="bz-rules">' + s[1].map(li).join('') + '</ul>' +
+      (s[2].length ? '<div class="bz-now" style="margin-top:12px">' + w('optional') + '</div><ul class="bz-rules">' + s[2].map(li).join('') + '</ul>' : '') +
+      '<p class="bz-tip">' + w('overviewTip') + '</p></section>';
+  }
+  // the nationality sheet: configured countries and their document, an invitation to try one, how a country is added (highlight)
+  function scaleCard() {
+    const groups = Object.keys(CFG.BY).filter(g => g !== 'OTHER');
+    const rows = groups.map(g => { const code = CFG.BY[g][0];
+      return '<tr' + (st.nat === g ? ' class="is-on"' : '') + '><td>' + esc(cname(CFG.GROUP_NAME[g])) + '</td><td>' + esc(CFG.T[code].label) + '</td><td>' + sidesOf(code) + '</td></tr>'; }).join('');
+    const inv = H.invite.map(g => '<button class="bz-pick' + (st.nat === g ? ' is-on' : '') + '" data-pick="' + esc(CFG.GROUP_NAME[g]) + '">' + esc(cname(CFG.GROUP_NAME[g])) + '</button>').join('');
+    return '<section class="bz-card bz-hl"><h2>' + w('scaleH') + '</h2><p>' + w('scaleLead') + '</p>' +
+      '<table class="bz-tb"><tr><th>' + w('country') + '</th><th>' + w('nationalId') + '</th><th>' + w('sides') + '</th></tr>' + rows + '</table>' +
+      '<p>' + w('otherPass') + '</p><div class="bz-inv"><p>' + w('inviteLead') + '</p><div>' + inv + '</div></div>' +
+      '<p>' + w('scaleNote') + '</p><p class="bz-hl-tip">' + w('future') + '</p></section>';
+  }
   function now() {
     if (st.view === 'start') return st.sub ? t('nowDone') : st.last ? t('nowPaused').replace('{n}', st.last) : t('nowStart');
     if (st.view === 'load') return t('nowLoad');
@@ -118,20 +393,31 @@ body { min-height: 100vh; }
     document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
     const n = st.sub ? 4 : st.view === 'start' ? st.last || 0 : typeof st.step === 'number' ? st.step : st.step === 'r' ? 4 : 0;
     const li = (i, k) => '<li class="' + (n === i ? 'is-on' : n > i ? 'is-done' : '') + '"><b>' + (n > i ? '✓' : i) + '</b>' + t(k) + '</li>';
+    const inForm = FORM.includes(st.view) && typeof st.step === 'number';
     $('bz-pan').innerHTML =
       '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
-      '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
-      '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>';
+      (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
+        : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + t('intro1') + '</p><p>' + t('intro2') + '</p></section>' +
+          '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>');
+    const fb = $('bz-fill'); if (fb) fb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'fill', field: st.field }, '*'));
   }
+  // Copy (clipboard API in the click itself; refused → the number is selected instead) and the country invitation
+  $('bz-pan').addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]');
+    if (c) { const done = k => { c.textContent = w(k); clearTimeout(c._t); c._t = setTimeout(() => { c.textContent = w('copy'); }, 2000); };
+      const sel = () => { const r = document.createRange(); r.selectNodeContents(c.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try { navigator.clipboard.writeText(c.dataset.copy).then(() => done('copied'), () => { sel(); done('copyFail'); }); } catch (err) { sel(); done('copyFail'); }
+      return; }
+    const p = e.target.closest('[data-pick]'); if (p) $('bz-fr').contentWindow.postMessage({ cmd: 'pick', name: p.dataset.pick }, '*');
+  });
   $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v;
     history.replaceState(null, '', '#l=' + lang); render(); });
   addEventListener('message', e => {
     const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
-    const step = m.view === 'start' ? 0 : m.step;
     if (m.view === 'submitted') st.sub = true;
-    if (m.view === st.view && step === st.step && m.field === st.field) return;
+    const key = JSON.stringify(m); if (key === st.key) return; st.key = key;
     if (typeof m.step === 'number' && m.view !== 'start') st.last = m.step;
-    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, docCode: m.docCode });
+    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example });
     render();
   });
   render();
