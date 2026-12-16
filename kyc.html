@@ -8279,7 +8279,7 @@ window.NT_KYC_STR = (() => {
     const b = S.bz = bzLoad();
     S.nat = b.nat; S.natName = b.natName; S.pass = b.pass; S.d = clone(b.d); S.resName = b.resName; S.a = clone(b.a); S.f = clone(b.f);
     S.bizGo = true; S.bizSub = true; S.bizOut = o; S.inRes = true; S.aTouchedFlow = true; S.fTouchedFlow = true;
-    if (o === 'ok') { S.view = 'approved'; S.rsc = 'Approved'; }
+    if (o === 'ok') { S.view = 'profile'; S.pst = 'ver'; S.inRes = false; }   // Approved: Profile, the KYC tag now Verified
     else if (o === 'closed') { S.view = 'ne'; S.neSrc = 'review'; }
     else if (BZ_RJ[o]) { S.rj = rjState(BZ_RJ[o]); S.xsc = BZ_RJ[o]; S.view = 'rej'; S.inRes = false; }
     else { S.bizOut = null; S.view = 'start'; }

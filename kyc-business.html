@@ -731,9 +731,9 @@ window.NT_KYC_STR = (() => {
       '点[[Change my answers]]返回声明，或点[[Back to home]]回到首页。'],
     // after Submitted: the results, each in a new tab
     outH: ['Sau khi nộp', 'What happens next', '提交之后'],
-    outLead: ['Thẻ KYC ở Profile đang là [[Under review]]. Sau khi duyệt, khách nhận email kết quả và thấy một trong các tình huống dưới trong app. Bấm một tình huống để xem trên điện thoại.',
-      'The KYC tag on Profile shows [[Under review]]. After the review, the client gets the result by email and sees one of these in the app. Tap one to see it on the phone.',
-      '个人中心的 KYC 标签显示[[Under review]]。审核后，客户会收到结果邮件，并在 App 中看到以下其中一种情况。点击即可在手机上查看。'],
+    outLead: ['Thẻ KYC ở Profile đang là [[Under review]]. Sau khi duyệt, khách nhận email kết quả và thấy một trong các tình huống dưới trong app. Mỗi tình huống mở trong tab mới, tab này giữ nguyên để thử tình huống khác.',
+      'The KYC tag on Profile shows [[Under review]]. After the review, the client gets the result by email and sees one of these in the app. Each one opens in a new tab; this tab stays as it is so you can try another.',
+      '个人中心的 KYC 标签显示[[Under review]]。审核后，客户会收到结果邮件，并在 App 中看到以下其中一种情况。每种情况会在新标签页中打开，本页保持不变，方便试其他情况。'],
     subH: ['Đã nộp', 'Submitted', '已提交'],
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
     okH: ['Đã xác minh', 'Verified', '已验证'],
@@ -866,19 +866,20 @@ window.NT_KYC_STR = (() => {
     const item = o => { const off = o[0] === 'expired' && noExp;
       const inner = '<b>' + o[1][L()] + '</b><span>' + (off ? t('noExp') : o[2][L()]) + '</span>';
       return off ? '<div class="bz-oa is-off" aria-disabled="true">' + inner + '</div>'
-        : '<button class="bz-oa" data-o="' + o[0] + '">' + inner + '</button>'; };
+        : '<a class="bz-oa" target="_blank" href="kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o[0] + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(st.natName || '') + '">' + inner + '<i>↗</i></a>'; };
     return '<section class="bz-card bz-hl"><h2>' + t('outH') + '</h2><p>' + fx(t('outLead')) + '</p><div class="bz-out">' + OUT.map(item).join('') +
       '<button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
   }
   // a result tab: which result this is, where the viewer is in it, what to try
   function outTab() {
     const o = OUT.find(x => x[0] === OUTK);
-    const where = st.view === 'start' ? t('stHome') : st.view === 'rej' ? t('stRej') : st.fix ? t('stFix') : st.view === 'submitted' ? t('stResub')
-      : st.view === 'approved' ? t('stOk') : st.view === 'ne' ? t('stNe') : '';
+    const where = st.view === 'start' ? t('stHome') : st.view === 'profile' ? (st.pst === 'ver' ? t('stOk') : t('stResub')) : st.view === 'rej' ? t('stRej') : st.fix ? t('stFix')
+      : st.view === 'submitted' ? t('stResub') : st.view === 'ne' ? t('stNe') : '';
     const src = st.real === false ? t('sample').replace('{c}', esc(cname(st.natName))) : t('real');
+    const tryT = OUTK === 'ok' ? fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) : st.pair ? fx(t('pairT').replace('{c}', WARN[OUTK][2])) : fx(o[3][L()]);
     return '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p>' +
-      (where ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
-      '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(o[3][L()]) + '</p><p class="bz-tip">' + src + '</p></section>';
+      (where && !st.pair ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
+      '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + tryT + '</p><p class="bz-tip">' + src + '</p></section>';
   }
   // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
@@ -934,9 +935,6 @@ window.NT_KYC_STR = (() => {
       const sel = () => { const r = document.createRange(); r.selectNodeContents(c.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       try { navigator.clipboard.writeText(c.dataset.copy).then(() => done('copied'), () => { sel(); done('copyFail'); }); } catch (err) { sel(); done('copyFail'); }
       return; }
-    const ob = e.target.closest('button.bz-oa[data-o]');
-    if (ob) { const o = ob.dataset.o; endPair(false);
-      if (o === 'ok') { st.out = 'ok'; $('bz-fr').contentWindow.postMessage({ cmd: 'out', o }, '*'); } else showPair(o); return; }
     const p = e.target.closest('[data-pick]'); if (p) $('bz-fr').contentWindow.postMessage({ cmd: 'pick', name: p.dataset.pick }, '*');
     // the phone's language: the frame re-renders in it, what the viewer filled in stays
     const mb = e.target.closest('#bz-ml button[data-v]');
@@ -956,6 +954,7 @@ window.NT_KYC_STR = (() => {
     render();
   });
   $('bz-fr').src = frameSrc();
+  if (OUTK && OUTK !== 'ok') showPair(OUTK);
   render();
 })();
 </script>
