@@ -113,7 +113,8 @@
 .n-qa-tile { --qa-a: var(--c-accent); --qa-b: color-mix(in srgb, var(--c-accent) 34%, var(--c-box-bg));
   --qa-d: var(--c-on-accent); --qa-k: var(--c-accent-text); }
 .n-art-svg { width: var(--quick-action-tile-art); height: var(--quick-action-tile-art); display: block; flex: none; }
-</style><title>NextTrade · Profile</title>
+</style><meta charset="utf-8">
+<title>NextTrade · Profile</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -6444,6 +6445,9 @@
 .hm-phone[data-state=guest] .hm-lv-v, .hm-phone[data-state=guest] .hm-srow-res b { filter: blur(4.5px); opacity: .7; user-select: none; }
 .hm-phone[data-state=guest] .hm-srow-acts { justify-content: flex-end; }
 .hm-phone[data-state=guest] .hm-srow-acts .hm-sinfo, .hm-phone[data-state=guest] .hm-srow-acts .hm-scopy { display: none !important; }
+/* guest Home has no tab bar (owner 14 Dec); the page ends at the device bottom pad + page-end gap */
+.hm-phone[data-state=guest] ~ .hm-tabbar { display: none; }
+.hm-phone[data-state=guest] { padding-bottom: calc(var(--page-end-gap-to-tab-bar) + var(--tab-bar-bottom-pad-device)); }
 
 /* ---- demo-trade stage, Go Real card (owner 3 Dec: bolder, less "go real" wording). A = brand fill, B = dark glow ---- */
 .hm-gr { position: relative; overflow: hidden; border-radius: var(--radius-section-card); padding: 18px 20px 16px; display: grid; gap: 0;
@@ -6704,7 +6708,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
   <div class="rv-seg" id="modes" role="group" aria-label="Chế độ"><button data-m="light">Sáng</button><button data-m="dark">Tối</button></div>
-  <div class="rv-seg" id="langs" role="group" aria-label="Chữ thẻ Welcome Bonus"><span class="rv-k">Chữ thẻ $350</span><button data-l="en">EN</button><button data-l="id">ID</button></div>
+  <div class="rv-seg" id="langs" role="group" aria-label="Chữ thẻ Welcome Bonus"><span class="rv-k">Chữ thẻ $350</span><button data-l="en">EN</button><button data-l="id">ID</button><button data-l="zh">中文</button></div>
   </div>
 </div>
 <div id="root" data-mode="light">
@@ -6933,7 +6937,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -7081,7 +7085,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -7324,7 +7328,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
@@ -7988,13 +7992,19 @@ document.addEventListener('click', e => {
     'Make a trade': 'Mulai trade', 'Verify identity': 'Verifikasi', 'Deposit now': 'Deposit sekarang',
     'Deposit from $25 · trade from 0.05 lot · T&C apply': 'Deposit dari $25 · trade dari 0.05 lot · Syarat berlaku',
     'Welcome reward': 'Hadiah selamat datang', 'Trade 2 more lots to claim it.': 'Trading 2 lot lagi untuk mengklaimnya.', 'Trade now': 'Trading sekarang', 'Details': 'Detail' };
+  const ZH = { 'up to': '最高', 'Welcome Bonus': '迎新奖金', 'Ends in ': '剩余 ', 'Sign Up': '注册', 'Demo Trade': '模拟交易',
+    'Verify ID': '验证身份', 'Deposit': '存款', 'Complete your first trade': '完成首笔交易', 'Verify your identity': '验证您的身份', 'Make your first deposit': '完成首次存款',
+    'Place any demo trade to unlock step 3': '完成任意一笔模拟交易即可解锁第 3 步', 'Finish identity verification to unlock the deposit bonus': '完成身份验证即可解锁存款奖金',
+    'Deposit from $25 to unlock up to $350': '存款 $25 起，最高可解锁 $350', 'Make a trade': '去交易', 'Verify identity': '去验证', 'Deposit now': '立即存款',
+    'Deposit from $25 · trade from 0.05 lot · T&C apply': '存款 $25 起 · 交易 0.05 手起 · 适用条款', 'Welcome reward': '迎新奖励', 'Trade 2 more lots to claim it.': '再交易 2 手即可领取。',
+    'Trade now': '立即交易', 'Details': '更多信息' };
   const nodes = [];
   document.querySelectorAll('#phone .hm-gr').forEach(card => { const w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
     for (let n; (n = w.nextNode());) { if (n.parentElement.closest('.grcd')) continue; const k = n.textContent; if (ID[k] !== undefined || ID[k.trim()] !== undefined) nodes.push([n, k]); } });
-  const set = l => { nodes.forEach(([n, k]) => { n.textContent = l === 'id' ? (ID[k] !== undefined ? ID[k] : ID[k.trim()]) : k; });
+  const set = l => { nodes.forEach(([n, k]) => { const D = l === 'id' ? ID : l === 'zh' ? ZH : null; n.textContent = D ? (D[k] !== undefined ? D[k] : D[k.trim()]) : k; });
     document.querySelectorAll('#langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); };
   document.querySelectorAll('#langs button').forEach(b => b.onclick = () => set(b.dataset.l));
-  set(q.get('lang') === 'id' ? 'id' : 'en');
+  set(['id', 'zh'].includes(q.get('lang')) ? q.get('lang') : 'en');
 })();
 </script>
 <!--rvfit--><style>
@@ -8022,6 +8032,48 @@ document.addEventListener('click', e => {
   addEventListener('load', fit);
 })();
 </script><!--/rvfit-->
+<!-- ?bare=1: the phone screen only, no frame or review chrome, for a page that shows this screen inside its own phone
+     (the KYC prototype). ?warn={"t","b","c"} adds the problem card at the top with its button. Taps on the KYC entry points
+     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix'}). Without ?bare nothing here runs. -->
+<style>
+html[data-bare], html[data-bare] body { background: transparent !important; }
+html[data-bare] body { padding: 0 !important; margin: 0 !important; overflow: hidden; }
+html[data-bare] .rv-top, html[data-bare] .rv-note, html[data-bare] .rv-spec, html[data-bare] .spk-lab, html[data-bare] .rv-row, html[data-bare] .pf-top { display: none !important; }
+html[data-bare] .dev { width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html[data-bare] .scr { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }
+html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibility: hidden; }   /* &sb=1: keep its own status bar */
+/* the problem card: error tone, icon + heading, one line, one button */
+.nt-warn { margin: 0 var(--space-gutter) 16px; padding: 14px var(--space-card-pad) var(--space-card-pad); border-radius: var(--radius-box); background: var(--c-down-soft); display: grid; gap: 4px; }
+.pf-body > .nt-warn { margin: 0 0 4px; }
+.nt-warn-h { display: flex; align-items: center; gap: 8px; }
+.nt-warn-h svg { width: 20px; height: 20px; flex: none; color: var(--c-down-text); }
+.nt-warn-h b { font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); color: var(--c-t1); font-weight: 600; }
+.nt-warn p { margin: 0 0 8px 28px; font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
+.nt-warn .b-btn { margin-left: 28px; justify-self: start; }
+</style>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('bare')) return;
+  document.documentElement.dataset.bare = '1'; if (q.get('sb')) document.documentElement.dataset.sb = '1';
+  let W = null; try { W = q.get('warn') ? JSON.parse(q.get('warn')) : null; } catch (e) {}
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+  window.__ntBare = () => {
+    const ph = document.getElementById('phone'); if (!W || !ph || ph.querySelector('.nt-warn')) return;
+    const card = '<div class="nt-warn" role="alert"><div class="nt-warn-h">' + ALERT + '<b>' + esc(W.t) + '</b></div><p>' + esc(W.b) + '</p>' +
+      '<span class="b-btn b-md b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button"><span class="b-label">' + esc(W.c) + '</span></span></div>';
+    const body = ph.querySelector('.pf-body'), s1 = ph.querySelector('.hm-s1');
+    if (body) body.insertAdjacentHTML('afterbegin', card); else if (s1) s1.insertAdjacentHTML('beforebegin', card); else ph.insertAdjacentHTML('afterbegin', card);
+    if (window.hsbKit && hsbKit.rims) hsbKit.rims();
+  };
+  document.addEventListener('click', e => {
+    const t = e.target; const m = t.closest('.nt-warn-btn') ? 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
+    if (!m) return; e.preventDefault(); e.stopPropagation(); parent.postMessage({ ntApp: m }, '*');
+  }, true);
+  window.__ntBare(); addEventListener('load', () => window.__ntBare());
+})();
+</script>
 <script>
 (() => {
   const COPY = {"en": {"hello": "Hello", "name": "Rina Pratama", "ver": "Verified", "unver": "Unverified", "rej": "Rejected", "feat": ["Deposit", "Transaction History", "Invite Friends", "Documents", "Help Center"], "journey": "Discover HSB's journey", "client": "Client Center", "info": "Your Information", "docs": "Your Documents", "bank": "Your Bank Accounts", "cs": "Customer Support", "csSub": "Phone · WhatsApp · Email · Live Chat", "social": "Follow Us on Social Media", "new": "NEW", "settings": "Settings", "security": "Security", "finger": "Fingerprint Login", "change": "Change Password", "delete": "Delete Account", "lang": "Language", "langV": "English", "shortcuts": "Home screen shortcuts", "logout": "Log Out", "copied": "Copied", "appSettings": "App Settings", "guestT": "You haven’t logged in", "guestD": "Sign in to trade and track your account.", "signup": "Sign Up", "login": "Log In", "upto": "up to", "bonus": "Welcome Bonus", "ends": "Ends in", "step": "Step 3 / 4", "task": "Verify your identity", "cta": "Verify identity"}, "id": {"hello": "Halo", "name": "Rina Pratama", "ver": "Terverifikasi", "unver": "Belum Terverifikasi", "rej": "Ditolak", "feat": ["Deposit", "Riwayat Transaksi", "Undang Teman", "Dokumen", "Pusat Bantuan"], "journey": "Jelajahi perjalanan HSB", "client": "Pusat Klien", "info": "Informasi Anda", "docs": "Dokumen Anda", "bank": "Rekening Bank Anda", "cs": "Layanan Pelanggan", "csSub": "Telepon · WhatsApp · Email · Live Chat", "social": "Ikuti Kami di Media Sosial", "new": "BARU", "settings": "Pengaturan", "security": "Keamanan", "finger": "Login Sidik Jari", "change": "Ganti Kata Sandi", "delete": "Hapus Akun", "lang": "Bahasa", "langV": "Bahasa Indonesia", "shortcuts": "Pintasan layar utama", "logout": "Keluar", "copied": "Disalin", "appSettings": "Pengaturan Aplikasi", "guestT": "Anda belum masuk", "guestD": "Masuk untuk trading dan memantau akun Anda.", "signup": "Daftar", "login": "Masuk", "upto": "Hingga", "bonus": "Bonus Selamat Datang", "ends": "Berakhir dalam", "step": "Langkah 3 / 4", "task": "Verifikasi identitas Anda", "cta": "Verifikasi"}, "zh": {"hello": "您好", "name": "Rina Pratama", "ver": "已认证", "unver": "未认证", "rej": "已驳回", "feat": ["存款", "交易记录", "邀请好友", "上传资料", "帮助中心"], "journey": "了解 HSB 的发展历程", "client": "客户中心", "info": "个人信息", "docs": "您的证件资料", "bank": "您的银行账户", "cs": "客户支持", "csSub": "电话 · WhatsApp · 邮箱 · 在线客服", "social": "关注我们的社交媒体", "new": "新", "settings": "设置", "security": "安全", "finger": "指纹登录", "change": "更改密码", "delete": "注销账户", "lang": "切换语言", "langV": "English", "shortcuts": "主屏幕快捷方式", "logout": "退出登录", "copied": "复制", "appSettings": "应用设置", "guestT": "您尚未登录", "guestD": "登录后即可交易并查看您的账户。", "signup": "注册", "login": "登录", "upto": "最高", "bonus": "迎新奖金", "ends": "剩余", "step": "第 3 / 4 步", "task": "验证您的身份", "cta": "验证身份"}}, IC = {"check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "copy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" />\n  <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /></svg>", "user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" /></svg>", "moon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\" /></svg>", "sun": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M12 20v2\" />\n  <path d=\"m4.93 4.93 1.41 1.41\" />\n  <path d=\"m17.66 17.66 1.41 1.41\" />\n  <path d=\"M2 12h2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"m6.34 17.66-1.41 1.41\" />\n  <path d=\"m19.07 4.93-1.41 1.41\" /></svg>", "chevron-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" /></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <polyline points=\"12 6 12 12 16 14\" /></svg>", "gift": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\" />\n  <path d=\"M12 8v13\" />\n  <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\" />\n  <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\" /></svg>", "arrow-right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" /></svg>", "activity": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" /></svg>", "circle-user": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />\n  <path d=\"M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662\" /></svg>", "file-text": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" /></svg>", "landmark": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" />\n  <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" />\n  <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" />\n  <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" />\n  <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" />\n  <polygon points=\"12 2 20 7 4 7\" /></svg>", "headset": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\" />\n  <path d=\"M21 16v2a4 4 0 0 1-4 4h-5\" /></svg>", "share-2": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"18\" cy=\"5\" r=\"3\" />\n  <circle cx=\"6\" cy=\"12\" r=\"3\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\" />\n  <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\" /></svg>", "shield-ellipsis": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"M8 12h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M16 12h.01\" /></svg>", "languages": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" /></svg>", "zap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\" /></svg>", "log-out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />\n  <polyline points=\"16 17 21 12 16 7\" />\n  <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\" /></svg>", "log-in": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\" />\n  <polyline points=\"10 17 15 12 10 7\" />\n  <line x1=\"15\" x2=\"3\" y1=\"12\" y2=\"12\" /></svg>"}, ART = ["<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"9.5\" y=\"12\" width=\"21\" height=\"7\" rx=\"3\" fill=\"var(--qa-b)\"/>\n      <rect x=\"7\" y=\"15.5\" width=\"28\" height=\"19\" rx=\"5.5\" fill=\"var(--qa-a)\"/>\n      <rect x=\"23.5\" y=\"21.5\" width=\"11.5\" height=\"7.5\" rx=\"3.75\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"28\" cy=\"25.25\" r=\"1.5\" fill=\"var(--qa-d)\"/>\n      <path d=\"M21 4.5v8.5M17.2 9.6 21 13.4l3.8-3.8\" fill=\"none\" stroke=\"var(--qa-k)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"11\" y=\"5.5\" width=\"20\" height=\"27\" rx=\"4.5\" fill=\"var(--qa-b)\"/>\n      <path d=\"M11.5 9.5h15a4.5 4.5 0 0 1 4.5 4.5v15.5a4.5 4.5 0 0 1-4.5 4.5h-15A4.5 4.5 0 0 1 7 29.5V14a4.5 4.5 0 0 1 4.5-4.5z\" fill=\"var(--qa-a)\"/>\n      <rect x=\"11.5\" y=\"15\" width=\"11\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.5\" y=\"20.5\" width=\"7.5\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <circle cx=\"29\" cy=\"29\" r=\"7.5\" fill=\"var(--qa-k)\"/>\n      <path d=\"M29 25.6V29l2.2 1.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <circle cx=\"17.5\" cy=\"14\" r=\"6.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M5.5 33.5a12 12 0 0 1 24 0v.5a2 2 0 0 1-2 2h-20a2 2 0 0 1-2-2z\" fill=\"var(--qa-b)\"/>\n      <circle cx=\"30.5\" cy=\"24.5\" r=\"7\" fill=\"var(--qa-k)\"/>\n      <path d=\"M30.5 21.2v6.6M27.2 24.5h6.6\" fill=\"none\" stroke=\"var(--qa-b)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <rect x=\"14\" y=\"6.5\" width=\"19\" height=\"24\" rx=\"4\" fill=\"var(--qa-b)\"/>\n      <path d=\"M12 11.5h9.5l6.5 6.5v13.5a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4v-16a4 4 0 0 1 4-4z\" fill=\"var(--qa-a)\"/>\n      <path d=\"M21.5 11.5V16a2 2 0 0 0 2 2H28z\" fill=\"var(--qa-b)\"/>\n      <rect x=\"11.8\" y=\"23\" width=\"12\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/>\n      <rect x=\"11.8\" y=\"28\" width=\"8\" height=\"2.4\" rx=\"1.2\" fill=\"var(--qa-d)\"/></svg>", "<svg class=\"n-art-svg\" viewBox=\"0 0 42 42\" aria-hidden=\"true\">\n      <path d=\"M21 6a14 14 0 1 1-12.1 21l-2 5.6a1 1 0 0 0 1.3 1.3l5.6-2A14 14 0 0 1 21 6z\" fill=\"var(--qa-b)\" transform=\"translate(42 0) scale(-1 1)\"/>\n      <circle cx=\"21\" cy=\"20\" r=\"10.5\" fill=\"var(--qa-a)\"/>\n      <path d=\"M17.6 17.4a3.6 3.6 0 0 1 7 1.1c0 2.4-3.6 3-3.6 4.6\" fill=\"none\" stroke=\"var(--qa-d)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n      <circle cx=\"21\" cy=\"26.2\" r=\"1.5\" fill=\"var(--qa-d)\"/></svg>"];

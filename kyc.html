@@ -6185,6 +6185,10 @@ html[data-biz] .dev { margin: 0; }
 .ky-pill .k-icon { --k-icon: var(--choice-pill-check-icon); --k-icon-stroke: 2.5; flex: none; margin-left: -2px; }
 
 .ky-pills ~ * { margin-top: 8px; }
+
+/* Business: the app's own Home / Profile page fills the screen (its status bar is hidden; this phone's own stays on top) */
+.ky.ky-app { padding-top: 0; }
+.ky-app-fr { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: var(--c-bg); }
 </style>
 </head><body>
 <div class="rv-top">
@@ -6605,7 +6609,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -7196,6 +7200,13 @@ window.NT_KYC_STR = (() => {
     'Continue': '继续',
     'Cancel': '取消',
     'Done': '完成',
+    // the warning card at the top of Home and Profile after a review result (Business walkthrough)
+    'Your verification needs attention': '您的身份验证需要处理',
+    '{n} items to fix before we can verify you.': '还有 {n} 项需要修改，完成后我们才能为您验证。',
+    '1 item to fix before we can verify you.': '还有 1 项需要修改，完成后我们才能为您验证。',
+    'Your nationality doesn\'t match your ID document.': '您的国籍与证件不符。',
+    'Fix now': '立即修改',
+    'View details': '查看详情',
     'Select': '请选择',
     'Select date': '选择日期',
     'Change': '更改',
@@ -8048,31 +8059,11 @@ window.NT_KYC_STR = (() => {
       '</div></div><div class="ky-foot">' + foot + '</div></div>';
   }
 
-  // ---------- Business: minimal Home with Start KYC (biz only) ----------
-  function startScreen() {
-    const sub = S.bizSub, row = (i, t) => '<div>' + ic(i) + '<span>' + tr(t) + '</span></div>';
-    // a result tab: Home shows the result until the client resubmits
-    const out = S.bizOut && !S.resub ? S.bizOut : null, tag = (c, l) => '<span class="m-tag ' + c + '"><span class="m-tag-l">' + tr(l) + '</span></span>';
-    const trade = row('check', '<b>Deposit and trade:</b> available now');
-    const card = out === 'ok'
-      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-up', 'Verified') + '<h2>' + tr('You\'re verified') + '</h2>' + trade + row('check', '<b>Withdraw:</b> available now') + '</div>'
-      : out === 'closed'
-      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-down', 'Not verified') + '<h2>' + tr('We can\'t verify your account') + '</h2>' + row('lock', '<b>Withdraw:</b> needs a verified account') +
-        row('info', 'If you have funds in your live account, contact support.') + '</div>'
-      : out
-      ? '<div class="ky-ne-box k-box k-rim ky-bz-card">' + tag('m-tag-down', 'Action needed') + '<h2>' + rvals().title + '</h2><p>' + rvals().body + '</p>' + trade +
-        row('lock', '<b>Withdraw:</b> available once you\'re verified') + '</div>'
-      : sub
-      ? '<div class="ky-ne-box k-box k-rim ky-bz-card"><span class="m-tag m-tag-warn"><span class="m-tag-l">' + tr('Under review') + '</span></span><h2>' + tr('We\'re checking your details') + '</h2>' +
-        '<p>' + tr('We\'ll email the result to {e}.', { e: '<b>w•••@example.com</b>' }) + '</p>' + row('check', '<b>Deposit and trade:</b> available now') + row('lock', '<b>Withdraw:</b> available once you\'re verified') + '</div>'
-      : '<div class="ky-ne-box k-box k-rim ky-bz-card"><h2>' + tr('Verify your identity') + '</h2><p>' + tr('3 short steps. You can deposit and trade now; withdrawals open once you\'re verified.') + '</p>' +
-        row('id-card', '<b>1</b> · ' + tr('Your ID document')) + row('map-pin', '<b>2</b> · ' + tr('Address')) + row('briefcase', '<b>3</b> · ' + tr('Financial profile')) + '</div>';
-    return '<div class="ky">' + headPlain('Home') + '<div class="ky-scroll"><div class="ky-in ky-bz">' +
-      '<div class="ky-note ky-bz-fake">' + ic('info') + '<span>' + tr('This is just a fake home page of the app.') + '</span></div>' +
-      '<div class="ky-bz-acct k-box k-rim"><span>' + tr('Live account') + ' · 8800123</span><b>0.00 <small>USD</small></b></div>' + card + '</div></div>' +
-      (out === 'ok' ? '' : '<div class="ky-foot">' + (out && out !== 'closed' && out !== 'locked' ? btn('Fix and resubmit', 'bzstatus') : sub ? btn('View status', 'bzstatus', 'glass')
-        : btn(S.bizGo ? 'Continue verification' : 'Start KYC', 'bzstart')) + '</div>') + '</div>';
-  }
+  // ---------- Business: the app's own Home and Profile pages (home.html / profile.html, screen only) ----------
+  // Home: the Welcome Bonus card at its Verify ID step; its button starts KYC. Profile: the KYC tag (Under review / Verified).
+  const appSrc = () => (S.view === 'profile' ? 'profile.html?bare=1&st=' + (S.pst || 'rev') : 'home.html?bare=1&state=kyc') +
+    '&mode=' + S.mode + (ML === 'zh' ? '&lang=zh' : '');
+  const appScreen = () => '<div class="ky ky-app"><iframe class="ky-app-fr" title="NextTrade" src="' + appSrc() + '"></iframe></div>';
 
   // ---------- results ----------
   const headPlain = title => '<div class="ky-head ky-head-plain"><h1 class="ky-title">' + tr(title) + '</h1></div>';
@@ -8084,7 +8075,7 @@ window.NT_KYC_STR = (() => {
       '<p>' + tr('Our team is checking your documents. We\'ll email the result to {e}.', { e: '<b>w•••@example.com</b>' }) + '</p>' +
       '<div class="ky-ne-box k-box k-rim"><h2>' + tr('While you wait') + '</h2><div class="is-ok">' + ic('check') + '<span>' + tr('<b>Deposit and trade:</b> available now') + '</span></div>' +
       '<div>' + ic('lock') + '<span>' + tr('<b>Withdraw:</b> available once you\'re verified') + '</span></div></div></div></div>' +
-      '<div class="ky-foot">' + btn('Back to home', 'home') + '</div></div>';
+      '<div class="ky-foot">' + (BIZ ? btn('Done', 'toprofile') : btn('Back to home', 'home')) + '</div></div>';
   }
   function approvedScreen() {
     return '<div class="ky">' + headPlain('Verify identity') +
@@ -8194,8 +8185,10 @@ window.NT_KYC_STR = (() => {
     const a = document.activeElement, id = a && a.id && root.contains(a) ? a.id : null;
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0, pl = root.querySelector('.ps-list'), ptop = pl ? pl.scrollTop : 0;
+    const isApp = S.view === 'start' || S.view === 'profile', fr = root.querySelector('.ky-app-fr');
+    if (isApp && fr && fr.getAttribute('src') === appSrc()) { lastView = S.view; marks(); if (BIZ) post(); return; }
     let html = S.view === 'country' ? docScreen() : S.view === 'rcountry' ? addrScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'start' ? startScreen() : docScreen();
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'start' || S.view === 'profile' ? appScreen() : docScreen();
     // results: Submitted / Approved, and Not eligible when opened as a result (from step 2 it stays step 2)
     S.step = S.view === 'load' ? 'l' : S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     if (S.view !== 'doc') S.dp = null;   // the date sheet belongs to step 1's screen
@@ -8275,7 +8268,7 @@ window.NT_KYC_STR = (() => {
     const f = fieldNow(), inForm = ['doc', 'addr', 'fin'].includes(scrn) && !S.dfix && !S.afix, ex = inForm && f ? example(f) : null;
     parent.postMessage({ type: 'nt-kyc', view: S.view, step: S.step, nat: S.nat, natName: S.natName, resName: S.resName, docCode: S.d ? vals().code : null,
       fromId: !!(S.d && vals().fromId), field: f, example: ex ? ex[0] : null, noExp: !!(S.d && (vals().t.expiry === 'none' || vals().longTerm)),
-      out: S.bizOut || null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
+      out: S.bizOut || null, pst: S.view === 'profile' ? S.pst || 'rev' : null, resub: !!S.resub, fix: S.afix ? 'addr' : S.dfix || null, real: S.bz ? S.bz.real : null }, '*'); };
   // Business results: the first tab keeps the submitted details in this browser (same origin, a key per walkthrough);
   // each result button opens a new tab (o = result, k = key) that starts from them, or from the chosen country's sample set when none are found
   const BZK = q.get('k'), BZO = q.get('o');
@@ -8309,7 +8302,16 @@ window.NT_KYC_STR = (() => {
     // capture: the field is known before the screen's own click handler renders
     root.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
       if (a === 'dd') S.bzField = el.dataset.dd; else if (a === 'dp') S.bzField = el.dataset.dp; else if (TAP_FIELD[a]) S.bzField = TAP_FIELD[a]; }, true);
-    addEventListener('message', e => { const m = e.data; if (!m || e.source !== parent) return;
+    addEventListener('message', e => { const m = e.data; if (!m) return;
+      // a tap inside the Home / Profile page: the bonus card's button starts KYC; the KYC tag opens its status
+      const fr = root.querySelector('.ky-app-fr');
+      if (m.ntApp && fr && e.source === fr.contentWindow) {
+        if (m.ntApp === 'start' && S.view === 'start') root.insertAdjacentHTML('beforeend', '<span data-act="bzstart" hidden></span>');
+        else if (m.ntApp === 'tag' && S.view === 'profile' && S.pst === 'rev') root.insertAdjacentHTML('beforeend', '<span data-act="bzstatus" hidden></span>');
+        const x = root.querySelector('span[data-act][hidden]'); if (x) x.click(); return; }
+      if (e.source !== parent) return;
+      // the panel's results: Approved turns the Profile tag to Verified here; the others open their flow (after the viewer taps the card's button)
+      if (m.cmd === 'out') { if (m.o === 'ok') { S.bizOut = 'ok'; S.resub = false; S.view = 'profile'; S.pst = 'ver'; S.inRes = false; } else bzOpen(m.o); render(); return; }
       // the panel's phone-language switch: everything re-renders in the new language, the details filled in stay
       if (m.cmd === 'lang' && MLS.includes(m.v) && m.v !== ML) { ML = m.v; setLang(); render(); return; }
       if (m.cmd === 'fill') { const ex = example(m.field); if (ex) { S.bzField = m.field; ex[1](); render(); } }
@@ -8426,6 +8428,7 @@ window.NT_KYC_STR = (() => {
       }
       case 'support': return;
       case 'home': if (!BIZ) return; S.view = 'start'; S.inRes = false; break;
+      case 'toprofile': S.view = 'profile'; S.pst = S.bizOut === 'ok' && !S.resub ? 'ver' : 'rev'; S.inRes = false; break;
       // Business: Start KYC opens with the loading skeleton, then step 1; after Close it continues where the viewer left
       case 'bzstart': if (S.bizGo) { S.view = S.bizAt || 'doc'; break; } S.bizGo = true; S.view = 'load'; S.lst = 'loading'; render();
         setTimeout(() => { if (S.view === 'load') { S.view = 'doc'; render(); } }, 1500); return;

@@ -82,6 +82,12 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-ml > span { font-size: 13px; line-height: 18px; color: #A6A6AB; }
 .bz-ml .bz-seg { background: #232327; }
 .bz-ml .bz-seg button { padding: 7px 10px; }
+/* a result that needs the client: Home and Profile side by side (each the app's page, screen only, in a phone frame) */
+.bz-main { flex-wrap: wrap; }
+.bz-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.bz-pair[hidden], .bz-ph[hidden] { display: none; }
+.bz-pdev { width: 426px; height: 898px; padding: 12px; box-sizing: border-box; border-radius: 68px; background: #1B1B1D; box-shadow: inset 0 0 0 2px #3A3A3E; }
+.bz-pdev iframe { display: block; width: 402px; height: 874px; border: 0; border-radius: 56px; background: #F7F7F9; }
 /* narrow screens: the panel sits under the phone, so say so at the top */
 .bz-below { display: none; margin: 0; font-size: 13px; line-height: 18px; color: #A6A6AB; text-align: center; }
 .bz-st { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #0E1E22; color: #fff; font-weight: 500; }
@@ -126,6 +132,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 <main class="bz-main">
   <p class="bz-below" data-t="below"></p>
   <div class="bz-ph dev" id="bz-ph"><iframe id="bz-fr" title="NextTrade app"></iframe></div>
+  <div class="bz-pair" id="bz-pair" hidden><div class="bz-pdev dev"><iframe id="bz-p1" title="Home"></iframe></div><div class="bz-pdev dev"><iframe id="bz-p2" title="Profile"></iframe></div></div>
   <aside class="bz-pan" id="bz-pan"></aside>
 </main>
 <script>/* NextTrade KYC: the country configuration, one source for the KYC screens (kyc.js) and the Business page panel (biz.js).
@@ -327,6 +334,13 @@ window.NT_KYC_STR = (() => {
     'Continue': '继续',
     'Cancel': '取消',
     'Done': '完成',
+    // the warning card at the top of Home and Profile after a review result (Business walkthrough)
+    'Your verification needs attention': '您的身份验证需要处理',
+    '{n} items to fix before we can verify you.': '还有 {n} 项需要修改，完成后我们才能为您验证。',
+    '1 item to fix before we can verify you.': '还有 1 项需要修改，完成后我们才能为您验证。',
+    'Your nationality doesn\'t match your ID document.': '您的国籍与证件不符。',
+    'Fix now': '立即修改',
+    'View details': '查看详情',
     'Select': '请选择',
     'Select date': '选择日期',
     'Change': '更改',
@@ -690,9 +704,9 @@ window.NT_KYC_STR = (() => {
     below: ['Gợi ý ở bên dưới ↓', 'Tips are below ↓', '提示在下方 ↓'],
     sub: ['Tự điền như một khách hàng thật', 'Fill it in as a real client would', '像真实客户一样填写'],
     introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
-    intro1: ['Bấm [[Start KYC]] trên điện thoại và tự điền 3 bước tới khi nộp xong. Mọi nút đều hoạt động như app thật.',
-      'Tap [[Start KYC]] on the phone and fill in the 3 steps until you submit. Everything works as in the real app.',
-      '点击手机上的[[Start KYC]]，填写 3 个步骤直到提交。所有操作都与真实 App 一致。'],
+    intro1: ['Ở Home, bấm [[@Verify identity]] trên thẻ Welcome Bonus rồi tự điền 3 bước tới khi nộp xong. Mọi nút đều hoạt động như app thật.',
+      'On Home, tap [[@Verify identity]] on the Welcome Bonus card, then fill in the 3 steps until you submit. Everything works as in the real app.',
+      '在首页的迎新奖金卡片上点击[[@Verify identity]]，然后填写 3 个步骤直到提交。所有操作都与真实 App 一致。'],
     intro2: ['Lỗi chỉ hiện khi bạn nhập sai thật. Đổi ngôn ngữ trên điện thoại ở nút phía trên; đổi lúc nào cũng không mất dữ liệu đang điền.',
       'Errors show only when something you enter is actually wrong. Change the phone\'s language with the switch above; switching keeps what you\'ve filled in.',
       '只有输入确实有误时才会显示错误。可用上方开关切换手机界面语言，切换不会丢失已填写的内容。'],
@@ -718,9 +732,15 @@ window.NT_KYC_STR = (() => {
       '点[[Change my answers]]返回声明，或点[[Back to home]]回到首页。'],
     // after Submitted: the results, each in a new tab
     outH: ['Sau khi nộp', 'What happens next', '提交之后'],
-    outLead: ['Sau khi duyệt, khách nhận email báo kết quả, mở app sẽ thấy một trong các tình huống dưới. Mỗi nút mở tab mới với dữ liệu bạn vừa nhập.',
-      'After review, the client gets an email with the result and opens the app to one of these. Each button opens a new tab with the details you entered.',
-      '审核后，客户会收到结果邮件，打开 App 会看到以下其中一种情况。每个按钮会用你刚填写的信息打开新标签页。'],
+    outLead: ['Thẻ KYC ở Profile đang là [[Under review]]. Sau khi duyệt, khách nhận email kết quả và thấy một trong các tình huống dưới trong app. Bấm một tình huống để xem trên điện thoại.',
+      'The KYC tag on Profile shows [[Under review]]. After the review, the client gets the result by email and sees one of these in the app. Tap one to see it on the phone.',
+      '个人中心的 KYC 标签显示[[Under review]]。审核后，客户会收到结果邮件，并在 App 中看到以下其中一种情况。点击即可在手机上查看。'],
+    subH: ['Đã nộp', 'Submitted', '已提交'],
+    subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
+    okH: ['Đã xác minh', 'Verified', '已验证'],
+    okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
+    pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng vào đúng luồng xử lý.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow to deal with it.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，即可进入对应的处理流程。'],
+    nowProfile: ['Profile', 'Profile', '个人中心'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
     againD: ['Về Home ở tab này, xoá sạch dữ liệu để điền lại từ đầu.', 'Back to Home in this tab, with everything cleared, to fill it in again.', '在本标签页回到首页并清空数据，重新填写。'],
     noExp: ['Không áp dụng: giấy tờ bạn nhập không có hạn.', 'Doesn\'t apply: the document you entered has no expiry date.', '不适用：你填写的证件没有有效期。'],
@@ -770,7 +790,8 @@ window.NT_KYC_STR = (() => {
   // a button name the panel quotes ([[label]]) reads as on the phone, in the phone's language
   const SM = window.NT_KYC_STR || { t: {} };
   // a button name reads in quotes so the sentence around it stays readable (“Fix and resubmit”)
-  const ph = k => ml !== 'en' && SM.t[k] && SM.t[k][ml] || k;   // a phone label in the phone's language
+  const CARD = { 'Verify identity': '去验证' };   // the Home card's own 中文 label (home.html)
+  const ph = k => k[0] === '@' ? (ml === 'zh' && CARD[k.slice(1)] || k.slice(1)) : ml !== 'en' && SM.t[k] && SM.t[k][ml] || k;   // a phone label in the phone's language
   const fx = x => x.replace(/\[\[(.+?)\]\]/g, (m, k) => '“' + esc(ph(k).replace('{n}', '2')) + '”');
   let sid = OUTK ? h.get('k') || '' : null;
   if (!OUTK) { try { sid = sessionStorage.getItem('ntkyc-sid'); } catch (e) {} if (!sid) { sid = Math.random().toString(36).slice(2, 10); try { sessionStorage.setItem('ntkyc-sid', sid); } catch (e) {} } }
@@ -833,6 +854,9 @@ window.NT_KYC_STR = (() => {
   function now() {
     if (st.view === 'start') return st.sub ? t('nowDone') : st.last ? fx(t('nowPaused')).replace('{n}', st.last) : t('nowStart');
     if (st.view === 'load') return t('nowLoad');
+    if (st.view === 'profile') return t('nowProfile');
+    if (st.view === 'rej') return t('stRej');
+    if (st.step === 'x') return t('stFix');
     if (st.view === 'ne') return t('nowNe');
     if (st.step === 'r') return t('nowDone');
     return t('nowStep').replace('{n}', st.step);
@@ -843,8 +867,8 @@ window.NT_KYC_STR = (() => {
     const item = o => { const off = o[0] === 'expired' && noExp;
       const inner = '<b>' + o[1][L()] + '</b><span>' + (off ? t('noExp') : o[2][L()]) + '</span>';
       return off ? '<div class="bz-oa is-off" aria-disabled="true">' + inner + '</div>'
-        : '<a class="bz-oa" target="_blank" href="kyc-business.html#l=' + lang + (ml !== 'en' ? '&m=' + ml : '') + '&o=' + o[0] + '&k=' + encodeURIComponent(sid) + '&n=' + encodeURIComponent(st.natName || '') + '">' + inner + '<i>↗</i></a>'; };
-    return '<section class="bz-card bz-hl"><h2>' + t('outH') + '</h2><p>' + t('outLead') + '</p><div class="bz-out">' + OUT.map(item).join('') +
+        : '<button class="bz-oa" data-o="' + o[0] + '">' + inner + '</button>'; };
+    return '<section class="bz-card bz-hl"><h2>' + t('outH') + '</h2><p>' + fx(t('outLead')) + '</p><div class="bz-out">' + OUT.map(item).join('') +
       '<button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
   }
   // a result tab: which result this is, where the viewer is in it, what to try
@@ -857,6 +881,34 @@ window.NT_KYC_STR = (() => {
       (where ? '<div class="bz-st">' + where + '</div>' : '') + '</section>' +
       '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(o[3][L()]) + '</p><p class="bz-tip">' + src + '</p></section>';
   }
+  // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
+  // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
+  const WARN = { fix: ['Your verification needs attention', '{n} items to fix before we can verify you.', 'Fix now'],
+    single: ['Your verification needs attention', '1 item to fix before we can verify you.', 'Fix now'],
+    general: ['Your verification needs attention', 'Some details could not be confirmed.', 'Fix now'],
+    expired: ['Your verification needs attention', 'Your ID document expired while it was under review.', 'Fix now'],
+    locked: ['Your verification needs attention', 'Your nationality doesn\'t match your ID document.', 'View details'],
+    closed: ['We can\'t verify your account', 'If you have funds in your live account, contact support.', 'View details'] };
+  const pairSrc = (o, page) => { const w = WARN[o], j = JSON.stringify({ t: ph(w[0]), b: ph(w[1]).replace('{n}', '2'), c: ph(w[2]) });
+    return page + '.html?bare=1&sb=1&' + (page === 'home' ? 'state=kyc' : 'st=rej') + (ml === 'zh' ? '&lang=zh' : '') + '&warn=' + encodeURIComponent(j); };
+  function showPair(o) {
+    st.pair = o; st.out = o; $('bz-ph').hidden = true; $('bz-pair').hidden = false;
+    $('bz-p1').src = pairSrc(o, 'home'); $('bz-p2').src = pairSrc(o, 'profile'); dispatchEvent(new Event('resize')); render();
+  }
+  function endPair(open) {
+    const o = st.pair; if (!o) return; st.pair = null; $('bz-pair').hidden = true; $('bz-ph').hidden = false; $('bz-p1').src = $('bz-p2').src = 'about:blank';
+    if (open) $('bz-fr').contentWindow.postMessage({ cmd: 'out', o }, '*'); dispatchEvent(new Event('resize')); render();
+  }
+  const outNow = o => '<section class="bz-card bz-hl"><div class="bz-now">' + t('outNow') + '</div><h2>' + o[1][L()] + '</h2><p>' + o[2][L()] + '</p></section>';
+  function resultCards() {
+    const o = OUT.find(x => x[0] === st.out);
+    if (st.pair) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(t('pairT').replace('{c}', WARN[st.pair][2])) + '</p></section>' + outCard();
+    if (st.view === 'submitted') return '<section class="bz-card bz-hl"><h2>' + t('subH') + '</h2><p>' + fx(t('subT')) + '</p></section>';
+    if (st.view === 'profile') return (st.pst === 'ver' ? '<section class="bz-card bz-hl"><h2>' + t('okH') + '</h2><p>' + fx(t('okT')).replace('{v}', esc(PFV[ml] || PFV.en)) + '</p></section>' : '') + outCard();
+    if (o) return outNow(o) + '<section class="bz-card"><h2>' + t('tryH') + '</h2><p>' + fx(o[3][L()]) + '</p></section>';
+    return outCard();
+  }
+  const PFV = { en: 'Verified', zh: '已认证' };   // Profile's own Verified tag (profile.html)
   const mlBar = () => '<div class="bz-ml"><span>' + t('mlH') + '</span><div class="bz-seg" id="bz-ml" role="group" aria-label="' + esc(t('mlH')) + '">' +
     MLS.map(x => '<button data-v="' + x[0] + '" aria-pressed="' + (x[0] === ml) + '"' + (x[0] === 'zh' ? ' lang="zh-Hans"' : '') + '>' + x[1] + '</button>').join('') + '</div></div>';
   function render() {
@@ -870,7 +922,7 @@ window.NT_KYC_STR = (() => {
     $('bz-pan').innerHTML = mlBar() +
       '<section class="bz-card"><div class="bz-now">' + now() + '</div><h2>' + t('stepsH') + '</h2><ol class="bz-steps">' + li(1, 's1') + li(2, 's2') + li(3, 's3') + '</ol></section>' +
       (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
-        : st.sub ? outCard()
+        : st.sub || st.pair ? resultCards()
         : st.view === 'ne' ? '<section class="bz-card bz-hl"><h2>' + t('neH') + '</h2><p>' + fx(t('ne1')) + '</p><p>' + fx(t('ne2')) + '</p></section>'
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + fx(t('intro1')) + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>');
@@ -883,21 +935,25 @@ window.NT_KYC_STR = (() => {
       const sel = () => { const r = document.createRange(); r.selectNodeContents(c.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); };
       try { navigator.clipboard.writeText(c.dataset.copy).then(() => done('copied'), () => { sel(); done('copyFail'); }); } catch (err) { sel(); done('copyFail'); }
       return; }
+    const ob = e.target.closest('button.bz-oa[data-o]');
+    if (ob) { const o = ob.dataset.o; endPair(false);
+      if (o === 'ok') { st.out = 'ok'; $('bz-fr').contentWindow.postMessage({ cmd: 'out', o }, '*'); } else showPair(o); return; }
     const p = e.target.closest('[data-pick]'); if (p) $('bz-fr').contentWindow.postMessage({ cmd: 'pick', name: p.dataset.pick }, '*');
     // the phone's language: the frame re-renders in it, what the viewer filled in stays
     const mb = e.target.closest('#bz-ml button[data-v]');
-    if (mb) { ml = mb.dataset.v; $('bz-fr').contentWindow.postMessage({ cmd: 'lang', v: ml }, '*'); history.replaceState(null, '', hashOf()); render(); return; }
+    if (mb) { ml = mb.dataset.v; $('bz-fr').contentWindow.postMessage({ cmd: 'lang', v: ml }, '*'); if (st.pair) { $('bz-p1').src = pairSrc(st.pair, 'home'); $('bz-p2').src = pairSrc(st.pair, 'profile'); } history.replaceState(null, '', hashOf()); render(); return; }
     // Try another country: this tab starts again from Home with nothing filled in
-    if (e.target.closest('#bz-again')) { st = { view: 'start', step: 1 }; $('bz-fr').src = frameSrc() + '&r=' + Date.now(); render(); }
+    if (e.target.closest('#bz-again')) { endPair(false); st = { view: 'start', step: 1 }; $('bz-fr').src = frameSrc() + '&r=' + Date.now(); render(); }
   });
   $('bz-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v;
     history.replaceState(null, '', hashOf()); render(); });
   addEventListener('message', e => {
+    const m0 = e.data; if (m0 && m0.ntApp && st.pair && (e.source === $('bz-p1').contentWindow || e.source === $('bz-p2').contentWindow)) { endPair(true); return; }
     const m = e.data; if (!m || m.type !== 'nt-kyc' || e.source !== $('bz-fr').contentWindow) return;
     if (m.view === 'submitted' && !m.out) st.sub = true;
     const key = JSON.stringify(m); if (key === st.key) return; st.key = key;
     if (typeof m.step === 'number' && m.view !== 'start') st.last = m.step;
-    Object.assign(st, { view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example, noExp: m.noExp, fix: m.fix, real: m.real });
+    Object.assign(st, { pst: m.pst, out: st.pair ? st.out : m.out, view: m.view, step: m.view === 'start' ? 0 : m.step, field: m.field, nat: m.nat, natName: m.natName, docCode: m.docCode, fromId: m.fromId, example: m.example, noExp: m.noExp, fix: m.fix, real: m.real });
     render();
   });
   $('bz-fr').src = frameSrc();

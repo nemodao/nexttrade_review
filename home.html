@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>NextTrade Home</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7086,7 +7087,7 @@ body { background: #101012; color: #F4F4F5; font: 400 14px/20px 'Plus Jakarta Sa
     b.innerHTML = n === 'moon' ? `<span class="h-img-light">${svg('moon')}</span><span class="h-img-dark">${svg('sun')}</span>` : svg(n);
   });
   // The gallery body: _infoRows() (gallery_06_headers_test.dart).
-  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@gmail.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
+  const rows = [['Name', 'Budi Santoso', 1], ['Email', 'budi.santoso@example.com', 1], ['Mobile Phone', '+62 812 3456 7890'], ['ID Number', '3174091705900001'],
     ['ID Type', 'KTP'], ['Birthday', '1990-05-17'], ['Registration Time', '2025-11-03 09:41:27']];
   const body = `<div class="k-box k-rim h-gc">${rows.map(([l, v, c], i) => `<div class="h-ro${i ? ' k-lined' : ''}"><div class="h-ro-mid"><span class="h-ro-label">${l}</span><span class="h-ro-value">${v}</span></div>${c ? svg('copy') : ''}</div>`).join('')}</div>`
     + '<div class="k-box k-rim"><div class="h-fill">Label</div></div>'.repeat(6);
@@ -7234,7 +7235,7 @@ document.addEventListener('click', e => {
      1.4s linear, starting at x −780 + 1560·v (shimmer.dart _RenderBar.paint). */
   const dx = Math.sin(100 * Math.PI / 180), dy = -Math.cos(100 * Math.PI / 180), PER = 780 * .985;
   function paintShimmer(root, now) {
-    const ph = root.closest('.ph'), pr = ph.getBoundingClientRect();
+    const ph = root.closest('.ph'); if (!ph) return; const pr = ph.getBoundingClientRect();
     const v = frozen() ? 933 / 1400 : (now % 1400) / 1400;
     const per = PER / dx, W = pr.width + per, H = pr.height, L = W * Math.abs(dx) + H * Math.abs(dy);
     /* The image box spans the .ph plus one period to its left, so moving it
@@ -7477,7 +7478,7 @@ document.addEventListener('click', e => {
     sec.querySelectorAll('.l-loader').forEach(el => paintLoader(el, now));
     sec.querySelectorAll('.l-shimmer').forEach(el => paintShimmer(el, now));
     sec.querySelectorAll('.l-pull').forEach(el => paintStage(el, now));
-    sec.classList.toggle('l-frozen', frozen());
+    (sec === document ? document.documentElement : sec).classList.toggle('l-frozen', frozen()); // outside a <section> sec is the document, which has no classList
     requestAnimationFrame(frame);
   }
   const go = () => requestAnimationFrame(frame);
@@ -8181,3 +8182,45 @@ document.addEventListener('click', e => {
   addEventListener('load', fit);
 })();
 </script><!--/rvfit-->
+<!-- ?bare=1: the phone screen only, no frame or review chrome, for a page that shows this screen inside its own phone
+     (the KYC prototype). ?warn={"t","b","c"} adds the problem card at the top with its button. Taps on the KYC entry points
+     tell the page around it (postMessage {ntApp: 'start' | 'tag' | 'fix'}). Without ?bare nothing here runs. -->
+<style>
+html[data-bare], html[data-bare] body { background: transparent !important; }
+html[data-bare] body { padding: 0 !important; margin: 0 !important; overflow: hidden; }
+html[data-bare] .rv-top, html[data-bare] .rv-note, html[data-bare] .rv-spec, html[data-bare] .spk-lab, html[data-bare] .rv-row, html[data-bare] .pf-top { display: none !important; }
+html[data-bare] .dev { width: 100vw !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html[data-bare] .scr { width: 100vw !important; height: 100vh !important; border-radius: 0 !important; }
+html[data-bare]:not([data-sb]) .sb, html[data-bare]:not([data-sb]) .hb { visibility: hidden; }   /* &sb=1: keep its own status bar */
+/* the problem card: error tone, icon + heading, one line, one button */
+.nt-warn { margin: 0 var(--space-gutter) 16px; padding: 14px var(--space-card-pad) var(--space-card-pad); border-radius: var(--radius-box); background: var(--c-down-soft); display: grid; gap: 4px; }
+.pf-body > .nt-warn { margin: 0 0 4px; }
+.nt-warn-h { display: flex; align-items: center; gap: 8px; }
+.nt-warn-h svg { width: 20px; height: 20px; flex: none; color: var(--c-down-text); }
+.nt-warn-h b { font: var(--type-body-em); letter-spacing: var(--type-body-em-ls); color: var(--c-t1); font-weight: 600; }
+.nt-warn p { margin: 0 0 8px 28px; font: var(--type-label); letter-spacing: var(--type-label-ls); color: var(--c-t2); }
+.nt-warn .b-btn { margin-left: 28px; justify-self: start; }
+</style>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('bare')) return;
+  document.documentElement.dataset.bare = '1'; if (q.get('sb')) document.documentElement.dataset.sb = '1';
+  let W = null; try { W = q.get('warn') ? JSON.parse(q.get('warn')) : null; } catch (e) {}
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const ALERT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>';
+  window.__ntBare = () => {
+    const ph = document.getElementById('phone'); if (!W || !ph || ph.querySelector('.nt-warn')) return;
+    const card = '<div class="nt-warn" role="alert"><div class="nt-warn-h">' + ALERT + '<b>' + esc(W.t) + '</b></div><p>' + esc(W.b) + '</p>' +
+      '<span class="b-btn b-md b-primary k-bubble k-press-brand k-rim-primary nt-warn-btn" role="button"><span class="b-label">' + esc(W.c) + '</span></span></div>';
+    const body = ph.querySelector('.pf-body'), s1 = ph.querySelector('.hm-s1');
+    if (body) body.insertAdjacentHTML('afterbegin', card); else if (s1) s1.insertAdjacentHTML('beforebegin', card); else ph.insertAdjacentHTML('afterbegin', card);
+    if (window.hsbKit && hsbKit.rims) hsbKit.rims();
+  };
+  document.addEventListener('click', e => {
+    const t = e.target; const m = t.closest('.nt-warn-btn') ? 'fix' : t.closest('.hm-gr-cta, .pf-gr') ? 'start' : t.closest('.pa-foot .m-tag, .pf-st .m-tag, .pb-st .m-tag, .pc-st .m-tag') ? 'tag' : null;
+    if (!m) return; e.preventDefault(); e.stopPropagation(); parent.postMessage({ ntApp: m }, '*');
+  }, true);
+  window.__ntBare(); addEventListener('load', () => window.__ntBare());
+})();
+</script>
