@@ -25,6 +25,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-card { padding: 14px 16px; border-radius: 16px; background: #1C1C1F; }
 .bo-card h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
 .bo-card p { margin: 0; color: #E4E4E7; }
+.bo-card p + p { margin-top: 10px; }
+.bo-card b { font-weight: 600; color: #fff; }
+.bo-do { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; color: #E4E4E7; }
+.bo-do li::marker { color: #8E8E93; font-weight: 600; }
 .bo-who { display: flex; gap: 8px; align-items: baseline; }
 .bo-steps-h { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
 .bo-steps-h h2 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
@@ -92,9 +96,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   <aside class="bo-col" id="bo-col"></aside>
   <div class="bo-view" id="bo-view"></div>
 </main>
-<script>// How staff handle each KYC result in the back office (CRM), in Vietnamese, English and 中文 (v3: one block per step).
+<script>// How staff handle each KYC result in the back office (CRM), in Vietnamese, English and 中文 (v4: intro cards; one block per step).
 // [[...]] = a back-office label (menu, button, field, status) or a stressed word: shown bold; labels stay in English in every language.
-// Case: `sub` = the sample submission the case follows (Client ID); `spot` = how to spot it; `know` = a "good to know" box after the steps.
+// Case: `sub` = the sample submission the case follows (Client ID); `intro` = the 3 opening cards [vi, en, zh], each a list of paragraphs:
+//   `sit` = the situation, `how` = how to handle it, `do` = what you'll do below (a lead line, then the numbered tasks);
+//   `know` = a "good to know" box after the steps.
 // Step: `at` = where it happens (rev / cs / admin = back office as reviewer / Support / Admin; app = the client's app; call = a phone call),
 //   `tr` = a transition line in italics, `l` = labelled lines [label key, vi, en, zh] ('' = no label; 'sim' = where the Simulate button goes),
 //   `note` = a small note box under the block.
@@ -126,9 +132,11 @@ window.NT_BO = (() => {
       ok: {
         sub: '100278',
         name: ['Duyệt', 'Approved', '已通过'],
-        what: ['Khách vừa nộp hồ sơ. Mọi thông tin đều khớp với giấy tờ.', 'The client has just submitted. Everything matches the ID.', '客户刚提交。所有资料与证件一致。'],
-        spot: ['Trong [[KYC · Pending]], hồ sơ CHAIYA Niran không có cờ cảnh báo nào.', 'In [[KYC · Pending]], CHAIYA Niran\'s submission has no warning flags.', '在 [[KYC · Pending]] 中，CHAIYA Niran 的提交没有任何警示标记。'],
-        who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+        intro: {
+          sit: [['Đây là tình huống thường gặp nhất. Khách nộp hồ sơ, và mọi thông tin khách khai (họ tên, ngày sinh, số giấy tờ, ngày hết hạn) đều khớp với ảnh giấy tờ.'], ['This is the most common case. The client submits, and everything they entered (name, date of birth, ID number, expiry date) matches the ID photos.'], ['这是最常见的情况。客户提交后，填写的所有资料（姓名、出生日期、证件号码、有效期）都与证件照片一致。']],
+          how: [['Người duyệt kiểm lại từng thông tin với ảnh, thấy khớp thì duyệt.', 'Sau khi duyệt, khách nhận email báo đã xác minh và rút tiền được ngay.'], ['The reviewer checks each detail against the photos and approves when everything matches.', 'Once approved, the client gets an email saying they\'re verified, and can withdraw right away.'], ['审核员逐项核对资料与照片，全部一致即通过。', '通过后，客户会收到一封告知已通过验证的邮件，并可以立即出金。']],
+          do: [['Bạn đóng vai người duyệt, với hồ sơ mẫu của khách CHAIYA Niran:', 'Mở hồ sơ trong hàng chờ [[KYC · Pending]].', 'So thông tin khách khai với ảnh giấy tờ.', 'Bấm duyệt.', 'Xem khách thấy gì trên app.'], ['You play the reviewer, with the sample client CHAIYA Niran:', 'Open the submission from the [[KYC · Pending]] queue.', 'Compare the details with the ID photos.', 'Approve.', 'See what the client sees in the app.'], ['你扮演审核员，处理示例客户 CHAIYA Niran：', '在 [[KYC · Pending]] 队列中打开提交。', '将资料与证件照片核对。', '通过。', '查看客户在 App 中看到的内容。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100278', find: '100278', l: [
             ['see', 'danh sách [[KYC · Pending]]. Hồ sơ nộp sớm nhất nằm trên cùng.', 'the [[KYC · Pending]] list. The oldest submission is on top.', '[[KYC · Pending]] 列表。最早的提交排在最上面。'],
@@ -147,9 +155,11 @@ window.NT_BO = (() => {
       fix: {
         sub: '100277',
         name: ['Từ chối: sửa thông tin', 'Rejected: fix details', '被拒：修改资料'],
-        what: ['Khách ghi thiếu số nhà, và ảnh mặt sau bị mờ. Khách phải sửa cả hai.', 'The client left out the house number, and the back photo is blurry. The client must fix both.', '客户漏填了门牌号，背面照片也很模糊。客户需要修改这两项。'],
-        spot: ['Trong hồ sơ PHAM Quoc Bao, ô [[Street address]] không có số nhà. Ảnh mặt sau (tab [[Back]]) bị mờ.', 'In PHAM Quoc Bao\'s submission, [[Street address]] has no house number. The back photo ([[Back]] tab) is blurry.', '在 PHAM Quoc Bao 的提交中，[[Street address]] 没有门牌号。背面照片（[[Back]] 标签）模糊。'],
-        who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+        intro: {
+          sit: [['Khách khai sai hoặc thiếu ở vài chỗ cụ thể. Ví dụ: địa chỉ thiếu số nhà, hoặc một ảnh giấy tờ bị mờ.', 'Mỗi lỗi nằm gọn trong một ô thông tin hoặc một ảnh. Chỉ cần chỉ đúng chỗ đó, khách tự sửa được trên app.'], ['The client got a few specific things wrong or left them incomplete. For example, the address has no house number, or one ID photo is blurry.', 'Each problem sits in one field or one photo. Point to it, and the client can fix it themselves in the app.'], ['客户有几处具体内容填错或没填完整。例如：地址没有门牌号，或某张证件照片模糊。', '每个问题都只在一个字段或一张照片里。只要指出来，客户就能在 App 中自行修改。']],
+          how: [['Người duyệt từ chối hồ sơ và tick đúng những ô sai, kèm lý do cho từng ô.', 'Khách nhận email. Mở app, khách thấy đúng các mục cần sửa, sửa xong thì nộp lại.', 'Hồ sơ vào hàng chờ [[KYC · Resubmitted]]. Người duyệt chỉ cần kiểm lại những chỗ đã sửa rồi duyệt.'], ['The reviewer rejects the submission and ticks exactly the wrong fields, with a reason for each.', 'The client gets an email. In the app they see exactly what to fix, fix it, and resubmit.', 'The submission goes to the [[KYC · Resubmitted]] queue. The reviewer only checks what changed, then approves.'], ['审核员拒绝提交，并只勾选填错的字段，每项附上原因。', '客户会收到邮件。在 App 中，客户只会看到需要修改的项目，改好后重新提交。', '提交进入 [[KYC · Resubmitted]] 队列。审核员只需检查改过的地方，然后通过。']],
+          do: [['Bạn đi trọn một vòng với khách mẫu PHAM Quoc Bao:', 'Tìm ra 2 lỗi trong hồ sơ: địa chỉ thiếu số nhà, ảnh mặt sau mờ.', 'Từ chối và chỉ đúng 2 lỗi đó.', 'Đóng vai khách sửa và nộp lại, bằng nút giả lập.', 'So bản cũ với bản mới.', 'Duyệt.'], ['You go through a full round with the sample client PHAM Quoc Bao:', 'Find the 2 problems: no house number, blurry back photo.', 'Reject and point to exactly those 2.', 'Play the client fixing and resubmitting, using the simulate button.', 'Compare old and new.', 'Approve.'], ['你将和示例客户 PHAM Quoc Bao 走完整一轮：', '找出 2 个问题：没有门牌号、背面照片模糊。', '拒绝，并只指出这 2 项。', '使用模拟按钮，扮演客户修改并重新提交。', '对比旧版与新版。', '通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100277', find: '100277', l: [L.pending, L.view('PHAM Quoc Bao'), L.opened] },
           { at: 'rev', l: [
@@ -182,9 +192,11 @@ window.NT_BO = (() => {
       single: {
         sub: '100270',
         name: ['Từ chối: chụp lại ảnh', 'Rejected: retake a photo', '被拒：重拍照片'],
-        what: ['Chỉ một ảnh không đọc được (mờ, loá hoặc mất góc). Mọi thông tin khác đều ổn.', 'Only one photo can\'t be read (blur, glare or a cut-off corner). Everything else is fine.', '只有一张照片无法辨认（模糊、反光或缺角）。其他内容都没问题。'],
-        spot: ['Trong hồ sơ SITI AMINAH BINTI ALI, ảnh mặt trước bị loá che mất số thẻ.', 'In SITI AMINAH BINTI ALI\'s submission, glare on the front photo covers the card number.', '在 SITI AMINAH BINTI ALI 的提交中，正面照片的反光遮住了卡号。'],
-        who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+        intro: {
+          sit: [['Thông tin khách khai đều đúng. Chỉ có một ảnh giấy tờ không đọc được: bị mờ, bị loá, hoặc mất góc.'], ['Everything the client entered is correct. Only one ID photo can\'t be read: it\'s blurry, has glare, or a corner is cut off.'], ['客户填写的资料都正确。只有一张证件照片无法辨认：模糊、反光或缺角。']],
+          how: [['Người duyệt từ chối và chỉ tick đúng ảnh đó.', 'Trên app, khách chỉ phải chụp lại một ảnh này. Mọi thông tin khác giữ nguyên, khách không phải nhập lại.', 'Khách nộp lại, người duyệt so ảnh mới với ảnh cũ rồi duyệt.'], ['The reviewer rejects and ticks only that photo.', 'In the app, the client retakes just that one photo. Everything else stays as it was; nothing to re-enter.', 'The client resubmits, and the reviewer compares the new photo with the old one, then approves.'], ['审核员拒绝，并只勾选那张照片。', '在 App 中，客户只需重拍这一张照片。其他内容保持不变，无需重新填写。', '客户重新提交后，审核员将新照片与旧照片对比，然后通过。']],
+          do: [['Khách mẫu SITI AMINAH BINTI ALI có ảnh mặt trước bị loá, che mất số thẻ. Bạn sẽ:', 'Phóng to ảnh để thấy vệt loá.', 'Từ chối, chỉ tick ảnh mặt trước.', 'Đóng vai khách chụp lại ảnh, bằng nút giả lập.', 'So ảnh cũ với ảnh mới.', 'Duyệt.'], ['The sample client SITI AMINAH BINTI ALI has glare on the front photo, covering the card number. You will:', 'Zoom in to see the glare.', 'Reject, ticking only the front photo.', 'Play the client retaking the photo, using the simulate button.', 'Compare the old and new photos.', 'Approve.'], ['示例客户 SITI AMINAH BINTI ALI 的正面照片有反光，遮住了卡号。你将：', '放大照片，看清反光。', '拒绝，只勾选正面照片。', '使用模拟按钮，扮演客户重拍照片。', '对比旧照片与新照片。', '通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100270', find: '100270', l: [L.pending, L.view('SITI AMINAH BINTI ALI'),
             ['res', 'trang hồ sơ mở ra, ảnh mặt trước ở khung bên trái.', 'the submission opens, with the front photo on the left.', '提交详情页打开，左侧是正面照片。']] },
@@ -209,9 +221,11 @@ window.NT_BO = (() => {
       general: {
         sub: '100291',
         name: ['Từ chối: yêu cầu chung, khách liên hệ hỗ trợ', 'Rejected: general request, client contacts support', '被拒：一般要求，客户联系客服'],
-        what: ['Có điểm không xác nhận được từ giấy tờ. Việc này cần nói chuyện với khách, không sửa bằng một ô thông tin. Ngoài ra ảnh mặt sau bị mờ.', 'Something can\'t be confirmed from the documents. It needs a conversation with the client, not a fix to one field. The back photo is also blurry.', '有些内容无法通过证件确认，需要与客户沟通，而不是修改某一项资料。另外背面照片也很模糊。'],
-        spot: ['Trong hồ sơ ZHOU Min, không có ô nào sai rõ ràng, nhưng có điểm không khớp. Ảnh mặt sau bị mờ.', 'In ZHOU Min\'s submission, no single field is clearly wrong, but something doesn\'t add up. The back photo is blurry.', '在 ZHOU Min 的提交中，没有哪一项明显有误，但有些地方对不上。背面照片模糊。'],
-        who: ['Người duyệt từ chối. Đội hỗ trợ (CS) nói chuyện với khách rồi chuyển hồ sơ về hàng chờ duyệt. Người duyệt duyệt lần cuối.', 'The reviewer rejects. Support (CS) talks to the client and moves the submission back to review. The reviewer makes the final decision.', '审核员驳回。客服（CS）与客户沟通后，将提交转回审核。最终由审核员决定。'],
+        intro: {
+          sit: [['Hồ sơ có vấn đề khó nói. Người duyệt không chỉ ra được một ô sai cụ thể để khách tự sửa trên app. Ví dụ: các chi tiết trên giấy tờ không khớp nhau, theo cách không giải thích được qua một ô thông tin.', 'Vấn đề này cần khách và đội hỗ trợ (CS) nói chuyện trực tiếp để gỡ.'], ['The submission has a problem that\'s hard to pin down. The reviewer can\'t point to one wrong field for the client to fix in the app. For example, details on the ID don\'t add up in a way no single field can explain.', 'The client and the Support team (CS) need to talk it through.'], ['这份提交的问题很难具体指出。审核员无法指出某一个填错的字段让客户在 App 中自行修改。例如：证件上的信息互相对不上，而且无法用某一个字段解释。', '客户需要和客服团队（CS）直接沟通才能解决。']],
+          how: [['Người duyệt từ chối với một [[yêu cầu chung]] (general issue).', 'Khách nhận thông báo "Contact support to continue" và không tự nộp lại được, nên sẽ chủ động liên hệ hỗ trợ. Nếu có cách liên hệ khách, CS vẫn có thể chủ động gọi trước.', 'Nói chuyện xong và mọi thứ đã rõ, CS chuyển hồ sơ về hàng chờ duyệt. Người duyệt duyệt lần cuối.', 'Nếu cùng lúc có lỗi khách tự sửa được (ví dụ ảnh mờ), cứ tick thêm như bình thường. CS chỉ chuyển được hồ sơ khi khách đã sửa xong phần đó.'], ['The reviewer rejects with a [[general issue]].', 'The client sees "Contact support to continue" and can\'t resubmit on their own, so they reach out to Support. If Support has a way to reach the client, they can also call first.', 'Once they\'ve talked and everything is clear, Support moves the submission back to the review queue. A reviewer gives the final approval.', 'If there\'s also something the client can fix themselves (like a blurry photo), tick it as usual. Support can only move the submission once the client has fixed it.'], ['审核员以 [[general issue]]（一般问题）拒绝。', '客户会看到 "Contact support to continue"，无法自行重新提交，因此会主动联系客服。如果客服有办法联系到客户，也可以先打电话。', '沟通完毕、一切清楚后，客服将提交移回审核队列。由审核员做最终通过。', '如果同时还有客户可以自行修改的问题（例如照片模糊），照常勾选即可。客户改好后，客服才能移回提交。']],
+          do: [['Bạn trải nghiệm trọn quá trình với khách mẫu ZHOU Min:', 'Xác định vấn đề trong hồ sơ.', 'Từ chối với yêu cầu chung, kèm ảnh mặt sau bị mờ.', 'Đóng vai khách chụp lại ảnh, bằng nút giả lập.', 'Khách gọi cho đội hỗ trợ.', 'Với vai CS, chuyển hồ sơ về hàng chờ duyệt.', 'Với vai người duyệt, duyệt hồ sơ.'], ['You go through the whole process with the sample client ZHOU Min:', 'Spot the problem.', 'Reject with a general issue, plus the blurry back photo.', 'Play the client retaking the photo, using the simulate button.', 'The client calls Support.', 'As Support, move the submission back to the review queue.', 'As the reviewer, approve.'], ['你将和示例客户 ZHOU Min 走完整个流程：', '找出问题。', '以 general issue 拒绝，并勾选模糊的背面照片。', '使用模拟按钮，扮演客户重拍照片。', '客户致电客服。', '以客服身份，将提交移回审核队列。', '以审核员身份，通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100291', find: '100291', l: [L.pending, L.view('ZHOU Min'), L.opened] },
           { at: 'rev', act: 'reject', l: [
@@ -239,9 +253,11 @@ window.NT_BO = (() => {
       expired: {
         sub: '100299',
         name: ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
-        what: ['Hồ sơ của khách đã bị từ chối vì ảnh mặt sau mờ. Trong lúc khách chưa sửa, giấy tờ hết hạn. Khi khách bấm nộp lại, app chặn lại và yêu cầu nộp giấy tờ mới. Nhân viên không phải làm gì cho tới khi giấy tờ mới được gửi lên.', 'The client\'s submission was rejected for a blurry back photo. Before they fixed it, their ID expired. When they try to resubmit, the app stops them and asks for a new ID. Staff have nothing to do until the new ID arrives.', '客户的提交因背面照片模糊被驳回。客户还没修改时，证件过期了。客户尝试重新提交时，App 会拦下并要求提供新证件。新证件提交前，员工无需操作。'],
-        spot: ['Trong [[KYC · All cases]], lọc Status = [[Rejected]]: dòng VO Thanh Tam có cờ "ID expired". Trong hồ sơ, cạnh ngày hết hạn có nhãn [[Expired]].', 'In [[KYC · All cases]], filtered to Status = [[Rejected]]: VO Thanh Tam\'s row has an "ID expired" flag. In the submission, the expiry date has an [[Expired]] label.', '在 [[KYC · All cases]] 中筛选 Status = [[Rejected]]：VO Thanh Tam 这一行带有 "ID expired" 标记。在提交详情中，有效期旁有 [[Expired]] 标签。'],
-        who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+        intro: {
+          sit: [['Hồ sơ của khách đã bị từ chối, ví dụ vì ảnh mờ. Khách để lâu chưa sửa, và trong lúc đó giấy tờ hết hạn.', 'Khi khách vào sửa và bấm nộp lại, app phát hiện giấy tờ đã hết hạn.'], ['The client\'s submission was rejected, for example for a blurry photo. They left it for a while, and in the meantime their ID expired.', 'When they come back, fix it and tap resubmit, the app notices the ID has expired.'], ['客户的提交曾被拒绝，例如因为照片模糊。客户一直没有修改，在此期间证件过期了。', '当客户回来修改并点击重新提交时，App 发现证件已过期。']],
+          how: [['Nhân viên không phải làm gì thêm. App tự chặn và yêu cầu khách nộp giấy tờ mới: loại giấy tờ, số, ngày hết hạn, ảnh.', 'Khi khách gửi lên, hồ sơ vào hàng chờ [[KYC · Resubmitted]] như thường. Người duyệt kiểm giấy tờ mới rồi duyệt.'], ['Staff don\'t need to do anything extra. The app blocks the resubmission and asks for a new ID: type, number, expiry date, photos.', 'Once the client sends it, the submission goes to the [[KYC · Resubmitted]] queue as usual. The reviewer checks the new ID, then approves.'], ['员工无需额外操作。App 会拦下重新提交，并要求客户提供新证件：类型、号码、有效期、照片。', '客户提交后，提交照常进入 [[KYC · Resubmitted]] 队列。审核员检查新证件，然后通过。']],
+          do: [['Khách mẫu VO Thanh Tam có hồ sơ bị từ chối, giấy tờ hết hạn ngày 10 Dec 2026. Bạn sẽ:', 'Tìm hồ sơ này và nhận ra nhãn [[Expired]].', 'Đóng vai khách gửi giấy tờ mới, bằng nút giả lập.', 'So giấy tờ cũ với giấy tờ mới.', 'Duyệt.'], ['The sample client VO Thanh Tam was rejected, and their ID expired on 10 Dec 2026. You will:', 'Find the submission and spot the [[Expired]] label.', 'Play the client sending a new ID, using the simulate button.', 'Compare the old and new ID.', 'Approve.'], ['示例客户 VO Thanh Tam 曾被拒绝，其证件已于 2026 年 12 月 10 日过期。你将：', '找到这份提交，并注意到 [[Expired]] 标签。', '使用模拟按钮，扮演客户提交新证件。', '对比旧证件与新证件。', '通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100299', find: '100299', l: [
             ['see', 'danh sách [[KYC · All cases]].', 'the [[KYC · All cases]] list.', '[[KYC · All cases]] 列表。'],
@@ -265,9 +281,11 @@ window.NT_BO = (() => {
       locked: {
         sub: '100293',
         name: ['Liên hệ hỗ trợ để tiếp tục: thông tin bị khoá', 'Contact support to continue: locked details', '联系客服以继续：资料已锁定'],
-        what: ['Quốc tịch khách khai không khớp với hộ chiếu. Sau lần nộp đầu, quốc tịch bị khoá, khách không tự sửa được trên app.', 'The nationality the client gave doesn\'t match their passport. After the first submission, nationality is locked, so the client can\'t change it in the app.', '客户填写的国籍与护照不符。首次提交后国籍被锁定，客户无法在 App 中修改。'],
-        spot: ['Trong hồ sơ GOH Wei Ming, ô [[Nationality]] ghi Malaysia, nhưng ảnh hộ chiếu in SINGAPORE. Ô [[Nationality]] có biểu tượng ổ khoá.', 'In GOH Wei Ming\'s submission, [[Nationality]] says Malaysia, but the passport says SINGAPORE. [[Nationality]] has a lock icon.', '在 GOH Wei Ming 的提交中，[[Nationality]] 写的是 Malaysia，但护照上印的是 SINGAPORE。[[Nationality]] 带有锁形图标。'],
-        who: ['Người duyệt từ chối. Sau khi khách gọi hỗ trợ, người duyệt sửa quốc tịch rồi duyệt.', 'The reviewer rejects. After the client calls Support, the reviewer corrects the nationality and approves.', '审核员驳回。客户致电客服后，审核员更正国籍并批准。'],
+        intro: {
+          sit: [['Một số thông tin bị khoá sau lần nộp đầu, ví dụ quốc tịch. Khách không tự sửa được những ô này trên app.', 'Nếu ô bị khoá lại sai, người duyệt không thể tick ô đó để khách sửa như các lỗi thông thường.'], ['Some details are locked after the first submission, nationality for example. The client can\'t change them in the app.', 'If a locked field is wrong, the reviewer can\'t tick it for the client to fix like a normal mistake.'], ['部分资料在首次提交后会被锁定，例如国籍。客户无法在 App 中修改。', '如果锁定的字段填错了，审核员无法像普通错误那样勾选让客户修改。']],
+          how: [['Người duyệt từ chối với một [[yêu cầu chung]], ghi chú cho khách biết chỗ nào chưa đúng.', 'Khách thấy "Contact support to continue" và liên hệ hỗ trợ.', 'Khi khách xác nhận thông tin đúng, người duyệt sửa ô đó trên back office (thay đổi được ghi log), chuyển hồ sơ về hàng chờ rồi duyệt.'], ['The reviewer rejects with a [[general issue]] and adds a note telling the client what\'s wrong.', 'The client sees "Contact support to continue" and reaches out to Support.', 'Once the client confirms the right details, the reviewer edits that field in the back office (the change is logged), moves the submission back to the review queue, then approves.'], ['审核员以 [[general issue]]（一般问题）拒绝，并添加备注告诉客户哪里不对。', '客户会看到 "Contact support to continue"，并联系客服。', '客户确认正确资料后，审核员在 back office 中修改该字段（修改会被记录），将提交移回审核队列，然后通过。']],
+          do: [['Khách mẫu GOH Wei Ming khai quốc tịch Malaysia, nhưng hộ chiếu in SINGAPORE. Bạn sẽ:', 'Phát hiện chỗ lệch giữa quốc tịch khai và hộ chiếu.', 'Từ chối với yêu cầu chung.', 'Khách gọi hỗ trợ, xác nhận quốc tịch đúng là Singapore.', 'Sửa quốc tịch trên back office.', 'Chuyển hồ sơ về hàng chờ.', 'Duyệt.'], ['The sample client GOH Wei Ming declared Malaysian nationality, but the passport says SINGAPORE. You will:', 'Spot the mismatch between the declared nationality and the passport.', 'Reject with a general issue.', 'The client calls Support and confirms they\'re Singaporean.', 'Edit the nationality in the back office.', 'Move the submission back to the queue.', 'Approve.'], ['示例客户 GOH Wei Ming 填写的国籍是马来西亚，但护照上印的是 SINGAPORE。你将：', '发现填写的国籍与护照不一致。', '以 general issue 拒绝。', '客户致电客服，确认国籍为新加坡。', '在 back office 中修改国籍。', '将提交移回队列。', '通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100293', find: '100293', l: [L.pending, L.view('GOH Wei Ming'),
             ['res', 'hồ sơ mở ra. Ô [[Nationality]] ghi Malaysia, còn ảnh hộ chiếu in SINGAPORE.', 'the submission opens. [[Nationality]] says Malaysia, but the passport says SINGAPORE.', '提交详情页打开。[[Nationality]] 写的是 Malaysia，但护照上印的是 SINGAPORE。']] },
@@ -296,9 +314,11 @@ window.NT_BO = (() => {
       closed: {
         sub: '100297',
         name: ['Đóng hồ sơ', 'Close the submission', '关闭提交'],
-        what: ['Giấy tờ giả, hoặc khách hoá ra là công dân Mỹ, người có ảnh hưởng chính trị, hoặc dưới 18 tuổi. Khách không thể tiếp tục.', 'The ID is forged, or the client turns out to be a US person, a politically exposed person, or under 18. The client can\'t continue.', '证件是伪造的，或客户实际是美国人士、政治公众人物或未满 18 岁。客户无法继续。'],
-        spot: ['Trong hồ sơ REYES Maria, ảnh giấy tờ có dấu hiệu bị chỉnh sửa.', 'In REYES Maria\'s submission, the ID photo shows signs of editing.', '在 REYES Maria 的提交中，证件照片有被修改的痕迹。'],
-        who: ['Người duyệt đóng hồ sơ. Admin mở lại nếu đóng nhầm.', 'The reviewer closes the submission. An Admin can reopen it if it was a mistake.', '审核员关闭提交。如有误，Admin 可以重新打开。'],
+        intro: {
+          sit: [['Khách không đủ điều kiện mở tài khoản, và sửa thông tin cũng không thay đổi được điều đó.', 'Ví dụ: giấy tờ giả hoặc đã bị chỉnh sửa; khách hoá ra là công dân Mỹ, là người có ảnh hưởng chính trị; hoặc khách dưới 18 tuổi.'], ['The client isn\'t eligible for an account, and fixing details won\'t change that.', 'For example: the ID is forged or edited; the client turns out to be a US person or a politically exposed person; or the client is under 18.'], ['客户不符合开户条件，修改资料也无法改变这一点。', '例如：证件伪造或被修改过；客户实际是美国人士或政治公众人物；或客户未满 18 岁。']],
+          how: [['Người duyệt đóng hồ sơ với trạng thái [[Not eligible]] (không đủ điều kiện), chọn lý do.', 'Khách chỉ thấy "We can\'t verify your account" và nút liên hệ hỗ trợ. Lý do chỉ nội bộ biết.', 'Nếu đóng nhầm, Admin mở lại hồ sơ. Hồ sơ về đúng hàng chờ trước khi bị đóng.'], ['The reviewer closes the submission as [[Not eligible]] and picks a reason.', 'The client only sees "We can\'t verify your account" and a button to contact support. The reason stays internal.', 'If it was closed by mistake, an Admin reopens it, and it goes back to the queue it was in.'], ['审核员将提交关闭为 [[Not eligible]]（不符合条件），并选择原因。', '客户只会看到 "We can\'t verify your account" 和一个联系客服的按钮。原因仅内部可见。', '如果误关，Admin 可以重新打开，提交会回到关闭前所在的队列。']],
+          do: [['Khách mẫu REYES Maria có ảnh giấy tờ bị chỉnh sửa. Bạn sẽ:', 'Phóng to ảnh để thấy dấu hiệu chỉnh sửa.', 'Đóng hồ sơ, chọn lý do giấy tờ giả.', 'Xem khách thấy gì trên app.', 'Nếu cần, mở lại hồ sơ với vai Admin.'], ['The sample client REYES Maria has an edited ID photo. You will:', 'Zoom in to see the signs of editing.', 'Close the submission with the forged-document reason.', 'See what the client sees in the app.', 'If needed, reopen it as Admin.'], ['示例客户 REYES Maria 的证件照片被修改过。你将：', '放大照片，看清修改的痕迹。', '以伪造证件为原因关闭提交。', '查看客户在 App 中看到的内容。', '如有需要，以 Admin 身份重新打开。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100297', find: '100297', l: [L.pending, L.view('REYES Maria'), L.opened] },
           { at: 'rev', l: [L.zoom,
@@ -317,9 +337,11 @@ window.NT_BO = (() => {
       resub: {
         sub: '100245',
         name: ['Duyệt hồ sơ nộp lại', 'Review a resubmission', '审核重新提交'],
-        what: ['Hồ sơ của WANG Xiaoming từng bị từ chối vì thiếu số nhà và ảnh mặt sau mờ. Khách đã sửa và nộp lại.', 'WANG Xiaoming\'s submission was rejected for a missing house number and a blurry back photo. The client has fixed both and resubmitted.', 'WANG Xiaoming 的提交曾因缺少门牌号和背面照片模糊被驳回。客户已修改这两项并重新提交。'],
-        spot: ['Hồ sơ nằm trong [[KYC · Resubmitted]]. Đầu trang hồ sơ có dòng cho biết vòng trước có bao nhiêu mục bị từ chối. Ô đã sửa có nhãn [[Changed]].', 'The submission is in [[KYC · Resubmitted]]. A line at the top says how many items were flagged last round. Changed fields are marked [[Changed]].', '提交位于 [[KYC · Resubmitted]]。详情页顶部有一行说明上一轮标记了多少项。改过的字段标为 [[Changed]]。'],
-        who: ['Người duyệt KYC.', 'KYC reviewer.', 'KYC 审核员。'],
+        intro: {
+          sit: [['Khách từng bị từ chối, đã sửa và nộp lại. Những hồ sơ này nằm trong hàng chờ riêng [[KYC · Resubmitted]].'], ['The client was rejected before, has fixed things and resubmitted. These submissions have their own queue: [[KYC · Resubmitted]].'], ['客户之前被拒绝，已修改并重新提交。这些提交有单独的队列：[[KYC · Resubmitted]]。']],
+          how: [['Người duyệt không cần kiểm lại từ đầu, vì các phần khác đã kiểm ở vòng trước.', 'Đầu trang hồ sơ cho biết vòng trước bị từ chối mấy mục. Ô đã sửa có nhãn [[Changed]], ảnh cũ vẫn xem lại được.', 'Chỉ kiểm những chỗ đó: đúng thì duyệt, vẫn sai thì từ chối lại và chỉ tick phần còn sai.'], ['The reviewer doesn\'t start from scratch; everything else was checked last round.', 'The top of the submission shows how many items were flagged last time. Fixed fields are labelled [[Changed]], and old photos can still be viewed.', 'Check just those: if they\'re right, approve; if not, reject again and tick only what\'s still wrong.'], ['审核员无需从头检查，其他内容上一轮已经检查过。', '提交顶部会显示上一轮被标记了几项。改过的字段带有 [[Changed]] 标签，旧照片仍可查看。', '只检查这些地方：正确就通过；仍有错误就再次拒绝，并只勾选仍然错误的部分。']],
+          do: [['Khách mẫu WANG Xiaoming từng thiếu số nhà và có ảnh mặt sau mờ. Bạn sẽ:', 'Mở hồ sơ từ hàng chờ [[KYC · Resubmitted]].', 'Xem 2 mục đã sửa.', 'So ảnh cũ với ảnh mới.', 'Duyệt.'], ['The sample client WANG Xiaoming was missing a house number and had a blurry back photo. You will:', 'Open the submission from the [[KYC · Resubmitted]] queue.', 'Check the 2 fixed items.', 'Compare the old and new photos.', 'Approve.'], ['示例客户 WANG Xiaoming 之前缺少门牌号，背面照片也模糊。你将：', '在 [[KYC · Resubmitted]] 队列中打开提交。', '查看 2 项已修改的内容。', '对比旧照片与新照片。', '通过。']]
+        },
         steps: [
           { at: 'rev', act: 'open_case', id: '100245', find: '100245', l: [
             ['see', 'danh sách [[KYC · Resubmitted]]. WANG Xiaoming ở dòng đầu.', 'the [[KYC · Resubmitted]] list. WANG Xiaoming is on top.', '[[KYC · Resubmitted]] 列表。WANG Xiaoming 排在第一行。'],
@@ -347,8 +369,9 @@ window.NT_BO = (() => {
     sub: ['Back office (CRM) · bản trải nghiệm', 'Back office (CRM) · walkthrough', 'Back office (CRM) · 体验版'],
     narrow: ['Nên xem trên máy tính: back office là trang cho màn hình lớn.', 'Best viewed on a computer: the back office is a desktop page.', '建议在电脑上查看：back office 是桌面端页面。'],
     now: ['Tình huống', 'Case', '情况'],
-    what: ['Chuyện gì xảy ra', 'What happened', '发生了什么'],
-    spot: ['Dấu hiệu nhận biết', 'How to spot it', '如何识别'],
+    sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
+    how: ['Cách xử lý', 'How to handle it', '处理方式'],
+    do: ['Bạn sẽ làm gì bên dưới', 'What you\'ll do below', '你将在下方完成的操作'],
     sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
     simD: ['Đã giả lập: ', 'Done: ', '已模拟：'],
     simE: ['Chưa giả lập được: làm xong các bước phía trên trước.', 'Can\'t play this yet: finish the steps above first.', '暂时无法模拟：请先完成上面的步骤。'],
@@ -358,7 +381,6 @@ window.NT_BO = (() => {
     still: ['Màn hình không đổi.', 'Nothing changes on screen.', '屏幕上没有变化。'],
     note: ['Lưu ý', 'Note', '注意'],
     know: ['Cần biết', 'Good to know', '须知'],
-    who: ['Ai làm', 'Who does it', '由谁处理'],
     steps: ['Các bước', 'Steps', '步骤'],
     of: ['Bước {a} / {b}', 'Step {a} of {b}', '第 {a} / {b} 步'],
     all: ['Đã xong mọi bước', 'All steps done', '所有步骤已完成'],
@@ -427,6 +449,15 @@ window.NT_BO = (() => {
       (s.note ? '<p class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(s.note[L()]) + '</p>' : '') +
       (s.find ? '<small class="bo-find">' + md(t('find').replace('{id}', s.find)) + '</small>' : '') + '</div>';
   }
+  // the case intro: 3 cards (situation, how to handle it, what you'll do below); every line is its own paragraph,
+  // the third card is a lead line and then a numbered list
+  const paras = a => a.map(x => '<p>' + md(x) + '</p>').join('');
+  function intro(c) {
+    const d = c.do[L()];
+    return '<div class="bo-card"><h2>' + t('sit') + '</h2>' + paras(c.sit[L()]) + '</div>' +
+      '<div class="bo-card"><h2>' + t('how') + '</h2>' + paras(c.how[L()]) + '</div>' +
+      '<div class="bo-card"><h2>' + t('do') + '</h2><p>' + md(d[0]) + '</p><ol class="bo-do">' + d.slice(1).map(x => '<li>' + md(x) + '</li>').join('') + '</ol></div>';
+  }
   function render() {
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
     document.title = 'NextTrade · ' + t('title');
@@ -435,9 +466,7 @@ window.NT_BO = (() => {
     const c = D.cases[cs], n = c.steps.length, allDone = done.size === n;
     const appUrl = 'kyc-business.html#l=' + lang + '&o=' + cs, appA = (cls, txt) => '<a class="' + cls + '" href="' + appUrl + '" target="_blank" rel="noopener">' + txt + '</a>';
     $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(c.name[L()]) + '</h1>' + appA('bo-app', t('appL')) + '<p class="bo-sep">' + t('appN') + '</p></div>' +
-      '<div class="bo-card"><h2>' + t('what') + '</h2><p>' + md(c.what[L()]) + '</p></div>' +
-      (c.spot ? '<div class="bo-card"><h2>' + t('spot') + '</h2><p>' + md(c.spot[L()]) + '</p></div>' : '') +
-      '<div class="bo-card"><h2>' + t('who') + '</h2><p>' + md(c.who[L()]) + '</p></div>' +
+      intro(c.intro) +
       '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', n)) + '</span></div>' +
       '<ol class="bo-steps">' + c.steps.map((s, i) => '<li data-i="' + i + '" class="' + (done.has(i) ? 'is-done' : i === cur && !allDone ? 'is-on' : '') + '"' + (i === cur && !allDone ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i>' + block(s, i, appA) + '</li>').join('') + '</ol>' +
       (c.know ? '<div class="bo-card bo-know"><h2>' + t('know') + '</h2><p>' + md(c.know.t[L()]) + '</p>' + (live ? '<a class="bo-open" href="#" data-open="' + esc(c.know.open) + '">' + t('openSub') + ' →</a>' : '') + '</div>' : '') +
