@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextTrade · Back office guide · Deposits</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* page chrome: the same fixed dark literals as bo-guide.html; the back office on the right is the CRM demo as it is.
+   The two partner screens (Pass to Pay admin portal, company bank statement) are this page's own simulated overlays. */
+html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.bz-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
+.bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.bz-brand > svg { width: 28px; height: 28px; flex: none; display: block; }
+.bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+.bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
+.bo-narrow { display: none; margin: 0; padding: 10px 24px; background: #2A2312; color: #F5D58A; font-size: 13px; line-height: 19px; }
+@media (max-width: 1199px) { .bo-narrow { display: block; } .bo-col, .bo-view { height: calc(100vh - 96px) !important; } }
+.bo-main { flex: 1; display: flex; min-height: 0; }
+.bo-col { width: 440px; flex: none; box-sizing: border-box; padding: 20px 20px 32px; border-right: 1px solid #222225; overflow-y: auto; height: calc(100vh - 57px); position: sticky; top: 0; display: grid; align-content: start; gap: 14px; }
+.bo-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
+.bo-col h1 { margin: 2px 0 0; font-size: 20px; line-height: 27px; font-weight: 700; color: #fff; }
+.pb-nodes { margin: 6px 0 0; font-size: 12px; line-height: 17px; font-weight: 600; color: #7FD7E6; }
+.bo-sep { margin: 4px 0 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+.bo-card { padding: 14px 16px; border-radius: 16px; background: #1C1C1F; }
+.bo-card h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
+.bo-card p { margin: 0; color: #E4E4E7; }
+.bo-card p + p, .bo-card p + ul, .bo-card ul + p, .bo-card p + ol { margin-top: 10px; }
+.bo-card b { font-weight: 600; color: #fff; }
+.bo-card ul, .bo-card ol { margin-bottom: 0; margin-top: 8px; padding-left: 22px; display: grid; gap: 6px; color: #E4E4E7; }
+.bo-card li::marker { color: #8E8E93; font-weight: 600; }
+.bo-steps-h { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.bo-steps-h h2 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
+.bo-steps-h span { font-size: 12px; color: #8E8E93; }
+.bo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bo-steps li.pb-st { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #19191C; color: #A6A6AB; cursor: pointer; }
+.bo-steps li.pb-st:hover { background: #202024; }
+.bo-steps li.pb-st > i { min-width: 22px; height: 22px; padding: 0 4px; box-sizing: border-box; flex: none; border-radius: 11px; display: grid; place-items: center; background: #2C2C30; color: #fff; font: 600 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; margin-top: 1px; }
+/* one block per step: where it happens (pill) + Node N, an 'if …' heading, a transition line, labelled lines, the Simulate button, notes */
+.bo-blk { min-width: 0; flex: 1; display: grid; gap: 7px; }
+.pb-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bo-pill { font-size: 12px; line-height: 16px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.bo-pill.p-bo { background: rgba(232, 162, 59, .14); color: #F0B95E; }
+.bo-pill.p-psp { background: rgba(194, 65, 12, .22); color: #FDBA74; box-shadow: inset 0 0 0 1px rgba(253, 186, 116, .25); }
+.bo-pill.p-out { background: #2C2C30; color: #C7C7CC; }
+.pb-node { font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .03em; padding: 3px 8px; border-radius: 6px; background: #101012; color: #A6A6AB; box-shadow: inset 0 0 0 1px #2C2C30; white-space: nowrap; }
+.pb-h { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #fff; }
+.bo-tr { margin: 0; font-style: italic; color: #A6A6AB; }
+.bo-l { margin: 0; }
+.bo-l .bo-k { font-weight: 600; color: #E4E4E7; }
+.bo-l.bo-mute { font-style: italic; color: #8E8E93; font-size: 13px; }
+.pb-list { margin: 0; padding-left: 22px; display: grid; gap: 5px; }
+.pb-list li::marker { color: #8E8E93; font-weight: 600; }
+.bo-note { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #222225; color: #C7C7CC; font-size: 13px; line-height: 19px; }
+.bo-note .bo-k { font-weight: 600; color: #E4E4E7; }
+.bo-note ol { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; }
+.bo-steps li b { font-weight: 600; color: #7FD7E6; }
+.bo-steps li.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bo-steps li.is-on > i { background: #17B6D3; color: #0B1F24; }
+.bo-steps li.is-on .bo-tr { color: #C7EEF5; }
+.bo-steps li.is-done { color: #8E8E93; }
+.bo-steps li.is-done > i { background: #1F4D33; color: #8FE3B0; }
+.bo-steps li.is-done b, .bo-steps li.is-done .bo-k, .bo-steps li.is-done .bo-tr, .bo-steps li.is-done .bo-note, .bo-steps li.is-done .pb-h { color: #8E8E93; }
+.bo-steps li.is-done .bo-pill, .bo-steps li.is-done .pb-node { opacity: .55; }
+.pb-copy { margin-left: 6px; vertical-align: 1px; font: 600 11px/1 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: #12333A; border: 0; border-radius: 6px; padding: 4px 7px; cursor: pointer; }
+.pb-copy:hover { background: #24474F; color: #fff; }
+.pb-copy.is-ok { color: #8FE3B0; background: #15281E; }
+/* flow 8: branch A and branch B, one under the other, each with its own title */
+.pb-br { display: grid; gap: 12px; padding: 14px 12px 12px; border-radius: 16px; background: #141416; box-shadow: inset 0 0 0 1px #2C2C30; }
+.pb-br-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pb-br-h h3 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 700; color: #fff; }
+.pb-br-h span { font-size: 11px; line-height: 16px; font-weight: 700; color: #A6A6AB; white-space: nowrap; }
+.pb-br-tag { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; background: #2C2C30; color: #fff; font-size: 12px; vertical-align: 1px; }
+.bo-acts { display: flex; gap: 8px; align-items: center; }
+.bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.bo-next:hover { background: #3CC6DE; }
+.bo-next[disabled] { background: #2C2C30; color: #8E8E93; cursor: default; }
+.bo-reset { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; padding: 10px 6px; cursor: pointer; }
+.bo-reset:hover { color: #fff; }
+.bo-sim { display: flex; align-items: center; gap: 8px; margin-top: 2px; width: 100%; box-sizing: border-box; text-align: left; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: rgba(23,182,211,.06); border: 1px dashed #17B6D3; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.bo-sim:hover { background: rgba(23,182,211,.14); color: #fff; }
+.bo-sim svg { width: 16px; height: 16px; flex: none; }
+.bo-sim.is-done { color: #8FE3B0; background: #15281E; border: 1px solid #1F4D33; }
+.bo-sim[disabled] { cursor: default; color: #8E8E93; background: #19191C; border: 1px dashed #3A3A3E; }
+.bo-sim-e { color: #F0B95E; }
+.bo-sim-n { display: block; margin-top: 4px; font-size: 12px; line-height: 17px; color: #8E8E93; }
+.bo-tip { margin: 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+/* the end card: shown once the last step is done */
+.pb-end { padding: 16px 18px; border-radius: 16px; background: #0F2A30; box-shadow: inset 0 0 0 1px #17B6D3; }
+.pb-end h2 { margin: 0 0 8px; font-size: 16px; line-height: 22px; font-weight: 700; color: #fff; }
+.pb-end p { margin: 0; color: #C7EEF5; }
+.pb-end p + p { margin-top: 8px; }
+.bo-view { flex: 1; min-width: 0; display: flex; position: relative; height: calc(100vh - 57px); }
+.bo-view iframe { flex: 1; border: 0; background: #fff; }
+.bo-ph { flex: 1; display: grid; place-items: center; padding: 40px; }
+.bo-ph div { max-width: 440px; text-align: center; padding: 28px; border-radius: 20px; background: #17171A; box-shadow: inset 0 0 0 1px #2C2C30; color: #A6A6AB; }
+.bo-ph b { display: block; margin-bottom: 6px; color: #fff; font-size: 16px; }
+/* simulated partner screens over the back office pane; light, in the partner's own colours, sample data only */
+.pb-ov { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-start; justify-content: center; padding: 32px 20px; box-sizing: border-box; background: rgba(16, 16, 18, .72); overflow: auto; }
+.pb-win { width: 100%; max-width: 920px; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); font: 400 13px/18px -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.pb-bar { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 18px; }
+.pb-bar b { font-size: 15px; font-weight: 700; }
+.pb-bar em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+.pb-x { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 -apple-system, 'Segoe UI', Roboto, sans-serif; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.pb-x svg { width: 14px; height: 14px; }
+.pb-body { padding: 16px 16px 14px; }
+.pb-tw { overflow-x: auto; border-radius: 10px; }
+.pb-sub { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.pb-sub h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.pb-sub span { font-size: 12px; }
+.pb-win table { width: 100%; border-collapse: collapse; }
+.pb-win th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; padding: 9px 8px; white-space: nowrap; }
+.pb-win td { padding: 10px 8px; white-space: nowrap; }
+.pb-win td.w { white-space: normal; min-width: 72px; line-height: 16px; }
+.pb-win td.r, .pb-win th.r { text-align: right; font-variant-numeric: tabular-nums; }
+.pb-paid { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; }
+.pb-foot { margin: 12px 0 0; font-size: 12px; }
+.pb-ptp .pb-win { background: #FFF7ED; color: #1C1917; }
+.pb-ptp .pb-bar { background: #FFFFFF; border-bottom: 1px solid #FED7AA; }
+.pb-ptp .pb-bar b span { color: #C2410C; }
+.pb-ptp .pb-bar em { background: #FFEDD5; color: #9A3412; }
+.pb-ptp .pb-x { background: #FFEDD5; color: #9A3412; }
+.pb-ptp .pb-x:hover { background: #FED7AA; }
+.pb-ptp .pb-sub span, .pb-ptp .pb-foot { color: #57534E; }
+.pb-ptp .pb-tw { background: #FFFFFF; border: 1px solid #FED7AA; }
+.pb-ptp th { color: #57534E; border-bottom: 1px solid #FED7AA; }
+.pb-ptp td { border-top: 1px solid #F5F5F4; }
+.pb-ptp tr.is-hl td { background: #FFEDD5; font-weight: 600; }
+.pb-ptp tr.is-hl td:first-child { box-shadow: inset 3px 0 0 #C2410C; }
+.pb-bank .pb-win { background: #F8FAFC; color: #0F172A; }
+.pb-bank .pb-bar { background: #0F2942; color: #FFFFFF; }
+.pb-bank .pb-bar em { background: rgba(255, 255, 255, .14); color: #E2E8F0; }
+.pb-bank .pb-x { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.pb-bank .pb-x:hover { background: rgba(255, 255, 255, .24); }
+.pb-bank .pb-sub span, .pb-bank .pb-foot { color: #475569; }
+.pb-bank .pb-tw { background: #FFFFFF; border: 1px solid #E2E8F0; }
+.pb-bank th { color: #475569; border-bottom: 1px solid #E2E8F0; }
+.pb-bank td { border-top: 1px solid #F1F5F9; }
+.pb-bank tr.is-hl td { background: #E0F2FE; font-weight: 600; }
+.pb-bank tr.is-hl td:first-child { box-shadow: inset 3px 0 0 #0369A1; }
+.pb-cr { color: #15803D; }
+</style>
+</head><body>
+<header class="bz-top">
+  <div class="bz-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00A8C6"/><g transform="translate(4.120 26.560) scale(0.52800)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="#00181C"/><path d="M19.772 0.000L28.188 0.000A1.200 1.200 0 0 0 29.302 -0.754L44.342 -38.354A1.200 1.200 0 0 0 43.228 -40.000L34.812 -40.000A1.200 1.200 0 0 0 33.698 -39.246L18.658 -1.646A1.200 1.200 0 0 0 19.772 0.000Z" fill="#00181C"/></g></svg><span><span data-t="title"></span><small data-t="sub"></small></span></div>
+  <div class="bz-seg" id="bo-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+</header>
+<p class="bo-narrow" data-t="narrow"></p>
+<main class="bo-main">
+  <aside class="bo-col" id="bo-col"></aside>
+  <div class="bo-view" id="bo-view"><div id="bo-fr-box" style="flex:1;display:flex"></div><div id="pb-ov"></div></div>
+</main>
+<script>const CRM_READY = true;</script>
+<script>// Deposit back office guide (pay-bo-guide.html?case=l4 … l8): how Payment staff handle each deposit flow in the back office.
+// Every text is [vi, en, zh]; on-screen labels stay in English in every language. [[…]] = bold (a button, a label, a sample value).
+// A case: name, nodes (the canvas nodes it covers), sub (the order the CRM demo is preset on), intro { sit, how, do }, steps,
+// and for flow 8 the branch titles (br). intro.sit / intro.how: [[vi paras], [en paras], [zh paras]]; a para is a string or
+// an array (a bullet list). intro.do: the lead line, then the numbered tasks.
+// A step: at = where it happens (bo: Payment staff, rev: the reviewer, psp: the Pass to Pay admin portal (simulated),
+// out: outside the system); ax = what 'outside' is (chat, bank); node = the canvas node(s); n = the step's own label
+// (flow 8: 1, A1 … B5); br = the branch this step starts; h = a heading (an 'if …' step); tr = transition line;
+// l = lines [label, vi, en, zh, copy?]: label '' = none, 'sim' = the Simulate button, 'ul' / 'ol' = a list
+// [ 'ol', [vi…], [en…], [zh…] ], 'mute' = a quiet line; copy = the text its Copy button copies.
+// still = add "Nothing changes on screen."; note = a note box, noteOl = a numbered list inside it, note2 = a second note box.
+// act = the CRM demo's event (postMessage {type: 'nt-crm', action, id}) that ticks the step on its own; id = only for that order.
+// sim = a Simulate button: { a, id } sends {type: 'nt-crm-sim', action: a, id} to the CRM demo, which answers
+// {action: 'sim_done', sim, ok}; { a: 'ptp', row } and { a: 'bank' } open this page's own simulated partner screens
+// (row = the transaction to highlight). s = the button's words, sn = what changes once it's pressed.
+// simKeep = the Simulate button doesn't tick the step (it ticks on its act). No act and no sim: "Next step" ticks it.
+(() => {
+  const CRIT_PSP = [
+    ['[[Khớp lệnh:]] mã chung giữa 2 hệ thống trỏ đúng lệnh của khách.', '[[Đã nhận tiền:]] PSP báo Paid.', '[[Số USD nhận]] đúng như lệnh.', '[[Tên người trả]] khớp tên KYC (chưa KYC thì khớp tên đã khai).', '[[Mã giao dịch]] chưa dùng cho lệnh khác.'],
+    ['[[Order match:]] the reference shared by the two systems points to the client\'s order.', '[[Money received:]] the PSP reports Paid.', '[[The USD received]] is exactly the order amount.', '[[The payer\'s name]] matches the KYC name (if not verified yet, the declared name).', '[[The transaction ID]] hasn\'t been used for another order.'],
+    ['[[订单匹配：]]两个系统共用的编号指向客户的订单。', '[[已收款：]]PSP 报告 Paid。', '[[收到的 USD 金额]]与订单一致。', '[[付款人姓名]]与 KYC 姓名一致（尚未 KYC 的，与填写的姓名一致）。', '[[交易编号]]未被其他订单使用。']
+  ];
+  const CRIT_REV = [
+    ['[[Khớp lệnh:]] mã khách + số tài khoản trong nội dung chuyển khoản trỏ đúng lệnh.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã về tài khoản công ty.', '[[Số USD nhận]] đúng như lệnh.', '[[Tên người trả]] khớp tên KYC.', '[[Mã giao dịch]] chưa dùng cho lệnh khác.'],
+    ['[[Order match:]] the client ID + account number in the transfer description point to the order.', '[[Money received:]] the receipt shows the money reached the company account.', '[[The USD received]] is exactly the order amount.', '[[The payer\'s name]] matches the KYC name.', '[[The transaction ID]] hasn\'t been used for another order.'],
+    ['[[订单匹配：]]转账附言中的客户编号 + 账户号码指向该订单。', '[[已收款：]]回单显示资金已到达公司账户。', '[[收到的 USD 金额]]与订单一致。', '[[付款人姓名]]与 KYC 姓名一致。', '[[交易编号]]未被其他订单使用。']
+  ];
+  const BO_NEXT = ['Việc tiếp theo thuộc về bạn trên back office.', 'The next task is yours, in the back office.', '接下来由你在 back office 中操作。'];
+  const BO_BACK = ['Quay lại back office.', 'Back to the back office.', '回到 back office。'];
+  const PTP_OPEN = ['mở trang quản trị Pass to Pay', 'open the Pass to Pay admin portal', '打开 Pass to Pay 管理后台'];
+  const MT5_ERR = ['cho lần cộng tiền này bị lỗi MT5', 'make this credit fail on MT5', '让这次入账在 MT5 出错'];
+  const IF_MT5 = ['Nếu MT5 lỗi', 'If MT5 fails', '如果 MT5 出错'];
+  const IF_DIFF = ['Nếu số tiền lệch', 'If the amounts differ', '如果金额不一致'];
+  const CONTACT = ['liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi.', 'contact the product team and send them the order number and the error.', '联系产品团队，发送订单号和错误信息。'];
+  const CONTACT2 = ['liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, bạn không tự xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; you don\'t fix it yourself.', '联系产品团队，发送订单号和错误信息。这是技术故障，你无需自行处理。'];
+  const incN = who => [
+    'Lần cộng tiền của ' + who + ' được phát lại, lần này MT5 lỗi: lệnh chuyển sang Incident ở back office bên phải.',
+    who + '\'s credit is replayed, this time with an MT5 error: the order turns to Incident in the back office on the right.',
+    '重放 ' + who + ' 的这次入账，这次 MT5 出错：右侧 back office 中的订单变为 Incident。'];
+  const ptpN = who => [
+    'Mở trang quản trị Pass to Pay mô phỏng (dữ liệu giả) bên phải, dòng của ' + who + ' được tô nổi.',
+    'Opens a simulated Pass to Pay admin portal on the right, with ' + who + '\'s row highlighted.',
+    '在右侧打开模拟的 Pass to Pay 管理后台，' + who + ' 的那一行会高亮显示。'];
+  const view = (id, who, amt, st) => ['click',
+    '[[View]] ở dòng [[' + id + ']] (' + who + ', [[' + amt + ' USD]]' + (st ? ', ' + st : '') + ').',
+    '[[View]] on the row [[' + id + ']] (' + who + ', [[' + amt + ' USD]]' + (st ? ', ' + st : '') + ').',
+    '[[' + id + ']] 这一行（' + who + '，[[' + amt + ' USD]]' + (st ? '，' + st : '') + '）的 [[View]]。'];
+  const CONFIRM = ['Tick rồi [[Confirm]].', 'Tick the box, then [[Confirm]].', '勾选后点击 [[Confirm]]。'];
+  const reason = (r, more) => ['click',
+    '[[Approve]]. Ghi lý do: "' + r + '". ' + CONFIRM[0] + (more ? ' ' + more[0] : ''),
+    '[[Approve]]. Enter the reason: "' + r + '". ' + CONFIRM[1] + (more ? ' ' + more[1] : ''),
+    '[[Approve]]。填写理由："' + r + '"。' + CONFIRM[2] + (more ? more[2] : ''), r];
+
+  window.NT_PBO = {
+    // the CRM demo opens on the Deposits list (Needs action; flows 4 and 6 on All, `list` on the case); an order's own link is for &step=n
+    crm: { base: 'crm-demo/index.html', ready: CRM_READY, list: '#/payments/deposits?demo=1', order: '#/payments/deposits/{id}?demo=1' },
+    // the simulated Pass to Pay admin portal: [Transaction ID, Merchant order, Amount (USD), Status, Payer, Payer email, Time]
+    ptp: [
+      ['PTP-7781-0042', 'D20261218000042', '100.00', 'Paid', 'Alex MORGAN', 'alex.morgan@example.com', '18 Dec 2026, 09:14'],
+      ['PTP-7781-0043', 'D20261218000043', '100.00', 'Paid', 'Alex MORGAN', 'alex.morgan@example.com', '18 Dec 2026, 13:37'],
+      ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'TRAN T LINH', 'linh.tran@example.com', '18 Dec 2026, 10:02']
+    ],
+    // the simulated company bank statement (flow 8, B2): [Date, Reference, Description, Sender, Credit (USD)]; the first row is the step's
+    bank: [
+      ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 · 8800339', 'BUDI SANTOSO', '180.00'],
+      ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 · 8800331', 'MARIA SANTOS', '1,000.00'],
+      ['18 Dec 2026, 08:02', 'BNK-20261218-5430', 'Interest credit', '—', '3.12']
+    ],
+    end: {
+      h: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已体验完此流程。'],
+      p: [
+        ['Chúng tôi chia trải nghiệm theo từng cụm hành động, để bạn đi đủ 100% tình huống mà không sót.', 'Hãy quay lại sơ đồ canvas Nạp tiền và bấm nút trải nghiệm tiếp theo.', 'Muốn thử lại luồng này: tải lại trang. Mọi tình huống giả lập sẽ về ban đầu.'],
+        ['We split the experience into groups of actions, so you go through 100% of the cases without missing any.', 'Go back to the Deposit canvas and click the next experience button.', 'To try this flow again, reload the page. Every simulated case goes back to the start.'],
+        ['我们按操作分组拆分体验，让你完整走完 100% 的情况，不遗漏任何一个。', '请返回入金 canvas 流程图，点击下一个体验按钮。', '想重新体验此流程：刷新页面。所有模拟情况都会恢复到初始状态。']
+      ]
+    },
+    cases: {
+      l4: {
+        name: ['Luồng 4 · Thanh toán thành công nhưng hệ thống không nhận được dữ liệu', 'Flow 4 · Paid, but the system never got the payment data', '流程 4 · 付款成功，但系统未收到付款数据'],
+        nodes: ['Node 22 · 37 · 38 · 31 · 34 · 36, nhánh 40', 'Node 22 · 37 · 38 · 31 · 34 · 36, branch 40', 'Node 22 · 37 · 38 · 31 · 34 · 36，分支 40'],
+        sub: 'D20261218000042',
+        list: '#/payments/deposits?demo=1&view=all',
+        intro: {
+          sit: [
+            ['Khách đã trả tiền thành công trên Pass to Pay. Nhưng tin báo từ Pass to Pay không về được hệ thống của chúng ta, do lỗi giao tiếp giữa 2 hệ thống. Lệnh nạp vẫn ở trạng thái chưa thanh toán, tiền chưa vào tài khoản.', 'Hệ thống không tự phát hiện được lỗi này. Thường thì khách sẽ phàn nàn, hoặc nhân viên thấy bất thường khi đối chiếu số liệu trên trang quản trị của PSP.'],
+            ['The client paid successfully on Pass to Pay. But the notice from Pass to Pay never reached our system, because of a communication error between the two systems. The deposit order is still unpaid, and the money hasn\'t reached the account.', 'The system can\'t detect this error on its own. Usually the client complains, or staff spot something odd when reconciling figures in the PSP\'s admin portal.'],
+            ['客户已在 Pass to Pay 成功付款。但由于两个系统之间的通信错误，Pass to Pay 的通知没有到达我们的系统。入金订单仍为未付款状态，资金尚未进入账户。', '系统无法自行发现这个错误。通常是客户投诉，或员工在 PSP 管理后台对账时发现异常。']
+          ],
+          how: [
+            ['Bạn là Payment staff. Bạn tra trang quản trị Pass to Pay xem giao dịch có thật không, rồi tìm lệnh tương ứng trong back office.', ['[[Khớp số tiền và mã giao dịch:]] duyệt tay lệnh đó, có ghi lý do. Hệ thống cộng tiền vào MT5.', '[[Lệch số tiền:]] reject lệnh cũ, rồi tạo một lệnh nạp mới theo đúng số tiền thực nhận.', '[[Cộng tiền vào MT5 bị lỗi:]] báo đội ngũ sản phẩm.']],
+            ['You\'re Payment staff. You check the Pass to Pay admin portal to see whether the transaction is real, then find the matching order in the back office.', ['[[Amount and transaction ID match:]] approve the order by hand, with a reason. The system credits the money to MT5.', '[[Amount differs:]] reject the old order, then create a new deposit order for the amount actually received.', '[[Crediting MT5 fails:]] report it to the product team.']],
+            ['你是 Payment staff。你在 Pass to Pay 管理后台核实交易是否真实，然后在 back office 中找到对应的订单。', ['[[金额和交易编号一致：]]手动批准该订单，并填写理由。系统将资金入账到 MT5。', '[[金额不一致：]]拒绝原订单，然后按实际收到的金额创建新的入金订单。', '[[入账 MT5 失败：]]报告产品团队。']]
+          ],
+          do: [
+            ['Bạn đóng vai Payment staff, với khách mẫu Alex MORGAN:', 'Nhận phàn nàn của Alex.', 'Tra giao dịch trên Pass to Pay.', 'Tìm lệnh của Alex, so số tiền và mã giao dịch, rồi duyệt.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.', 'Thử trường hợp lệch tiền: reject rồi tạo lệnh mới.'],
+            ['You play Payment staff, with the sample client Alex MORGAN:', 'Receive Alex\'s complaint.', 'Look up the transaction on Pass to Pay.', 'Find Alex\'s order, compare the amount and the transaction ID, then approve it.', 'Watch the money reach MT5, and try the case where MT5 fails.', 'Try the mismatched-amount case: reject, then create a new order.'],
+            ['你扮演 Payment staff，示例客户为 Alex MORGAN：', '接收 Alex 的投诉。', '在 Pass to Pay 上查询交易。', '找到 Alex 的订单，核对金额和交易编号，然后批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。', '尝试金额不一致的情况：拒绝后创建新订单。']
+          ]
+        },
+        steps: [
+          { at: 'out', node: '22', still: 1, l: [
+            ['', 'Giả sử Alex đã trả [[100.00 USD]] trên Pass to Pay, cổng báo thành công, nhưng tin báo không về được hệ thống.', 'Suppose Alex paid [[100.00 USD]] on Pass to Pay: the gateway shows success, but the notice never reached the system.', '假设 Alex 在 Pass to Pay 支付了 [[100.00 USD]]，通道显示成功，但通知没有到达系统。'],
+            ['', 'Trên back office, lệnh [[D20261218000042]] của Alex vẫn [[Unpaid]].', 'In the back office, Alex\'s order [[D20261218000042]] is still [[Unpaid]].', '在 back office 中，Alex 的订单 [[D20261218000042]] 仍为 [[Unpaid]]。']] },
+          { at: 'out', ax: 'chat', node: '37', still: 1, l: [
+            ['', 'Giả sử khách hàng Alex nhắn cho bạn: "Tôi nạp thành công rồi, sao tiền chưa vào tài khoản?"', 'Suppose Alex messages you: "My deposit went through, so why hasn\'t the money reached my account?"', '假设 Alex 给你发消息：“我已经入金成功了，为什么钱还没到账？”'],
+            ['', 'Bạn rà lại bằng cách vào trang quản trị của Pass to Pay, xem có giao dịch này không.', 'You check by going to the Pass to Pay admin portal to see whether the transaction is there.', '你登录 Pass to Pay 管理后台，查看是否有这笔交易。']] },
+          { at: 'psp', node: '37', sim: { a: 'ptp', row: 'PTP-7781-0042' }, s: PTP_OPEN, sn: ptpN('Alex'), l: [
+            ['sim'],
+            ['see', 'giao dịch [[PTP-7781-0042]], [[100.00 USD]], trạng thái [[Paid]], người trả Alex MORGAN.', 'transaction [[PTP-7781-0042]], [[100.00 USD]], status [[Paid]], payer Alex MORGAN.', '交易 [[PTP-7781-0042]]，[[100.00 USD]]，状态 [[Paid]]，付款人 Alex MORGAN。'],
+            ['res', 'Pass to Pay đã nhận tiền thật. Ghi nhớ số tiền và mã giao dịch, rồi đóng trang.', 'Pass to Pay really received the money. Remember the amount and the transaction ID, then close the page.', 'Pass to Pay 确实已收到资金。记住金额和交易编号，然后关闭页面。']] },
+          { at: 'bo', node: '38', tr: BO_NEXT, act: 'open_case', id: 'D20261218000042', l: [
+            ['see', 'trang [[Deposits]].', 'the [[Deposits]] page.', '[[Deposits]] 页面。'],
+            ['click', 'ô tìm kiếm, gõ [[100318]] (mã khách của Alex).', 'the search box, and type [[100318]] (Alex\'s client ID).', '搜索框，输入 [[100318]]（Alex 的客户编号）。', '100318'],
+            ['res', 'thấy lệnh gần đây nhất [[D20261218000042]], [[100.00 USD]], [[Unpaid]].', 'the most recent order appears: [[D20261218000042]], [[100.00 USD]], [[Unpaid]].', '出现最近的一笔订单：[[D20261218000042]]，[[100.00 USD]]，[[Unpaid]]。'],
+            ['click', '[[View]] ở dòng đó.', '[[View]] on that row.', '该行的 [[View]]。'],
+            ['res', 'panel chi tiết mở bên phải.', 'the detail panel opens on the right.', '右侧打开详情面板。']] },
+          { at: 'bo', node: '38 → 31', act: 'approve', id: 'D20261218000042', l: [
+            ['do', 'so với trang Pass to Pay:', 'compare with the Pass to Pay portal:', '与 Pass to Pay 后台对比：'],
+            ['ul',
+              ['Số tiền [[100.00 USD]]: khớp.', '[[External ID]] trong panel là [[PTP-7781-0042]]: khớp mã giao dịch trên Pass to Pay.'],
+              ['Amount [[100.00 USD]]: matches.', 'The [[External ID]] in the panel is [[PTP-7781-0042]]: it matches the transaction ID on Pass to Pay.'],
+              ['金额 [[100.00 USD]]：一致。', '面板中的 [[External ID]] 为 [[PTP-7781-0042]]：与 Pass to Pay 上的交易编号一致。']],
+            ['click', '[[Approve]]. Ghi lý do: "Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042". Tick ô xác nhận, rồi [[Confirm]].', '[[Approve]]. Enter the reason: "Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042". Tick the confirmation box, then [[Confirm]].', '[[Approve]]。填写理由："Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042"。勾选确认框，然后点击 [[Confirm]]。', 'Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042'],
+            ['res', 'lệnh thành [[Approved]]. Panel ở lại lệnh này và tải lại.', 'the order becomes [[Approved]]. The panel stays on this order and reloads.', '订单变为 [[Approved]]。面板停留在此订单并重新加载。']],
+            note: ['Duyệt tay một lệnh mà hệ thống chưa tự ghi nhận thì bắt buộc ghi lý do.', 'When you approve by hand an order the system hasn\'t recorded on its own, a reason is required.', '手动批准系统尚未自动记录的订单时，必须填写理由。'] },
+          { at: 'bo', node: '34', act: 'credited', id: 'D20261218000042', l: [
+            ['see', 'hệ thống tự cộng [[100.00 USD]] vào MT5 [[8800318]].', 'the system credits [[100.00 USD]] to MT5 [[8800318]] on its own.', '系统自动将 [[100.00 USD]] 入账到 MT5 [[8800318]]。'],
+            ['res', 'lệnh thành [[Credited]], panel hiện số dư trước và sau. Alex nhận email báo nạp thành công.', 'the order becomes [[Credited]], and the panel shows the balance before and after. Alex gets an email saying the deposit succeeded.', '订单变为 [[Credited]]，面板显示入账前后的余额。Alex 收到入金成功的邮件。']] },
+          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000042' }, act: 'incident', id: 'D20261218000042', s: MT5_ERR, sn: incN('Alex'), l: [
+            ['', 'Giả sử ở bước 6, lúc cộng tiền thì hệ thống hoặc MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose that in step 6, the system or MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设在第 6 步入账时，系统或 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
+            ['sim'],
+            ['res', 'thay cho kết quả ở bước 6, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of the result in step 6, the order becomes [[Incident]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '取代第 6 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。'],
+            ['do'].concat(CONTACT2)] },
+          { at: 'psp', node: '38 → 40', h: IF_DIFF, tr: ['Bạn mở lại trang quản trị Pass to Pay.', 'You open the Pass to Pay admin portal again.', '你再次打开 Pass to Pay 管理后台。'], sim: { a: 'ptp', row: 'PTP-7781-0043' }, s: PTP_OPEN, sn: ptpN('Alex'), l: [
+            ['', 'Giả sử một lần khác, Alex trả [[100.00 USD]] trên Pass to Pay, nhưng lệnh của Alex trong hệ thống ghi [[110.00 USD]].', 'Suppose that another time, Alex pays [[100.00 USD]] on Pass to Pay, but Alex\'s order in the system says [[110.00 USD]].', '假设另一次，Alex 在 Pass to Pay 支付了 [[100.00 USD]]，但系统中 Alex 的订单金额为 [[110.00 USD]]。'],
+            ['sim'],
+            ['see', 'giao dịch [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', 'transaction [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', '交易 [[PTP-7781-0043]]，[[100.00 USD]]，[[Paid]]。']] },
+          { at: 'bo', node: '38 → 40', tr: BO_BACK, sim: { a: 'open_order', id: 'D20261218000043' }, simKeep: 1, act: 'reject', id: 'D20261218000043',
+            s: ['mở lệnh D20261218000043', 'open order D20261218000043', '打开订单 D20261218000043'],
+            sn: ['Back office bên phải mở panel lệnh D20261218000043.', 'The back office on the right opens the panel for order D20261218000043.', '右侧 back office 打开订单 D20261218000043 的面板。'], l: [
+            ['sim'],
+            ['see', 'panel lệnh [[D20261218000043]], [[110.00 USD]], External ID [[PTP-7781-0043]].', 'the panel for order [[D20261218000043]], [[110.00 USD]], External ID [[PTP-7781-0043]].', '订单 [[D20261218000043]] 的面板，[[110.00 USD]]，External ID [[PTP-7781-0043]]。'],
+            ['click', '[[Reject]], chọn nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Amount mismatch]], ghi chú "Pass to Pay received 100.00 USD". Tick rồi [[Confirm]].', '[[Reject]], choose the group [[Doesn\'t meet the criteria]] and the criterion [[Amount mismatch]], with the note "Pass to Pay received 100.00 USD". Tick the box, then [[Confirm]].', '[[Reject]]，选择分组 [[Doesn\'t meet the criteria]] 和标准 [[Amount mismatch]]，备注 "Pass to Pay received 100.00 USD"。勾选后点击 [[Confirm]]。', 'Pass to Pay received 100.00 USD'],
+            ['res', 'lệnh thành [[Rejected]]. Panel hiện nút [[Create deposit record]].', 'the order becomes [[Rejected]]. The panel shows a [[Create deposit record]] button.', '订单变为 [[Rejected]]。面板显示 [[Create deposit record]] 按钮。']] },
+          { at: 'bo', node: '40', act: 'create_record', l: [
+            ['click', '[[Create deposit record]].', '[[Create deposit record]].', '[[Create deposit record]]。'],
+            ['res', 'form mở với dữ liệu điền sẵn: Alex MORGAN, MT5 8800318, Pass to Pay, [[100.00 USD]] (số thực nhận), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', 'a form opens, already filled in: Alex MORGAN, MT5 8800318, Pass to Pay, [[100.00 USD]] (the amount actually received), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', '打开已预填的表单：Alex MORGAN，MT5 8800318，Pass to Pay，[[100.00 USD]]（实际收到的金额），External ID [[PTP-7781-0043]]，Linked to [[D20261218000043]]。'],
+            ['click', '[[Create]], tick ô xác nhận, rồi [[Confirm]].', '[[Create]], tick the confirmation box, then [[Confirm]].', '[[Create]]，勾选确认框，然后点击 [[Confirm]]。'],
+            ['res', 'có lệnh mới ở trạng thái [[Pending review]]. Panel mở lệnh mới.', 'a new order appears at [[Pending review]]. The panel opens the new order.', '出现一笔状态为 [[Pending review]] 的新订单。面板打开新订单。']] },
+          { at: 'bo', node: '40 → 34', act: 'approve', l: [
+            reason('Manual record for PTP-7781-0043', ['Ai có quyền đều duyệt được, kể cả người vừa tạo.', 'Anyone with the permission can approve it, including the person who just created it.', '任何有权限的人都可以批准，包括刚创建它的人。']),
+            ['res', 'lệnh [[Approved]], rồi [[Credited]]: hệ thống cộng [[100.00 USD]] vào MT5 8800318.', 'the order is [[Approved]], then [[Credited]]: the system credits [[100.00 USD]] to MT5 8800318.', '订单变为 [[Approved]]，随后变为 [[Credited]]：系统将 [[100.00 USD]] 入账到 MT5 8800318。']] }
+        ]
+      },
+
+      l5: {
+        name: ['Luồng 5 · Validate tự động thất bại', 'Flow 5 · Automatic validation fails', '流程 5 · 自动校验失败'],
+        nodes: ['Node 24 · 28 · 30 · 38, rồi 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38, then 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38，之后 31 · 34 · 36 / 40'],
+        sub: 'D20261218000051',
+        intro: {
+          sit: [
+            ['Pass to Pay báo về đầy đủ. Hệ thống tự kiểm lệnh theo 5 tiêu chí (danh sách ở bước 1). Đạt hết thì tự cộng tiền.', '[[Trượt dù chỉ một tiêu chí]] thì lệnh dừng ở [[Failed validation]], chờ người xem.'],
+            ['Pass to Pay sends a complete notice. The system checks the order against 5 criteria (listed in step 1). If all pass, the money is credited automatically.', '[[If even one criterion fails]], the order stops at [[Failed validation]] and waits for someone to look at it.'],
+            ['Pass to Pay 发回了完整的通知。系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
+          ],
+          how: [
+            ['Bạn mở lệnh, xem tiêu chí nào trượt, rồi điều tra: tra trên Pass to Pay, hỏi khách nếu cần.', ['[[Hợp lệ:]] duyệt tay, có ghi lý do.', '[[Số tiền lệch:]] reject, rồi tạo lệnh mới theo số thực nhận.', '[[Không hợp lệ:]] reject đúng tiêu chí trượt. Khách chỉ thấy "Deposit unsuccessful".']],
+            ['You open the order, see which criterion failed, then investigate: look it up on Pass to Pay, and ask the client if needed.', ['[[Valid:]] approve by hand, with a reason.', '[[Amount differs:]] reject, then create a new order for the amount actually received.', '[[Not valid:]] reject with the exact criterion that failed. The client only sees "Deposit unsuccessful".']],
+            ['你打开订单，查看哪一项不通过，然后调查：在 Pass to Pay 上查询，必要时询问客户。', ['[[有效：]]手动批准，并填写理由。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。', '[[无效：]]按不通过的那一项标准拒绝。客户只看到 "Deposit unsuccessful"。']]
+          ],
+          do: [
+            ['Bạn đóng vai Payment staff, với khách mẫu Linh TRAN:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt có lý do.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
+            ['You play Payment staff, with the sample client Linh TRAN:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve with a reason.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
+            ['你扮演 Payment staff，示例客户为 Linh TRAN：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后填写理由批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+          ]
+        },
+        steps: [
+          { at: 'bo', node: '24, 28', l: [
+            ['see', 'trang [[Deposits]], preset [[Needs action]].', 'the [[Deposits]] page, preset [[Needs action]].', '[[Deposits]] 页面，预设 [[Needs action]]。'],
+            ['do', 'đọc 5 tiêu chí máy vừa kiểm cho mỗi lệnh Pass to Pay:', 'read the 5 criteria the system has just checked for each Pass to Pay order:', '阅读系统刚才对每笔 Pass to Pay 订单检查的 5 项标准：'],
+            ['ol'].concat(CRIT_PSP)] },
+          { at: 'bo', node: '30', act: 'open_case', id: 'D20261218000051', l: [
+            ['', 'Giả sử lệnh của Linh trượt tiêu chí 4.', 'Suppose Linh\'s order failed criterion 4.', '假设 Linh 的订单第 4 项标准不通过。'],
+            view('D20261218000051', 'Linh TRAN', '250.00', '[[Failed validation]]'),
+            ['res', 'panel mở. Khối [[Validation]] ở trên cùng:', 'the panel opens. The [[Validation]] block is at the top:', '面板打开。顶部是 [[Validation]] 区块：'],
+            ['ul',
+              ['Tiêu chí 4 ✗: "Payer TRAN T LINH · KYC name TRAN THUY LINH".', '4 tiêu chí còn lại ✓: khớp lệnh (mã lệnh đúng), đã nhận tiền (Paid), số tiền 250.00 USD đúng lệnh, External ID PTP-7781-0051 chưa dùng.'],
+              ['Criterion 4 ✗: "Payer TRAN T LINH · KYC name TRAN THUY LINH".', 'The other 4 ✓: order match (the right order number), money received (Paid), 250.00 USD as ordered, External ID PTP-7781-0051 not used before.'],
+              ['标准 4 ✗："Payer TRAN T LINH · KYC name TRAN THUY LINH"。', '其余 4 项 ✓：订单匹配（订单号正确），已收款（Paid），金额 250.00 USD 与订单一致，External ID PTP-7781-0051 未被使用。']]] },
+          { at: 'psp', node: '38', tr: ['Bạn mở trang quản trị Pass to Pay để điều tra.', 'You open the Pass to Pay admin portal to investigate.', '你打开 Pass to Pay 管理后台进行调查。'], sim: { a: 'ptp', row: 'PTP-7781-0051' }, s: PTP_OPEN, sn: ptpN('Linh'), l: [
+            ['sim'],
+            ['see', 'giao dịch [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. Người trả [[TRAN T LINH]], cùng email với hồ sơ của Linh.', 'transaction [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. The payer is [[TRAN T LINH]], with the same email as Linh\'s profile.', '交易 [[PTP-7781-0051]]，[[250.00 USD]]，[[Paid]]。付款人为 [[TRAN T LINH]]，邮箱与 Linh 的资料相同。'],
+            ['res', 'ngân hàng của Linh chỉ in chữ cái đầu của tên đệm. Đây là cùng một người.', 'Linh\'s bank prints only the initial of the middle name. It\'s the same person.', 'Linh 的银行只打印中间名的首字母。这是同一个人。']] },
+          { at: 'bo', node: '38 → 31', tr: BO_BACK, act: 'approve', id: 'D20261218000051', l: [
+            reason('Same person: bank shows middle name initial. Checked in Pass to Pay'),
+            ['res', 'lệnh thành [[Approved]].', 'the order becomes [[Approved]].', '订单变为 [[Approved]]。']],
+            note: ['Nếu tra ra là người khác trả, bấm [[Reject]], nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Payer name doesn\'t match]]. Khách chỉ thấy "Deposit unsuccessful".', 'If the lookup shows someone else paid, click [[Reject]], group [[Doesn\'t meet the criteria]], criterion [[Payer name doesn\'t match]]. The client only sees "Deposit unsuccessful".', '如果查询发现是其他人付款，点击 [[Reject]]，分组 [[Doesn\'t meet the criteria]]，标准 [[Payer name doesn\'t match]]。客户只看到 "Deposit unsuccessful"。'],
+            note2: ['Nếu tra ra Pass to Pay nhận số tiền khác lệnh, thì [[Reject]] với tiêu chí [[Amount mismatch]], bấm [[Create deposit record]] (form điền sẵn khách, MT5, External ID), sửa số tiền thành số thực nhận, [[Create]] → tick → [[Confirm]], rồi [[Approve]] lệnh mới có ghi lý do.', 'If the lookup shows Pass to Pay received a different amount from the order, [[Reject]] with the criterion [[Amount mismatch]], click [[Create deposit record]] (the form is filled in with the client, MT5 and External ID), change the amount to the amount actually received, [[Create]] → tick → [[Confirm]], then [[Approve]] the new order with a reason.', '如果查询发现 Pass to Pay 收到的金额与订单不同，则以标准 [[Amount mismatch]] [[Reject]]，点击 [[Create deposit record]]（表单已预填客户、MT5 和 External ID），将金额改为实际收到的金额，[[Create]] → 勾选 → [[Confirm]]，然后填写理由 [[Approve]] 新订单。'] },
+          { at: 'bo', node: '34', act: 'credited', id: 'D20261218000051', l: [
+            ['res', 'hệ thống cộng [[250.00 USD]] vào MT5 [[8800322]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau.', 'the system credits [[250.00 USD]] to MT5 [[8800322]]. The order becomes [[Credited]], and the panel shows the balance before and after.', '系统将 [[250.00 USD]] 入账到 MT5 [[8800322]]。订单变为 [[Credited]]，面板显示入账前后的余额。']] },
+          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000051' }, act: 'incident', id: 'D20261218000051', s: MT5_ERR, sn: incN('Linh'), l: [
+            ['', 'Giả sử lúc cộng tiền, MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设入账时 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
+            ['sim'],
+            ['res', 'thay cho kết quả ở bước 5, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi.', 'instead of the result in step 5, the order becomes [[Incident]], with a red high-priority flag and the error message.', '取代第 5 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息。'],
+            ['do'].concat(CONTACT)] }
+        ]
+      },
+
+      l6: {
+        name: ['Luồng 6 · Validate tự động thành công', 'Flow 6 · Automatic validation passes', '流程 6 · 自动校验通过'],
+        nodes: ['Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38'],
+        sub: 'D20261218000060',
+        list: '#/payments/deposits?demo=1&view=all',   // the order is Credited: not in Needs action
+        intro: {
+          sit: [
+            ['Đây là trường hợp thường gặp nhất của luồng Pass to Pay. Hệ thống kiểm đạt cả 5 tiêu chí, tự duyệt và tự cộng tiền. Bạn không phải làm gì.', 'Bạn chỉ phải ra tay khi bước cộng tiền vào MT5 bị lỗi. Khi đó lệnh được gắn cờ [[Incident]] để xử lý thủ công.'],
+            ['This is the most common case in the Pass to Pay flow. The order passes all 5 criteria, and the system approves it and credits the money on its own. You don\'t have to do anything.', 'You only step in when crediting MT5 fails. The order is then flagged [[Incident]] to be handled by hand.'],
+            ['这是 Pass to Pay 流程中最常见的情况。订单通过全部 5 项标准，系统自动批准并自动入账。你什么都不用做。', '只有在入账 MT5 失败时你才需要介入。这时订单会被标记为 [[Incident]]，需要人工处理。']
+          ],
+          how: [
+            [['[[Lệnh thành công:]] chỉ cần xem.', '[[Lệnh Incident:]] liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi.', '[[Nếu là case có vấn đề thật và không cộng được tiền:]] đánh dấu đã hoàn tiền cho khách, hoặc đóng case. Cả hai đều phải ghi chú.']],
+            [['[[Successful orders:]] you only need to look.', '[[Incident orders:]] contact the product team and send them the order number and the error.', '[[If the case has a real problem and the money can\'t be credited:]] mark it as refunded to the client, or close the case. Both need a note.']],
+            [['[[成功的订单：]]只需查看。', '[[Incident 订单：]]联系产品团队，发送订单号和错误信息。', '[[如果确实有问题且无法入账：]]标记为已退款给客户，或关闭案例。两者都必须填写备注。']]
+          ],
+          do: [
+            ['Bạn đóng vai Payment staff, với khách mẫu Somchai PRASERT:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xem cách xử lý Incident.'],
+            ['You play Payment staff, with the sample client Somchai PRASERT:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'See how to handle the Incident.'],
+            ['你扮演 Payment staff，示例客户为 Somchai PRASERT：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '了解如何处理 Incident。']
+          ]
+        },
+        steps: [
+          { at: 'bo', node: '24, 28', l: [
+            ['see', 'trang [[Deposits]].', 'the [[Deposits]] page.', '[[Deposits]] 页面。'],
+            ['do', 'đọc 5 tiêu chí máy kiểm cho mỗi lệnh Pass to Pay:', 'read the 5 criteria the system checks for each Pass to Pay order:', '阅读系统对每笔 Pass to Pay 订单检查的 5 项标准：'],
+            ['ol'].concat(CRIT_PSP)] },
+          { at: 'bo', node: '31, 34', act: 'open_case', id: 'D20261218000060', l: [
+            ['', 'Giả sử lệnh của Somchai đã qua cả 5 tiêu chí.', 'Suppose Somchai\'s order passed all 5 criteria.', '假设 Somchai 的订单通过了全部 5 项标准。'],
+            view('D20261218000060', 'Somchai PRASERT', '300.00', '[[Credited]]'),
+            ['res', 'panel mở. Khối [[Validation]] có 5 dấu ✓. Người duyệt ghi [[System]]. Có số dư trước và sau khi cộng tiền.', 'the panel opens. The [[Validation]] block shows 5 ✓. The approver is [[System]]. The balance before and after the credit is shown.', '面板打开。[[Validation]] 区块显示 5 个 ✓。审批人为 [[System]]。显示入账前后的余额。']] },
+          { at: 'bo', node: '36', sim: { a: 'mt5_error', id: 'D20261218000060' }, act: 'incident', id: 'D20261218000060', s: MT5_ERR, sn: incN('Somchai'), l: [
+            ['', 'Giả sử lúc cộng tiền, MT5 đang bảo trì. Hệ thống tự thử lại vài lần vẫn không cộng được.', 'Suppose MT5 was under maintenance during the credit. The system retried a few times on its own and still couldn\'t credit it.', '假设入账时 MT5 正在维护。系统自动重试几次后仍无法入账。'],
+            ['sim'],
+            ['res', 'thay cho [[Credited]], lệnh thành [[Incident]]. Lệnh nằm trên cùng [[Needs action]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of [[Credited]], the order becomes [[Incident]]. It sits at the top of [[Needs action]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '订单从 [[Credited]] 变为 [[Incident]]，位于 [[Needs action]] 顶部，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。']] },
+          { at: 'bo', node: '36 → 38 → 39', act: 'close_case', id: 'D20261218000060', l: [
+            ['do', 'liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, đội sản phẩm xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; the product team handles it.', '联系产品团队，发送订单号和错误信息。这是技术故障，由产品团队处理。'],
+            ['see', 'trong panel Incident có 2 nút: [[Mark as refunded]] và [[Close]].', 'the Incident panel has 2 buttons: [[Mark as refunded]] and [[Close]].', 'Incident 面板中有 2 个按钮：[[Mark as refunded]] 和 [[Close]]。'],
+            ['', 'Giả sử case này không cộng được tiền và khách đã được hoàn tiền.', 'Suppose this case can\'t be credited and the client has been refunded.', '假设此案例无法入账，且客户已获退款。'],
+            ['click', '[[Mark as refunded]], nhập [[Partner refund ID]] [[PTP-R-0060]], ghi chú "Credit failed, client refunded". Tick rồi [[Confirm]].', '[[Mark as refunded]], enter the [[Partner refund ID]] [[PTP-R-0060]] and the note "Credit failed, client refunded". Tick the box, then [[Confirm]].', '[[Mark as refunded]]，输入 [[Partner refund ID]] [[PTP-R-0060]]，备注 "Credit failed, client refunded"。勾选后点击 [[Confirm]]。', 'Credit failed, client refunded'],
+            ['res', 'lệnh thành [[Refunded]].', 'the order becomes [[Refunded]].', '订单变为 [[Refunded]]。']],
+            note: ['Chỉ dùng 2 nút này khi đội sản phẩm xác nhận không cộng được tiền. Không hoàn tiền mà cần đóng case thì dùng [[Close]]. Cả hai đều bắt buộc ghi chú.', 'Only use these 2 buttons when the product team confirms the money can\'t be credited. To close the case without a refund, use [[Close]]. Both require a note.', '只有在产品团队确认无法入账时才使用这 2 个按钮。不退款但需要关闭案例时，使用 [[Close]]。两者都必须填写备注。'] }
+        ]
+      },
+
+      l7: {
+        name: ['Luồng 7 · Duyệt tay: Approve', 'Flow 7 · Manual review: Approve', '流程 7 · 人工审核：Approve'],
+        nodes: ['Node 26 · 29 · 31 · 34 · 36', 'Node 26 · 29 · 31 · 34 · 36', 'Node 26 · 29 · 31 · 34 · 36'],
+        sub: 'D20261218000071',
+        intro: {
+          sit: [
+            ['Một số lệnh phải có người duyệt:', ['Lệnh chuyển khoản ngân hàng có biên lai.', 'Lệnh của phương thức đã tắt [[Auto-credit]] trong cài đặt.'], 'Các lệnh này nằm ở [[Pending review]].'],
+            ['Some orders need a person to review them:', ['Bank transfer orders with a receipt.', 'Orders from a payment method with [[Auto-credit]] turned off in the settings.'], 'These orders sit at [[Pending review]].'],
+            ['有些订单必须由人工审核：', ['附有回单的银行转账订单。', '在设置中关闭了 [[Auto-credit]] 的支付方式的订单。'], '这些订单处于 [[Pending review]]。']
+          ],
+          how: [
+            ['Người duyệt kiểm lệnh theo [[đúng 5 tiêu chí]] mà máy dùng: xem biên lai, so mã tham chiếu, số tiền, tên người trả, mã giao dịch.', 'Đạt hết thì Approve, hệ thống cộng tiền.'],
+            ['The reviewer checks the order against [[the same 5 criteria]] the system uses: look at the receipt, and compare the reference, the amount, the payer\'s name and the transaction ID.', 'If all pass, approve it, and the system credits the money.'],
+            ['审核员按系统使用的[[同样 5 项标准]]检查订单：查看回单，核对参考编号、金额、付款人姓名和交易编号。', '全部通过就点击 Approve，系统随即入账。']
+          ],
+          do: [
+            ['Bạn đóng vai người duyệt, với khách mẫu Maria SANTOS:', 'Mở lệnh chờ duyệt.', 'So biên lai với 5 tiêu chí.', 'Approve.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
+            ['You play the reviewer, with the sample client Maria SANTOS:', 'Open the order waiting for review.', 'Check the receipt against the 5 criteria.', 'Approve.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
+            ['你扮演审核员，示例客户为 Maria SANTOS：', '打开待审核的订单。', '对照 5 项标准检查回单。', '批准（Approve）。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+          ]
+        },
+        steps: [
+          { at: 'rev', node: '26', act: 'open_case', id: 'D20261218000071', l: [
+            ['see', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]]。'],
+            view('D20261218000071', 'Maria SANTOS', '1,000.00', 'Bank transfer, [[Pending review]]'),
+            ['res', 'panel mở, biên lai ở trên cùng.', 'the panel opens, with the receipt at the top.', '面板打开，回单在最上方。']] },
+          { at: 'rev', node: '29', l: [
+            ['do', 'so biên lai với 5 tiêu chí:', 'check the receipt against the 5 criteria:', '对照 5 项标准检查回单：'],
+            ['ol',
+              ['[[Khớp lệnh:]] nội dung chuyển khoản có [[100331 · 8800331]], trỏ đúng lệnh của Maria.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã chuyển tới tài khoản công ty.', '[[Số USD nhận:]] [[1,000.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[MARIA SANTOS]], khớp tên KYC.', '[[Mã giao dịch:]] mã ngân hàng trên biên lai chưa dùng cho lệnh khác.'],
+              ['[[Order match:]] the transfer description contains [[100331 · 8800331]], pointing to Maria\'s order.', '[[Money received:]] the receipt shows the money was sent to the company account.', '[[USD received:]] [[1,000.00 USD]], matching the order.', '[[Payer\'s name:]] [[MARIA SANTOS]], matching the KYC name.', '[[Transaction ID:]] the bank reference on the receipt hasn\'t been used for another order.'],
+              ['[[订单匹配：]]转账附言含 [[100331 · 8800331]]，指向 Maria 的订单。', '[[已收款：]]回单显示资金已转入公司账户。', '[[收到的 USD 金额：]][[1,000.00 USD]]，与订单一致。', '[[付款人姓名：]][[MARIA SANTOS]]，与 KYC 姓名一致。', '[[交易编号：]]回单上的银行编号未被其他订单使用。']],
+            ['res', 'đạt cả 5.', 'all 5 pass.', '5 项全部通过。']] },
+          { at: 'rev', node: '31', act: 'approve', id: 'D20261218000071', l: [
+            ['click', '[[Approve]]. Ghi chú không bắt buộc. Tick rồi [[Confirm]].', '[[Approve]]. A note is optional. Tick the box, then [[Confirm]].', '[[Approve]]。备注可不填。勾选后点击 [[Confirm]]。'],
+            ['res', 'lệnh thành [[Approved]]. Panel ở lại lệnh này và tải lại.', 'the order becomes [[Approved]]. The panel stays on this order and reloads.', '订单变为 [[Approved]]。面板停留在此订单并重新加载。']] },
+          { at: 'rev', node: '34', act: 'credited', id: 'D20261218000071', l: [
+            ['res', 'hệ thống cộng [[1,000.00 USD]] vào MT5 [[8800331]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau. Maria nhận email.', 'the system credits [[1,000.00 USD]] to MT5 [[8800331]]. The order becomes [[Credited]], and the panel shows the balance before and after. Maria gets an email.', '系统将 [[1,000.00 USD]] 入账到 MT5 [[8800331]]。订单变为 [[Credited]]，面板显示入账前后的余额。Maria 收到邮件。']] },
+          { at: 'rev', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000071' }, act: 'incident', id: 'D20261218000071', s: MT5_ERR, sn: incN('Maria'), l: [
+            ['', 'Giả sử lúc cộng tiền, MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设入账时 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
+            ['sim'],
+            ['res', 'thay cho kết quả ở bước 4, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi.', 'instead of the result in step 4, the order becomes [[Incident]], with a red high-priority flag and the error message.', '取代第 4 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息。'],
+            ['do'].concat(CONTACT2)] }
+        ]
+      },
+
+      l8: {
+        name: ['Luồng 8 · Duyệt tay: Reject', 'Flow 8 · Manual review: Reject', '流程 8 · 人工审核：Reject'],
+        nodes: ['Node 26 · 29 · 32, rồi 33 hoặc 38', 'Node 26 · 29 · 32, then 33 or 38', 'Node 26 · 29 · 32，之后 33 或 38'],
+        sub: 'D20261218000080',
+        br: {
+          A: { t: ['Nhánh A · Lý do 1: lệnh rác', 'Branch A · Reason 1: junk order', '分支 A · 原因 1：垃圾订单'], node: '32 → 33' },
+          B: { t: ['Nhánh B · Lý do 2: chưa đạt, cần điều tra', 'Branch B · Reason 2: not met, needs investigating', '分支 B · 原因 2：未达标准，需要调查'], node: '32 → 38 → 40' }
+        },
+        intro: {
+          sit: [
+            ['Có 2 kiểu lệnh không duyệt được, và cách xử lý [[rất khác nhau]].', '[[Lý do 1, lệnh rác.]]', ['Lệnh không phải là một lần thanh toán thật. Ví dụ: khách tạo phiên thanh toán rồi bỏ đó, hoặc gửi biên lai rỗng.', 'Tình huống này thường gặp và hoàn toàn bình thường. Cứ reject thẳng tay để dọn.'], '[[Lý do 2, chưa đạt tiêu chí, cần điều tra.]]', ['Khách có chuyển tiền thật, nhưng có điểm chưa khớp.', '[[Chưa được reject ngay.]] Bạn phải điều tra trước, xem đang chưa đạt điều gì.']],
+            ['There are 2 kinds of orders you can\'t approve, and they\'re handled [[very differently]].', '[[Reason 1, junk orders.]]', ['The order isn\'t a real payment. For example, the client started a payment session and left it, or sent an empty receipt.', 'This is common and completely normal. Just reject them to clean up.'], '[[Reason 2, criteria not met, needs investigating.]]', ['The client really sent money, but something doesn\'t match.', '[[Don\'t reject it straight away.]] You have to investigate first and find out what isn\'t met.']],
+            ['有 2 类订单无法批准，处理方式[[完全不同]]。', '[[原因 1，垃圾订单。]]', ['订单并不是一次真实付款。例如：客户发起支付后放弃，或上传了空白回单。', '这种情况很常见，而且完全正常。直接拒绝清理即可。'], '[[原因 2，未达标准，需要调查。]]', ['客户确实转了钱，但有地方对不上。', '[[不要马上拒绝。]]你必须先调查，弄清楚哪一项未达标。']]
+          ],
+          how: [
+            ['[[Lý do 1:]] [[Reject]] với nhóm [[Junk order]]. Khách chỉ thấy "Deposit unsuccessful".', '[[Lý do 2:]] đối chiếu nguồn tiền (sao kê ngân hàng, hỏi khách).', ['[[Khớp hết:]] duyệt có lý do.', '[[Lệch số tiền:]] reject, rồi tạo lệnh mới theo số thực nhận.']],
+            ['[[Reason 1:]] [[Reject]] with the group [[Junk order]]. The client only sees "Deposit unsuccessful".', '[[Reason 2:]] trace the money (the bank statement, asking the client).', ['[[Everything matches:]] approve with a reason.', '[[Amount differs:]] reject, then create a new order for the amount actually received.']],
+            ['[[原因 1：]]以分组 [[Junk order]] [[Reject]]。客户只看到 "Deposit unsuccessful"。', '[[原因 2：]]核对资金来源（银行流水，询问客户）。', ['[[全部相符：]]填写理由批准。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。']]
+          ],
+          do: [
+            ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject.', '[[Nhánh B · cần điều tra:]] mở lệnh của Budi SANTOSO, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
+            ['You play the reviewer and go through 2 separate branches:', '[[Branch A · junk order:]] open Wei ZHANG\'s order, see the empty receipt, and reject it.', '[[Branch B · needs investigating:]] open Budi SANTOSO\'s order, see that the amount differs, check the bank statement, then create an order for the right amount.'],
+            ['你扮演审核员，分别走 2 条分支：', '[[分支 A · 垃圾订单：]]打开 Wei ZHANG 的订单，看到空白回单，拒绝。', '[[分支 B · 需要调查：]]打开 Budi SANTOSO 的订单，看到金额不一致，核对银行流水，然后按正确金额创建订单。']
+          ]
+        },
+        steps: [
+          { at: 'rev', node: '26, 29', n: '1', l: [
+            ['see', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]]。'],
+            ['do', 'nhớ 5 tiêu chí người duyệt dùng:', 'keep in mind the 5 criteria the reviewer uses:', '记住审核员使用的 5 项标准：'],
+            ['ol'].concat(CRIT_REV),
+            ['', 'Node 32 là lúc bạn kết luận lệnh không duyệt được. Từ đây có 2 nhánh, đi lần lượt từ trên xuống.', 'Node 32 is where you conclude the order can\'t be approved. From here there are 2 branches; go through them in turn, top to bottom.', 'Node 32 是你判断订单无法批准的时刻。从这里分为 2 条分支，从上到下依次进行。']] },
+          { at: 'rev', node: '32', n: 'A1', br: 'A', act: 'open_case', id: 'D20261218000080', l: [
+            ['', 'Giả sử Wei tạo lệnh rồi gửi lên một ảnh trắng.', 'Suppose Wei created an order and then uploaded a blank image.', '假设 Wei 创建订单后上传了一张空白图片。'],
+            view('D20261218000080', 'Wei ZHANG', '500.00', '[[Pending review]]'),
+            ['see', 'biên lai là một ảnh trắng, không có thông tin chuyển khoản. Không đạt tiêu chí 2.', 'the receipt is a blank image with no transfer details. It fails criterion 2.', '回单是一张空白图片，没有任何转账信息。不符合标准 2。']] },
+          { at: 'rev', node: '32 → 33', n: 'A2', act: 'reject', id: 'D20261218000080', l: [
+            ['click', '[[Reject]], chọn nhóm [[Junk order]]. Ghi chú không bắt buộc. Tick rồi [[Confirm]].', '[[Reject]], choose the group [[Junk order]]. A note is optional. Tick the box, then [[Confirm]].', '[[Reject]]，选择分组 [[Junk order]]。备注可不填。勾选后点击 [[Confirm]]。'],
+            ['res', 'lệnh thành [[Rejected]] và đóng lại, không xử lý tiếp. Phía khách, app chỉ hiện "Deposit unsuccessful", không có lý do nội bộ.', 'the order becomes [[Rejected]] and is closed; nothing more to do. On the client\'s side, the app only shows "Deposit unsuccessful", with no internal reason.', '订单变为 [[Rejected]] 并关闭，无需继续处理。客户这边，App 只显示 "Deposit unsuccessful"，不显示内部原因。']],
+            note: ['Muốn dọn nhiều lệnh rác một lúc:', 'To clean up many junk orders at once:', '要一次清理多笔垃圾订单：'],
+            noteOl: [
+              ['Tick các dòng trong bảng.', 'Bấm [[Reject]] trên thanh bulk, chọn một lý do chung.', 'Ở bảng tổng kết, sửa lý do từng dòng nếu cần, rồi tick và [[Confirm]].'],
+              ['Tick the rows in the table.', 'Click [[Reject]] on the bulk bar and pick one shared reason.', 'In the summary table, change the reason for each row if needed, then tick the box and [[Confirm]].'],
+              ['在表格中勾选各行。', '点击批量栏上的 [[Reject]]，选择一个共同理由。', '在汇总表中按需逐行修改理由，然后勾选并点击 [[Confirm]]。']] },
+          { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', id: 'D20261218000081', l: [
+            ['', 'Giả sử Budi chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Budi really sent money, but the receipt shows a different amount from the order.', '假设 Budi 确实转了钱，但回单上的金额与订单不同。'],
+            view('D20261218000081', 'Budi SANTOSO', '200.00', '[[Pending review]]'),
+            ['see', 'biên lai thật, người chuyển BUDI SANTOSO, nhưng ghi [[180.00 USD]]. Không đạt tiêu chí 3.', 'a real receipt from the sender BUDI SANTOSO, but it shows [[180.00 USD]]. It fails criterion 3.', '真实的回单，汇款人为 BUDI SANTOSO，但金额为 [[180.00 USD]]。不符合标准 3。'],
+            ['', '[[Chưa bấm Reject.]] Khách có chuyển tiền thật, nên phải điều tra trước (node 38).', '[[Don\'t click Reject yet.]] The client really sent money, so you have to investigate first (node 38).', '[[先不要点击 Reject。]]客户确实转了钱，所以必须先调查（node 38）。']] },
+          { at: 'out', ax: 'bank', node: '38', n: 'B2', tr: ['Bạn mở sao kê tài khoản nhận của công ty để đối chiếu.', 'You open the statement of the company\'s receiving account to check.', '你打开公司收款账户的流水进行核对。'], sim: { a: 'bank' },
+            s: ['mở sao kê ngân hàng công ty', 'open the company bank statement', '打开公司银行流水'],
+            sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng của Budi được tô nổi.', 'Opens a simulated company bank statement on the right, with Budi\'s row highlighted.', '在右侧打开模拟的公司银行流水，Budi 的那一行会高亮显示。'], l: [
+            ['sim'],
+            ['see', 'dòng nhận [[180.00 USD]] từ BUDI SANTOSO, nội dung "100339 · 8800339", mã [[BNK-20261218-5521]].', 'a line receiving [[180.00 USD]] from BUDI SANTOSO, description "100339 · 8800339", reference [[BNK-20261218-5521]].', '一笔来自 BUDI SANTOSO 的 [[180.00 USD]] 入账，附言 "100339 · 8800339"，编号 [[BNK-20261218-5521]]。'],
+            ['res', 'tiền thật về là [[180.00 USD]], không phải 200.00.', 'the money that actually arrived is [[180.00 USD]], not 200.00.', '实际到账 [[180.00 USD]]，而不是 200.00。']] },
+          { at: 'rev', node: '38', n: 'B3', tr: BO_BACK, act: 'reject', id: 'D20261218000081', l: [
+            ['see', 'panel lệnh [[D20261218000081]].', 'the panel for order [[D20261218000081]].', '订单 [[D20261218000081]] 的面板。'],
+            ['click', '[[Reject]], chọn nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Amount mismatch]], ghi chú "Bank statement: received 180.00 USD, BNK-20261218-5521". Tick rồi [[Confirm]].', '[[Reject]], choose the group [[Doesn\'t meet the criteria]] and the criterion [[Amount mismatch]], with the note "Bank statement: received 180.00 USD, BNK-20261218-5521". Tick the box, then [[Confirm]].', '[[Reject]]，选择分组 [[Doesn\'t meet the criteria]] 和标准 [[Amount mismatch]]，备注 "Bank statement: received 180.00 USD, BNK-20261218-5521"。勾选后点击 [[Confirm]]。', 'Bank statement: received 180.00 USD, BNK-20261218-5521'],
+            ['res', 'lệnh thành [[Rejected]]. Panel hiện nút [[Create deposit record]].', 'the order becomes [[Rejected]]. The panel shows a [[Create deposit record]] button.', '订单变为 [[Rejected]]。面板显示 [[Create deposit record]] 按钮。']] },
+          { at: 'rev', node: '40', n: 'B4', act: 'create_record', l: [
+            ['click', '[[Create deposit record]].', '[[Create deposit record]].', '[[Create deposit record]]。'],
+            ['res', 'form mở với dữ liệu điền sẵn: Budi SANTOSO, MT5 8800339, Bank transfer, [[180.00 USD]] (theo sao kê), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', 'a form opens, already filled in: Budi SANTOSO, MT5 8800339, Bank transfer, [[180.00 USD]] (from the statement), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', '打开已预填的表单：Budi SANTOSO，MT5 8800339，Bank transfer，[[180.00 USD]]（以流水为准），External ID [[BNK-20261218-5521]]，Linked to [[D20261218000081]]。'],
+            ['click', '[[Create]], tick ô xác nhận, rồi [[Confirm]].', '[[Create]], tick the confirmation box, then [[Confirm]].', '[[Create]]，勾选确认框，然后点击 [[Confirm]]。'],
+            ['res', 'có lệnh mới ở [[Pending review]]. Panel mở lệnh mới.', 'a new order appears at [[Pending review]]. The panel opens the new order.', '出现一笔状态为 [[Pending review]] 的新订单。面板打开新订单。']] },
+          { at: 'rev', node: '40 → 34', n: 'B5', act: 'approve', l: [
+            reason('Manual record from bank statement BNK-20261218-5521'),
+            ['res', 'lệnh [[Approved]], rồi [[Credited]]: hệ thống cộng [[180.00 USD]] vào MT5 8800339.', 'the order is [[Approved]], then [[Credited]]: the system credits [[180.00 USD]] to MT5 8800339.', '订单变为 [[Approved]]，随后变为 [[Credited]]：系统将 [[180.00 USD]] 入账到 MT5 8800339。']],
+            note: ['Nếu điều tra cho thấy mọi thứ đều khớp, thì [[Approve]] lệnh gốc có ghi lý do, không cần tạo lệnh mới.', 'If the investigation shows everything matches, [[Approve]] the original order with a reason; no new order is needed.', '如果调查显示一切都相符，则填写理由 [[Approve]] 原订单，无需创建新订单。'] }
+        ]
+      }
+    }
+  };
+})();
+</script>
+<script>
+(() => {
+  // Nothing is kept between loads (no storage): reloading the page starts the walkthrough, the simulations and the CRM demo over.
+  const D = window.NT_PBO, LANGS = ['vi', 'en', 'zh'];
+  const T = {
+    title: ['Hướng dẫn back office · Nạp tiền', 'Back office guide · Deposits', 'Back office 指南 · 入金'],
+    sub: ['Back office (CRM) · bản trải nghiệm', 'Back office (CRM) · walkthrough', 'Back office (CRM) · 体验版'],
+    narrow: ['Nên xem trên máy tính: back office là trang cho màn hình lớn.', 'Best viewed on a computer: the back office is a desktop page.', '建议在电脑上查看：back office 是桌面端页面。'],
+    now: ['Bạn đang xem: back office (CRM), phần Nạp tiền', 'You\'re viewing: the back office (CRM), Deposits', '你正在查看：back office（CRM）的入金部分'],
+    appN: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
+    sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
+    how: ['Cách xử lý', 'How to handle it', '处理方式'],
+    do: ['Bạn sẽ làm gì bên dưới', 'What you\'ll do below', '你将在下方完成的操作'],
+    sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
+    simD: ['Đã giả lập: ', 'Done: ', '已模拟：'],
+    simE: ['Chưa giả lập được: làm xong các bước phía trên trước.', 'Can\'t play this yet: finish the steps above first.', '暂时无法模拟：请先完成上面的步骤。'],
+    simW: ['Nút này chạy khi bản demo back office có trên trang.', 'This button works once the back office demo is on the page.', '此按钮将在 back office 演示上线后可用。'],
+    simO: ['Mở lại', 'Open again', '再次打开'],
+    at: {
+      bo: ['Back office · Bạn là Payment staff', 'Back office · You are Payment staff', 'Back office · 你是 Payment staff'],
+      rev: ['Back office · Bạn là người duyệt', 'Back office · You are the reviewer', 'Back office · 你是审核员'],
+      psp: ['Trang quản trị Pass to Pay (mô phỏng)', 'Pass to Pay admin portal (simulated)', 'Pass to Pay 管理后台（模拟）'],
+      out: ['Ngoài hệ thống', 'Outside the system', '系统之外']
+    },
+    ax: { chat: ['Chat với khách', 'Chat with the client', '与客户聊天'], bank: ['Sao kê ngân hàng công ty', 'Company bank statement', '公司银行流水'] },
+    k: { see: ['Bạn đang thấy', 'You see', '你看到'], click: ['Bấm', 'Click', '点击'], do: ['Làm', 'Do', '操作'], res: ['Kết quả', 'Result', '结果'] },
+    still: ['Màn hình không đổi.', 'Nothing changes on screen.', '屏幕上没有变化。'],
+    note: ['Lưu ý', 'Note', '注意'],
+    copy: ['Chép', 'Copy', '复制'],
+    copied: ['Đã chép', 'Copied', '已复制'],
+    steps: ['Các bước', 'Steps', '步骤'],
+    of: ['Bước {a} / {b}', 'Step {a} of {b}', '第 {a} / {b} 步'],
+    all: ['Đã xong mọi bước', 'All steps done', '所有步骤已完成'],
+    next: ['Bước tiếp', 'Next step', '下一步'],
+    fin: ['Xong', 'Done', '完成'],
+    reset: ['Làm lại từ đầu', 'Start over', '重新开始'],
+    tip: ['Làm theo trên back office bên phải. Bước tự tick khi bạn làm xong; nếu không, bấm "Bước tiếp", hoặc bấm vào một bước để tick tay. Bạn đang đăng nhập với vai trò Admin, nên có đủ quyền cho mọi bước.', 'Follow along in the back office on the right. A step ticks itself once you\'ve done it; if not, press "Next step", or click a step to tick it by hand. You\'re signed in as Admin, so you have the rights for every step.', '在右侧的 back office 中跟着操作。完成一步后会自动勾选；如果没有，点击“下一步”，或点击某一步手动勾选。你当前以 Admin 身份登录，拥有所有步骤所需的权限。'],
+    phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
+    phT: ['Bản demo CRM (trang Deposits) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái và mở thử trang Pass to Pay hay sao kê ngân hàng mô phỏng.', 'The CRM demo (the Deposits page) will show here. Meanwhile you can read the steps on the left and open the simulated Pass to Pay portal or bank statement.', 'CRM 演示（Deposits 页面）将显示在这里。在此之前，你可以阅读左侧的步骤，并打开模拟的 Pass to Pay 后台或银行流水。'],
+    close: ['Đóng', 'Close', '关闭']
+  };
+  const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
+  let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
+  const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
+  const C = D.cases[cs], N = C.steps.length;
+  let done = new Set(), simDone = new Set(), cur = 0, simErr = -1, ov = null;
+  // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
+  // would be by then (preset), then opens the order that step is about (none yet → the Deposits list)
+  const st0 = parseInt(q.get('step') || h.get('step'), 10);
+  let preset = st0 > 1 && st0 <= N ? st0 : 0;
+  if (preset) { for (let k = 0; k < st0 - 1; k++) { done.add(k); if (C.steps[k].sim && !C.steps[k].simKeep) simDone.add(k); } cur = st0 - 1; }
+  const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>';
+  const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const L = () => LANGS.indexOf(lang), t = k => T[k][L()];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+  const $ = id => document.getElementById(id);
+
+  // ---- the CRM demo: on the page once crm-demo/ has the Deposits pages (CRM_READY, then checked once); else a placeholder
+  let live = false, frT = 0;
+  const frBase = () => D.crm.base + '?t=' + frT;   // each new frame gets its own address, so the demo starts from its own data again
+  const orderLink = id => D.crm.order.replace('{id}', id);
+  function view() {
+    frT = Date.now();
+    $('bo-fr-box').innerHTML = live ? '<iframe id="bo-fr" title="Back office (CRM)" src="' + esc(frBase() + (C.list || D.crm.list)) + '"></iframe>'
+      : '<div class="bo-ph"><div><b>' + t('phH') + '</b>' + t('phT') + '</div></div>';
+  }
+  const openIn = link => { const fr = $('bo-fr'); if (fr) fr.src = frBase() + link; };
+  const toFr = msg => { const fr = $('bo-fr'); if (fr && fr.contentWindow) fr.contentWindow.postMessage(msg, '*'); };
+  const PRESET_WAIT = 1500;
+  let presetGo = null, presetId = null;
+  const presetOpen = () => { if (presetGo === null) return; clearTimeout(presetGo); presetGo = null; if (presetId) openIn(orderLink(presetId)); };
+  function hook() {
+    const fr = $('bo-fr'); if (!fr) return;
+    fr.addEventListener('load', () => {
+      if (!preset) return;
+      const n = preset; preset = 0;
+      // the order the step works on: its own, else the last one opened before it; a step that opens the order itself (View) keeps the list
+      presetId = null; if (C.steps[n - 1].act !== 'open_case') for (let k = n - 1; k >= 0; k--) { const s = C.steps[k]; const id = s.id || (s.sim && s.sim.id); if (id) { presetId = id; break; } }
+      toFr({ type: 'nt-crm-sim', action: 'preset', id: C.sub, flow: cs, step: n });
+      presetGo = setTimeout(presetOpen, PRESET_WAIT);   // fallback if the demo doesn't confirm the preset
+    });
+  }
+  if (D.crm.ready) fetch(D.crm.base, { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { live = true; view(); hook(); render(); } }).catch(() => {});
+
+  // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement), over the back office pane
+  function overlay() {
+    const box = $('pb-ov');
+    if (!ov) { box.innerHTML = ''; return; }
+    const close = '<button type="button" class="pb-x" data-close="1">' + XI + t('close') + '</button>';
+    if (ov.kind === 'ptp') {
+      box.innerHTML = '<div class="pb-ov pb-ptp" role="dialog" aria-label="Pass to Pay · Merchant portal (Simulated)"><div class="pb-win">' +
+        '<div class="pb-bar"><b>Pass to Pay <span>·</span> Merchant portal</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-body"><div class="pb-sub"><h3>Transactions</h3><span>Merchant: NextTrade · 18 Dec 2026</span></div>' +
+        '<div class="pb-tw"><table><thead><tr><th>Transaction ID</th><th>Merchant order</th><th class="r">Amount (USD)</th><th>Status</th><th>Payer</th><th>Payer email</th><th>Time</th></tr></thead><tbody>' +
+        D.ptp.map(r => '<tr' + (r[0] === ov.row ? ' class="is-hl"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="r">' + esc(r[2]) + '</td><td><span class="pb-paid">' + esc(r[3]) + '</span></td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td class="w">' + esc(r[6]).replace(', ', ',<br>') + '</td></tr>').join('') +
+        '</tbody></table></div><p class="pb-foot">Simulated screen with sample data, for this walkthrough only.</p></div></div></div>';
+    } else {
+      box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="Company bank statement (Simulated)"><div class="pb-win">' +
+        '<div class="pb-bar"><b>Company bank statement</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-body"><div class="pb-sub"><h3>Incoming transfers</h3><span>NextTrade · USD receiving account · 18 Dec 2026</span></div>' +
+        '<div class="pb-tw"><table><thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Sender</th><th class="r">Credit (USD)</th></tr></thead><tbody>' +
+        D.bank.map((r, i) => '<tr' + (i === 0 ? ' class="is-hl"' : '') + '><td class="w">' + esc(r[0]).replace(', ', ',<br>') + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td class="r pb-cr">+' + esc(r[4]) + '</td></tr>').join('') +
+        '</tbody></table></div><p class="pb-foot">Simulated screen with sample data, for this walkthrough only.</p></div></div></div>';
+    }
+  }
+  $('pb-ov').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) { ov = null; overlay(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ov) { ov = null; overlay(); } });
+
+  // ---- the guide column
+  const OWN = { ptp: 1, bank: 1 };   // simulations this page plays itself (no CRM needed)
+  function simB(s, i) {
+    const own = OWN[s.sim.a], isDone = simDone.has(i), off = !own && !live;
+    const lab = isDone ? (own ? t('simO') + ': ' : t('simD')) : t('sim');
+    return '<div><button type="button" class="bo-sim' + (isDone ? ' is-done' : '') + '" data-sim="' + i + '"' + (off || (isDone && !own) ? ' disabled' : '') + '>' + SIMI + '<span>' + lab + esc(s.s[L()]) + (isDone && !own ? ' ✓' : '') + '</span></button>' +
+      '<small class="bo-sim-n">' + (off ? t('simW') : simErr === i && !isDone ? '<span class="bo-sim-e">' + t('simE') + '</span>' : esc(s.sn[L()])) + '</small></div>';
+  }
+  const list = (tag, items) => '<' + tag + ' class="pb-list">' + items.map(x => '<li>' + md(x) + '</li>').join('') + '</' + tag + '>';
+  function line(s, i, ln) {
+    if (ln[0] === 'sim') return s.sim ? simB(s, i) : '';
+    if (ln[0] === 'ol' || ln[0] === 'ul') return list(ln[0], ln[1 + L()]);
+    if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
+    return '<p class="bo-l">' + (ln[0] ? '<span class="bo-k">' + T.k[ln[0]][L()] + ':</span> ' : '') + md(ln[1 + L()]) +
+      (ln[4] ? '<button type="button" class="pb-copy" data-copy="' + esc(ln[4]) + '">' + t('copy') + '</button>' : '') + '</p>';
+  }
+  const noteBox = (n, ol) => '<div class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(n[L()]) + (ol ? '<ol>' + ol[L()].map(x => '<li>' + md(x) + '</li>').join('') + '</ol>' : '') + '</div>';
+  function block(s, i) {
+    const pill = T.at[s.at][L()] + (s.ax ? ' · ' + T.ax[s.ax][L()] : '');
+    return '<div class="bo-blk"><div class="pb-where"><span class="bo-pill p-' + (s.at === 'rev' ? 'bo' : s.at) + '">' + pill + '</span><span class="pb-node">Node ' + esc(s.node) + '</span></div>' +
+      (s.h ? '<p class="pb-h">' + md(s.h[L()]) + '</p>' : '') +
+      (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(ln => line(s, i, ln)).join('') +
+      (s.still ? '<p class="bo-l bo-mute">' + t('still') + '</p>' : '') +
+      (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + '</div>';
+  }
+  const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
+  function intro(c) {
+    const d = c.do[L()];
+    return '<div class="bo-card"><h2>' + t('sit') + '</h2>' + paras(c.sit[L()]) + '</div>' +
+      '<div class="bo-card"><h2>' + t('how') + '</h2>' + paras(c.how[L()]) + '</div>' +
+      '<div class="bo-card"><h2>' + t('do') + '</h2><p>' + md(d[0]) + '</p><ol>' + d.slice(1).map(x => '<li>' + md(x) + '</li>').join('') + '</ol></div>';
+  }
+  function steps(allDone) {
+    const li = (s, i) => '<li data-i="' + i + '" class="pb-st' + (done.has(i) ? ' is-done' : i === cur && !allDone ? ' is-on' : '') + '"' + (i === cur && !allDone ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : esc(s.n || String(i + 1))) + '</i>' + block(s, i) + '</li>';
+    // flow 8: the steps before the first branch, then each branch in its own titled box, one under the other
+    let out = '', open = false;
+    C.steps.forEach((s, i) => {
+      if (s.br) {
+        const b = C.br[s.br];
+        out += (open ? '</ol></section>' : '</ol>') + '<section class="pb-br" aria-label="' + esc(b.t[L()]) + '"><div class="pb-br-h"><h3><span class="pb-br-tag">' + s.br + '</span>' + esc(b.t[L()]) + '</h3><span>Node ' + esc(b.node) + '</span></div><ol class="bo-steps">';
+        open = true;
+      }
+      out += li(s, i);
+    });
+    return '<ol class="bo-steps">' + out + '</ol>' + (open ? '</section>' : '');
+  }
+  function render() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.title = 'NextTrade · ' + t('title');
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('#bo-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
+    const allDone = done.size === N;
+    $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(C.name[L()]) + '</h1><p class="pb-nodes">' + esc(C.nodes[L()]) + '</p><p class="bo-sep">' + t('appN') + '</p></div>' +
+      intro(C.intro) +
+      '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
+      steps(allDone) +
+      (allDone ? '<div class="pb-end" id="pb-end" role="status"><h2>' + esc(D.end.h[L()]) + '</h2>' + D.end.p[L()].map(x => '<p>' + md(x) + '</p>').join('') + '</div>' : '') +
+      '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
+      '<p class="bo-tip">' + t('tip') + '</p>';
+    overlay();
+  }
+  const firstOpen = () => { for (let i = 0; i < N; i++) if (!done.has(i)) return i; return N; };
+  const tick = i => {
+    const was = done.size === N; done.add(i); cur = firstOpen(); render();
+    if (!was && done.size === N) { const e = $('pb-end'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
+  const upTo = i => { for (let k = 0; k < i; k++) done.add(k); };   // the steps before it were done along the way
+  function copy(btn) {
+    const txt = btn.dataset.copy, ok = () => { btn.textContent = t('copied'); btn.classList.add('is-ok'); setTimeout(() => { btn.textContent = t('copy'); btn.classList.remove('is-ok'); }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, () => {});
+    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+  }
+  $('bo-col').addEventListener('click', e => {
+    const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
+    const sb = e.target.closest('[data-sim]');
+    if (sb) {
+      if (sb.disabled) return;
+      const i = +sb.dataset.sim, s = C.steps[i];
+      simErr = -1;
+      if (OWN[s.sim.a]) {   // this page's own partner screen: open it; the step is done
+        ov = { kind: s.sim.a, row: s.sim.row }; simDone.add(i);
+        if (!s.simKeep && !done.has(i)) { upTo(i); tick(i); } else render();
+        return;
+      }
+      toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
+      return;
+    }
+    const li = e.target.closest('li.pb-st');
+    if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
+    if (e.target.closest('#bo-next')) { tick(cur); return; }
+    if (e.target.closest('#bo-reset')) { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  });
+  $('bo-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
+  // the CRM demo reports what the viewer did: tick the first open step with that action (and that order, when the step names one)
+  addEventListener('message', e => {
+    const m = e.data, fr = $('bo-fr'); if (!m || m.type !== 'nt-crm' || !fr || e.source !== fr.contentWindow) return;
+    if (m.action === 'sim_done' && m.sim === 'preset') { presetOpen(); return; }
+    const st = C.steps, idOk = (s, id) => !(s.id && id != null && String(id) !== s.id);
+    if (m.action === 'sim_done') {
+      const i = st.findIndex((s, k) => s.sim && s.sim.a === m.sim && !simDone.has(k) && (m.id == null || !s.sim.id || String(m.id) === s.sim.id));
+      if (i < 0) return;
+      if (m.ok === false) { simErr = i; render(); return; }   // the demo couldn't play it yet: say so, don't tick
+      simDone.add(i);
+      if (st[i].simKeep || done.has(i)) { render(); return; }
+      upTo(i); tick(i); return;
+    }
+    const i = st.findIndex((s, k) => !done.has(k) && s.act === m.action && idOk(s, m.id)); if (i < 0) return;
+    if (st[i].sim && !OWN[st[i].sim.a] && !st[i].simKeep) simDone.add(i);
+    upTo(i); tick(i);
+  });
+  view(); render();
+})();
+</script>
+</body></html>
