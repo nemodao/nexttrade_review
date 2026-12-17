@@ -68,6 +68,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-reset:hover { color: #fff; }
 .bo-open { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 600; color: #7FD7E6; text-decoration: none; white-space: nowrap; }
 .bo-open:hover { color: #fff; text-decoration: underline; }
+.bo-try { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; line-height: 18px; font-weight: 600; padding: 9px 14px; border-radius: 999px; background: #12333A; color: #7FD7E6; text-decoration: none; }
+.bo-try:hover { background: #24474F; color: #fff; }
+.bo-try svg { width: 16px; height: 16px; flex: none; }
+.bo-steps li.is-done .bo-try { opacity: .55; }
 .bo-sim { display: flex; align-items: center; gap: 8px; margin-top: 8px; width: 100%; box-sizing: border-box; text-align: left; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: rgba(23,182,211,.06); border: 1px dashed #17B6D3; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
 .bo-sim:hover { background: rgba(23,182,211,.14); color: #fff; }
 .bo-sim svg { width: 16px; height: 16px; flex: none; }
@@ -107,7 +111,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 // `act` = the event the CRM demo sends (postMessage {type: 'nt-crm', action, id}) to tick that step on its own; none → the viewer ticks it.
 // `id` = the Client ID that step expects; `find` = the Client ID to type in Search.
 // `sim` = a client step the demo plays: the button sends {type: 'nt-crm-sim', action: sim, id: sub}; the CRM answers {action: 'sim_done', sim, ok}.
-// `s` = the Simulate button's text; `app` = the block links to the same result in the app prototype.
+// `s` = the Simulate button's text; `app` = the block ends with the "Try this step as the client" button (the same result in the app prototype).
 // VO Thanh Tam / 100299 = the expired sample, filled in by build_bo_guide.py.
 window.NT_BO = (() => {
   const TR = {
@@ -241,7 +245,7 @@ window.NT_BO = (() => {
             ['res', 'trạng thái [[Rejected]]. Mục chung ghi [[Contact support]].', 'the status is [[Rejected]]. The general item shows [[Contact support]].', '状态为 [[Rejected]]。一般问题显示 [[Contact support]]。']],
             note: ['Nếu hồ sơ vừa có vấn đề cần nói chuyện, vừa có lỗi khách tự sửa được (ví dụ ảnh mờ), cứ tick cả hai. Khi đó đội hỗ trợ chỉ chuyển được hồ sơ về hàng chờ sau khi khách đã sửa xong phần tự sửa.', 'If a submission has both a problem that needs a conversation and something the client can fix themselves (like a blurry photo), tick both. Support can then only move it back to the queue once the client has fixed their part.', '如果提交既有需要沟通的问题，又有客户可以自行修改的问题（例如照片模糊），两项都勾选。这样客服只有在客户改好自己那部分后，才能将提交移回队列。'] },
           { at: 'app', app: 1, tr: TR.appQ, l: [
-            ['csee', 'thẻ "Contact support to continue" kèm ghi chú của bạn. Trên app không có gì để sửa, khách không tự nộp lại được.', 'a "Contact support to continue" card with your note. There\'s nothing to fix in the app, and the client can\'t resubmit on their own.', '一张 "Contact support to continue" 卡片，附有你的备注。App 中没有需要修改的内容，客户无法自行重新提交。']] },
+            ['csee', 'thẻ "Contact support to continue". Bấm vào thẻ, khách đọc được ghi chú của bạn. Trên app không có gì để sửa, khách không tự nộp lại được.', 'a "Contact support to continue" card. Tapping it shows your note. There\'s nothing to fix in the app, and the client can\'t resubmit on their own.', '一张 "Contact support to continue" 卡片。点击卡片即可看到你的备注。App 中没有需要修改的内容，客户无法自行重新提交。']] },
           { at: 'call', l: [
             ['', 'Khách gọi cho đội hỗ trợ. Khách giải thích: đang học thạc sĩ buổi tối, ban ngày vẫn làm toàn thời gian, thu nhập là lương. Thông tin khách khai là đúng.', 'The client calls Support and explains: they study for a master\'s degree in the evenings and work full time during the day; the income is their salary. What they entered is correct.', '客户致电客服并说明：晚上在读硕士，白天全职工作，收入来自工资。客户填写的资料是正确的。']] },
           { at: 'cs', act: 'move_review', tr: TR.cs, l: [
@@ -395,7 +399,7 @@ window.NT_BO = (() => {
     openSub: ['Mở hồ sơ này', 'Open this submission', '打开此提交'],
     appL: ['Trải nghiệm của khách ↗', 'Client experience ↗', '客户体验 ↗'],
     appN: ['Bản app và bản back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
-    seeApp: ['Xem trên app ↗', 'See it in the app ↗', '在 App 中查看 ↗'],
+    tryStep: ['Trải nghiệm như khách ở bước này', 'Try this step as the client', '以客户身份体验这一步'],
     find: ['Không thấy ở trang đầu? Gõ {id} vào ô [[Search]] trong [[Filters]], rồi bấm [[Apply]].', 'Not on the first page? Type {id} in [[Search]] under [[Filters]], then [[Apply]].', '第一页没有？在 [[Filters]] 的 [[Search]] 中输入 {id}，然后点击 [[Apply]]。'],
     phT: ['Bản demo CRM sẽ hiện ở đây, mở thẳng hồ sơ của tình huống này. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo will show here, opened straight on this case\'s submission. Meanwhile the steps on the left can be read as they are.', 'CRM 演示将显示在这里，并直接打开此情况的提交。在此之前，可以先阅读左侧的步骤。']
   };
@@ -409,6 +413,8 @@ window.NT_BO = (() => {
   const st0 = parseInt(q.get('step') || h.get('step'), 10), nSt = D.cases[cs].steps.length;
   let preset = st0 > 1 && st0 <= nSt ? st0 : 0;
   if (preset) { for (let k = 0; k < st0 - 1; k++) { done.add(k); if (D.cases[cs].steps[k].sim) simDone.add(k); } cur = st0 - 1; }
+  // the app CTA's icon: the phone (Lucide smartphone), as on flow.html's Try the app button
+  const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>';
   const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
   const L = () => LANGS.indexOf(lang), t = k => T[k][L()];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -447,8 +453,8 @@ window.NT_BO = (() => {
     return '<div class="bo-blk"><span class="bo-pill ' + ({ app: 'p-app', call: 'p-call' }[s.at] || 'p-bo') + '">' + T.at[s.at][L()] + '</span>' +
       (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(line).join('') +
       (s.at === 'call' ? '<p class="bo-l bo-mute">' + tx('still') + '</p>' : '') +
-      (s.app ? '<div>' + appA('bo-open', t('seeApp')) + '</div>' : '') +
       (s.note ? '<p class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(s.note[L()]) + '</p>' : '') +
+      (s.app ? '<div>' + appA('bo-try', PHONE + '<span>' + t('tryStep') + '</span>') + '</div>' : '') +
       (s.find ? '<small class="bo-find">' + md(t('find').replace('{id}', s.find)) + '</small>' : '') + '</div>';
   }
   // the case intro: 3 cards (situation, how to handle it, what you'll do below); every line is its own paragraph,
