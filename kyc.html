@@ -7467,6 +7467,7 @@ window.NT_KYC_STR = (() => {
     'Your details': '您的资料',
     'Some details could not be confirmed.': '部分资料无法确认。',
     'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
+    'Please contact support about your income details.': '请就您的收入资料联系客服。',
     'Fix {n} items to get verified': '修改 {n} 项即可完成验证',
     'Fix 1 item to get verified': '修改 1 项即可完成验证',
     'All items are fixed. Contact support to finish.': '所有项目已修改完成。请联系客服完成验证。',
@@ -8086,6 +8087,8 @@ window.NT_KYC_STR = (() => {
     photo: { title: 'ID document – back side', reason: 'Photo is blurry.', instruction: 'Retake it in good light so all text is readable.', note: 'The issue date on the back side cannot be read.', kind: 'fix' },
     general: { title: 'Your details', reason: 'Some details could not be confirmed.', instruction: 'Our team needs to check them with you.', kind: 'support' },
     expired: { title: 'ID document – expired', reason: 'Your ID document expired while it was under review.', instruction: 'Add a valid document.', kind: 'fix' },
+    // the Business walkthrough's general request: nothing to fix in the app, only a note to the client and Contact support
+    income: { title: 'Your details', reason: 'Some details could not be confirmed.', instruction: 'Our team needs to check them with you.', note: 'Please contact support about your income details.', kind: 'support' },
     locked: { title: 'Nationality', reason: 'Doesn\'t match your ID document.', instruction: 'You can\'t change this in the app. Contact support.', kind: 'support' }
   };
   // the photo to retake: the back side when the document has one, else the front; a passport its photo page (the detailed version: China's back side)
@@ -8093,8 +8096,8 @@ window.NT_KYC_STR = (() => {
   const bzCode = b => { const list = BY[b.nat] || ['PASSPORT']; return list.includes(b.d.docCode) ? b.d.docCode : list[0]; };
   const rjSide = () => { const b = BIZ && S.bz; if (!b) return 'back'; const sides = T[bzCode(b)].sides; return sides.includes('back') ? 'back' : sides[0]; };
   const rjItem = k => k !== 'photo' ? RJ_ITEMS[k] : Object.assign({}, RJ_ITEMS.photo, { title: 'ID document – ' + SIDE_NAMES[rjSide()].toLowerCase(), note: RJ_NOTE[rjSide()] });
-  const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], serverError: ['expired'], lockedField: ['locked'] };
-  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []], RejectedGeneralSupport: ['general', [], null, 'cs'], RejectedGeneralFixed: ['general', ['photo']],
+  const RJ_KEYS = { standard: ['addr', 'photo'], single: ['photo'], general: ['photo', 'general'], generalOnly: ['income'], serverError: ['expired'], lockedField: ['locked'] };
+  const SC_RJ = { Rejected: ['standard', []], RejectedProgress: ['standard', ['addr']], RejectedReady: ['standard', ['addr', 'photo']], RejectedSingle: ['single', []], RejectedGeneral: ['general', []], RejectedGeneralSupport: ['general', [], null, 'cs'], RejectedGeneralFixed: ['general', ['photo']], RejectedGeneralOnly: ['generalOnly', []],
     RejectedServerError: ['serverError', []], RejectedLockedField: ['lockedField', []], RejectedSubmitting: ['standard', ['addr', 'photo'], 'busy'], RejectedSubmitError: ['standard', ['addr', 'photo'], 'error'],
     AddressFix: ['standard', []], DocumentFix: ['standard', ['addr']], DocumentFixExpired: ['serverError', []] };
   function rjState(name) {
@@ -8126,7 +8129,7 @@ window.NT_KYC_STR = (() => {
   const rjName = () => { const R = S.rj, d = R.done;
     if (R.c === 'standard') return R.busy ? 'RejectedSubmitting' : R.banner ? 'RejectedSubmitError' : d.length === 2 ? 'RejectedReady' : d.includes('addr') ? 'RejectedProgress' : d.length ? null : 'Rejected';
     if (R.c === 'general' && R.page !== 'cs' && d.includes('photo')) return 'RejectedGeneralFixed';
-    return d.length ? null : { single: 'RejectedSingle', general: R.page === 'cs' ? 'RejectedGeneralSupport' : 'RejectedGeneral', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
+    return d.length ? null : { single: 'RejectedSingle', general: R.page === 'cs' ? 'RejectedGeneralSupport' : 'RejectedGeneral', generalOnly: 'RejectedGeneralOnly', serverError: 'RejectedServerError', lockedField: 'RejectedLockedField' }[R.c]; };
   function rejScreen() {
     const R = S.rj, v = rvals();
     const card = it => '<div class="ky-rj k-box k-rim"><div class="ky-rj-h"><h2>' + tr(it.title) + '</h2><span class="m-tag ' + (it.done ? 'm-tag-up' : 'm-tag-down') + '"><span class="m-tag-l">' +
@@ -8293,7 +8296,7 @@ window.NT_KYC_STR = (() => {
     const a = Object.assign(addrState(c[0], 'complete'), { province: '', regionText: '', district: '', postal: '' }, ax);
     return { nat, natName: c[0], pass: nat === 'OTHER', d: docState(nat, 'complete', nat === 'OTHER'), resName: c[0], a, f: finState('complete'), real: false };
   }
-  const BZ_RJ = { fix: 'Rejected', single: 'RejectedSingle', general: 'RejectedGeneral', expired: 'RejectedServerError', locked: 'RejectedLockedField' };
+  const BZ_RJ = { fix: 'Rejected', single: 'RejectedSingle', general: 'RejectedGeneralOnly', expired: 'RejectedServerError', locked: 'RejectedLockedField' };
   function bzOpen(o, v) {   // v 'cs': the Contact support page of a result that has both a fix and a support item
     const b = S.bz = bzLoad();
     S.nat = b.nat; S.natName = b.natName; S.pass = b.pass; S.d = clone(b.d); S.resName = b.resName; S.a = clone(b.a); S.f = clone(b.f);

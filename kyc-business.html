@@ -630,6 +630,7 @@ window.NT_KYC_STR = (() => {
     'Your details': '您的资料',
     'Some details could not be confirmed.': '部分资料无法确认。',
     'Our team needs to check them with you.': '我们的团队需要与您核实这些资料。',
+    'Please contact support about your income details.': '请就您的收入资料联系客服。',
     'Fix {n} items to get verified': '修改 {n} 项即可完成验证',
     'Fix 1 item to get verified': '修改 1 项即可完成验证',
     'All items are fixed. Contact support to finish.': '所有项目已修改完成。请联系客服完成验证。',
@@ -765,7 +766,7 @@ window.NT_KYC_STR = (() => {
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
     okH: ['Đã xác minh', 'Verified', '已验证'],
     okT: ['Thẻ KYC ở Profile đổi từ [[Under review]] sang “{v}”. Rút tiền mở ngay.', 'The KYC tag on Profile changes from [[Under review]] to “{v}”. Withdrawals open right away.', '个人中心的 KYC 标签由[[Under review]]变为“{v}”。出金立即开放。'],
-    // the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM
+    // the general request's fix tab, once the photo is fixed — support moves the case back to review in the CRM (not reached since the general result became support-only)
     // Home's Welcome Bonus card by KYC status; the tab bar switches Home / Profile in the walkthrough
     homeH: ['Home', 'Home', '首页'],
     homeRev: ['Thẻ Welcome Bonus hiện [[Under review]]; nút đổi thành [[View status]], bấm vào mở màn đã nộp. Bấm tab Profile để quay lại.', 'The Welcome Bonus card shows [[Under review]]; its button becomes [[View status]], which opens the Submitted screen. Tap the Profile tab to go back.', '迎新奖金卡片显示[[Under review]]；按钮变为[[View status]]，点击打开已提交页面。点击“个人中心”标签返回。'],
@@ -806,8 +807,7 @@ window.NT_KYC_STR = (() => {
       ['Ảnh mờ, loá hoặc mất góc. Khách chỉ chụp lại 1 ảnh.', 'A photo is blurry, has glare or a cut-off corner. The client retakes just that photo.', '照片模糊、反光或缺角。客户只需重拍这一张。'],
       ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。']],
     ['general', ['Từ chối: yêu cầu chung', 'Rejected: general request', '被拒：一般要求'],
-      ['Một ảnh cần chụp lại, và một số chi tiết đội hỗ trợ cần trao đổi với khách. Home và Profile hiện 2 thẻ: một thẻ để sửa, một thẻ để liên hệ hỗ trợ.', 'A photo to retake, and some details our team needs to discuss with the client. Home and Profile show two cards: one to fix, one to contact support.', '有一张照片需要重拍，另有部分资料需要客服与客户沟通。首页和个人中心显示两张卡片：一张用于修改，一张用于联系客服。'],
-      ['Bấm [[Fix this item]], chụp lại ảnh rồi lưu. Không có ô xác nhận hay [[Resubmit for review]]: còn yêu cầu chung thì chỉ hỗ trợ mới chuyển hồ sơ về chờ duyệt.', 'Tap [[Fix this item]], retake the photo and save. There is no confirm box or [[Resubmit for review]]: while the general request is open, only support can move the case back to review.', '点击[[Fix this item]]，重拍照片并保存。没有确认勾选，也没有[[Resubmit for review]]：通用要求未处理时，只有客服能将资料转回审核。'],
+      ['Có điểm không ăn khớp cần đội hỗ trợ trao đổi với khách. App chỉ còn nút liên hệ hỗ trợ; khách không tự nộp lại được.', 'Some details don\'t add up and Support needs to talk to the client. The app only offers Contact support; the client can\'t resubmit on their own.', '有些资料对不上，客服需要与客户沟通。App 只提供联系客服；客户无法自行重新提交。'],
       ['Trang này giải thích lý do. Không có gì để sửa trong app: nút duy nhất là [[Contact support]].', 'This page explains the reason. There is nothing to fix in the app: the only button is [[Contact support]].', '此页说明原因。App 内无可修改项：唯一的按钮是[[Contact support]]。']],
     ['expired', ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
       ['Giấy tờ hết hạn trước khi khách nộp lại. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired before the client resubmitted. The client resubmits the document part: type, number, expiry date, photos.', '证件在客户重新提交前已过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
@@ -938,8 +938,7 @@ window.NT_KYC_STR = (() => {
   // owner 16 Dec: compact cards, one short line each (the reason is on the page the button opens); [line, button, 'cs' when only support can clear it]
   const WARN = { fix: ['Fix {n} items to get verified', 'Fix now'],
     single: ['Fix 1 item to get verified', 'Fix now'],
-    // a fix item and a request only support can clear → two cards, one after the other
-    general: [['Fix 1 item to get verified', 'Fix now'], ['Contact support to continue', 'View details', 'cs']],
+    general: ['Contact support to continue', 'View details', 'cs'],
     expired: ['Your ID document has expired', 'Fix now'],
     locked: ['Contact support to continue', 'View details', 'cs'],
     closed: ['We can\'t verify your account', 'View details'] };
