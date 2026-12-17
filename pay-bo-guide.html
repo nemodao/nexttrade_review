@@ -181,6 +181,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const BO_NEXT = ['Việc tiếp theo thuộc về bạn trên back office.', 'The next task is yours, in the back office.', '接下来由你在 back office 中操作。'];
   const BO_BACK = ['Quay lại back office.', 'Back to the back office.', '回到 back office。'];
   const PTP_OPEN = ['mở trang quản trị Pass to Pay', 'open the Pass to Pay admin portal', '打开 Pass to Pay 管理后台'];
+  const PTP_AGAIN = ['mở lại trang quản trị Pass to Pay', 'open the Pass to Pay admin portal again', '再次打开 Pass to Pay 管理后台'];   // its own words, so it can't be taken for the first one
   const MT5_ERR = ['cho lần cộng tiền này bị lỗi MT5', 'make this credit fail on MT5', '让这次入账在 MT5 出错'];
   const IF_MT5 = ['Nếu MT5 lỗi', 'If MT5 fails', '如果 MT5 出错'];
   const IF_DIFF = ['Nếu số tiền lệch', 'If the amounts differ', '如果金额不一致'];
@@ -289,7 +290,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['sim'],
             ['res', 'thay cho kết quả ở bước 6, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of the result in step 6, the order becomes [[Incident]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '取代第 6 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。'],
             ['do'].concat(CONTACT2)] },
-          { at: 'psp', node: '38 → 40', h: IF_DIFF, tr: ['Bạn mở lại trang quản trị Pass to Pay.', 'You open the Pass to Pay admin portal again.', '你再次打开 Pass to Pay 管理后台。'], sim: { a: 'ptp', row: 'PTP-7781-0043' }, s: PTP_OPEN, sn: ptpN('Alex'), l: [
+          { at: 'psp', node: '38 → 40', h: IF_DIFF, tr: ['Bạn mở lại trang quản trị Pass to Pay.', 'You open the Pass to Pay admin portal again.', '你再次打开 Pass to Pay 管理后台。'], sim: { a: 'ptp', row: 'PTP-7781-0043' }, s: PTP_AGAIN, sn: ptpN('Alex'), l: [
             ['', 'Giả sử một lần khác, Alex trả [[100.00 USD]] trên Pass to Pay, nhưng lệnh của Alex trong hệ thống ghi [[110.00 USD]].', 'Suppose that another time, Alex pays [[100.00 USD]] on Pass to Pay, but Alex\'s order in the system says [[110.00 USD]].', '假设另一次，Alex 在 Pass to Pay 支付了 [[100.00 USD]]，但系统中 Alex 的订单金额为 [[110.00 USD]]。'],
             ['sim'],
             ['see', 'giao dịch [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', 'transaction [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', '交易 [[PTP-7781-0043]]，[[100.00 USD]]，[[Paid]]。']] },
