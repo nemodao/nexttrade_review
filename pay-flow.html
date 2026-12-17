@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextTrade · Deposit walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* page chrome: the same fixed dark literals as pay-business / bo-guide (bz-*, bo-*); only the phone shows the design */
+html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.bz-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
+.bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.bz-brand > svg { width: 28px; height: 28px; flex: none; display: block; }
+.bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+.bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
+/* two panes, each scrolls on its own: the phone side (phone, red note, end box) and the guide */
+.fl-main { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.fl-left { flex: 1; min-width: 0; height: calc(100vh - 57px); overflow-y: auto; box-sizing: border-box; padding: 20px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.fl-phones { display: flex; align-items: center; gap: 12px; }
+.fl-ph { flex: none; display: grid; gap: 8px; justify-items: center; }
+.fl-ph > span { font-size: 12px; line-height: 16px; font-weight: 600; color: #A6A6AB; text-align: center; max-width: 380px; }
+.fl-dev { width: 426px; height: 898px; }
+.fl-dev iframe { display: block; width: 426px; height: 898px; border: 0; background: transparent; }
+.fl-dev.is-still iframe { pointer-events: none; }
+.fl-arrow { flex: none; display: grid; justify-items: center; gap: 6px; color: #FF8FC7; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+.fl-arrow svg { width: 44px; height: 24px; }
+/* L3: the red note, always under the phone */
+.fl-red { width: 100%; max-width: 560px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #2A1215; box-shadow: inset 0 0 0 1px #E5484D; color: #FFD7D9; }
+.fl-red b { display: block; margin-bottom: 6px; font-size: 15px; line-height: 21px; color: #FF6B70; }
+.fl-red ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.fl-red li::marker { color: #FF6B70; }
+.fl-red strong { color: #fff; font-weight: 600; }
+/* the end box (KT): the flow is done, go back to the canvas */
+.fl-kt { width: 100%; max-width: 560px; box-sizing: border-box; padding: 16px 18px; border-radius: 16px; background: linear-gradient(180deg, #11323A 0%, #15191C 100%); box-shadow: inset 0 0 0 1px #17B6D3, 0 10px 30px rgba(23,182,211,.12); display: grid; gap: 8px; }
+.fl-kt h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center; }
+.fl-kt h2 i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #1F4D33; color: #8FE3B0; font: 700 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; }
+.fl-kt p { margin: 0; color: #D6EEF3; }
+.fl-kt p.fl-kt-x { color: #9FC9D2; font-size: 13px; line-height: 19px; }
+.fl-kt b { color: #fff; font-weight: 600; }
+.fl-kt button { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.fl-kt button:hover { background: #3CC6DE; }
+/* the guide column */
+.bo-col { width: 470px; flex: none; box-sizing: border-box; padding: 20px 20px 40px; border-left: 1px solid #222225; overflow-y: auto; height: calc(100vh - 57px); display: grid; align-content: start; gap: 14px; }
+.bo-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
+.bo-col h1 { margin: 2px 0 0; font-size: 20px; line-height: 27px; font-weight: 700; color: #fff; }
+.fl-nodes { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #A6A6AB; }
+.bo-sep { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+.bo-card { padding: 14px 16px; border-radius: 16px; background: #1C1C1F; }
+.bo-card h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
+.bo-card p { margin: 0; color: #E4E4E7; }
+.bo-card p + p { margin-top: 10px; }
+.bo-card p.is-li { margin-top: 4px; padding-left: 14px; text-indent: -14px; }
+.bo-card b { font-weight: 600; color: #fff; }
+.bo-do { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; color: #E4E4E7; }
+.bo-do li::marker { color: #8E8E93; font-weight: 600; }
+.bo-steps-h { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.bo-steps-h h2 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
+.bo-steps-h span { font-size: 12px; color: #8E8E93; text-align: right; }
+.bo-steps-h span.is-end { color: #8FE3B0; font-weight: 600; }
+.bo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fl-sec { margin: 6px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 700; color: #C7C7CC; letter-spacing: .02em; }
+.bo-steps li.fl-st { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #19191C; color: #A6A6AB; cursor: pointer; }
+.bo-steps li.fl-st:hover { background: #202024; }
+.bo-steps li.fl-st > i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #2C2C30; color: #fff; font: 600 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; margin-top: 1px; }
+.bo-blk { min-width: 0; flex: 1; display: grid; gap: 7px; }
+.fl-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fl-tags em { font-style: normal; font-size: 13px; line-height: 18px; font-weight: 600; color: #E4E4E7; }
+.bo-pill { font-size: 12px; line-height: 16px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.bo-pill.p-app { background: #12333A; color: #7FD7E6; box-shadow: inset 0 0 0 1px #24474F; }
+.bo-pill.p-out { background: #2C2C30; color: #C7C7CC; }
+.fl-node { font-size: 12px; line-height: 16px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #2A1A24; color: #FF8FC7; box-shadow: inset 0 0 0 1px #5A2E46; }
+.bo-l { margin: 0; }
+.bo-l .bo-k { font-weight: 600; color: #E4E4E7; }
+.bo-l.is-li { padding-left: 14px; text-indent: -14px; }
+.bo-note { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #222225; color: #C7C7CC; font-size: 13px; line-height: 19px; }
+.bo-note .bo-k { font-weight: 600; color: #E4E4E7; }
+.fl-chk { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 0; font-weight: 600; color: #E4E4E7; }
+.fl-chk i { width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #5A5A60; display: grid; place-items: center; font: 700 11px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; color: transparent; }
+.fl-chk.is-on i { background: #1F4D33; box-shadow: none; color: #8FE3B0; }
+.fl-chk-sub { padding-left: 26px; display: grid; gap: 5px; }
+.bo-tr { margin: 0; font-style: italic; color: #A6A6AB; }
+.bo-steps li.fl-st.is-on .bo-tr { color: #C7EEF5; }
+.fl-left-n { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #2A2312; color: #F5D58A; font-weight: 600; font-size: 13px; line-height: 19px; }
+.fl-pass { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #15281E; color: #8FE3B0; font-weight: 600; font-size: 13px; line-height: 19px; }
+.bo-steps li.fl-st b { font-weight: 600; color: #7FD7E6; }
+.bo-steps li.fl-st.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bo-steps li.fl-st.is-on > i { background: #17B6D3; color: #0B1F24; }
+.bo-steps li.fl-st.is-done { color: #8E8E93; }
+.bo-steps li.fl-st.is-done > i { background: #1F4D33; color: #8FE3B0; }
+.bo-steps li.fl-st.is-done b, .bo-steps li.fl-st.is-done .bo-k, .bo-steps li.fl-st.is-done .bo-note, .bo-steps li.fl-st.is-done .fl-chk { color: #8E8E93; }
+.bo-steps li.fl-st.is-done .bo-pill, .bo-steps li.fl-st.is-done .fl-node { opacity: .6; }
+.bo-sim { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: rgba(23,182,211,.06); border: 1px dashed #17B6D3; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.bo-sim:hover { background: rgba(23,182,211,.14); color: #fff; }
+.bo-sim svg { width: 16px; height: 16px; flex: none; }
+.bo-sim[disabled] { cursor: default; color: #8FE3B0; background: #15281E; border: 1px solid #1F4D33; }
+.bo-sim-n { display: block; margin-top: 4px; font-size: 12px; line-height: 17px; color: #8E8E93; }
+.bo-acts { display: flex; gap: 8px; align-items: center; }
+.bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.bo-next:hover { background: #3CC6DE; }
+.bo-next[disabled] { background: #2C2C30; color: #8E8E93; cursor: default; }
+.bo-reset { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; padding: 10px 6px; cursor: pointer; }
+.bo-reset:hover { color: #fff; }
+.bo-tip { margin: 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+.bo-cases { display: flex; flex-wrap: wrap; gap: 6px; }
+.bo-cases a { font-size: 12px; line-height: 16px; padding: 6px 10px; border-radius: 999px; background: #1C1C1F; color: #A6A6AB; text-decoration: none; }
+.bo-cases a[aria-current=true] { background: #2C2C30; color: #fff; }
+.bo-cases a:hover { color: #fff; }
+.fl-below { display: none; margin: 0; font-size: 13px; line-height: 18px; color: #A6A6AB; text-align: center; }
+@media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
+@media (max-width: 999px) {
+  .bz-top { padding: 12px 16px; }
+  .fl-main { flex-direction: column; align-items: center; }
+  .fl-left, .bo-col { height: auto; overflow: visible; }
+  .fl-left { padding: 16px 12px 8px; }
+  .bo-col { width: 100%; max-width: 560px; border-left: 0; padding: 8px 16px 40px; }
+  .fl-below { display: block; }
+  .fl-phones { flex-direction: column; }
+  .fl-arrow svg { transform: rotate(90deg); }
+}
+</style>
+<!--rvfit--><style>
+/* On a phone the mock-up shrinks to fit the screen (width, and height on touch screens); the switch bar stops sticking */
+@media (max-width: 700px) { html, body { overflow-x: clip; } .rv-top { position: static !important; }
+  .rv-spec { overflow-x: auto; } .rv-spec td, .rv-spec th { overflow-wrap: anywhere; } .rv-spec td:first-child { overflow-wrap: normal; } }
+</style><script>
+(() => {
+  if (self !== top) return;   // a page shown inside another review page keeps its size
+  const sel = '.dev, .rv-ph, .mo-cell';
+  const fit = () => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, touch = matchMedia('(pointer: coarse)').matches;
+    document.querySelectorAll(sel).forEach(el => {
+      if (el.parentElement.closest(sel)) return;
+      el.style.zoom = '';
+      const r = el.getBoundingClientRect(), ring = el.classList.contains('rv-ph') ? 22 : 0;
+      let z = Math.min(1, (vw - 20) / (r.width + ring));
+      if (touch) z = Math.min(z, (vh - 24) / (r.height + ring));
+      if (z < 1) el.style.zoom = String(Math.max(.5, Math.floor(z * 100) / 100));
+    });
+  };
+  let t; const later = () => { clearTimeout(t); t = setTimeout(fit, 120); };
+  addEventListener('resize', later); addEventListener('orientationchange', later);
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', fit); else fit();
+  addEventListener('load', fit);
+})();
+</script><!--/rvfit-->
+</head><body>
+<header class="bz-top">
+  <div class="bz-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00A8C6"/><g transform="translate(4.120 26.560) scale(0.52800)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="#00181C"/><path d="M19.772 0.000L28.188 0.000A1.200 1.200 0 0 0 29.302 -0.754L44.342 -38.354A1.200 1.200 0 0 0 43.228 -40.000L34.812 -40.000A1.200 1.200 0 0 0 33.698 -39.246L18.658 -1.646A1.200 1.200 0 0 0 19.772 0.000Z" fill="#00181C"/></g></svg><span><span data-t="brand"></span><small data-t="sub"></small></span></div>
+  <div class="bz-seg" id="fl-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+</header>
+<main class="fl-main">
+  <div class="fl-left" id="fl-left">
+    <div class="fl-phones" id="fl-phones"><div class="fl-ph" id="fl-ph1"><span id="fl-l1" hidden></span><div class="fl-dev" id="fl-dev1"></div></div></div>
+    <p class="fl-below" data-t="below"></p>
+    <div id="fl-notes"></div>
+  </div>
+  <aside class="bo-col" id="bo-col"></aside>
+</main>
+<script>// Guide text for the Deposit "experience" pages L1-L3 (app flows), in Vietnamese, English and 中文.
+// Source: Payment's 05_flows_content.md v2 (Luồng 1-3). VI is copied from it; EN is translated from VI, 中文 from EN.
+// [[...]] = a screen label or a stressed word: shown bold. Screen labels stay in English in every language.
+// ui = page chrome strings [vi, en, zh]; {n}, {a}, {b}, {x} are filled in by the page.
+// Flow: `name` [vi, en, zh]; `nodes` = node list on the Deposit canvas;
+//   `intro` = the 3 opening cards, each [[vi paras], [en paras], [zh paras]]:
+//     `sit` = the situation, `how` = how it's handled, `do` = what you'll do below (lead line, then the tasks, unnumbered);
+//   `kt` = an extra sentence for the closing box (or null); `red` = the red note under the phone { h, items } (or null).
+// Step: `node` = node number(s); `at` = where it happens (app / ptp = Pass to Pay page / bank = the client's bank / ptpapp = Pass to Pay page → app);
+//   `sec` = a sub-heading shown before the step; `title` = text after the node in the step heading;
+//   `tr` = a transition line in italics at the top of the block (only where the place changes);
+//   `l` = lines [key, vi, en, zh], key: see / tap / res / do / '' (no label);
+//     ['sim', action, [label vi, en, zh], [after vi, en, zh]] = a Simulate button (the page adds "Giả lập: / Simulate: / 模拟：");
+//     ['chk', id, vi, en, zh] = the heading of one check error (L1 step 9; id = the check_failed reason, 'us' has nothing to do), followed by its own lines;
+//   `note` = a small note box under the block; `act` = the event from the phone that ticks the step (none → the viewer ticks it).
+window.NT_FLOW = {
+  ui: {
+    key: ['vi', 'en', 'zh'],
+    brand: ['Nạp tiền · trải nghiệm app', 'Deposit · app experience', '入金 · App 体验'],
+    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the client; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
+    now: ['Bạn đang xem', 'You\'re viewing', '你正在查看'],
+    flowN: ['Luồng {n}', 'Flow {n}', '流程 {n}'],
+    sep: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are 2 separate demos: what you do in one doesn\'t show up in the other.', 'App 和 back office 是 2 个独立的演示：在一边的操作不会显示到另一边。'],
+    sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
+    how: ['Cách xử lý', 'How it\'s handled', '处理方式'],
+    do: ['Bạn sẽ làm gì bên dưới', 'What you\'ll do below', '你将在下面做什么'],
+    steps: ['Các bước', 'Steps', '步骤'],
+    of: ['Bước {a} / {b}', 'Step {a} / {b}', '第 {a} 步 / 共 {b} 步'],
+    all: ['Đã xong mọi bước', 'All steps done', '所有步骤已完成'],
+    next: ['Bước tiếp', 'Next step', '下一步'],
+    fin: ['Xong', 'Done', '完成'],
+    reset: ['Làm lại từ đầu', 'Start over', '从头再来'],
+    tip: ['Làm theo trên điện thoại bên trái: bước tự tick khi bạn làm đúng trên điện thoại, hoặc khi bạn bấm "Bước tiếp", hoặc bấm vào một bước để tick tay.', 'Follow along on the phone on the left: a step ticks itself when you do it right on the phone, or when you click "Next step", or click a step to tick it by hand.', '请在左侧手机上跟着操作：在手机上操作正确时，步骤会自动打勾；也可以点击"下一步"，或点击某个步骤手动打勾。'],
+    sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
+    simD: ['Đã giả lập: ', 'Simulated: ', '已模拟：'],
+    simN: ['Bạn không tự làm được việc này trên app, nên bấm nút để giả lập.', 'You can\'t do this yourself in the app, so click the button to simulate it.', '这件事你无法在 App 中自己完成，请点击按钮进行模拟。'],
+    note: ['Lưu ý', 'Note', '注意'],
+    node: ['Node', 'Node', 'Node'],
+    k: {
+      see: ['Bạn đang thấy', 'You see', '你看到'],
+      tap: ['Bấm', 'Tap', '点击'],
+      res: ['Kết quả', 'Result', '结果'],
+      do: ['Làm', 'Do', '操作']
+    },
+    at: {
+      app: ['App · Bạn là khách', 'App · You\'re the client', 'App · 你是客户'],
+      ptp: ['Ngoài hệ thống · Trang Pass to Pay', 'Outside our system · Pass to Pay page', '系统外 · Pass to Pay 页面'],
+      bank: ['Ngoài hệ thống · Ngân hàng của khách', 'Outside our system · The client\'s bank', '系统外 · 客户的银行'],
+      ptpapp: ['Trang Pass to Pay → App', 'Pass to Pay page → App', 'Pass to Pay 页面 → App']
+    },
+    ktH: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'],
+    kt1: ['Chúng tôi chia trải nghiệm theo từng cụm hành động, để bạn đi đủ 100% tình huống mà không sót.', 'We split the experience into groups of actions, so you go through 100% of the cases without missing any.', '我们按操作分组拆分体验，让你完整走完 100% 的情况，不会遗漏。'],
+    kt2: ['Hãy quay lại sơ đồ canvas Nạp tiền và bấm nút trải nghiệm tiếp theo.', 'Go back to the Deposit canvas diagram and click the next experience button.', '请回到入金 canvas 流程图，点击下一个体验按钮。'],
+    kt3: ['Muốn thử lại luồng này: tải lại trang. Mọi tình huống giả lập sẽ về ban đầu.', 'To try this flow again: reload the page. All simulated cases go back to the start.', '想再试一次这个流程：重新加载页面。所有模拟情况都会恢复到初始状态。'],
+    ktMark: ['Đã xong luồng này. Khung kết thúc ở dưới điện thoại.', 'This flow is done. The closing box is below the phone.', '此流程已完成。结束框在手机下方。'],
+    // L1: shown in the panel on a passing Continue at step 8 (05 v2: panel báo "Đạt bước kiểm").
+    pass: ['Đạt bước kiểm', 'Passed the check', '已通过检查'],
+    // L1 step 9: passing Continue before both the method and the account errors were tried; {x} = the chk names still to try, joined by the page.
+    left: ['Còn lỗi cần thử: {x}.', 'Errors still to try: {x}.', '还需尝试的错误：{x}。'],
+    pairL: ['Trang Pass to Pay: thanh toán thành công', 'Pass to Pay page: payment successful', 'Pass to Pay 页面：付款成功'],
+    pairR: ['App: Pass to Pay đưa khách về', 'App: Pass to Pay brings the client back', 'App：Pass to Pay 将客户带回'],
+    pairA: ['Return to app', 'Return to app', 'Return to app'],
+    others: ['Luồng khác', 'Other flows', '其他流程'],
+    chkH: ['4 lỗi của bước kiểm', 'The 4 check errors', '检查步骤的 4 种错误'],
+    below: ['Hướng dẫn ở bên dưới ↓', 'The guide is below ↓', '指引在下方 ↓'],
+    reload: ['Tải lại trang', 'Reload the page', '重新加载页面'],
+    narrow: ['Nên xem trên máy tính để thấy điện thoại và hướng dẫn cạnh nhau.', 'Best viewed on a computer, to see the phone and the guide side by side.', '建议在电脑上查看，以便同时看到手机和指引。']
+  },
+
+  flows: {
+    // ───────────────────────── Luồng 1 ─────────────────────────
+    1: {
+      name: ['Luồng chung khi bấm nạp', 'The common start of every deposit', '每次入金的共同开头'],
+      nodes: '1–9',
+      intro: {
+        sit: [
+          ['Đây là phần đầu của mọi lần nạp tiền. Khách có 2 cách đi vào.',
+            '• Lần nạp đầu tiên: khách chưa khai tên. App hỏi quốc tịch và họ tên trước, để sau này so với tên người trả tiền.',
+            '• Từ lần nạp thứ 2: khách vào thẳng màn nhập số tiền.',
+            'Cả 2 cách gặp nhau ở màn nhập số tiền. Ở đó khách chọn tài khoản, nhập số USD, chọn phương thức thanh toán, rồi bấm [[Continue]].'],
+          ['This is the start of every deposit. The client can come in 2 ways.',
+            '• First deposit: the client hasn\'t given their name yet. The app asks for nationality and full name first, to compare later with the name of the person who pays.',
+            '• From the 2nd deposit on: the client goes straight to the amount screen.',
+            'Both ways meet at the amount screen. There the client picks an account, enters the amount in USD, picks a payment method, then taps [[Continue]].'],
+          ['这是每次入金的开头部分。客户有 2 种进入方式。',
+            '• 首次入金：客户还没有填写姓名。App 会先询问国籍和姓名，以便之后与付款人的姓名核对。',
+            '• 从第 2 次入金起：客户直接进入金额输入页面。',
+            '两种方式在金额输入页面汇合。客户在这里选择账户，输入 USD 金额，选择支付方式，然后点击 [[Continue]]。']
+        ],
+        how: [
+          ['Trước khi tạo lệnh, hệ thống kiểm 4 điều:',
+            '1. Quốc tịch không phải Mỹ.',
+            '2. Phương thức đang mở cho nước của khách.',
+            '3. Số tiền trong hạn mức.',
+            '4. Tài khoản giao dịch còn hoạt động.',
+            'Sai một điều thì app báo ngay, [[không tạo lệnh]]. Khách sửa rồi bấm lại.',
+            'Trong luồng này, [[Continue chỉ dừng ở bước kiểm]]. Phần thanh toán có ở luồng 2 (Pass to Pay) và luồng 3 (chuyển khoản).'],
+          ['Before creating an order, the system checks 4 things:',
+            '1. The nationality is not US.',
+            '2. The method is open for the client\'s country.',
+            '3. The amount is within the limits.',
+            '4. The trading account is still active.',
+            'If one fails, the app says so right away and [[no order is created]]. The client fixes it and taps again.',
+            'In this flow, [[Continue stops at the check]]. Payment is in flow 2 (Pass to Pay) and flow 3 (bank transfer).'],
+          ['创建订单前，系统会检查 4 项：',
+            '1. 国籍不是美国。',
+            '2. 该支付方式对客户所在国家开放。',
+            '3. 金额在限额范围内。',
+            '4. 交易账户仍处于活跃状态。',
+            '只要有一项不符，App 会立即提示，[[不会创建订单]]。客户修改后再点击一次。',
+            '在这个流程中，[[Continue 只停在检查步骤]]。付款部分在流程 2（Pass to Pay）和流程 3（银行转账）中。']
+        ],
+        do: [
+          ['Bạn đóng vai khách NGUYEN VAN AN:',
+            'Cách 1: nạp lần đầu, khai quốc tịch và họ tên, thử chọn United States để thấy bị chặn.',
+            'Cách 2: nạp từ lần thứ 2, thử trường hợp nhân viên đã đổi quốc tịch của bạn thành Mỹ.',
+            'Nhập số tiền, chọn tài khoản và phương thức.',
+            'Bấm Continue, rồi lần lượt bật các lỗi của bước kiểm.'],
+          ['You play the client NGUYEN VAN AN:',
+            'Way 1: make a first deposit, enter your nationality and full name, and try United States to see the block.',
+            'Way 2: deposit from the 2nd time on, and try the case where staff have changed your nationality to US.',
+            'Enter the amount, pick the account and the method.',
+            'Tap Continue, then turn on the check errors one by one.'],
+          ['你扮演客户 NGUYEN VAN AN：',
+            '方式 1：首次入金，填写国籍和姓名，并试着选择 United States，看看被拦截的情况。',
+            '方式 2：第 2 次及以后入金，试一下员工已把你的国籍改为美国的情况。',
+            '输入金额，选择账户和支付方式。',
+            '点击 Continue，然后逐一触发检查步骤的各种错误。']
+        ]
+      },
+      kt: ['Ở luồng này, Continue chỉ dừng ở bước kiểm dữ liệu. Phần thanh toán có ở luồng 2 (Pass to Pay) và luồng 3 (chuyển khoản).',
+        'In this flow, Continue only goes as far as the data check. Payment is in flow 2 (Pass to Pay) and flow 3 (bank transfer).',
+        '在这个流程中，Continue 只到数据检查为止。付款部分在流程 2（Pass to Pay）和流程 3（银行转账）中。'],
+      red: null,
+      steps: [
+        { node: '1', at: 'app', act: 'open_deposit',
+          sec: ['Cách 1 · Nạp lần đầu', 'Way 1 · First deposit', '方式 1 · 首次入金'],
+          l: [
+            ['see', 'màn Position của tài khoản chưa nạp lần nào.', 'the Position screen of an account that has never deposited.', '从未入金过的账户的 Position 页面。'],
+            ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
+            ['res', 'mở màn [[Your name]], vì bạn chưa khai tên.', 'the [[Your name]] screen opens, because you haven\'t given your name yet.', '[[Your name]] 页面打开，因为你还没有填写姓名。']
+          ] },
+        { node: '2', at: 'app',
+          l: [
+            ['see', 'màn [[Your name]], ô [[Nationality]] ở đầu.', 'the [[Your name]] screen, with [[Nationality]] at the top.', '[[Your name]] 页面，[[Nationality]] 在顶部。'],
+            ['tap', 'ô [[Nationality]], chọn [[Vietnam]]. Nhập họ tên [[NGUYEN VAN AN]].', '[[Nationality]], choose [[Vietnam]]. Enter the full name [[NGUYEN VAN AN]].', '[[Nationality]]，选择 [[Vietnam]]。输入姓名 [[NGUYEN VAN AN]]。'],
+            ['res', 'nút [[Continue]] sáng lên. Chưa bấm vội.', 'the [[Continue]] button lights up. Don\'t tap it yet.', '[[Continue]] 按钮亮起。先别点击。']
+          ] },
+        { node: '3', at: 'app', act: 'name_saved',
+          l: [
+            ['', 'Giả sử bạn là công dân Mỹ.', 'Suppose you are a US citizen.', '假设你是美国公民。'],
+            ['tap', 'ô [[Nationality]], chọn [[United States]], rồi [[Continue]].', '[[Nationality]], choose [[United States]], then [[Continue]].', '[[Nationality]]，选择 [[United States]]，然后点击 [[Continue]]。'],
+            ['res', 'màn "We can\'t verify your account" hiện ra. App không lưu gì, không tạo lệnh.', 'the "We can\'t verify your account" screen appears. The app saves nothing and creates no order.', '出现 "We can\'t verify your account" 页面。App 不保存任何内容，也不创建订单。'],
+            ['tap', '[[Back]] để về màn tên. Chọn lại [[Vietnam]], rồi [[Continue]].', '[[Back]] to return to the name screen. Choose [[Vietnam]] again, then [[Continue]].', '[[Back]] 返回姓名页面。重新选择 [[Vietnam]]，然后点击 [[Continue]]。'],
+            ['res', 'tên được lưu, màn nhập số tiền mở ra.', 'your name is saved and the amount screen opens.', '姓名已保存，金额输入页面打开。']
+          ],
+          note: ['bạn đổi được quốc tịch vì lúc bị chặn app chưa lưu. Sau khi lưu thành công, khách không tự sửa tên và quốc tịch được nữa.', 'you could change the nationality because the app hadn\'t saved anything when it blocked you. Once saved, the client can no longer change their name and nationality themselves.', '你之所以能修改国籍，是因为被拦截时 App 还没有保存。保存成功后，客户就不能再自行修改姓名和国籍了。'] },
+        { node: '4', at: 'app', act: 'open_deposit',
+          sec: ['Cách 2 · Nạp từ lần thứ 2', 'Way 2 · From the 2nd deposit on', '方式 2 · 第 2 次及以后入金'],
+          l: [
+            ['', 'Giả sử bạn đã từng nạp, nên tên và quốc tịch đã có.', 'Suppose you have deposited before, so your name and nationality are already on file.', '假设你以前入金过，因此姓名和国籍已经有了。'],
+            ['sim', 'returning_client',
+              ['chuyển sang khách đã từng nạp', 'switch to a client who has deposited before', '切换为以前入金过的客户'],
+              ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
+            ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
+            ['res', 'vào thẳng màn nhập số tiền, không hỏi tên.', 'you go straight to the amount screen, with no name question.', '直接进入金额输入页面，不再询问姓名。']
+          ] },
+        { node: '5', at: 'app', act: 'us_blocked',
+          l: [
+            ['', 'Giả sử nhân viên vừa sửa quốc tịch khai của bạn thành Mỹ trên back office, ví dụ khi phát hiện khách khai sai.', 'Suppose staff have just changed your declared nationality to US in the back office, for example after finding the client declared it wrongly.', '假设员工刚在 back office 中把你填写的国籍改为美国，例如发现客户填错时。'],
+            ['sim', 'staff_set_us',
+              ['nhân viên đổi quốc tịch khai thành United States', 'staff change the declared nationality to United States', '员工将填写的国籍改为 United States'],
+              ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
+            ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
+            ['res', 'màn "We can\'t verify your account" hiện ngay. Từ lúc nhân viên lưu, mỗi lần khách mở Nạp đều bị chặn.', 'the "We can\'t verify your account" screen appears right away. From the moment staff save, every time the client opens Deposit they are blocked.', '立即出现 "We can\'t verify your account" 页面。从员工保存的那一刻起，客户每次打开入金都会被拦截。'],
+            ['sim', 'staff_reset_vn',
+              ['trả quốc tịch về Vietnam', 'set the nationality back to Vietnam', '将国籍改回 Vietnam'],
+              ['', '', '']],
+            ['', 'Rồi bấm [[Deposit]] lần nữa để đi tiếp.', 'Then tap [[Deposit]] again to go on.', '然后再点击一次 [[Deposit]] 继续。']
+          ] },
+        { node: '6', at: 'app',
+          sec: ['Hai cách gặp nhau ở đây', 'The two ways meet here', '两种方式在这里汇合'],
+          l: [
+            ['see', 'màn nhập số tiền. Ô tài khoản đã chọn sẵn [[Real 8800123]].', 'the amount screen. The account field already shows [[Real 8800123]].', '金额输入页面。账户栏已预选 [[Real 8800123]]。'],
+            ['tap', 'ô tài khoản để xem bottom sheet, giữ [[Real 8800123]]. Nhập [[500]], hoặc bấm một chip số nhanh.', 'the account field to see the bottom sheet, and keep [[Real 8800123]]. Enter [[500]], or tap a quick amount chip.', '账户栏，查看底部弹窗，保留 [[Real 8800123]]。输入 [[500]]，或点击一个快捷金额标签。'],
+            ['res', 'số tiền hiện trên màn.', 'the amount shows on the screen.', '金额显示在页面上。']
+          ] },
+        { node: '7', at: 'app', act: 'method_set',
+          l: [
+            ['tap', 'ô [[Payment method]].', '[[Payment method]].', '[[Payment method]]。'],
+            ['res', 'bottom sheet mở, có 2 nhóm:', 'a bottom sheet opens, with 2 groups:', '底部弹窗打开，分为 2 组：'],
+            ['', '• [[Automatic]] · Pass to Pay: trả qua cổng thanh toán, hệ thống tự ghi nhận.', '• [[Automatic]] · Pass to Pay: pay through the payment gateway; the system records it on its own.', '• [[Automatic]] · Pass to Pay：通过支付网关付款，系统自动记录。'],
+            ['', '• [[Manual]] · Bank transfer: bạn tự chuyển khoản rồi gửi biên lai, nhân viên duyệt.', '• [[Manual]] · Bank transfer: you make the transfer yourself and send the receipt; staff review it.', '• [[Manual]] · Bank transfer：你自行转账后提交回单，由员工审核。'],
+            ['tap', '[[Pass to Pay]].', '[[Pass to Pay]].', '[[Pass to Pay]]。']
+          ] },
+        { node: '8', at: 'app', act: 'check_ok',
+          l: [
+            ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
+            ['res', 'hệ thống kiểm 4 điều (node 9). Dữ liệu đang đúng, nên panel báo "Đạt bước kiểm". Ở app thật, lúc này lệnh được tạo và trang thanh toán mở ra. Trong luồng này ta dừng ở đây để thử các lỗi.', 'the system checks the 4 things (node 9). The data is correct, so the panel says "Passed the check". In the real app, the order would be created now and the payment page would open. In this flow we stop here to try the errors.', '系统检查 4 项（node 9）。数据正确，因此面板显示 "已通过检查"。在真实 App 中，此时会创建订单并打开付款页面。在这个流程中，我们停在这里尝试各种错误。']
+          ] },
+        { node: '9', at: 'app', act: 'check_ok',
+          title: ['Thử các lỗi của bước kiểm', 'Try the check errors', '尝试检查步骤的各种错误'],
+          l: [
+            ['chk', 'us', 'Quốc tịch Mỹ', 'US nationality', '美国国籍'],
+            ['', 'Bạn đã thử ở bước 3 và 5. Không cần thử lại.', 'You already tried this in steps 3 and 5. No need to try it again.', '你已在第 3 步和第 5 步试过。无需再试。'],
+            ['chk', 'method', 'Phương thức không dành cho nước của khách', 'A method not available for the client\'s country', '支付方式不对客户所在国家开放'],
+            ['tap', 'ô [[Payment method]], chọn [[Bank transfer]].', '[[Payment method]], choose [[Bank transfer]].', '[[Payment method]]，选择 [[Bank transfer]]。'],
+            ['', 'Giả sử ngay sau đó công ty tạm tắt Bank transfer cho Vietnam.', 'Suppose right after that the company temporarily turns off Bank transfer for Vietnam.', '假设就在这之后，公司暂时对 Vietnam 关闭了 Bank transfer。'],
+            ['sim', 'method_unavailable',
+              ['tắt Bank transfer cho Vietnam', 'turn off Bank transfer for Vietnam', '对 Vietnam 关闭 Bank transfer'],
+              ['', '', '']],
+            ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
+            ['res', 'banner "This payment method isn\'t available in your country." Chọn lại [[Pass to Pay]].', 'the banner "This payment method isn\'t available in your country." Choose [[Pass to Pay]] again.', '横幅提示 "This payment method isn\'t available in your country."。重新选择 [[Pass to Pay]]。'],
+            ['chk', 'limit', 'Ngoài hạn mức', 'Outside the limits', '超出限额'],
+            ['', 'Nhập [[5]], rời ô.', 'Enter [[5]] and leave the field.', '输入 [[5]]，离开输入框。'],
+            ['res', '"Minimum is 20.00 USD".', '"Minimum is 20.00 USD".', '"Minimum is 20.00 USD"。'],
+            ['', 'Nhập [[20000]].', 'Enter [[20000]].', '输入 [[20000]]。'],
+            ['res', '"Maximum is 10,000.00 USD".', '"Maximum is 10,000.00 USD".', '"Maximum is 10,000.00 USD"。'],
+            ['', 'Sửa lại thành [[500]].', 'Change it back to [[500]].', '改回 [[500]]。'],
+            ['chk', 'account', 'Tài khoản không hoạt động', 'Inactive account', '账户不可用'],
+            ['', 'Giả sử tài khoản Real 8800123 đang tạm khoá.', 'Suppose account Real 8800123 is temporarily locked.', '假设账户 Real 8800123 暂时被锁定。'],
+            ['sim', 'account_inactive',
+              ['tạm khoá Real 8800123', 'temporarily lock Real 8800123', '暂时锁定 Real 8800123'],
+              ['', '', '']],
+            ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
+            ['res', 'banner "This account can\'t receive deposits right now." Bấm ô tài khoản, chọn [[Real 8800456]].', 'the banner "This account can\'t receive deposits right now." Tap the account field and choose [[Real 8800456]].', '横幅提示 "This account can\'t receive deposits right now."。点击账户栏，选择 [[Real 8800456]]。'],
+            ['', 'Cuối cùng, bấm [[Continue]] với dữ liệu đúng.', 'Finally, tap [[Continue]] with correct data.', '最后，在数据正确的情况下点击 [[Continue]]。'],
+            ['res', 'khung kết thúc hiện ra. Trong luồng này hệ thống [[chưa tạo lệnh]].', 'the closing box appears. In this flow the system [[has not created an order]].', '结束框出现。在这个流程中，系统[[尚未创建订单]]。']
+          ] }
+      ]
+    },
+
+    // ───────────────────────── Luồng 2 ─────────────────────────
+    2: {
+      name: ['Nạp tự động qua Pass to Pay', 'Automatic deposit via Pass to Pay', '通过 Pass to Pay 自动入金'],
+      nodes: '7-8-9-10-11-12-13-14-15',
+      intro: {
+        sit: [
+          ['Đây là cách nạp chính. Khách trả tiền trên trang của cổng thanh toán Pass to Pay. Cổng báo về hệ thống, hệ thống tự kiểm rồi tự cộng tiền.',
+            'Vừa bấm [[Continue]] là lệnh nạp đã được tạo, kể cả khi khách chưa trả tiền.'],
+          ['This is the main way to deposit. The client pays on the page of the Pass to Pay payment gateway. The gateway reports back to the system, which checks the payment and adds the money on its own.',
+            'As soon as [[Continue]] is tapped, the deposit order is created, even if the client hasn\'t paid yet.'],
+          ['这是主要的入金方式。客户在 Pass to Pay 支付网关的页面上付款。网关将结果回传给系统，系统自动检查并自动入账。',
+            '一点击 [[Continue]]，入金订单就已创建，即使客户还没有付款。']
+        ],
+        how: [
+          ['Trên trang Pass to Pay, khách chọn cách trả rồi trả tiền.',
+            'Nếu khách thoát giữa chừng:',
+            '• Lệnh vẫn còn, ở trạng thái [[Awaiting payment]].',
+            '• Khách bấm [[Continue payment]] để quay lại.',
+            '• Nếu khách bỏ hẳn, lệnh sẽ không bao giờ được trả. Nhân viên back office reject nó như lệnh rác.',
+            'Hạn thanh toán do Pass to Pay tự đặt. Hệ thống của chúng ta không đặt hạn.'],
+          ['On the Pass to Pay page, the client picks how to pay, then pays.',
+            'If the client leaves halfway:',
+            '• The order stays, with the status [[Awaiting payment]].',
+            '• The client taps [[Continue payment]] to come back.',
+            '• If the client gives up for good, the order will never be paid. Back office staff reject it as a junk order.',
+            'The payment deadline is set by Pass to Pay itself. Our system doesn\'t set one.'],
+          ['在 Pass to Pay 页面上，客户选择付款方式，然后付款。',
+            '如果客户中途退出：',
+            '• 订单仍然存在，状态为 [[Awaiting payment]]。',
+            '• 客户点击 [[Continue payment]] 即可返回。',
+            '• 如果客户彻底放弃，这笔订单永远不会被支付。back office 员工会把它当作垃圾单拒绝。',
+            '付款期限由 Pass to Pay 自行设定。我们的系统不设期限。']
+        ],
+        do: [
+          ['Bạn đóng vai khách NGUYEN VAN AN:',
+            'Chọn Pass to Pay, bấm Continue để tạo lệnh.',
+            'Thoát giữa chừng, xem lệnh chờ thanh toán.',
+            'Hiểu chuyện gì xảy ra nếu bạn bỏ hẳn.',
+            'Quay lại trả tiền, và xem Pass to Pay đưa bạn về app.'],
+          ['You play the client NGUYEN VAN AN:',
+            'Pick Pass to Pay and tap Continue to create the order.',
+            'Leave halfway and see the order waiting for payment.',
+            'Understand what happens if you give up for good.',
+            'Come back and pay, and see Pass to Pay bring you back to the app.'],
+          ['你扮演客户 NGUYEN VAN AN：',
+            '选择 Pass to Pay，点击 Continue 创建订单。',
+            '中途退出，查看等待付款的订单。',
+            '了解如果你彻底放弃会发生什么。',
+            '返回付款，并查看 Pass to Pay 如何把你带回 App。']
+        ]
+      },
+      kt: null,
+      red: null,
+      steps: [
+        { node: '7', at: 'app', act: 'method_set',
+          l: [
+            ['see', 'màn nhập số tiền, đã có [[Real 8800123]] và [[500]] USD.', 'the amount screen, already set to [[Real 8800123]] and [[500]] USD.', '金额输入页面，已填好 [[Real 8800123]] 和 [[500]] USD。'],
+            ['tap', 'ô [[Payment method]], chọn [[Pass to Pay]].', '[[Payment method]], choose [[Pass to Pay]].', '[[Payment method]]，选择 [[Pass to Pay]]。']
+          ] },
+        { node: '8, 9, 10', at: 'app', act: 'ptp_open',
+          l: [
+            ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
+            ['res', 'hệ thống kiểm 4 điều (quốc tịch, phương thức, hạn mức, tài khoản): đạt.', 'the system checks the 4 things (nationality, method, limits, account): all pass.', '系统检查 4 项（国籍、支付方式、限额、账户）：全部通过。'],
+            ['', '• Hệ thống tạo lệnh nạp (node 10). Từ lúc này, lệnh đã có trong back office với trạng thái chưa thanh toán.', '• The system creates the deposit order (node 10). From now on, the order is in the back office with the status not yet paid.', '• 系统创建入金订单（node 10）。从此刻起，订单已出现在 back office 中，状态为未付款。'],
+            ['', '• Trang Pass to Pay mở ra.', '• The Pass to Pay page opens.', '• Pass to Pay 页面打开。']
+          ] },
+        { node: '11', at: 'ptp', act: 'ptp_exit',
+          tr: ['Từ đây bạn đang ở trang của Pass to Pay, không phải app.', 'From here you\'re on Pass to Pay\'s page, not in the app.', '从这里开始，你在 Pass to Pay 的页面上，而不是在 App 中。'],
+          l: [
+            ['see', 'trang màu cam của Pass to Pay, có số tiền bạn vừa nhập.', 'Pass to Pay\'s orange page, showing the amount you just entered.', 'Pass to Pay 的橙色页面，显示你刚输入的金额。'],
+            ['tap', 'nút đóng (X) ở góc trên để thoát giữa chừng.', 'the close button (X) at the top to leave halfway.', '顶部的关闭按钮（X），中途退出。'],
+            ['res', 'về app.', 'you\'re back in the app.', '回到 App。']
+          ] },
+        { node: '12', at: 'app',
+          tr: ['Bạn đã về app.', 'You\'re back in the app.', '你已回到 App。'],
+          l: [
+            ['see', 'lệnh ở [[Awaiting payment]], có nút [[Continue payment]]. Không có nút huỷ: khách thoát ra thì lệnh vẫn nằm đó.', 'the order in [[Awaiting payment]], with a [[Continue payment]] button. There\'s no cancel button: if the client leaves, the order just stays there.', '订单处于 [[Awaiting payment]]，并有 [[Continue payment]] 按钮。没有取消按钮：客户退出后，订单仍然留在那里。']
+          ] },
+        { node: '13', at: 'app',
+          l: [
+            ['', 'Giả sử bạn bỏ hẳn, không quay lại trả tiền.', 'Suppose you give up for good and never come back to pay.', '假设你彻底放弃，不再回来付款。'],
+            ['', 'Lệnh này không có giao dịch thật, nên gọi là [[lệnh rác]]. Nhân viên back office sẽ reject nó để dọn. Khi đó bạn chỉ thấy lệnh "Deposit unsuccessful".', 'This order has no real transaction behind it, so it\'s called a [[junk order]]. Back office staff will reject it to clean up. You then just see the order as "Deposit unsuccessful".', '这笔订单没有真实交易，因此称为[[垃圾单]]。back office 员工会拒绝它以作清理。届时你只会看到订单显示 "Deposit unsuccessful"。'],
+            ['', 'Màn hình không đổi. Đi tiếp bước 6 để xem trường hợp bạn quay lại trả.', 'The screen doesn\'t change. Go on to step 6 to see what happens when you come back to pay.', '页面不变。继续第 6 步，看看你返回付款时的情况。']
+          ] },
+        { node: '12 → 11', at: 'app', act: 'continue_payment',
+          l: [
+            ['tap', '[[Continue payment]].', '[[Continue payment]].', '[[Continue payment]]。'],
+            ['res', 'trang Pass to Pay mở lại đúng lệnh cũ.', 'the Pass to Pay page opens again for the same order.', 'Pass to Pay 页面重新打开，仍是原来那笔订单。']
+          ] },
+        { node: '14', at: 'ptp', act: 'ptp_paid',
+          l: [
+            ['tap', 'chọn một cách trả (ví dụ [[Visa / Mastercard]]), rồi bấm [[Pay $500.00]].', 'pick a way to pay (for example [[Visa / Mastercard]]), then tap [[Pay $500.00]].', '选择一种付款方式（例如 [[Visa / Mastercard]]），然后点击 [[Pay $500.00]]。'],
+            ['res', 'Pass to Pay báo đã trả xong.', 'Pass to Pay says the payment is done.', 'Pass to Pay 提示付款已完成。']
+          ] },
+        { node: '15', at: 'ptpapp', act: 'ptp_return',
+          l: [
+            ['see', '2 màn cạnh nhau, có mũi tên nối:', '2 screens side by side, joined by an arrow:', '2 个页面并排，由箭头连接：'],
+            ['', '• Bên trái: trang Pass to Pay báo thanh toán thành công, có nút quay về.', '• Left: the Pass to Pay page saying the payment was successful, with a button to go back.', '• 左边：Pass to Pay 页面提示付款成功，并有返回按钮。'],
+            ['', '• Bên phải: app, nơi Pass to Pay đưa bạn về.', '• Right: the app, where Pass to Pay brings you back.', '• 右边：App，Pass to Pay 把你带回这里。'],
+            ['res', 'trên app, lệnh ở [[Deposit processing]]. Hệ thống tự kiểm và tự cộng tiền, rồi gửi email cho bạn.', 'in the app, the order is in [[Deposit processing]]. The system checks it and adds the money on its own, then emails you.', '在 App 中，订单处于 [[Deposit processing]]。系统自动检查并自动入账，然后给你发送邮件。'],
+            ['tap', '[[Return to NextTrade]] trên trang Pass to Pay để về app.', '[[Return to NextTrade]] on the Pass to Pay page to go back to the app.', 'Pass to Pay 页面上的 [[Return to NextTrade]]，返回 App。']
+          ] }
+      ]
+    },
+
+    // ───────────────────────── Luồng 3 ─────────────────────────
+    3: {
+      name: ['Nạp thủ công bằng chuyển khoản', 'Manual deposit by bank transfer', '通过银行转账手动入金'],
+      nodes: '7-8-9-16-17-18-19',
+      intro: {
+        sit: [
+          ['Khách tự chuyển khoản từ ngân hàng vào tài khoản của công ty, rồi gửi biên lai (proof) lên app.',
+            'Khác luồng Pass to Pay, [[lệnh chỉ được tạo khi khách bấm Submit]], kèm biên lai.'],
+          ['The client makes a transfer from their bank to the company\'s account, then sends the receipt (proof) in the app.',
+            'Unlike the Pass to Pay flow, [[the order is only created when the client taps Submit]], with the receipt.'],
+          ['客户自行从银行转账到公司账户，然后在 App 中提交回单（proof）。',
+            '与 Pass to Pay 流程不同，[[只有当客户点击 Submit 时才会创建订单]]，并附上回单。']
+        ],
+        how: [
+          ['App đưa khách đủ thông tin để chuyển khoản. Quan trọng nhất là dòng [[Reference]]: mã khách và số tài khoản giao dịch. Khách ghi dòng này vào nội dung chuyển khoản, để nhân viên biết khoản tiền là của ai.',
+            'Gửi xong, lệnh chờ nhân viên back office duyệt. Khách thấy [[Under review]].'],
+          ['The app gives the client all the details needed for the transfer. The most important is the [[Reference]] line: the client ID and the trading account number. The client puts this line in the transfer description, so staff know whose money it is.',
+            'Once sent, the order waits for back office staff to review it. The client sees [[Under review]].'],
+          ['App 会向客户提供转账所需的全部信息。最重要的是 [[Reference]] 这一行：客户编号和交易账户号码。客户把这一行填写在转账附言中，以便员工知道这笔钱是谁的。',
+            '提交后，订单等待 back office 员工审核。客户看到 [[Under review]]。']
+        ],
+        do: [
+          ['Bạn đóng vai khách NGUYEN VAN AN:',
+            'Chọn Bank transfer.',
+            'Đọc và copy thông tin chuyển khoản.',
+            'Chuyển khoản ở ngân hàng (ngoài app).',
+            'Tải biên lai lên, gửi, và xem trạng thái.'],
+          ['You play the client NGUYEN VAN AN:',
+            'Pick Bank transfer.',
+            'Read and copy the transfer details.',
+            'Make the transfer at the bank (outside the app).',
+            'Upload the receipt, send it, and see the status.'],
+          ['你扮演客户 NGUYEN VAN AN：',
+            '选择 Bank transfer。',
+            '阅读并复制转账信息。',
+            '在银行完成转账（App 外）。',
+            '上传回单，提交，并查看状态。']
+        ]
+      },
+      kt: null,
+      red: {
+        h: ['Quan trọng: luồng này chỉ để tham khảo.', 'Important: this flow is for reference only.', '重要：此流程仅供参考。'],
+        items: [
+          ['Với sàn đa quốc gia, thường không có luồng chuyển khoản tay, vì rất khó chốt tỷ giá khi nhận tiền và khó quản lý rủi ro.',
+            'Hãy chỉ xem sơ bộ. Đừng đặt nặng các câu hỏi như tỷ giá tính thế nào: hiện chưa có yêu cầu và mô hình kinh doanh cụ thể. Khi có, chúng tôi sẽ làm kỹ hơn.',
+            'Trong mockup này, để mô phỏng đơn giản, ta giả định khách chuyển [[USD]] từ ngân hàng vào tài khoản giao dịch [[USD]].'],
+          ['International brokers usually don\'t offer manual bank transfers, because it\'s very hard to fix the exchange rate when the money arrives, and hard to manage the risk.',
+            'Just take a rough look. Don\'t dwell on questions like how the exchange rate is worked out: there are no requirements or concrete business model yet. When there are, we\'ll go into more detail.',
+            'In this mockup, to keep the simulation simple, we assume the client sends [[USD]] from their bank to a [[USD]] trading account.'],
+          ['跨国交易平台通常不提供手动转账流程，因为收款时很难锁定汇率，风险也难以管理。',
+            '请只做大致了解。不必深究汇率如何计算等问题：目前还没有具体的需求和业务模式。有了之后，我们会做得更细。',
+            '在这个 mockup 中，为了简化模拟，我们假设客户从银行转 [[USD]] 到 [[USD]] 交易账户。']
+        ]
+      },
+      steps: [
+        { node: '7', at: 'app', act: 'method_set',
+          l: [
+            ['tap', 'ô [[Payment method]], chọn [[Bank transfer]] (nhóm [[Manual]]).', '[[Payment method]], choose [[Bank transfer]] (in the [[Manual]] group).', '[[Payment method]]，选择 [[Bank transfer]]（[[Manual]] 组）。']
+          ] },
+        { node: '8, 9', at: 'app', act: 'check_ok',
+          l: [
+            ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
+            ['res', 'hệ thống kiểm 4 điều (quốc tịch, phương thức, hạn mức, tài khoản): đạt. Màn [[Transfer details]] mở ra. [[Chưa tạo lệnh.]]', 'the system checks the 4 things (nationality, method, limits, account): all pass. The [[Transfer details]] screen opens. [[No order yet.]]', '系统检查 4 项（国籍、支付方式、限额、账户）：全部通过。[[Transfer details]] 页面打开。[[尚未创建订单。]]']
+          ] },
+        { node: '16', at: 'app', act: 'copy_reference',
+          l: [
+            ['see', 'số USD cần chuyển.', 'the amount in USD to transfer.', '需要转账的 USD 金额。'],
+            ['', '• [[Beneficiary]] (tên công ty), [[Bank name]], [[Account number]].', '• [[Beneficiary]] (the company name), [[Bank name]], [[Account number]].', '• [[Beneficiary]]（公司名称）、[[Bank name]]、[[Account number]]。'],
+            ['', '• [[Reference]]: [[100412 · 8800123]].', '• [[Reference]]: [[100412 · 8800123]].', '• [[Reference]]：[[100412 · 8800123]]。'],
+            ['tap', '[[Copy]] cạnh [[Reference]].', '[[Copy]] next to [[Reference]].', '[[Reference]] 旁边的 [[Copy]]。'],
+            ['res', 'chữ đổi thành "Copied". Reference giúp nhân viên biết khoản tiền này là của bạn.', 'the text changes to "Copied". The Reference lets staff know this money is yours.', '文字变为 "Copied"。Reference 让员工知道这笔钱是你的。']
+          ] },
+        { node: '17', at: 'bank',
+          tr: ['Bước này diễn ra ngoài app.', 'This step happens outside the app.', '这一步在 App 外进行。'],
+          l: [
+            ['', 'Khách mở app ngân hàng, chuyển đúng số USD, và dán Reference vào nội dung chuyển khoản.', 'The client opens their banking app, sends the exact USD amount, and pastes the Reference into the transfer description.', '客户打开银行 App，转入准确的 USD 金额，并把 Reference 粘贴到转账附言中。'],
+            ['', 'Màn hình không đổi.', 'The screen doesn\'t change.', '页面不变。']
+          ] },
+        { node: '18', at: 'app', act: 'proof_ok',
+          tr: ['Bạn quay lại app.', 'You\'re back in the app.', '你回到 App。'],
+          l: [
+            ['tap', '[[Upload proof]], chọn ảnh biên lai mẫu.', '[[Upload proof]], choose the sample receipt image.', '[[Upload proof]]，选择示例回单图片。'],
+            ['res', 'ảnh hiện trong ô, kèm nút đổi file.', 'the image shows in the box, with a button to change the file.', '图片显示在框中，并附有更换文件的按钮。'],
+            ['', 'Thử lỗi:', 'Try the error:', '试一下出错的情况：'],
+            ['', 'Giả sử mạng chập chờn khi tải.', 'Suppose the connection is patchy during the upload.', '假设上传时网络不稳定。'],
+            ['sim', 'upload_error',
+              ['lần tải tiếp theo bị lỗi', 'the next upload fails', '下一次上传失败'],
+              ['', '', '']],
+            ['', 'Rồi bấm đổi file.', 'Then tap to change the file.', '然后点击更换文件。'],
+            ['res', '"Couldn\'t upload. Try again."', '"Couldn\'t upload. Try again."', '"Couldn\'t upload. Try again."'],
+            ['', 'Tải lại, ảnh lên bình thường.', 'Upload again, and the image goes up as normal.', '重新上传，图片正常上传。']
+          ] },
+        { node: '19', at: 'app', act: 'submitted',
+          l: [
+            ['tap', '[[Submit]].', '[[Submit]].', '[[Submit]]。'],
+            ['res', 'hệ thống tạo lệnh nạp kèm biên lai. Màn trạng thái hiện [[Under review]]: "We\'re checking your deposit. We\'ll email you when it\'s done."', 'the system creates the deposit order with the receipt. The status screen shows [[Under review]]: "We\'re checking your deposit. We\'ll email you when it\'s done."', '系统创建附带回单的入金订单。状态页面显示 [[Under review]]："We\'re checking your deposit. We\'ll email you when it\'s done."'],
+            ['', 'Từ đây là việc của nhân viên back office (luồng 7 và 8 trên canvas).', 'From here on, it\'s for back office staff (flows 7 and 8 on the canvas).', '从这里开始由 back office 员工处理（canvas 上的流程 7 和 8）。']
+          ] }
+      ]
+    }
+  }
+};
+</script>
+<script>/* NextTrade deposit experience pages L1–L3 (pay-flow.html?f=1|2|3). The phone is pay.html?biz=1&flow=N (the same screens as the
+   Pay prototype); this page holds every guide line (flow_text.js, VI / EN / 中文), the Simulate buttons and the step ticks.
+   Nothing is stored: a reload starts the flow and its simulations again. &step=n opens step n with the phone preset to it. */
+(() => {
+  const D = window.NT_FLOW, LANGS = ['vi', 'en', 'zh'];
+  // lines this page needs that are not in the guide text
+  const X = {
+    and: [' · ', ' · ', ' · '],
+    again: ['Làm lại luồng này', 'Start this flow again', '重新体验此流程']
+  };
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  const F = /^[123]$/.test(q.get('f') || '') ? +q.get('f') : 1, FL = D.flows[F], steps = FL.steps, N = steps.length;
+  let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
+  const L = () => LANGS.indexOf(lang), t = k => D.ui[k][L()], x = a => a ? a[L()] : '';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+  const $ = id => document.getElementById(id);
+  // what the phone reports that ticks each step (sim contract §3), and the simulations a step needs before its event counts
+  const ACTS = {
+    1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['us_blocked'], [], ['method_set'], ['check_ok'], ['check_ok']],
+    2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
+    3: [['method_set'], ['check_ok'], ['copy_reference'], [], ['proof_ok'], ['submitted']]
+  }[F];
+  const NEED = { 1: { 3: ['returning_client'], 4: ['staff_set_us'] } }[F] || {};
+  // L1 step 9: the end box needs the method and the account errors tried first
+  const MUST = F === 1 ? ['method', 'account'] : [];
+  let done = new Set(), simDone = new Set(), errs = new Set(), cur = 0, passed = false, remind = false, pair = null;
+  const st0 = parseInt(q.get('step') || h.get('step'), 10), at = st0 >= 1 && st0 <= N ? st0 : 1;
+  for (let k = 0; k < at - 1; k++) { done.add(k); steps[k].l.forEach(ln => { if (ln[0] === 'sim') simDone.add(ln[1]); }); }
+  cur = at - 1; if (F === 1 && at === 9) passed = true; if (F === 1 && at >= 4) errs.add('us'); if (F === 2 && at === 8) pair = {};   // steps 3 and 5 tried the US block; L2 step 8 shows both screens
+  const allDone = () => done.size === N;
+  const firstOpen = () => { for (let i = 0; i < N; i++) if (!done.has(i)) return i; return N; };
+
+  // ---------- the phone(s) ----------
+  const SRC = n => 'pay.html?biz=1&flow=' + F + '&at=' + n;
+  const fr = () => $('fl-fr');
+  function phone() { $('fl-dev1').innerHTML = '<iframe id="fl-fr" title="NextTrade app" src="' + SRC(at) + '"></iframe>'; }
+  const ARROW = '<svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h36M30 4l9 8-9 8"/></svg>';
+  // L2 node 15: the Pass to Pay result and, beside it, the app screen it sends the client back to
+  function phones() {
+    const two = !!pair, ex = $('fl-ph2');
+    $('fl-l1').hidden = !two; $('fl-l1').textContent = two ? t('pairL') : '';
+    if (two && !ex) {
+      const ord = /^D\d{14}$/.test(pair.ord || '') ? '&ord=' + pair.ord : '', amt = /^\d{1,7}(\.\d{1,2})?$/.test((pair.amt || '').replace(/,/g, '')) ? '&amt=' + pair.amt.replace(/,/g, '') : '';
+      $('fl-phones').insertAdjacentHTML('beforeend', '<div class="fl-arrow" id="fl-arr">' + ARROW + '<span>' + esc(t('pairA')) + '</span></div>' +
+        '<div class="fl-ph" id="fl-ph2"><span id="fl-l2"></span><div class="fl-dev is-still" id="fl-dev2"><iframe title="NextTrade app" tabindex="-1" src="' + SRC(9) + ord + amt + '"></iframe></div></div>');
+    } else if (!two && ex) { ex.remove(); $('fl-arr').remove(); }
+    if (two) $('fl-l2').textContent = t('pairR');
+  }
+  function notes() {
+    const red = FL.red ? '<div class="fl-red" role="note"><b>' + md(x(FL.red.h)) + '</b><ul>' + x(FL.red.items).map(s => '<li>' + md(s).replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>') + '</li>').join('') + '</ul></div>' : '';
+    const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + (FL.kt ? '<p>' + md(x(FL.kt)) + '</p>' : '') +
+      '<p>' + md(t('kt1')) + '</p><p><b>' + md(t('kt2')) + '</b></p><p class="fl-kt-x">' + md(t('kt3')) + '</p><button type="button" id="fl-again">' + esc(x(X.again)) + '</button></div>' : '';
+    $('fl-notes').innerHTML = red + kt;
+    $('fl-notes').style.display = red || kt ? 'contents' : 'none';
+  }
+  // the phones shrink so the phone and the boxes under it fit the window (desktop); narrow screens: rv_fit's zoom
+  function fit() {
+    const devs = [...document.querySelectorAll('.fl-dev')];
+    devs.forEach(d => { d.style.zoom = ''; });
+    if (innerWidth < 1000) { const z = Math.min(1, (document.documentElement.clientWidth - 24) / 426); if (z < 1) devs.forEach(d => { d.style.zoom = String(Math.max(.4, Math.floor(z * 100) / 100)); }); return; }
+    const left = $('fl-left'), avW = left.clientWidth - 48, under = [...$('fl-notes').children].reduce((a, el) => a + el.offsetHeight + 14, 0);
+    const lab = pair ? 30 : 0, avH = left.clientHeight - 52 - under - lab;
+    let z = Math.min(1, avH / 898, pair ? (avW - 92) / (2 * 426) : avW / 426);
+    z = Math.max(pair ? .5 : .62, Math.floor(z * 100) / 100);
+    devs.forEach(d => { d.style.zoom = String(z); });
+  }
+
+  // ---------- the guide ----------
+  const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg>';
+  const label = k => D.ui.k[k] ? '<span class="bo-k">' + D.ui.k[k][L()] + ':</span> ' : '';
+  const errOn = k => k === 'limit' ? errs.has('min') && errs.has('max') : errs.has(k);
+  function line(ln) {
+    if (ln[0] === 'sim') {
+      const on = simDone.has(ln[1]), after = x(ln[3]);
+      return '<div><button type="button" class="bo-sim" data-sim="' + esc(ln[1]) + '"' + (on ? ' disabled' : '') + '>' + SIMI + '<span>' + esc(on ? t('simD') : t('sim')) + md(x(ln[2])) + (on ? ' ✓' : '') + '</span></button>' +
+        '<small class="bo-sim-n">' + (after ? md(after) : esc(t('simN'))) + '</small></div>';
+    }
+    if (ln[0] === 'chk') return '<p class="fl-chk' + (errOn(ln[1]) ? ' is-on' : '') + '"><i>✓</i><span>' + md(ln[2 + L()]) + '</span></p>';
+    const s = ln[1 + L()], li = /^(•|\d+\.) /.test(s);
+    return '<p class="bo-l' + (li ? ' is-li' : '') + '">' + label(ln[0]) + md(s) + '</p>';
+  }
+  // step 9 of L1: the lines under each check item are indented under it
+  function lines(l) {
+    let out = '', sub = null;
+    l.forEach(ln => {
+      if (ln[0] === 'chk') { if (sub !== null) out += '<div class="fl-chk-sub">' + sub + '</div>'; out += line(ln); sub = ''; return; }
+      if (sub !== null) { sub += line(ln); return; }
+      out += line(ln);
+    });
+    if (sub !== null) out += '<div class="fl-chk-sub">' + sub + '</div>';
+    return out;
+  }
+  function block(s, i) {
+    const out = s.at !== 'app';
+    // L1 step 9: the closing lines ("…press Continue with valid details" and its result) sit outside the last check item
+    const l = s.l, last = l.map(ln => ln[0]).lastIndexOf('chk'), close = last < 0 ? -1 : l.findIndex((ln, k) => k > last && ln[0] === '' && /\[\[Continue\]\]/.test(ln[2]));
+    const body = close > 0 ? lines(l.slice(0, close)) + l.slice(close).map(line).join('') : lines(l);
+    return '<div class="bo-blk">' + tags(s, out) + (s.tr ? '<p class="bo-tr">' + md(x(s.tr)) + '</p>' : '') + (s.title ? '<p class="bo-l"><b>' + md(x(s.title)) + '</b></p>' : '') + body + extra(i) + note(s) + '</div>';
+  }
+  const tags = (s, out) => '<div class="fl-tags"><span class="bo-pill ' + (out ? 'p-out' : 'p-app') + '">' + esc(D.ui.at[s.at][L()]) + '</span><span class="fl-node">' + esc(t('node')) + ' ' + esc(s.node) + '</span></div>';
+  const note = s => s.note ? '<p class="bo-note"><span class="bo-k">' + esc(t('note')) + ':</span> ' + md(x(s.note)) + '</p>' : '';
+  function extra(i) {
+    if (F === 1 && i === 7 && passed) return '<p class="fl-pass">✓ ' + esc(t('pass')) + '</p>';
+    if (F === 1 && i === 8 && remind && !done.has(8)) {
+      const miss = MUST.filter(k => !errs.has(k)).map(k => { const c = steps[8].l.find(ln => ln[0] === 'chk' && ln[1] === k); return c ? c[2 + L()] : k; });
+      if (miss.length) return '<p class="fl-left-n">' + md(t('left').replace('{x}', miss.join(x(X.and)))) + '</p>';
+    }
+    return '';
+  }
+  const paras = a => a.map(s => '<p' + (/^(•|\d+\.) /.test(s) ? ' class="is-li"' : '') + '>' + md(s) + '</p>').join('');
+  function render() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.title = 'NextTrade · ' + t('flowN').replace('{n}', F) + ' · ' + x(FL.name);
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('#fl-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
+    const d = x(FL.intro.do), end = allDone();
+    $('bo-col').innerHTML = '<div><div class="bo-now">' + esc(t('now')) + '</div><h1>' + esc(t('flowN').replace('{n}', F)) + ' · ' + md(x(FL.name)) + '</h1>' +
+      '<p class="fl-nodes">' + esc(t('node')) + ' ' + esc(FL.nodes) + '</p><p class="bo-sep">' + md(t('sep')) + '</p></div>' +
+      '<div class="bo-card"><h2>' + esc(t('sit')) + '</h2>' + paras(x(FL.intro.sit)) + '</div>' +
+      '<div class="bo-card"><h2>' + esc(t('how')) + '</h2>' + paras(x(FL.intro.how)) + '</div>' +
+      '<div class="bo-card"><h2>' + esc(t('do')) + '</h2><p>' + md(d[0]) + '</p><ol class="bo-do">' + d.slice(1).map(s => '<li>' + md(s) + '</li>').join('') + '</ol></div>' +
+      '<div class="bo-steps-h"><h2>' + esc(t('steps')) + '</h2><span' + (end ? ' class="is-end"' : '') + '>' + esc(end ? t('ktMark') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
+      '<ol class="bo-steps">' + steps.map((s, i) => (s.sec ? '<li class="fl-sec" aria-hidden="true">' + md(x(s.sec)) + '</li>' : '') +
+        '<li data-i="' + i + '" class="fl-st ' + (done.has(i) ? 'is-done' : i === cur && !end ? 'is-on' : '') + '"' + (i === cur && !end ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i>' + block(s, i) + '</li>').join('') + '</ol>' +
+      '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (end ? ' disabled' : '') + '>' + esc(end ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + esc(t('reset')) + '</button></div>' +
+      '<p class="bo-tip">' + md(t('tip')) + '</p>' +
+      '<div><div class="bo-now" style="margin-bottom:8px">' + esc(t('others')) + '</div><div class="bo-cases">' + [1, 2, 3].map(k => '<a href="pay-flow.html?f=' + k + '#l=' + lang + '" aria-current="' + (k === F) + '">' + esc(t('flowN').replace('{n}', k)) + ' · ' + md(x(D.flows[k].name)) + '</a>').join('') + '</div></div>';
+    phones(); notes(); fit();
+  }
+  const tickTo = i => { for (let k = 0; k <= i; k++) done.add(k); cur = firstOpen(); };
+  // L1 step 9 only closes once the method and account errors were tried
+  const canClose = i => !(F === 1 && i === 8) || MUST.every(k => errs.has(k));
+
+  $('bo-col').addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    const sb = e.target.closest('[data-sim]');
+    if (sb) { if (!sb.disabled && fr()) { fr().contentWindow.postMessage({ type: 'nt-pay-sim', action: sb.dataset.sim }, /^https?:/.test(location.origin) ? location.origin : '*'); simDone.add(sb.dataset.sim); render(); } return; }
+    if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; render(); return; } tickTo(cur); render(); } return; }
+    if (e.target.closest('#bo-reset')) { location.reload(); return; }
+    const li = e.target.closest('li.fl-st');
+    if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else remind = true; render(); }
+  });
+  $('fl-left').addEventListener('click', e => { if (e.target.closest('#fl-again')) location.reload(); });
+  $('fl-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
+  // what the viewer did on the phone (only the main phone, this page's origin)
+  addEventListener('message', e => {
+    const m = e.data, f = fr();
+    if (!f || e.source !== f.contentWindow || (/^https?:/.test(location.origin) && e.origin !== location.origin) || !m || m.type !== 'nt-pay' || typeof m.action !== 'string') return;
+    const a = m.action;
+    if (a === 'us_blocked') errs.add('us');
+    if (a === 'check_failed') { if (m.reason === 'limit') errs.add(m.which === 'max' ? 'max' : 'min'); else if (m.reason === 'method' || m.reason === 'account') errs.add(m.reason); }
+    if (F === 2 && a === 'ptp_paid') pair = { ord: m.ord, amt: m.amount };
+    if (F === 2 && a === 'ptp_return') pair = null;
+    if (F === 1 && a === 'check_ok') passed = true;
+    const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)));
+    if (i >= 0) { if (canClose(i)) tickTo(i); else { tickTo(i - 1); remind = true; } }
+    render();
+  });
+  addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+  phone(); render();
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+</body></html>
