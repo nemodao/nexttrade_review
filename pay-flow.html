@@ -81,6 +81,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-tr { margin: 0; font-style: italic; color: #A6A6AB; }
 .bo-steps li.fl-st.is-on .bo-tr { color: #C7EEF5; }
 .fl-left-n { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #2A2312; color: #F5D58A; font-weight: 600; font-size: 13px; line-height: 19px; }
+.fl-left-n.is-flash { animation: fl-flash .9s ease-out 2; }
+@keyframes fl-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,213,138,0); } 30% { box-shadow: 0 0 0 3px rgba(245,213,138,.75); background: #4A3B14; } }
+@media (prefers-reduced-motion: reduce) { .fl-left-n.is-flash { animation: none; outline: 2px solid #F5D58A; } }
 .fl-pass { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #15281E; color: #8FE3B0; font-weight: 600; font-size: 13px; line-height: 19px; }
 .bo-steps li.fl-st b { font-weight: 600; color: #7FD7E6; }
 .bo-steps li.fl-st.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
@@ -214,7 +217,7 @@ window.NT_FLOW = {
     // L1: shown in the panel on a passing Continue at step 8 (05 v2: panel báo "Đạt bước kiểm").
     pass: ['Đạt bước kiểm', 'Passed the check', '已通过检查'],
     // L1 step 9: passing Continue before both the method and the account errors were tried; {x} = the chk names still to try, joined by the page.
-    left: ['Còn lỗi cần thử: {x}.', 'Errors still to try: {x}.', '还需尝试的错误：{x}。'],
+    left: ['Còn {n} lỗi chưa thử: {x}. Thử xong, bấm [[Continue]] để kết thúc luồng.', '{n} errors not tried yet: {x}. When you\'ve tried them, tap [[Continue]] to finish the flow.', '还有 {n} 个错误未尝试：{x}。试完后，点击 [[Continue]] 结束流程。'],
     pairL: ['Trang Pass to Pay: thanh toán thành công', 'Pass to Pay page: payment successful', 'Pass to Pay 页面：付款成功'],
     pairR: ['App: Pass to Pay đưa khách về', 'App: Pass to Pay brings the client back', 'App：Pass to Pay 将客户带回'],
     pairA: ['Return to app', 'Return to app', 'Return to app'],
@@ -294,7 +297,7 @@ window.NT_FLOW = {
         { node: '1', at: 'app', act: 'open_deposit',
           sec: ['Cách 1 · Nạp lần đầu', 'Way 1 · First deposit', '方式 1 · 首次入金'],
           l: [
-            ['see', 'màn Position của tài khoản chưa nạp lần nào.', 'the Position screen of an account that has never deposited.', '从未入金过的账户的 Position 页面。'],
+            ['see', 'màn Position.', 'the Position screen.', 'Position 页面。'],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
             ['res', 'mở màn [[Your name]], vì bạn chưa khai tên.', 'the [[Your name]] screen opens, because you haven\'t given your name yet.', '[[Your name]] 页面打开，因为你还没有填写姓名。']
           ] },
@@ -307,8 +310,8 @@ window.NT_FLOW = {
         { node: '3', at: 'app', act: 'name_saved',
           l: [
             ['', 'Giả sử bạn là công dân Mỹ.', 'Suppose you are a US citizen.', '假设你是美国公民。'],
-            ['tap', 'ô [[Nationality]], chọn [[United States]], rồi [[Continue]].', '[[Nationality]], choose [[United States]], then [[Continue]].', '[[Nationality]]，选择 [[United States]]，然后点击 [[Continue]]。'],
-            ['res', 'màn "We can\'t verify your account" hiện ra. App không lưu gì, không tạo lệnh.', 'the "We can\'t verify your account" screen appears. The app saves nothing and creates no order.', '出现 "We can\'t verify your account" 页面。App 不保存任何内容，也不创建订单。'],
+            ['tap', 'ô [[Nationality]], chọn [[United States]].', '[[Nationality]], choose [[United States]].', '[[Nationality]]，选择 [[United States]]。'],
+            ['res', 'màn "We can\'t verify your account" hiện ra ngay. App không lưu gì, không tạo lệnh.', 'the "We can\'t verify your account" screen appears straight away. The app saves nothing and creates no order.', '立即出现 "We can\'t verify your account" 页面。App 不保存任何内容，也不创建订单。'],
             ['tap', '[[Back]] để về màn tên. Chọn lại [[Vietnam]], rồi [[Continue]].', '[[Back]] to return to the name screen. Choose [[Vietnam]] again, then [[Continue]].', '[[Back]] 返回姓名页面。重新选择 [[Vietnam]]，然后点击 [[Continue]]。'],
             ['res', 'tên được lưu, màn nhập số tiền mở ra.', 'your name is saved and the amount screen opens.', '姓名已保存，金额输入页面打开。']
           ],
@@ -487,8 +490,8 @@ window.NT_FLOW = {
             ['see', '2 màn cạnh nhau, có mũi tên nối:', '2 screens side by side, joined by an arrow:', '2 个页面并排，由箭头连接：'],
             ['', '• Bên trái: trang Pass to Pay báo thanh toán thành công, có nút quay về.', '• Left: the Pass to Pay page saying the payment was successful, with a button to go back.', '• 左边：Pass to Pay 页面提示付款成功，并有返回按钮。'],
             ['', '• Bên phải: app, nơi Pass to Pay đưa bạn về.', '• Right: the app, where Pass to Pay brings you back.', '• 右边：App，Pass to Pay 把你带回这里。'],
-            ['res', 'trên app, lệnh ở [[Deposit processing]]. Hệ thống tự kiểm và tự cộng tiền, rồi gửi email cho bạn.', 'in the app, the order is in [[Deposit processing]]. The system checks it and adds the money on its own, then emails you.', '在 App 中，订单处于 [[Deposit processing]]。系统自动检查并自动入账，然后给你发送邮件。'],
-            ['tap', '[[Return to NextTrade]] trên trang Pass to Pay để về app.', '[[Return to NextTrade]] on the Pass to Pay page to go back to the app.', 'Pass to Pay 页面上的 [[Return to NextTrade]]，返回 App。']
+            ['tap', '[[Return to NextTrade]] trên trang Pass to Pay để về app.', '[[Return to NextTrade]] on the Pass to Pay page to go back to the app.', 'Pass to Pay 页面上的 [[Return to NextTrade]]，返回 App。'],
+            ['res', 'trên app, lệnh ở [[Deposit processing]]. Hệ thống tự kiểm và tự cộng tiền, rồi gửi email cho bạn.', 'in the app, the order is in [[Deposit processing]]. The system checks it and adds the money on its own, then emails you.', '在 App 中，订单处于 [[Deposit processing]]。系统自动检查并自动入账，然后给你发送邮件。']
           ] }
       ]
     },
@@ -620,6 +623,8 @@ window.NT_FLOW = {
     3: [['method_set'], ['check_ok'], ['copy_reference'], [], ['proof_ok'], ['submitted']]
   }[F];
   const NEED = { 1: { 3: ['returning_client'], 4: ['staff_set_us'] } }[F] || {};
+  // errors the phone must have shown before a step's event counts (L3 step 5: a failed upload, then a good one)
+  const NEEDE = { 3: { 4: ['upload'] } }[F] || {};
   // L1 step 9: the end box needs the method and the account errors tried first
   const MUST = F === 1 ? ['method', 'account'] : [];
   let done = new Set(), simDone = new Set(), errs = new Set(), cur = 0, passed = false, remind = false, pair = null;
@@ -702,7 +707,7 @@ window.NT_FLOW = {
     if (F === 1 && i === 7 && passed) return '<p class="fl-pass">✓ ' + esc(t('pass')) + '</p>';
     if (F === 1 && i === 8 && remind && !done.has(8)) {
       const miss = MUST.filter(k => !errs.has(k)).map(k => { const c = steps[8].l.find(ln => ln[0] === 'chk' && ln[1] === k); return c ? c[2 + L()] : k; });
-      if (miss.length) return '<p class="fl-left-n">' + md(t('left').replace('{x}', miss.join(x(X.and)))) + '</p>';
+      if (miss.length) return '<p class="fl-left-n" id="fl-left-n">' + md(t('left').replace('{n}', miss.length).replace('{x}', miss.join(x(X.and))).replace(/^1 errors/, '1 error')) + '</p>';
     }
     return '';
   }
@@ -724,7 +729,18 @@ window.NT_FLOW = {
       '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (end ? ' disabled' : '') + '>' + esc(end ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + esc(t('reset')) + '</button></div>' +
       '<p class="bo-tip">' + md(t('tip')) + '</p>' +
       '<div><div class="bo-now" style="margin-bottom:8px">' + esc(t('others')) + '</div><div class="bo-cases">' + [1, 2, 3].map(k => '<a href="pay-flow.html?f=' + k + '#l=' + lang + '" aria-current="' + (k === F) + '">' + esc(t('flowN').replace('{n}', k)) + ' · ' + md(x(D.flows[k].name)) + '</a>').join('') + '</div></div>';
-    phones(); notes(); fit();
+    phones(); notes(); fit(); follow();
+  }
+  // the guide scrolls itself to the step being done, and to the L1 step 9 reminder (which flashes) when it shows or Next step is pressed there
+  let seen = at > 1 ? -1 : 0, flash = false;   // opened at step 1: the intro stays in view
+  function follow() {
+    const col = $('bo-col'), rn = $('fl-left-n'), el = rn || col.querySelector('li.fl-st.is-on');
+    if (!el || (!rn && seen === cur) || (rn && !flash && seen === cur)) return;
+    seen = cur;
+    if (rn && flash) { rn.classList.add('is-flash'); flash = false; }
+    if (col.scrollHeight <= col.clientHeight + 1) return;   // narrow screens: the page scrolls, leave it with the phone
+    const r = el.getBoundingClientRect(), c = col.getBoundingClientRect();
+    if (rn || r.top < c.top + 8 || r.bottom > c.bottom - 8) col.scrollTo({ top: Math.max(0, col.scrollTop + r.top - c.top - (rn ? Math.max(16, c.height / 2 - r.height) : 16)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
   const tickTo = i => { for (let k = 0; k <= i; k++) done.add(k); cur = firstOpen(); };
   // L1 step 9 only closes once the method and account errors were tried
@@ -734,10 +750,10 @@ window.NT_FLOW = {
     if (e.target.closest('a')) return;
     const sb = e.target.closest('[data-sim]');
     if (sb) { if (!sb.disabled && fr()) { fr().contentWindow.postMessage({ type: 'nt-pay-sim', action: sb.dataset.sim }, /^https?:/.test(location.origin) ? location.origin : '*'); simDone.add(sb.dataset.sim); render(); } return; }
-    if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; render(); return; } tickTo(cur); render(); } return; }
+    if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; flash = true; render(); return; } tickTo(cur); render(); } return; }
     if (e.target.closest('#bo-reset')) { location.reload(); return; }
     const li = e.target.closest('li.fl-st');
-    if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else remind = true; render(); }
+    if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else { remind = true; flash = true; } render(); }
   });
   $('fl-left').addEventListener('click', e => { if (e.target.closest('#fl-again')) location.reload(); });
   $('fl-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
@@ -751,8 +767,9 @@ window.NT_FLOW = {
     if (F === 2 && a === 'ptp_paid') pair = { ord: m.ord, amt: m.amount };
     if (F === 2 && a === 'ptp_return') pair = null;
     if (F === 1 && a === 'check_ok') passed = true;
-    const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)));
-    if (i >= 0) { if (canClose(i)) tickTo(i); else { tickTo(i - 1); remind = true; } }
+    if (a === 'proof_error') errs.add('upload');
+    const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)));
+    if (i >= 0) { if (canClose(i)) tickTo(i); else { tickTo(i - 1); if (!remind) flash = true; remind = true; } }
     render();
   });
   addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });

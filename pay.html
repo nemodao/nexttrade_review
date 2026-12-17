@@ -7665,7 +7665,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return '<div class="pp">' + ppHead(null) + '<div class="pp-body pp-mid pp-res">' +
       '<span class="pp-res-ic' + (bad ? ' is-bad' : '') + '">' + (bad ? PP_ICON.bad : PP_ICON.ok) + '</span><h1>' + (bad ? 'Payment failed' : 'Payment successful') + '</h1>' +
       '<b class="pp-amt2">' + (BIZ ? ppBig(S.intl) : '¥730.00') + '</b><span class="pp-s">NextTrade · Order ' + ordNo() + '</span></div>' +
-      '<div class="pp-foot">' + (bad ? ppBtn('Try another method', 'ppretry') + ppLink('Return to NextTrade', 'ppfail') : ppBtn('Return to NextTrade', 'ppdone') + '<div class="pp-auto">Returning automatically in 5s</div>') + '</div></div>';
+      '<div class="pp-foot">' + (bad ? ppBtn('Try another method', 'ppretry') + ppLink('Return to NextTrade', 'ppfail') : ppBtn('Return to NextTrade', 'ppdone') + (FLOW ? '' : '<div class="pp-auto">Returning automatically in 5s</div>')) + '</div></div>';
   }
   const resetPP = v => { S.ppsc = v; const [pp, x] = SC_PP[v] || SC_PP.PtpCashier; S.pp = pp; S.ppx = x || null; if (v === 'PtpCashier') S.method = 'alipay'; if (v === 'PtpCashierIntl') S.method = 'cardi'; };
 
@@ -7694,7 +7694,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return '<div class="ky">' + head(null, 'Deposit', ['x', 'close', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + t[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(t[1]) + '</div></div>' +
       '<h1>' + t[2] + '</h1>' + (t[3] ? '<p>' + t[3] + '</p>' : '') +
-      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row('Paid', '<span class="py-to">' + logo(r.lg || 'alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', r.to || 'Real 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
+      '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (t[4] && r.paid ? row(r.lg === 'bank' && S.st === 'review' ? 'Transferred' : 'Paid', '<span class="py-to">' + logo(r.lg || 'alipay', 'is-20') + r.paid + '</span>') : '') + row('To account', r.to || 'Real 8800123') + row('Order no.', S.rec) + row('Created', r.created) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + btn(t[5], t[6]) + btn('View history', 'hist', 'glass') + '</div></div>';
   }
 
@@ -8067,6 +8067,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     amount(q.get('amt') && /^\d{1,7}(\.\d{1,2})?$/.test(q.get('amt')) ? q.get('amt') : '500');
     if (n < 3) return;
     S.intl = true; S.ord = /^D\d{14}$/.test(q.get('ord') || '') ? q.get('ord') : 'D20261216' + String(++B.n).padStart(6, '0');
+    if (/^D20261216\d{6}$/.test(S.ord)) B.n = Math.min(49, +S.ord.slice(-6));   // the same order shows the same created time on both phones
     S.view = 'ptp'; resetPP('PtpCashierIntl');
     if (n === 3) return;
     bizDeposit('pending');
@@ -8077,9 +8078,10 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // a deposit or withdrawal the viewer made: kept as a record (status screen, history)
   function bizDeposit(st) {
     const usd = depUsd(), intl = S.intl, m = (intl ? METHODS_I : METHODS).find(x => x[0] === S.method) || (intl ? METHODS_I[0] : METHODS[0]), bank = S.pm === 'bank';
-    REC[S.ord] = { st, amount: fmt(usd) + ' USD', paid: bank ? fmt(usd) + ' USD · Bank transfer' : ppBig(intl) + ' · ' + (intl ? m[2] : m[3]), lg: bank ? 'bank' : m[1][0], to: (ACCS.find(a => a.id === S.acc) || ACCS[0]).label, created: '16 Dec 2026, 10:' + String(10 + B.n).slice(-2) };
-    if (!B.tx.some(t => t.go === S.ord)) B.tx.unshift({ d: 'dep', amount: '+' + fmt(usd) + ' USD', meta: S.ord + ' · 16 Dec, 10:' + String(10 + B.n).slice(-2), status: st === 'pending' ? 'Awaiting payment' : st === 'review' ? 'Under review' : 'Processing', tag: st === 'pending' || st === 'review' ? 'warn' : 'info', go: S.ord });
-    else B.tx.forEach(t => { if (t.go === S.ord) { t.status = 'Processing'; t.tag = 'info'; } });
+    REC[S.ord] = { st, amount: fmt(usd) + ' USD', paid: bank ? fmt(usd) + ' USD · Bank transfer' : ppBig(intl) + ' · ' + (intl ? m[2] : m[3]), lg: bank ? 'bank' : m[1][0], to: (ACCS.find(a => a.id === S.acc) || ACCS[0]).label, created: REC[S.ord] && REC[S.ord].created || '16 Dec 2026, 10:' + String(10 + B.n).slice(-2) };
+    const hs = st === 'pending' ? 'Awaiting payment' : st === 'review' ? 'Under review' : 'Processing', ht = st === 'pending' || st === 'review' ? 'warn' : 'info';
+    if (!B.tx.some(t => t.go === S.ord)) B.tx.unshift({ d: 'dep', amount: '+' + fmt(usd) + ' USD', meta: S.ord + ' · 16 Dec, ' + REC[S.ord].created.slice(-5), status: hs, tag: ht, go: S.ord });
+    else B.tx.forEach(t => { if (t.go === S.ord) { t.status = hs; t.tag = ht; } });
     if (st !== 'pending') B.deposited = true;
     S.view = 'dep3'; S.st = st; S.rec = S.ord; S.d3 = null; bizSave();
   }
@@ -8300,7 +8302,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'btup': if (S.bbusy) return false; if (BIZ) { S.bsheet = true; S.btsc = null; break; } S.bup = 'uploading'; S.btsc = null; clearTimeout(S.bupT); S.bupT = setTimeout(() => { if (S.bup === 'uploading') { S.bup = 'done'; if (S.view === 'bt') render(); } }, 1200); break;
       case 'btsclose': S.bsheet = false; break;
       case 'btpick': S.bsheet = false; S.bup = 'uploading'; S.btsc = null; clearTimeout(S.bupT);
-        S.bupT = setTimeout(() => { if (S.bup !== 'uploading') return; if (SIM.upErr) { SIM.upErr = false; S.bup = 'error'; } else { S.bup = 'done'; S.bfile = dv === 'pdf' ? 'receipt.pdf' : 'receipt.jpg'; flowEv('proof_ok'); } if (S.view === 'bt') render(); }, 1200); break;
+        S.bupT = setTimeout(() => { if (S.bup !== 'uploading') return; if (SIM.upErr) { SIM.upErr = false; S.bup = 'error'; flowEv('proof_error'); } else { S.bup = 'done'; S.bfile = dv === 'pdf' ? 'receipt.pdf' : 'receipt.jpg'; flowEv('proof_ok'); } if (S.view === 'bt') render(); }, 1200); break;
       case 'btview': S.bprev = true; break;
       case 'btvclose': S.bprev = false; break;
       case 'btsubmit': {
@@ -8328,7 +8330,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       // the QR timed out on their page: the order is still there, awaiting payment (no expiry on our side)
       case 'ppexpired': if (BIZ) { bizDeposit('pending'); break; } S.view = 'dep3'; resetD3('DepositStatusPending'); break;
       case 'ppdone': if (BIZ) { bizDeposit('processing'); flowEv('ptp_return'); break; } S.view = 'dep3'; resetD3('DepositStatus'); break;
-      case 'ppfail': S.view = 'dep3'; resetD3('DepositStatusFailed'); break;
+      // the payment failed on their page: the order is still there, awaiting payment (Deposit unsuccessful = back office rejected it)
+      case 'ppfail': if (BIZ) { bizDeposit('pending'); break; } S.view = 'dep3'; resetD3('DepositStatusPending'); break;
       case 'payagain': S.view = 'ptp'; resetPP(BIZ && S.intl ? 'PtpCashierIntl' : 'PtpCashier'); if (BIZ) S.ord = S.rec; flowEv('continue_payment'); break;
       case 'close': case 'newdep': case 'done': if (BIZ) { if (a === 'newdep') { S.view = 'dep1'; bizD1(); } else S.view = 'pos'; break; } S.view = 'dep1'; resetD1('Main'); break;
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
@@ -8431,7 +8434,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Thanh toán thành công / thất bại · PtpResult, PtpResultFailed', 'Tình huống tương ứng; hoặc bấm "Open Alipay"'],
     ['Chờ thanh toán, có "Continue payment" · DepositStatusPending', '<code>Nạp · trạng thái lệnh</code>, tình huống <code>DepositStatusPending</code>; hoặc bấm X ở trang chọn phương thức của Pass to Pay'],
     ['Đang xử lý (dòng Paid có logo) · DepositStatus', 'Tình huống <code>DepositStatus</code>; hoặc "Return to NextTrade" khi thanh toán thành công'],
-    ['Không thành công (back office reject, không có lý do nội bộ) · DepositStatusFailed', 'Tình huống <code>DepositStatusFailed</code>; hoặc "Return to NextTrade" khi thanh toán thất bại'],
+    ['Không thành công (back office reject, không có lý do nội bộ) · DepositStatusFailed', 'Tình huống <code>DepositStatusFailed</code> (chỉ khi back office reject lệnh). "Return to NextTrade" khi thanh toán thất bại → Awaiting payment'],
     ['Hoàn tất / Under review (dùng chung, không nhắc lý do) / đã hoàn tiền · DepositStatusSuccess, DepositStatusReview, DepositStatusRefunded', 'Tình huống tương ứng'],
     ['Lịch sử, tab All / Deposits / Withdrawals, bấm dòng mở chi tiết · History', '<code>Lịch sử</code>; hoặc Transaction History ở Position, nút lịch sử ở màn số tiền'],
     ['Chưa có giao dịch · HistoryEmpty', 'Tình huống <code>HistoryEmpty</code>'],
