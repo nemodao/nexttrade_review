@@ -266,6 +266,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     '[[Approve]]. Tick [[I have checked and confirmed that the company has received this payment from the client.]] and [[I agree to approve this deposit.]], then [[Confirm]].',
     '[[Approve]]。勾选 [[I have checked and confirmed that the company has received this payment from the client.]] 和 [[I agree to approve this deposit.]]，然后点击 [[Confirm]]。'];
 
+  // the receipt sits in the panel; the step ticks only after View full size (proof_view) too
+  const PROOF_SEE = ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]].', 'the receipt shows right in the panel, above [[More details]].', '回单直接显示在面板中，位于 [[More details]] 上方。'];
+  const PROOF_CLICK = ['click', '[[View full size]] để xem ảnh lớn.', '[[View full size]] to see it large.', '[[View full size]]，查看大图。'];
   // approving a bank transfer: always the received-payment tick, no comment box
   const BANK_APPROVE = ['click',
     '[[Approve]]. Tick [[I have checked and confirmed that the company has received this payment from the client.]], tick [[I agree to approve this deposit.]], rồi [[Confirm]].',
@@ -552,11 +555,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ]
         },
         steps: [
-          { at: 'rev', node: '26', act: 'open_case', id: 'D20261218000071', l: [
+          { at: 'rev', node: '26', act: 'open_case', also: 'proof_view', id: 'D20261218000071', l: [
             ['see', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]]。'],
             view('D20261218000071', 'Xiaoling WU', '1,000.00', 'Bank transfer, [[Pending review]]'),
             ['res', 'panel mở, biên lai ở trên cùng.', 'the panel opens, with the receipt at the top.', '面板打开，回单在最上方。'],
-            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。']] },
+            PROOF_SEE,
+            PROOF_CLICK] },
           { at: 'rev', node: '29', ro: 1, l: [
             ['', 'Người duyệt so biên lai với 5 tiêu chí:', 'The reviewer checks the receipt against the 5 criteria:', '审核员对照 5 项标准检查回单：'],
             ['ol',
@@ -608,10 +612,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['', '5 tiêu chí người duyệt dùng:', 'The 5 criteria the reviewer uses:', '审核员使用的 5 项标准：'],
             ['ol'].concat(CRIT_REV),
             ['', 'Node 32 là lúc bạn kết luận lệnh không duyệt được. Từ đây có 2 nhánh, đi lần lượt từ trên xuống.', 'Node 32 is where you conclude the order can\'t be approved. From here there are 2 branches; go through them in turn, top to bottom.', 'Node 32 是你判断订单无法批准的时刻。从这里分为 2 条分支，从上到下依次进行。']] },
-          { at: 'rev', node: '32', n: 'A1', br: 'A', act: 'open_case', id: 'D20261218000080', l: [
+          { at: 'rev', node: '32', n: 'A1', br: 'A', act: 'open_case', also: 'proof_view', id: 'D20261218000080', l: [
             ['', 'Giả sử Wei tạo lệnh rồi gửi lên một ảnh trắng.', 'Suppose Wei created an order and then uploaded a blank image.', '假设 Wei 创建订单后上传了一张空白图片。'],
             view('D20261218000080', 'Wei ZHANG', '500.00', '[[Pending review]]'),
-            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。'],
+            PROOF_SEE,
+            PROOF_CLICK,
             ['see', 'biên lai là một ảnh trắng, có chú thích "Blank image: no transfer details". Không có thông tin chuyển khoản nào, nên không đạt tiêu chí 2.', 'the receipt is a blank image with the caption "Blank image: no transfer details". There are no transfer details at all, so it fails criterion 2.', '回单是一张空白图片，附有说明 "Blank image: no transfer details"。没有任何转账信息，因此不符合标准 2。']] },
           { at: 'rev', node: '32 → 33', n: 'A2', act: 'reject', id: 'D20261218000080', l: [
             ['click', '[[Reject]], chọn nhóm [[Junk order]]. Ghi chú không bắt buộc. Tick rồi [[Confirm reject]].', '[[Reject]], choose the group [[Junk order]]. A note is optional. Tick the box, then [[Confirm reject]].', '[[Reject]]，选择分组 [[Junk order]]。备注可不填。勾选后点击 [[Confirm reject]]。'],
@@ -621,10 +626,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
               ['Tick các dòng trong bảng.', 'Bấm [[Reject]] trên thanh bulk, chọn một lý do chung.', 'Ở bảng tổng kết, sửa lý do từng dòng nếu cần, rồi tick và [[Confirm]].'],
               ['Tick the rows in the table.', 'Click [[Reject]] on the bulk bar and pick one shared reason.', 'In the summary table, change the reason for each row if needed, then tick the box and [[Confirm]].'],
               ['在表格中勾选各行。', '点击批量栏上的 [[Reject]]，选择一个共同理由。', '在汇总表中按需逐行修改理由，然后勾选并点击 [[Confirm]]。']] },
-          { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', id: 'D20261218000081', l: [
+          { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', also: 'proof_view', id: 'D20261218000081', l: [
             ['', 'Giả sử Jun chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Jun really sent money, but the receipt shows a different amount from the order.', '假设 Jun 确实转了钱，但回单上的金额与订单不同。'],
             view('D20261218000081', 'Jun LIN', '200.00', '[[Pending review]]'),
-            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。'],
+            PROOF_SEE,
+            PROOF_CLICK,
             ['see', 'biên lai thật, người chuyển LIN JUN, nhưng ghi [[180.00 USD]]. Không đạt tiêu chí 3.', 'a real receipt from the sender LIN JUN, but it shows [[180.00 USD]]. It fails criterion 3.', '真实的回单，汇款人为 LIN JUN，但金额为 [[180.00 USD]]。不符合标准 3。'],
             ['', '[[Chưa bấm Reject.]] Khách có chuyển tiền thật, nên phải điều tra trước (node 38).', '[[Don\'t click Reject yet.]] The client really sent money, so you have to investigate first (node 38).', '[[先不要点击 Reject。]]客户确实转了钱，所以必须先调查（node 38）。']] },
           { at: 'out', ax: 'bank', node: '38', n: 'B2', tr: ['Bạn mở sao kê tài khoản nhận của công ty để đối chiếu.', 'You open the statement of the company\'s receiving account to check.', '你打开公司收款账户的流水进行核对。'], sim: { a: 'bank' , row: 'BNK-20261218-5521' },
@@ -794,7 +800,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
   // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement, MT5 account history), over the back office pane
   // Pass to Pay refunds (this page only): Refund on a row → a confirm box → the row reads Refunded · PTP-R-xxxx
-  let refunded = new Set(PRE_RF), rfAsk = null;
+  let refunded = new Set(PRE_RF), rfAsk = null, got = {};   // got: actions seen so far by steps that need two
   const rfId = row => 'PTP-R-' + row.slice(-4);
   function refundBox() {
     if (!rfAsk) return '';
@@ -941,7 +947,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -980,7 +986,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (st[i].simKeep || done.has(i)) { render(); return; }
       upTo(i); tick(i); toCur(); return;
     }
-    const i = st.findIndex((s, k) => !done.has(k) && s.act === m.action && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n))); if (i < 0) return;
+    const i = st.findIndex((s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n))); if (i < 0) return;
+    if (st[i].also) {   // a step with two actions ticks only when both have happened (e.g. View, then View full size)
+      (got[i] = got[i] || new Set()).add(m.action);
+      if (!(got[i].has(st[i].act) && got[i].has(st[i].also))) return;
+    }
     if (st[i].sim && !OWN[st[i].sim.a] && !st[i].simKeep) simDone.add(i);
     upTo(i); tick(i); toCur();
   });
