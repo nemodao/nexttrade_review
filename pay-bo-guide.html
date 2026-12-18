@@ -297,11 +297,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       ['12 Dec 2026, 09:05', '77081930', 'Balance', 'Deposit D20261212000011', '+500.00'],
       ['10 Dec 2026, 14:22', '77070218', 'Balance', 'Deposit D20261210000007', '+100.00']
     ] },
-    // the simulated company bank statement (flow 8 B2, flow 9 step 1): [Date, Reference, Description, Sender, Credit (USD)]; the step's sim.row is highlighted
+    // the simulated company bank statement (flow 8 B2): [Date, Reference, Description, Sender, Credit (USD)]; the step's sim.row is highlighted
     bank: [
       ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 8800339', 'LIN JUN', '180.00'],
       ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 8800331', 'WU XIAOLING', '1,000.00'],
-      ['18 Dec 2026, 09:36', 'BNK-20261218-6630', '100343 8800343', 'SUN MEI', '300.00'],
       ['18 Dec 2026, 08:02', 'BNK-20261218-5430', 'Interest credit', '—', '3.12']
     ],
     cases: {
@@ -581,9 +580,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
       l8: {
         end: end(
-          ['Trên thực tế, có 2 kiểu lệnh không duyệt được, và cách xử lý rất khác nhau: lệnh rác thì reject ngay, còn lệnh chưa đạt tiêu chí thì phải điều tra trước.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 9, để xem cách xử lý khi tiền đã về công ty mà không có lệnh nạp nào.', END_SURE[0]],
-          ['In real life, there are 2 kinds of orders that can\'t be approved, and they\'re handled very differently: a junk order is rejected right away, while an order that doesn\'t meet the criteria has to be investigated first.', 'Next, go back to the Canvas and carry on with flow 9, to see what to do when money has reached the company without any deposit order.', END_SURE[1]],
-          ['实际上，有 2 类订单无法批准，处理方式截然不同：垃圾订单直接拒绝，而未达标准的订单需要先调查。', '接下来，请返回 Canvas，继续流程 9，看看钱已到公司却没有任何入金订单时该如何处理。', END_SURE[2]]),
+          ['Trên thực tế, có 2 kiểu lệnh không duyệt được, và cách xử lý rất khác nhau: lệnh rác thì reject ngay, còn lệnh chưa đạt tiêu chí thì phải điều tra trước.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 9, để xem cách tạo lệnh nạp thủ công cho khách.', END_SURE[0]],
+          ['In real life, there are 2 kinds of orders that can\'t be approved, and they\'re handled very differently: a junk order is rejected right away, while an order that doesn\'t meet the criteria has to be investigated first.', 'Next, go back to the Canvas and carry on with flow 9, to see how to create a deposit order by hand for a client.', END_SURE[1]],
+          ['实际上，有 2 类订单无法批准，处理方式截然不同：垃圾订单直接拒绝，而未达标准的订单需要先调查。', '接下来，请返回 Canvas，继续流程 9，看看如何为客户手动创建入金订单。', END_SURE[2]]),
         name: ['Luồng 8 · Duyệt tay: Reject', 'Flow 8 · Manual review: Reject', '流程 8 · 人工审核：Reject'],
         nodes: ['Node 26 · 29 · 32, rồi 33 hoặc 38', 'Node 26 · 29 · 32, then 33 or 38', 'Node 26 · 29 · 32，之后 33 或 38'],
         sub: 'D20261218000080',
@@ -651,66 +650,45 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       },
       l9: {
         end: end(
-          ['Trên thực tế, có lúc tiền đã về công ty mà không có lệnh nạp nào đi kèm. Khi đó nhân viên tạo lệnh thay khách. Lệnh này vẫn phải được duyệt theo đủ 5 tiêu chí, như mọi lệnh khác.', 'Luồng này giúp bạn biết khi nào được tạo lệnh tay: chỉ khi đã tìm mà không có lệnh nào khớp. Có lệnh khớp thì duyệt lệnh đó, không tạo thêm, để không cộng tiền 2 lần.', 'Đây là luồng cuối. Bạn đã đi đủ các luồng, nên đã cover 100% các case cơ bản sẽ gặp ở Deposit.', 'Hãy quay lại Canvas nếu muốn xem lại sơ đồ, hoặc thử lại một luồng bất kỳ.'],
-          ['In real life, money sometimes reaches the company with no deposit order behind it. Staff then create the order for the client. That order still has to be reviewed against all 5 criteria, like any other order.', 'This flow shows you when you may create an order by hand: only after you\'ve searched and found no matching order. If there is a matching order, approve that one and don\'t create another, so the money isn\'t credited twice.', 'This is the last flow. You\'ve been through all the flows, so you\'ve covered 100% of the basic cases you\'ll meet in Deposit.', 'Go back to the Canvas if you\'d like to look at the diagram again, or try any flow again.'],
-          ['实际上，有时钱已到公司，却没有任何对应的入金订单。这时员工会替客户创建订单。这笔订单仍需按全部 5 项标准审核，和其他订单一样。', '这个流程让你了解何时可以手动创建订单：只有在搜索后没有任何匹配订单时。有匹配订单就审核那笔订单，不要再创建，以免重复入账。', '这是最后一个流程。你已走完所有流程，覆盖了 Deposit 中会遇到的 100% 基本情况。', '如果想再看一遍流程图，或重新体验任意流程，请返回 Canvas。']),
+          ['Trên thực tế, lệnh nạp tạo tay vẫn phải được duyệt như mọi lệnh khác, rồi tiền mới vào tài khoản MT5 của khách.', 'Luồng này giúp bạn biết cách tạo một lệnh nạp thủ công cho khách trong hệ thống.', 'Đây là luồng cuối. Bạn đã đi đủ các luồng, nên đã cover 100% các case cơ bản sẽ gặp ở Deposit.', 'Hãy quay lại Canvas nếu muốn xem lại sơ đồ, hoặc thử lại một luồng bất kỳ.'],
+          ['In real life, a deposit order created by hand still has to be approved like any other order before the money goes into the client\'s MT5 account.', 'This flow shows you how to create a deposit order by hand for a client in the system.', 'This is the last flow. You\'ve been through all the flows, so you\'ve covered 100% of the basic cases you\'ll meet in Deposit.', 'Go back to the Canvas if you\'d like to look at the diagram again, or try any flow again.'],
+          ['实际上，手动创建的入金订单仍需像其他订单一样经过审核，钱才会进入客户的 MT5 账户。', '这个流程让你了解如何在系统中为客户手动创建入金订单。', '这是最后一个流程。你已走完所有流程，覆盖了 Deposit 中会遇到的 100% 基本情况。', '如果想再看一遍流程图，或重新体验任意流程，请返回 Canvas。']),
         name: ['Luồng 9 · Tạo lệnh nạp thủ công', 'Flow 9 · Create a deposit by hand', '流程 9 · 手动创建入金订单'],
         nodes: ['Node 41 · 23 · 26 · 29 · 31 · 34', 'Node 41 · 23 · 26 · 29 · 31 · 34', 'Node 41 · 23 · 26 · 29 · 31 · 34'],
         list: '#/payments/deposits?demo=1&view=all',   // no order yet: the whole list
         intro: {
           sit: [
-            ['Khách đã chuyển tiền vào tài khoản ngân hàng của công ty, nhưng trong hệ thống không có lệnh nạp nào cho khoản tiền này.', ['Ví dụ: khách chuyển khoản thẳng theo thông tin đã lưu từ lần trước, không tạo lệnh trên app, rồi gửi biên lai cho bộ phận hỗ trợ.'], 'Tiền đã về công ty thì phải vào tài khoản MT5 của khách. Không có lệnh để duyệt, nên nhân viên tạo lệnh thay khách.', 'Lệnh tạo tay [[không được cộng tiền ngay]]. Lệnh vào hàng chờ duyệt, và phải qua đủ 5 tiêu chí như mọi lệnh khác.'],
-            ['The client has sent money to the company\'s bank account, but there is no deposit order in the system for it.', ['For example: the client transferred straight to the details saved from last time, without creating an order in the app, then sent the receipt to support.'], 'Once the money has reached the company, it has to go into the client\'s MT5 account. There\'s no order to approve, so staff create one for the client.', 'An order created by hand [[isn\'t credited right away]]. It goes into the review queue and has to pass all 5 criteria, like any other order.'],
-            ['客户已向公司银行账户转账，但系统中没有这笔钱的入金订单。', ['例如：客户按上次保存的信息直接转账，没有在 app 中创建订单，然后把回单发给了客服。'], '钱已到公司，就必须进入客户的 MT5 账户。没有订单可审核，因此由员工替客户创建订单。', '手动创建的订单[[不会立即入账]]。订单进入待审核队列，和其他订单一样必须通过全部 5 项标准。']
+            ['Trong một trường hợp nào đó, chúng ta muốn tạo lệnh nạp tiền thủ công trong hệ thống cho khách hàng. Đây là cách tạo.'],
+            ['Sometimes we want to create a deposit order by hand in the system for a client. This is how.'],
+            ['在某些情况下，我们需要在系统中为客户手动创建入金订单。下面是创建方法。']
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Mei SUN:', 'Đối chiếu sao kê ngân hàng công ty.', 'Tìm lệnh của khách trong Deposits, và thấy không có lệnh nào.', 'Tạo lệnh nạp thủ công.', 'Duyệt lệnh, xem tiền vào MT5.'],
-            ['You play Payment staff, with the sample client Mei SUN:', 'Check the company bank statement.', 'Search Deposits for the client\'s order, and find there is none.', 'Create a deposit order by hand.', 'Approve the order and see the money go into MT5.'],
-            ['你扮演 Payment staff，示例客户为 Mei SUN：', '核对公司银行流水。', '在 Deposits 中查找客户的订单，发现没有任何订单。', '手动创建入金订单。', '审核订单，查看资金进入 MT5。']
+            ['Bạn đóng vai Payment staff, tạo lệnh cho khách mẫu Mei SUN:', 'Tạo lệnh nạp thủ công.', 'Xác nhận tạo lệnh.', 'Duyệt lệnh, xem tiền vào MT5.'],
+            ['You play Payment staff and create an order for the sample client Mei SUN:', 'Create a deposit order by hand.', 'Confirm the new order.', 'Approve the order and see the money go into MT5.'],
+            ['你扮演 Payment staff，为示例客户 Mei SUN 创建订单：', '手动创建入金订单。', '确认创建订单。', '审核订单，查看资金进入 MT5。']
           ]
         },
         steps: [
-          { at: 'out', ax: 'bank', node: '41', tr: ['Bộ phận hỗ trợ chuyển cho bạn biên lai của Mei. Bạn mở sao kê tài khoản nhận của công ty để đối chiếu.', 'Support forwards you Mei\'s receipt. You open the statement of the company\'s receiving account to check.', '客服把 Mei 的回单转给你。你打开公司收款账户的流水进行核对。'],
-            sim: { a: 'bank', row: 'BNK-20261218-6630' }, closeTick: 1,
-            s: ['mở sao kê ngân hàng công ty', 'open the company bank statement', '打开公司银行流水'],
-            sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng của Mei được tô nổi.', 'Opens a simulated company bank statement on the right, with Mei\'s row highlighted.', '在右侧打开模拟的公司银行流水，Mei 的那一行会高亮显示。'], l: [
-            ['sim'],
-            ['see', 'dòng nhận [[300.00 USD]] từ [[SUN MEI]], nội dung "[[100343 8800343]]", mã [[BNK-20261218-6630]].', 'a line receiving [[300.00 USD]] from [[SUN MEI]], description "[[100343 8800343]]", reference [[BNK-20261218-6630]].', '一笔来自 [[SUN MEI]] 的 [[300.00 USD]] 入账，附言 "[[100343 8800343]]"，编号 [[BNK-20261218-6630]]。'],
-            ['res', 'tiền đã về thật. Nội dung chuyển khoản cho biết tiền của khách 100343, nạp vào tài khoản MT5 8800343.', 'the money really has arrived. The transfer description says it\'s client 100343\'s money, for MT5 account 8800343.', '钱确实已到账。转账附言表明这是客户 100343 的钱，要入金到 MT5 账户 8800343。']],
-            note: ['Đóng sao kê để sang bước tiếp.', 'Close the statement to go to the next step.', '关闭流水即可进入下一步。'] },
-          { at: 'bo', node: '41', tr: BO_BACK, act: 'search', srch: { q: '100343', n: 0 }, l: [
-            ['', 'Trước khi tạo lệnh, bạn phải tìm xem khách đã có lệnh nào cho khoản tiền này chưa.', 'Before you create an order, you must check whether the client already has an order for this money.', '在创建订单之前，你必须先查一下客户是否已经有这笔钱的订单。'],
-            ['see', '[[Deposits]].', '[[Deposits]].', '[[Deposits]]。'],
-            ['do', 'gõ [[100343]] vào ô tìm kiếm, bấm [[Apply]].', 'type [[100343]] in the search box and click [[Apply]].', '在搜索框中输入 [[100343]]，点击 [[Apply]]。', '100343'],
-            ['res', 'bảng hiện "No deposits match". Không có lệnh nào để duyệt, nên bạn tạo lệnh mới.', 'the table shows "No deposits match". There\'s no order to approve, so you create a new one.', '表格显示 "No deposits match"。没有可审核的订单，因此你要创建新订单。']],
-            note: ['Nếu tìm thấy một lệnh khớp, thì duyệt lệnh đó, [[không tạo thêm lệnh]], để không cộng tiền 2 lần.', 'If you find a matching order, approve that one and [[don\'t create another]], so the money isn\'t credited twice.', '如果找到匹配的订单，就审核那笔订单，[[不要再创建订单]]，以免重复入账。'] },
           { at: 'bo', node: '41', act: 'create_review', l: [
+            ['see', '[[Deposits]].', '[[Deposits]].', '[[Deposits]]。'],
             ['click', '[[Create deposit]] trên hàng tiêu đề trang.', '[[Create deposit]] in the page header.', '页面标题栏中的 [[Create deposit]]。'],
             ['res', 'form [[Create deposit]] mở.', 'the [[Create deposit]] form opens.', '[[Create deposit]] 表单打开。'],
             ['do', 'nhập [[Client ID]] [[100343]], bấm [[Verify]].', 'enter the [[Client ID]] [[100343]] and click [[Verify]].', '输入 [[Client ID]] [[100343]]，点击 [[Verify]]。', '100343'],
             ['res', 'form hiện "Mei SUN · MT5 8800343".', 'the form shows "Mei SUN · MT5 8800343".', '表单显示 "Mei SUN · MT5 8800343"。'],
             ['do', 'điền các ô còn lại:', 'fill in the other fields:', '填写其余字段：'],
             ['ul',
-              ['[[To account]]: [[Real 8800343]].', '[[Amount received (USD)]]: [[300.00]].', '[[Method]]: [[Bank transfer]].', '[[External ID (optional)]]: [[BNK-20261218-6630]] (mã trên sao kê).', '[[Payer name]]: [[SUN MEI]].', '[[Proof of payment (required)]]: bấm [[Upload image or PDF]].', '[[Remark (optional)]]: "Client transferred without a deposit order. Receipt sent to support."'],
-              ['[[To account]]: [[Real 8800343]].', '[[Amount received (USD)]]: [[300.00]].', '[[Method]]: [[Bank transfer]].', '[[External ID (optional)]]: [[BNK-20261218-6630]] (the reference on the statement).', '[[Payer name]]: [[SUN MEI]].', '[[Proof of payment (required)]]: click [[Upload image or PDF]].', '[[Remark (optional)]]: "Client transferred without a deposit order. Receipt sent to support."'],
-              ['[[To account]]：[[Real 8800343]]。', '[[Amount received (USD)]]：[[300.00]]。', '[[Method]]：[[Bank transfer]]。', '[[External ID (optional)]]：[[BNK-20261218-6630]]（流水上的编号）。', '[[Payer name]]：[[SUN MEI]]。', '[[Proof of payment (required)]]：点击 [[Upload image or PDF]]。', '[[Remark (optional)]]："Client transferred without a deposit order. Receipt sent to support."']],
+              ['[[To account]]: [[Real 8800343]].', '[[Amount received (USD)]]: [[300.00]].', '[[Method]]: [[Bank transfer]].', '[[External ID (optional)]]: [[BNK-20261218-6630]].', '[[Payer name]]: [[SUN MEI]].', '[[Proof of payment (required)]]: bấm [[Upload image or PDF]].', '[[Remark (optional)]]: "Manual deposit."'],
+              ['[[To account]]: [[Real 8800343]].', '[[Amount received (USD)]]: [[300.00]].', '[[Method]]: [[Bank transfer]].', '[[External ID (optional)]]: [[BNK-20261218-6630]].', '[[Payer name]]: [[SUN MEI]].', '[[Proof of payment (required)]]: click [[Upload image or PDF]].', '[[Remark (optional)]]: "Manual deposit."'],
+              ['[[To account]]：[[Real 8800343]]。', '[[Amount received (USD)]]：[[300.00]]。', '[[Method]]：[[Bank transfer]]。', '[[External ID (optional)]]：[[BNK-20261218-6630]]。', '[[Payer name]]：[[SUN MEI]]。', '[[Proof of payment (required)]]：点击 [[Upload image or PDF]]。', '[[Remark (optional)]]："Manual deposit."']],
             ['click', '[[Create]].', '[[Create]].', '[[Create]]。']] },
           { at: 'bo', node: '41 → 23 → 26', act: 'create_record', l: [
             ['see', 'form khoá lại để bạn xem lần cuối, chân form có ô tick.', 'the form locks so you can look it over one last time, with a tick box at the bottom.', '表单锁定，供你最后检查一遍，表单底部有一个勾选框。'],
             ['click', 'tick [[I agree to create this deposit.]], rồi [[Confirm]].', 'tick [[I agree to create this deposit.]], then [[Confirm]].', '勾选 [[I agree to create this deposit.]]，然后点击 [[Confirm]]。'],
             ['res', 'có lệnh mới của Mei ở [[Pending review]], ghi "Created by" là bạn. Panel mở lệnh mới.', 'a new order for Mei appears at [[Pending review]], with you as "Created by". The panel opens the new order.', '出现一笔 Mei 的新订单，状态为 [[Pending review]]，"Created by" 为你。面板打开新订单。'],
-            ['', 'Lệnh tạo tay đi vào đúng hàng chờ duyệt mà lệnh chuyển khoản của khách vẫn vào.', 'An order created by hand goes into the same review queue as clients\' own bank transfer orders.', '手动创建的订单进入的，正是客户自己的银行转账订单所进入的那个待审核队列。']] },
-          { at: 'bo', node: '29', ro: 1, l: [
-            ['', 'Người duyệt kiểm lệnh tạo tay theo đúng 5 tiêu chí:', 'The reviewer checks an order created by hand against the same 5 criteria:', '审核员按同样的 5 项标准检查手动创建的订单：'],
-            ['ol',
-              ['[[Khớp lệnh:]] nội dung chuyển khoản "100343 8800343" trỏ đúng Mei và tài khoản 8800343.', '[[Đã nhận tiền:]] sao kê có dòng nhận 300.00 USD.', '[[Số USD nhận:]] [[300.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[SUN MEI]], khớp tên KYC.', '[[Mã giao dịch:]] BNK-20261218-6630 chưa dùng cho lệnh khác.'],
-              ['[[Order match:]] the transfer description "100343 8800343" points to Mei and account 8800343.', '[[Money received:]] the statement has a line receiving 300.00 USD.', '[[USD received:]] [[300.00 USD]], matching the order.', '[[Payer name:]] [[SUN MEI]], matching the KYC name.', '[[Transaction ID:]] BNK-20261218-6630 hasn\'t been used for another order.'],
-              ['[[订单匹配：]]转账附言 "100343 8800343" 指向 Mei 和账户 8800343。', '[[已收款：]]流水中有一笔 300.00 USD 的入账。', '[[收到的 USD 金额：]][[300.00 USD]]，与订单一致。', '[[付款人姓名：]][[SUN MEI]]，与 KYC 姓名一致。', '[[交易编号：]]BNK-20261218-6630 未被其他订单使用。']],
-            ['res', 'đạt cả 5.', 'it meets all 5.', '全部 5 项都通过。'],
-            ['', 'Ai có quyền duyệt nạp đều duyệt được lệnh này, kể cả người vừa tạo.', 'Anyone with permission to approve deposits can approve this order, including the person who just created it.', '任何有入金审核权限的人都可以审核这笔订单，包括刚创建它的人。']] },
-          { at: 'bo', node: '31 → 34', act: 'approve', l: [
+            ['', 'Lệnh tạo tay [[không được cộng tiền ngay]]. Lệnh vào hàng chờ duyệt như mọi lệnh khác.', 'An order created by hand [[isn\'t credited right away]]. It goes into the review queue like any other order.', '手动创建的订单[[不会立即入账]]。订单和其他订单一样进入待审核队列。']] },
+          { at: 'bo', node: '29 → 31 → 34', act: 'approve', l: [
+            ['', 'Ai có quyền duyệt nạp đều duyệt được lệnh này, kể cả người vừa tạo.', 'Anyone with permission to approve deposits can approve this order, including the person who just created it.', '任何有入金审核权限的人都可以审核这笔订单，包括刚创建它的人。'],
             BANK_APPROVE,
-            BANK_WHY,
             ['res', 'lệnh thành [[Approved]], rồi [[Credited]]: hệ thống cộng [[300.00 USD]] vào MT5 [[8800343]]. Panel hiện số dư trước và sau. Mei nhận email.', 'the order becomes [[Approved]], then [[Credited]]: the system credits [[300.00 USD]] to MT5 [[8800343]]. The panel shows the balance before and after. Mei gets an email.', '订单变为 [[Approved]]，随后变为 [[Credited]]：系统将 [[300.00 USD]] 入账到 MT5 [[8800343]]。面板显示入账前后的余额。Mei 收到邮件。']] }
         ]
       }
