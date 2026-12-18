@@ -90,6 +90,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-end h2 { margin: 0 0 8px; font-size: 16px; line-height: 22px; font-weight: 700; color: #fff; }
 .pb-end p { margin: 0; color: #C7EEF5; }
 .pb-end p + p { margin-top: 8px; }
+/* Back to canvas: the box's main button; it closes this tab (the canvas tab is still open behind it) */
+.pb-end .bo-next { margin-top: 14px; }
+.pb-end .pb-closed { margin-top: 8px; font-size: 13px; line-height: 18px; color: #C7EEF5; }
 .bo-view { flex: 1; min-width: 0; display: flex; position: relative; height: calc(100vh - 57px); }
 .bo-view iframe { flex: 1; border: 0; background: #fff; }
 .bo-ph { flex: 1; display: grid; place-items: center; padding: 40px; }
@@ -153,7 +156,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 <script>const CRM_READY = true;</script>
 <script>// Deposit back office guide (pay-bo-guide.html?case=l4 … l8): how Payment staff handle each deposit flow in the back office.
 // Every text is [vi, en, zh]; on-screen labels stay in English in every language. [[…]] = bold (a button, a label, a sample value).
-// A case: name, nodes (the canvas nodes it covers), sub (the order the CRM demo is preset on), intro { sit, do }, steps,
+// A case: name, nodes (the canvas nodes it covers), sub (the order the CRM demo is preset on), intro { sit, do }, end (its KT box), steps,
 // and for flow 8 the branch titles (br). intro.sit: [[vi paras], [en paras], [zh paras]]; a para is a string or
 // an array (a bullet list). intro.do: the lead line, then the numbered tasks.
 // A step: at = where it happens (bo: Payment staff, rev: the reviewer, psp: the Pass to Pay admin portal (simulated),
@@ -210,6 +213,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     '[[Approve]]. Enter the reason: "' + r + '". ' + CONFIRM[1] + (more ? ' ' + more[1] : ''),
     '[[Approve]]。填写理由："' + r + '"。' + CONFIRM[2] + (more ? more[2] : ''), r];
 
+  // the end box (KT), one per flow, after Nemo's flow 1 model: done → what happens in real life → what this flow taught → where next → reassurance
+  const END_H = ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已体验完此流程。'];
+  const END_SURE = ['Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit.',
+    'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Deposit.',
+    '请放心，走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。'];
+  const end = (vi, en, zh) => ({ h: END_H, p: [vi, en, zh] });
   window.NT_PBO = {
     // the CRM demo opens on the Deposits list (Needs action; flows 4 and 6 on All, `list` on the case); an order's own link is for &step=n
     crm: { base: 'crm-demo/index.html', ready: CRM_READY, list: '#/payments/deposits?demo=1', order: '#/payments/deposits/{id}?demo=1' },
@@ -225,16 +234,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 · 8800331', 'WU XIAOLING', '1,000.00'],
       ['18 Dec 2026, 08:02', 'BNK-20261218-5430', 'Interest credit', '—', '3.12']
     ],
-    end: {
-      h: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已体验完此流程。'],
-      p: [
-        ['Chúng tôi chia trải nghiệm theo từng cụm hành động, để bạn đi đủ 100% tình huống mà không sót.', 'Hãy quay lại sơ đồ canvas Nạp tiền và bấm nút trải nghiệm tiếp theo.', 'Muốn thử lại luồng này: tải lại trang. Mọi tình huống giả lập sẽ về ban đầu.'],
-        ['We split the experience into groups of actions, so you go through 100% of the cases without missing any.', 'Go back to the Deposit canvas and click the next experience button.', 'To try this flow again, reload the page. Every simulated case goes back to the start.'],
-        ['我们按操作分组拆分体验，让你完整走完 100% 的情况，不遗漏任何一个。', '请返回入金 canvas 流程图，点击下一个体验按钮。', '想重新体验此流程：刷新页面。所有模拟情况都会恢复到初始状态。']
-      ]
-    },
     cases: {
       l4: {
+        end: end(
+          ['Trên thực tế, hệ thống không tự phát hiện được lỗi này. Thường khách sẽ phàn nàn, hoặc nhân viên thấy bất thường khi đối chiếu số liệu trên trang quản trị của Pass to Pay.', 'Luồng này giúp bạn biết cách tra giao dịch trên Pass to Pay, rồi duyệt tay lệnh cũ, hoặc tạo lệnh mới theo đúng số tiền khách đã trả.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 5.', END_SURE[0]],
+          ['In real life, the system can\'t spot this error on its own. Usually the client complains, or staff notice something odd when they reconcile the numbers in the Pass to Pay admin portal.', 'This flow shows you how to look up a transaction on Pass to Pay, then approve the old order by hand, or create a new order for the amount the client actually paid.', 'Next, go back to the Canvas and carry on with flow 5.', END_SURE[1]],
+          ['实际上，系统无法自行发现这个错误。通常是客户投诉，或员工在 Pass to Pay 管理后台对账时发现异常。', '这个流程让你了解如何在 Pass to Pay 上查询交易，然后手动批准原订单，或按客户实际支付的金额创建新订单。', '接下来，请返回 Canvas，继续流程 5。', END_SURE[2]]),
         name: ['Luồng 4 · Thanh toán thành công nhưng hệ thống không nhận được dữ liệu', 'Flow 4 · Paid, but the system never got the payment data', '流程 4 · 付款成功，但系统未收到付款数据'],
         nodes: ['Node 22 · 37 · 38 · 31 · 34 · 36, nhánh 40', 'Node 22 · 37 · 38 · 31 · 34 · 36, branch 40', 'Node 22 · 37 · 38 · 31 · 34 · 36，分支 40'],
         sub: 'D20261218000042',
@@ -308,6 +313,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       },
 
       l5: {
+        end: end(
+          ['Trên thực tế, phần lớn lệnh Pass to Pay đạt đủ 5 tiêu chí và được hệ thống tự duyệt. Chỉ lệnh trượt tiêu chí mới cần nhân viên xem.', 'Luồng này giúp bạn biết cách đọc tiêu chí bị trượt, điều tra trên Pass to Pay, rồi quyết định duyệt hay reject.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 6.', END_SURE[0]],
+          ['In real life, most Pass to Pay orders meet all 5 criteria and the system approves them on its own. Only orders that fail a criterion need staff to look at them.', 'This flow shows you how to read the failed criterion, investigate on Pass to Pay, then decide whether to approve or reject.', 'Next, go back to the Canvas and carry on with flow 6.', END_SURE[1]],
+          ['实际上，大多数 Pass to Pay 订单都满足全部 5 项标准，由系统自动批准。只有未通过标准的订单才需要员工查看。', '这个流程让你了解如何查看未通过的标准，在 Pass to Pay 上调查，然后决定批准还是拒绝。', '接下来，请返回 Canvas，继续流程 6。', END_SURE[2]]),
         name: ['Luồng 5 · Validate tự động thất bại', 'Flow 5 · Automatic validation fails', '流程 5 · 自动校验失败'],
         nodes: ['Node 24 · 28 · 30 · 38, rồi 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38, then 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38，之后 31 · 34 · 36 / 40'],
         sub: 'D20261218000051',
@@ -356,6 +365,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       },
 
       l6: {
+        end: end(
+          ['Trên thực tế, đây là trường hợp thường gặp nhất: hệ thống tự duyệt và tự cộng tiền, nhân viên không phải làm gì.', 'Luồng này giúp bạn biết lúc nào phải ra tay: khi cộng tiền vào MT5 bị lỗi và lệnh thành Incident.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 7, để xem nhân viên duyệt tay lệnh chuyển khoản.', END_SURE[0]],
+          ['In real life, this is the most common case: the system approves the order and credits the money on its own, and staff don\'t need to do anything.', 'This flow shows you when you need to step in: when crediting MT5 fails and the order becomes an Incident.', 'Next, go back to the Canvas and carry on with flow 7, to see staff review a bank transfer order by hand.', END_SURE[1]],
+          ['实际上，这是最常见的情况：系统自动批准并自动入账，员工无需任何操作。', '这个流程让你了解何时需要介入：当 MT5 入账失败、订单变为 Incident 时。', '接下来，请返回 Canvas，继续流程 7，看看员工如何手动审核银行转账订单。', END_SURE[2]]),
         name: ['Luồng 6 · Validate tự động thành công', 'Flow 6 · Automatic validation passes', '流程 6 · 自动校验通过'],
         nodes: ['Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38'],
         sub: 'D20261218000060',
@@ -396,6 +409,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       },
 
       l7: {
+        end: end(
+          ['Trên thực tế, lệnh chuyển khoản không được hệ thống tự duyệt. Nhân viên phải tự kiểm biên lai theo đúng 5 tiêu chí mà máy dùng cho Pass to Pay.', 'Luồng này giúp bạn biết cách kiểm đủ 5 tiêu chí rồi Approve.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 8, để xem khi nào phải Reject.', END_SURE[0]],
+          ['In real life, the system doesn\'t approve bank transfer orders on its own. Staff check the receipt themselves against the same 5 criteria the system uses for Pass to Pay.', 'This flow shows you how to check all 5 criteria, then Approve.', 'Next, go back to the Canvas and carry on with flow 8, to see when you have to Reject.', END_SURE[1]],
+          ['实际上，系统不会自动批准银行转账订单。员工需要按照系统检查 Pass to Pay 时所用的同样 5 项标准，亲自核对回单。', '这个流程让你了解如何核对全部 5 项标准，然后批准（Approve）。', '接下来，请返回 Canvas，继续流程 8，看看什么时候必须拒绝（Reject）。', END_SURE[2]]),
         name: ['Luồng 7 · Duyệt tay: Approve', 'Flow 7 · Manual review: Approve', '流程 7 · 人工审核：Approve'],
         nodes: ['Node 26 · 29 · 31 · 34 · 36', 'Node 26 · 29 · 31 · 34 · 36', 'Node 26 · 29 · 31 · 34 · 36'],
         sub: 'D20261218000071',
@@ -437,6 +454,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       },
 
       l8: {
+        end: end(
+          ['Trên thực tế, có 2 kiểu lệnh không duyệt được, và cách xử lý rất khác nhau: lệnh rác thì reject ngay, còn lệnh chưa đạt tiêu chí thì phải điều tra trước.', 'Đây là luồng cuối. Bạn đã đi đủ các luồng, nên đã cover 100% các case cơ bản sẽ gặp ở Deposit.', 'Hãy quay lại Canvas nếu muốn xem lại sơ đồ, hoặc thử lại một luồng bất kỳ.'],
+          ['In real life, there are 2 kinds of orders that can\'t be approved, and they\'re handled very differently: a junk order is rejected right away, while an order that doesn\'t meet the criteria has to be investigated first.', 'This is the last flow. You\'ve been through all the flows, so you\'ve covered 100% of the basic cases you\'ll meet in Deposit.', 'Go back to the Canvas if you\'d like to look at the diagram again, or try any flow again.'],
+          ['实际上，有 2 类订单无法批准，处理方式截然不同：垃圾订单直接拒绝，而未达标准的订单需要先调查。', '这是最后一个流程。你已走完所有流程，覆盖了 Deposit 中会遇到的 100% 基本情况。', '如果想再看一遍流程图，或重新体验任意流程，请返回 Canvas。']),
         name: ['Luồng 8 · Duyệt tay: Reject', 'Flow 8 · Manual review: Reject', '流程 8 · 人工审核：Reject'],
         nodes: ['Node 26 · 29 · 32, rồi 33 hoặc 38', 'Node 26 · 29 · 32, then 33 or 38', 'Node 26 · 29 · 32，之后 33 或 38'],
         sub: 'D20261218000080',
@@ -543,13 +564,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
     phT: ['Bản demo CRM (trang Deposits) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái và mở thử trang Pass to Pay hay sao kê ngân hàng mô phỏng.', 'The CRM demo (the Deposits page) will show here. Meanwhile you can read the steps on the left and open the simulated Pass to Pay portal or bank statement.', 'CRM 演示（Deposits 页面）将显示在这里。在此之前，你可以阅读左侧的步骤，并打开模拟的 Pass to Pay 后台或银行流水。'],
     close: ['Đóng', 'Close', '关闭'],
+    back: ['Quay lại canvas', 'Back to canvas', '返回 canvas'],
+    backNo: ['Hãy đóng tab này để quay lại canvas.', 'Close this tab to go back to the canvas.', '请关闭此标签页，返回 canvas。'],
     simFoot: ['Màn hình mô phỏng với dữ liệu mẫu, chỉ dùng cho bản trải nghiệm này.', 'Simulated screen with sample data, for this walkthrough only.', '模拟页面，使用示例数据，仅用于本次体验。']
   };
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
   const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
   const C = D.cases[cs], N = C.steps.length;
-  let done = new Set(), simDone = new Set(), cur = 0, simErr = -1, ov = null;
+  let done = new Set(), simDone = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
   // would be by then (preset), then opens the order that step is about (none yet → the Deposits list)
   const st0 = parseInt(q.get('step') || h.get('step'), 10);
@@ -669,7 +692,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       intro(C.intro) +
       '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
       steps(allDone) +
-      (allDone ? '<div class="pb-end" id="pb-end" role="status"><h2>' + esc(D.end.h[L()]) + '</h2>' + D.end.p[L()].map(x => '<p>' + md(x) + '</p>').join('') + '</div>' : '') +
+      (allDone ? '<div class="pb-end" id="pb-end" role="status"><h2>' + esc(C.end.h[L()]) + '</h2>' + C.end.p[L()].map(x => '<p>' + md(x) + '</p>').join('') +
+        '<button type="button" class="bo-next" id="pb-back">' + t('back') + '</button>' + (closeNo ? '<p class="pb-closed">' + t('backNo') + '</p>' : '') + '</div>' : '') +
       '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
       '<p class="bo-tip">' + t('tip') + '</p>';
     overlay();
@@ -704,8 +728,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     }
     const li = e.target.closest('li.pb-st');
     if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
+    if (e.target.closest('#pb-back')) { window.close(); setTimeout(() => { if (!window.closed) { closeNo = true; render(); } }, 300); return; }
     if (e.target.closest('#bo-next')) { tick(cur); return; }
-    if (e.target.closest('#bo-reset')) { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+    if (e.target.closest('#bo-reset')) { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   });
   $('bo-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
   // the CRM demo reports what the viewer did: tick the first open step with that action (and that order, when the step names one)
