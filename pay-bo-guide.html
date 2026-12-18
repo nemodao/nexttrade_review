@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* page chrome: the same fixed dark literals as bo-guide.html; the back office on the right is the CRM demo as it is.
-   The two partner screens (Pass to Pay admin portal, company bank statement) are this page's own simulated overlays. */
+   The partner screens (Pass to Pay admin portal, company bank statement, MT5 account history) are this page's own simulated overlays. */
 html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 .bz-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
@@ -167,6 +167,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-bank tr.is-hl td { background: #E0F2FE; font-weight: 600; }
 .pb-bank tr.is-hl td:first-child { box-shadow: inset 3px 0 0 #0369A1; }
 .pb-cr { color: #15803D; }
+.pb-mt5 .pb-win { background: #F8FAFC; color: #0F172A; }
+.pb-mt5 .pb-bar { background: #1E293B; color: #FFFFFF; }
+.pb-mt5 .pb-bar em { background: rgba(255, 255, 255, .14); color: #E2E8F0; }
+.pb-mt5 .pb-x { background: rgba(255, 255, 255, .14); color: #FFFFFF; }
+.pb-mt5 .pb-x:hover { background: rgba(255, 255, 255, .24); }
+.pb-mt5 .pb-sub span, .pb-mt5 .pb-foot { color: #475569; }
+.pb-mt5 .pb-tw { background: #FFFFFF; border: 1px solid #E2E8F0; }
+.pb-mt5 th { color: #475569; border-bottom: 1px solid #E2E8F0; }
+.pb-mt5 td { border-top: 1px solid #F1F5F9; }
 </style>
 </head><body>
 <header class="bz-top">
@@ -220,6 +229,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const MARK_H = ['Mark as refunded', 'Mark as refunded', 'Mark as refunded'];
   const CLOSE_H = ['Close', 'Close', 'Close'];
   const PTP_REFUND = ['mở trang quản trị Pass to Pay để hoàn tiền', 'open the Pass to Pay admin portal to refund', '打开 Pass to Pay 管理后台进行退款'];
+  const MT5_OPEN = ['mở lịch sử giao dịch MT5 8800327', 'open the MT5 trade history of 8800327', '打开 MT5 8800327 的交易历史'];
+  const MT5_AGAIN = ['mở lại lịch sử giao dịch MT5 8800327', 'open the MT5 trade history of 8800327 again', '再次打开 MT5 8800327 的交易历史'];
+  const MT5_N = ['Mở lịch sử giao dịch mô phỏng (dữ liệu giả) của tài khoản MT5 8800327 bên phải.', 'Opens a simulated trade history (sample data) of MT5 account 8800327 on the right.', '在右侧打开 MT5 账户 8800327 的模拟交易历史（示例数据）。'];
+  const CREDIT_MT5 = ['[[Credit to MT5]] trong panel lệnh [[D20261218000060]]. Tick [[I have checked MT5 and found no other credit for this deposit.]] rồi [[Confirm]].', '[[Credit to MT5]] in the panel of order [[D20261218000060]]. Tick [[I have checked MT5 and found no other credit for this deposit.]], then [[Confirm]].', '订单 [[D20261218000060]] 面板中的 [[Credit to MT5]]。勾选 [[I have checked MT5 and found no other credit for this deposit.]]，然后点击 [[Confirm]]。'];
   const NO_API = ['Hiện chưa có tài liệu API của Pass to Pay. Ở đây giả định nhân viên hoàn tiền trên trang quản trị Pass to Pay.', 'There\'s no Pass to Pay API documentation yet. Here we assume staff refund on the Pass to Pay admin portal.', '目前还没有 Pass to Pay 的 API 文档。这里假设员工在 Pass to Pay 管理后台退款。'];
   const MARK_NOTE = ['[[Mark as refunded]] chỉ ghi nhận việc đã hoàn tiền. Phải hoàn tiền thật trên Pass to Pay trước, rồi mới bấm.', '[[Mark as refunded]] only records that the refund was made. Refund for real on Pass to Pay first, then click it.', '[[Mark as refunded]] 只是记录已退款。必须先在 Pass to Pay 上真正退款，然后再点击。'];
   const ptpRow = id => [
@@ -267,9 +280,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       ['PTP-7781-0042', 'D20261218000042', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 09:14'],
       ['PTP-7781-0043', 'D20261218000043', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 10:37'],
       ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'JINGYI HUANG', 'jingyi.huang@example.com', '18 Dec 2026, 10:02'],
-      ['PTP-7781-0052', 'D20261218000052', '150.00', 'Paid', 'ZHAO LEI', 'zhao.lei@example.com', '18 Dec 2026, 10:21'],
-      ['PTP-7781-0060', 'D20261218000060', '300.00', 'Paid', 'Yang ZHOU', 'yang.zhou@example.com', '18 Dec 2026, 08:47']
+      ['PTP-7781-0052', 'D20261218000052', '150.00', 'Paid', 'ZHAO LEI', 'zhao.lei@example.com', '18 Dec 2026, 10:21']
     ],
+    // the simulated MT5 account history (flow 6, A1 and A3): [Time, Deal, Type, Comment, Amount (USD)]; no 300.00 credit for D20261218000060
+    mt5: { acc: '8800327', who: 'Yang ZHOU', rows: [
+      ['17 Dec 2026, 16:40', '77104512', 'Balance', 'Deposit D20261217000034', '+200.00'],
+      ['12 Dec 2026, 09:05', '77081930', 'Balance', 'Deposit D20261212000011', '+500.00'],
+      ['10 Dec 2026, 14:22', '77070218', 'Balance', 'Deposit D20261210000007', '+100.00']
+    ] },
     // the simulated company bank statement (flow 8, B2): [Date, Reference, Description, Sender, Credit (USD)]; the first row is the step's
     bank: [
       ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 8800339', 'LIN JUN', '180.00'],
@@ -431,14 +449,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
       l6: {
         end: end(
-          ['Trên thực tế, đây là trường hợp thường gặp nhất: hệ thống tự duyệt và tự cộng tiền, nhân viên không phải làm gì.', 'Luồng này giúp bạn biết lúc nào phải ra tay: khi cộng tiền vào MT5 bị lỗi và lệnh thành Incident. Khi đó bạn hoàn tiền ([[Mark as refunded]]) hoặc đóng case ([[Close]]), tuỳ đội sản phẩm trả lời.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 7, để xem nhân viên duyệt tay lệnh chuyển khoản.', END_SURE[0]],
-          ['In real life, this is the most common case: the system approves the order and credits the money on its own, and staff don\'t need to do anything.', 'This flow shows you when you need to step in: when crediting MT5 fails and the order becomes an Incident. Then you refund ([[Mark as refunded]]) or close the case ([[Close]]), depending on the product team\'s answer.', 'Next, go back to the Canvas and carry on with flow 7, to see staff review a bank transfer order by hand.', END_SURE[1]],
-          ['实际上，这是最常见的情况：系统自动批准并自动入账，员工无需任何操作。', '这个流程让你了解何时需要介入：当 MT5 入账失败、订单变为 Incident 时。这时你根据产品团队的答复，退款（[[Mark as refunded]]）或关闭案例（[[Close]]）。', '接下来，请返回 Canvas，继续流程 7，看看员工如何手动审核银行转账订单。', END_SURE[2]]),
+          ['Trên thực tế, đây là trường hợp thường gặp nhất: hệ thống tự duyệt và tự cộng tiền, nhân viên không phải làm gì.', 'Luồng này giúp bạn biết lúc nào phải ra tay: khi cộng tiền vào MT5 bị lỗi và lệnh thành Incident. Khi đó bạn kiểm tra MT5 rồi cộng lại tiền ([[Credit to MT5]]), hoặc đóng case ([[Close]]) nếu case đã được xử lý xong.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 7, để xem nhân viên duyệt tay lệnh chuyển khoản.', END_SURE[0]],
+          ['In real life, this is the most common case: the system approves the order and credits the money on its own, and staff don\'t need to do anything.', 'This flow shows you when you need to step in: when crediting MT5 fails and the order becomes an Incident. Then you check MT5 and credit the money again ([[Credit to MT5]]), or close the case ([[Close]]) if it has already been resolved.', 'Next, go back to the Canvas and carry on with flow 7, to see staff review a bank transfer order by hand.', END_SURE[1]],
+          ['实际上，这是最常见的情况：系统自动批准并自动入账，员工无需任何操作。', '这个流程让你了解何时需要介入：当 MT5 入账失败、订单变为 Incident 时。这时你先检查 MT5，再重新入账（[[Credit to MT5]]）；如果案例已处理完毕，则关闭案例（[[Close]]）。', '接下来，请返回 Canvas，继续流程 7，看看员工如何手动审核银行转账订单。', END_SURE[2]]),
         name: ['Luồng 6 · Validate tự động thành công', 'Flow 6 · Automatic validation passes', '流程 6 · 自动校验通过'],
         nodes: ['Node 24 · 28 · 31 · 34 · 36 · 38 · 39', 'Node 24 · 28 · 31 · 34 · 36 · 38 · 39', 'Node 24 · 28 · 31 · 34 · 36 · 38 · 39'],
         sub: 'D20261218000060',
         br: {
-          A: { t: ['Nhánh A · Không cộng được tiền: hoàn tiền', 'Branch A · Can\'t be credited: refund', '分支 A · 无法入账：退款'], node: '38 → 39' },
+          A: { t: ['Nhánh A · Cộng lại tiền vào MT5', 'Branch A · Credit the money to MT5 again', '分支 A · 重新入账到 MT5'], node: '36 → 38 → 31 → 34' },
           B: { t: ['Nhánh B · Đã xử lý xong bằng cách khác: đóng case', 'Branch B · Already resolved another way: close the case', '分支 B · 已通过其他方式处理：关闭案例'], node: '36 → 38 → 39' }
         },
         list: '#/payments/deposits?demo=1&view=all',   // the order is Credited: not in Needs action
@@ -449,9 +467,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['客户已在 Pass to Pay 成功付款。在这种情况下，Pass to Pay 已将交易的完整数据发送给系统。', '系统按 5 项标准自动检查订单（列表见第 1 步），订单全部通过。系统自动批准并自动入账，你什么都不用做。这是 Pass to Pay 流程中最常见的情况。', '只有在入账 MT5 失败时你才需要介入。这时订单会被标记为 [[Incident]]，需要人工处理。']
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xử lý Incident theo 2 nhánh: hoàn tiền ([[Mark as refunded]]), hoặc đóng case ([[Close]]).'],
-            ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'Handle the Incident in 2 branches: refund ([[Mark as refunded]]), or close the case ([[Close]]).'],
-            ['你扮演 Payment staff，示例客户为 Yang ZHOU：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '按 2 条分支处理 Incident：退款（[[Mark as refunded]]），或关闭案例（[[Close]]）。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xử lý Incident theo 2 nhánh: cộng lại tiền ([[Credit to MT5]]), hoặc đóng case ([[Close]]).'],
+            ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'Handle the Incident in 2 branches: credit the money again ([[Credit to MT5]]), or close the case ([[Close]]).'],
+            ['你扮演 Payment staff，示例客户为 Yang ZHOU：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '按 2 条分支处理 Incident：重新入账（[[Credit to MT5]]），或关闭案例（[[Close]]）。']
           ]
         },
         steps: [
@@ -469,27 +487,33 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['res', 'thay cho [[Credited]], lệnh thành [[Incident]]. Lệnh nằm trên cùng [[Needs action]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of [[Credited]], the order becomes [[Incident]]. It sits at the top of [[Needs action]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '订单从 [[Credited]] 变为 [[Incident]]，位于 [[Needs action]] 顶部，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。']] },
           { at: 'bo', node: '36 → 38', ro: 1, l: [
             ['doOut', 'liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, đội sản phẩm xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; the product team handles it.', '联系产品团队，发送订单号和错误信息。这是技术故障，由产品团队处理。'],
-            ['see', 'trong panel Incident có 2 nút: [[Mark as refunded]] và [[Close]].', 'the Incident panel has 2 buttons: [[Mark as refunded]] and [[Close]].', 'Incident 面板中有 2 个按钮：[[Mark as refunded]] 和 [[Close]]。'],
+            ['see', 'trong panel Incident có 2 nút: [[Credit to MT5]] và [[Close]].', 'the Incident panel has 2 buttons: [[Credit to MT5]] and [[Close]].', 'Incident 面板中有 2 个按钮：[[Credit to MT5]] 和 [[Close]]。'],
             ['', 'Đội sản phẩm sẽ trả lời 1 trong 2 kết quả. Bạn đi lần lượt 2 nhánh bên dưới, từ trên xuống.', 'The product team will come back with 1 of 2 outcomes. Go through the 2 branches below in turn, from top to bottom.', '产品团队会给出 2 种结果之一。请从上到下依次体验下面的 2 条分支。']] },
-          // branch A: the money can't be credited, so it goes back to the client
-          { at: 'bo', node: '38', n: 'A1', br: 'A', ro: 1, l: [
-            ['', 'Giả sử đội sản phẩm trả lời: tài khoản MT5 [[8800327]] của Yang đã bị đóng, không cộng tiền được.', 'Suppose the product team replies: Yang\'s MT5 account [[8800327]] has been closed, so the money can\'t be credited.', '假设产品团队回复：Yang 的 MT5 账户 [[8800327]] 已关闭，无法入账。'],
-            ['why', 'Vì sao phải hoàn tiền: Yang đã trả [[300.00 USD]] và tiền đã về công ty, nhưng không vào được tài khoản giao dịch. Công ty không giữ tiền của khách, nên phải trả lại cho Yang.', 'Why you must refund: Yang paid [[300.00 USD]] and the money has reached the company, but it can\'t go into the trading account. The company doesn\'t keep clients\' money, so it has to go back to Yang.', '为什么必须退款：Yang 已支付 [[300.00 USD]]，钱已到公司，但无法进入交易账户。公司不保留客户的钱，因此必须退还给 Yang。']] },
-          { at: 'psp', node: '39', n: 'A2', h: REFUND_H, sim: { a: 'ptp', row: 'PTP-7781-0060' }, refund: 'PTP-7781-0060', s: PTP_REFUND, sn: ptpRow('PTP-7781-0060'), l: [
+          // branch A: MT5 is back, so check the history first, then credit again (the first retry still fails)
+          { at: 'bo', node: '38', n: 'A1', br: 'A', h: ['Kiểm tra MT5 trước', 'Check MT5 first', '先检查 MT5'], sim: { a: 'mt5' }, closeTick: 1, s: MT5_OPEN, sn: MT5_N, l: [
+            ['', 'Giả sử đội sản phẩm báo: MT5 đã chạy lại.', 'Suppose the product team reports: MT5 is running again.', '假设产品团队告知：MT5 已恢复运行。'],
             ['sim'],
-            ['click', '[[Refund]] ở dòng [[PTP-7781-0060]], xác nhận hoàn [[300.00 USD]].', '[[Refund]] on the row [[PTP-7781-0060]], and confirm the refund of [[300.00 USD]].', '[[PTP-7781-0060]] 这一行的 [[Refund]]，确认退款 [[300.00 USD]]。'],
-            ['res', 'Pass to Pay hoàn tiền về đúng phương thức Yang đã dùng, và cấp mã hoàn tiền [[PTP-R-0060]]. Ghi nhớ mã này.', 'Pass to Pay refunds the money to the payment method Yang used, and issues the refund ID [[PTP-R-0060]]. Note this ID.', 'Pass to Pay 将款项退回 Yang 使用的原支付方式，并生成退款编号 [[PTP-R-0060]]。记下这个编号。']],
-            note: NO_API },
-          { at: 'bo', node: '39', n: 'A3', h: MARK_H, tr: BO_BACK, act: 'close_case', id: 'D20261218000060', l: [
-            ['click', '[[Mark as refunded]] trong panel lệnh [[D20261218000060]]. Nhập [[Partner refund ID]] [[PTP-R-0060]], ghi chú "MT5 account closed, refunded on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]] rồi [[Confirm]].', '[[Mark as refunded]] in the panel of order [[D20261218000060]]. Enter the [[Partner refund ID]] [[PTP-R-0060]] and the note "MT5 account closed, refunded on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]], then [[Confirm]].', '订单 [[D20261218000060]] 面板中的 [[Mark as refunded]]。填写 [[Partner refund ID]] [[PTP-R-0060]]，备注 "MT5 account closed, refunded on Pass to Pay"。勾选 [[I agree to mark this deposit as refunded.]]，然后点击 [[Confirm]]。', 'PTP-R-0060'],
-            ['res', 'lệnh thành [[Refunded]] và rời [[Needs action]].', 'the order becomes [[Refunded]] and leaves [[Needs action]].', '订单变为 [[Refunded]]，并离开 [[Needs action]]。']],
-            note: MARK_NOTE },
+            ['see', 'lịch sử giao dịch của tài khoản MT5 [[8800327]]. Chưa có khoản cộng [[300.00 USD]] nào cho lệnh [[D20261218000060]].', 'the trade history of MT5 account [[8800327]]. There is no [[300.00 USD]] credit for order [[D20261218000060]] yet.', 'MT5 账户 [[8800327]] 的交易历史。还没有订单 [[D20261218000060]] 的 [[300.00 USD]] 入账。'],
+            ['why', 'Vì sao phải kiểm tra trước: nếu tiền đã được cộng (ví dụ đội sản phẩm đã cộng tay), bấm [[Credit to MT5]] sẽ cộng lần thứ 2. Khi đã có khoản cộng thì không bấm nút này, mà dùng [[Close]] (nhánh B).', 'Why you must check first: if the money has already been credited (for example, the product team credited it by hand), clicking [[Credit to MT5]] credits it a second time. If there is already a credit, don\'t click this button; use [[Close]] instead (branch B).', '为什么必须先检查：如果钱已经入账（例如产品团队已手动入账），点击 [[Credit to MT5]] 会第二次入账。已有入账时不要点击这个按钮，而是使用 [[Close]]（分支 B）。']],
+            note: ['Đóng lịch sử MT5 để sang bước tiếp.', 'Close the MT5 history to go to the next step.', '关闭 MT5 交易历史即可进入下一步。'] },
+          { at: 'bo', node: '38 → 31', n: 'A2', h: ['Credit to MT5, lần này vẫn lỗi', 'Credit to MT5, still failing this time', 'Credit to MT5，这次仍然出错'], sim: { a: 'mt5_retry_fail', id: 'D20261218000060' }, simKeep: 1, act: 'credit_retry', ok: false, id: 'D20261218000060',
+            s: ['cho lần cộng tiền tiếp theo vẫn lỗi', 'make the next credit fail again', '让下一次入账仍然出错'],
+            sn: ['Lần bấm Credit to MT5 tiếp theo của lệnh D20261218000060 ở back office bên phải sẽ bị lỗi MT5.', 'The next Credit to MT5 on order D20261218000060 in the back office on the right will fail on MT5.', '右侧 back office 中订单 D20261218000060 的下一次 Credit to MT5 将在 MT5 出错。'], l: [
+            ['', 'Giả sử MT5 lại gặp sự cố đúng lúc bạn cộng tiền.', 'Suppose MT5 runs into trouble again just as you credit the money.', '假设在你入账时 MT5 又出了故障。'],
+            ['sim'],
+            ['click'].concat(CREDIT_MT5),
+            ['res', 'CRM báo lỗi "Couldn\'t credit to MT5. The money has not been sent to the MT5 account." Lệnh vẫn ở [[Incident]]. Báo lại đội sản phẩm.', 'the CRM shows the error "Couldn\'t credit to MT5. The money has not been sent to the MT5 account." The order stays [[Incident]]. Tell the product team again.', 'CRM 显示错误 "Couldn\'t credit to MT5. The money has not been sent to the MT5 account."。订单仍为 [[Incident]]。再次告知产品团队。']] },
+          { at: 'bo', node: '31 → 34', n: 'A3', h: ['Credit to MT5, thành công', 'Credit to MT5, successful', 'Credit to MT5，成功'], sim: { a: 'mt5' }, simKeep: 1, act: 'credit_retry', ok: true, id: 'D20261218000060', s: MT5_AGAIN, sn: MT5_N, l: [
+            ['', 'Giả sử đội sản phẩm báo MT5 đã ổn định. Kiểm tra lại lịch sử MT5: vẫn chưa có khoản cộng nào cho lệnh này.', 'Suppose the product team reports MT5 is stable now. Check the MT5 history again: there is still no credit for this order.', '假设产品团队告知 MT5 已稳定。再次检查 MT5 历史：这笔订单仍没有任何入账。'],
+            ['sim'],
+            ['click', '[[Credit to MT5]]. Tick [[I have checked MT5 and found no other credit for this deposit.]] rồi [[Confirm]].', '[[Credit to MT5]]. Tick [[I have checked MT5 and found no other credit for this deposit.]], then [[Confirm]].', '[[Credit to MT5]]。勾选 [[I have checked MT5 and found no other credit for this deposit.]]，然后点击 [[Confirm]]。'],
+            ['res', 'hệ thống cộng [[300.00 USD]] vào MT5 [[8800327]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau, và lệnh rời [[Needs action]]. Yang nhận email báo nạp thành công.', 'the system credits [[300.00 USD]] to MT5 [[8800327]]. The order becomes [[Credited]], the panel shows the balance before and after, and the order leaves [[Needs action]]. Yang gets an email saying the deposit succeeded.', '系统将 [[300.00 USD]] 入账到 MT5 [[8800327]]。订单变为 [[Credited]]，面板显示入账前后的余额，订单离开 [[Needs action]]。Yang 收到入金成功的邮件。']] },
           // branch B: already handled another way, so the case is closed
           { at: 'bo', node: '36 → 38', n: 'B1', br: 'B', sim: { a: 'reset_incident', id: 'D20261218000060' }, s: ['đưa lệnh D20261218000060 về lại Incident', 'put order D20261218000060 back to Incident', '将订单 D20261218000060 恢复为 Incident'],
             sn: ['Back office bên phải đưa lệnh D20261218000060 về lại Incident, để thử nhánh đóng case.', 'The back office on the right puts order D20261218000060 back to Incident, so you can try the close branch.', '右侧 back office 将订单 D20261218000060 恢复为 Incident，以便体验关闭案例分支。'], l: [
             ['sim'],
             ['', 'Giả sử lần này đội sản phẩm trả lời: đã sửa lỗi MT5 và cộng tay [[300.00 USD]] vào MT5 [[8800327]], mã giao dịch MT5 [[77120060]].', 'Suppose this time the product team replies: they fixed the MT5 fault and credited [[300.00 USD]] by hand to MT5 [[8800327]], MT5 deal number [[77120060]].', '假设这次产品团队回复：已修复 MT5 故障，并手动将 [[300.00 USD]] 入账到 MT5 [[8800327]]，MT5 交易编号 [[77120060]]。'],
-            ['why', 'Vì sao phải đóng case: tiền đã vào tài khoản của Yang, nên không cần hoàn. Nhưng lệnh vẫn ở [[Incident]] và nằm trên cùng [[Needs action]]. Bạn đóng case để lệnh rời danh sách cần xử lý, và ghi lại cách đã xử lý.', 'Why you must close the case: the money has reached Yang\'s account, so there\'s nothing to refund. But the order is still [[Incident]], at the top of [[Needs action]]. You close the case so the order leaves the to-do list, and you record how it was handled.', '为什么必须关闭案例：钱已进入 Yang 的账户，因此无需退款。但订单仍为 [[Incident]]，位于 [[Needs action]] 顶部。你关闭案例，让订单离开待处理列表，并记录处理方式。'],
+            ['why', 'Vì sao phải đóng case: tiền đã vào tài khoản của Yang, nên không được bấm [[Credit to MT5]] nữa (sẽ cộng 2 lần). Nhưng lệnh vẫn ở [[Incident]] và nằm trên cùng [[Needs action]]. Bạn đóng case để lệnh rời danh sách cần xử lý, và ghi lại cách đã xử lý.', 'Why you must close the case: the money has reached Yang\'s account, so you must not click [[Credit to MT5]] again (it would credit twice). But the order is still [[Incident]], at the top of [[Needs action]]. You close the case so the order leaves the to-do list, and you record how it was handled.', '为什么必须关闭案例：钱已进入 Yang 的账户，因此不能再点击 [[Credit to MT5]]（会重复入账）。但订单仍为 [[Incident]]，位于 [[Needs action]] 顶部。你关闭案例，让订单离开待处理列表，并记录处理方式。'],
             ['', 'Cộng tiền tay chỉ là một ví dụ. Case có thể đã được xử lý xong vì bất kỳ lý do nào khác. Lý do không cố định, xét từng case.', 'A manual credit is just one example. A case can be resolved for any other reason. There\'s no fixed list of reasons; judge each case on its own.', '手动入账只是一个例子。案例也可能因任何其他原因已处理完毕。原因不固定，需逐案判断。']] },
           { at: 'bo', node: '39', n: 'B2', h: CLOSE_H, act: 'close_case', id: 'D20261218000060', l: [
             ['click', '[[Close]] trong panel lệnh. Ghi chú "Credited manually by product team, MT5 deal 77120060". Tick [[I agree to close this deposit.]] rồi [[Confirm]].', '[[Close]] in the order panel. Note "Credited manually by product team, MT5 deal 77120060". Tick [[I agree to close this deposit.]], then [[Confirm]].', '订单面板中的 [[Close]]。备注 "Credited manually by product team, MT5 deal 77120060"。勾选 [[I agree to close this deposit.]]，然后点击 [[Confirm]]。', 'Credited manually by product team, MT5 deal 77120060'],
@@ -522,7 +546,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           { at: 'rev', node: '26', act: 'open_case', id: 'D20261218000071', l: [
             ['see', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]]。'],
             view('D20261218000071', 'Xiaoling WU', '1,000.00', 'Bank transfer, [[Pending review]]'),
-            ['res', 'panel mở, biên lai ở trên cùng.', 'the panel opens, with the receipt at the top.', '面板打开，回单在最上方。']] },
+            ['res', 'panel mở, biên lai ở trên cùng.', 'the panel opens, with the receipt at the top.', '面板打开，回单在最上方。'],
+            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。']] },
           { at: 'rev', node: '29', ro: 1, l: [
             ['', 'Người duyệt so biên lai với 5 tiêu chí:', 'The reviewer checks the receipt against the 5 criteria:', '审核员对照 5 项标准检查回单：'],
             ['ol',
@@ -576,7 +601,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           { at: 'rev', node: '32', n: 'A1', br: 'A', act: 'open_case', id: 'D20261218000080', l: [
             ['', 'Giả sử Wei tạo lệnh rồi gửi lên một ảnh trắng.', 'Suppose Wei created an order and then uploaded a blank image.', '假设 Wei 创建订单后上传了一张空白图片。'],
             view('D20261218000080', 'Wei ZHANG', '500.00', '[[Pending review]]'),
-            ['see', 'biên lai là một ảnh trắng, không có thông tin chuyển khoản. Không đạt tiêu chí 2.', 'the receipt is a blank image with no transfer details. It fails criterion 2.', '回单是一张空白图片，没有任何转账信息。不符合标准 2。']] },
+            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。'],
+            ['see', 'biên lai là một ảnh trắng, có chú thích "Blank image: no transfer details". Không có thông tin chuyển khoản nào, nên không đạt tiêu chí 2.', 'the receipt is a blank image with the caption "Blank image: no transfer details". There are no transfer details at all, so it fails criterion 2.', '回单是一张空白图片，附有说明 "Blank image: no transfer details"。没有任何转账信息，因此不符合标准 2。']] },
           { at: 'rev', node: '32 → 33', n: 'A2', act: 'reject', id: 'D20261218000080', l: [
             ['click', '[[Reject]], chọn nhóm [[Junk order]]. Ghi chú không bắt buộc. Tick rồi [[Confirm reject]].', '[[Reject]], choose the group [[Junk order]]. A note is optional. Tick the box, then [[Confirm reject]].', '[[Reject]]，选择分组 [[Junk order]]。备注可不填。勾选后点击 [[Confirm reject]]。'],
             ['res', 'lệnh thành [[Rejected]] và đóng lại, không xử lý tiếp. Phía khách, app chỉ hiện "Deposit unsuccessful", không có lý do nội bộ.', 'the order becomes [[Rejected]] and is closed; nothing more to do. On the client\'s side, the app only shows "Deposit unsuccessful", with no internal reason.', '订单变为 [[Rejected]] 并关闭，无需继续处理。客户这边，App 只显示 "Deposit unsuccessful"，不显示内部原因。']],
@@ -588,6 +614,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', id: 'D20261218000081', l: [
             ['', 'Giả sử Jun chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Jun really sent money, but the receipt shows a different amount from the order.', '假设 Jun 确实转了钱，但回单上的金额与订单不同。'],
             view('D20261218000081', 'Jun LIN', '200.00', '[[Pending review]]'),
+            ['see', 'biên lai hiện ngay trong panel, phía trên [[More details]]. Bấm [[View full size]] để xem ảnh lớn.', 'the receipt shows right in the panel, above [[More details]]. Click [[View full size]] to see it large.', '回单直接显示在面板中，位于 [[More details]] 上方。点击 [[View full size]] 查看大图。'],
             ['see', 'biên lai thật, người chuyển LIN JUN, nhưng ghi [[180.00 USD]]. Không đạt tiêu chí 3.', 'a real receipt from the sender LIN JUN, but it shows [[180.00 USD]]. It fails criterion 3.', '真实的回单，汇款人为 LIN JUN，但金额为 [[180.00 USD]]。不符合标准 3。'],
             ['', '[[Chưa bấm Reject.]] Khách có chuyển tiền thật, nên phải điều tra trước (node 38).', '[[Don\'t click Reject yet.]] The client really sent money, so you have to investigate first (node 38).', '[[先不要点击 Reject。]]客户确实转了钱，所以必须先调查（node 38）。']] },
           { at: 'out', ax: 'bank', node: '38', n: 'B2', tr: ['Bạn mở sao kê tài khoản nhận của công ty để đối chiếu.', 'You open the statement of the company\'s receiving account to check.', '你打开公司收款账户的流水进行核对。'], sim: { a: 'bank' },
@@ -711,7 +738,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   }
   if (D.crm.ready) fetch(D.crm.base, { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { live = true; view(); hook(); render(); } }).catch(() => {});
 
-  // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement), over the back office pane
+  // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement, MT5 account history), over the back office pane
   // Pass to Pay refunds (this page only): Refund on a row → a confirm box → the row reads Refunded · PTP-R-xxxx
   let refunded = new Set(PRE_RF), rfAsk = null;
   const rfId = row => 'PTP-R-' + row.slice(-4);
@@ -735,6 +762,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           (refunded.has(r[0]) ? '<span class="pb-rfd">Refunded · ' + esc(rfId(r[0])) + '</span>' : '<span class="pb-paid">' + esc(r[3]) + '</span>') + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td class="w">' + esc(r[6]).replace(', ', ',<br>') + '</td>' +
           '<td>' + (refunded.has(r[0]) ? '' : '<button type="button" class="pb-rf" data-rf="' + esc(r[0]) + '">Refund</button>') + '</td></tr>').join('') +
         '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div>' + refundBox() + '</div></div>';
+    } else if (ov.kind === 'mt5') {
+      const m = D.mt5;
+      box.innerHTML = '<div class="pb-ov pb-mt5" role="dialog" aria-label="MT5 · Account ' + esc(m.acc) + ' history (Simulated)"><div class="pb-win">' +
+        '<div class="pb-bar"><b>MT5 <span>·</span> Account ' + esc(m.acc) + ' history</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-body"><div class="pb-sub"><h3>Balance operations</h3><span>' + esc(m.who) + ' · Real ' + esc(m.acc) + ' · USD</span></div>' +
+        '<div class="pb-tw"><table><thead><tr><th>Time</th><th>Deal</th><th>Type</th><th>Comment</th><th class="r">Amount (USD)</th></tr></thead><tbody>' +
+        m.rows.map(r => '<tr><td class="w">' + esc(r[0]).replace(', ', ',<br>') + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td class="r pb-cr">' + esc(r[4]) + '</td></tr>').join('') +
+        '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div></div></div>';
     } else {
       box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="Company bank statement (Simulated)"><div class="pb-win">' +
         '<div class="pb-bar"><b>Company bank statement</b><em>Simulated</em>' + close + '</div>' +
@@ -754,12 +789,18 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (i >= 0) { upTo(i); tick(i); toCur(); } else overlay();
       return;
     }
-    if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) { ov = null; rfAsk = null; overlay(); }
+    if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) closeOv();
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && ov) { if (rfAsk) rfAsk = null; else ov = null; overlay(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ov) { if (rfAsk) { rfAsk = null; overlay(); } else closeOv(); } });
+  // closing an overlay: a step that waits for it to be closed (closeTick, e.g. the MT5 history check) ticks
+  function closeOv() {
+    const kind = ov && ov.kind; ov = null; rfAsk = null;
+    const i = C.steps.findIndex((s, k) => s.closeTick && s.sim && s.sim.a === kind && !done.has(k));
+    if (i >= 0 && simDone.has(i)) { upTo(i); tick(i); toCur(); } else overlay();
+  }
 
   // ---- the guide column
-  const OWN = { ptp: 1, bank: 1 };   // simulations this page plays itself (no CRM needed)
+  const OWN = { ptp: 1, bank: 1, mt5: 1 };   // simulations this page plays itself (no CRM needed)
   function simB(s, i) {
     const own = OWN[s.sim.a], isDone = simDone.has(i), off = !own && !live;
     const lab = isDone ? (own ? t('simO') + ': ' : t('simD')) : t('sim');
@@ -856,7 +897,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       simErr = -1;
       if (OWN[s.sim.a]) {   // this page's own partner screen: open it; the step is done
         ov = { kind: s.sim.a, row: s.sim.row }; simDone.add(i);
-        if (!s.simKeep && !s.refund && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
+        if (!s.simKeep && !s.refund && !s.closeTick && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
         return;
       }
       toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
@@ -885,7 +926,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (st[i].simKeep || done.has(i)) { render(); return; }
       upTo(i); tick(i); toCur(); return;
     }
-    const i = st.findIndex((s, k) => !done.has(k) && s.act === m.action && idOk(s, m.id)); if (i < 0) return;
+    const i = st.findIndex((s, k) => !done.has(k) && s.act === m.action && idOk(s, m.id) && (s.ok == null || m.ok === s.ok)); if (i < 0) return;
     if (st[i].sim && !OWN[st[i].sim.a] && !st[i].simKeep) simDone.add(i);
     upTo(i); tick(i); toCur();
   });
