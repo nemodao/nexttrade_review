@@ -8060,7 +8060,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       if (n === 2) S.view = 'dep0';
       else if (n === 3) { S.view = 'dep0'; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; }
       else if (n === 4) { named(); amount('', true); }
-      else if (n >= 5) { named(); B.deposited = true; amount(n >= 7 ? '500' : ''); }
+      else if (n >= 5) { named(); B.deposited = true; amount(n >= 7 ? '500' : ''); if (n === 10) { SIM.bankOff = true; SIM.accOff = 'a1'; S.acc = 'a2'; } }   // last step: errors fixed, 8800123 stays locked
       return;
     }
     named(); B.deposited = true;
@@ -8476,7 +8476,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
   // Business: one trading account throughout, the one the Position page shows
   if (BIZ && !FLOW) { ACCS.length = 1; WACCS.length = 1; ACCS[0].label = WACCS[0].label = 'Real 7100231'; resetD0('DepositName'); S.view = 'pos'; if (!BZO) bzResume(); if (BZO) { bzOpen(BZO); if (S.wst && WREC[S.wrec]) WREC[S.wrec].st = S.wst; } }
-  if (FLOW) { const n = parseInt(q.get('at'), 10); flowStart(FLOW, n >= 1 && n <= 9 ? n : 1); }
+  if (FLOW) { const n = parseInt(q.get('at'), 10); flowStart(FLOW, n >= 1 && n <= 10 ? n : 1); }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
