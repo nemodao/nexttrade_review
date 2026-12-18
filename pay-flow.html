@@ -233,6 +233,7 @@ window.NT_FLOW = {
     // L1: shown in the panel on a passing Continue at step 8 (05 v2: panel báo "Đạt bước kiểm").
     pass: ['Đạt bước kiểm', 'Passed the check', '已通过检查'],
     // L1 step 9: passing Continue before both the method and the account errors were tried; {x} = the chk names still to try, joined by the page.
+    noUs: ['Bạn chưa thử tình huống quốc tịch Mỹ. Bấm "Làm lại từ đầu" để thử, hoặc "Bước tiếp" để bỏ qua.', 'You haven\'t tried the US nationality case. Click "Start over" to try it, or "Next step" to skip it.', '你还没有尝试美国国籍的情况。点击"从头再来"去尝试，或点击"下一步"跳过。'],
     left: ['Còn {n} lỗi chưa thử: {x}. Thử xong, bấm [[Continue]] để kết thúc luồng.', '{n} errors not tried yet: {x}. When you\'ve tried them, tap [[Continue]] to finish the flow.', '还有 {n} 个错误未尝试：{x}。试完后，点击 [[Continue]] 结束流程。'],
     pairL: ['Trang Pass to Pay: thanh toán thành công', 'Pass to Pay page: payment successful', 'Pass to Pay 页面：付款成功'],
     pairR: ['App: Pass to Pay đưa khách về', 'App: Pass to Pay brings the client back', 'App：Pass to Pay 将客户带回'],
@@ -618,6 +619,7 @@ window.NT_FLOW = {
   // L1 step 3 = the US block, then China + Continue; step 5 = the US block, then "set the nationality back", then Deposit again ('sim:' = a Simulate button)
   const SEQ = { 1: { 2: ['us_blocked'], 4: ['us_blocked', 'sim:staff_reset_vn'] } }[F] || {};
   const prog = {};
+  let noUs = false;   // L1: the name was saved before the US case was tried (step 3 stays open and says so)
   // L1 step 9 (the check errors) ticks once the method, both limit and the account errors were tried; the last step (Continue with correct data) needs it
   const MUST = F === 1 ? ['method', 'min', 'max', 'account'] : [];
   let done = new Set(), simDone = new Set(), errs = new Set(), cur = 0, passed = false, remind = false, pair = null;
@@ -705,6 +707,7 @@ window.NT_FLOW = {
   const imp = s => s.imp ? '<div class="fl-imp" role="note"><b>' + esc(x(s.imp.h)) + '</b><p>' + md(x(s.imp.p)) + '</p><ul>' + x(s.imp.items).map(v => '<li>' + md(v) + '</li>').join('') + '</ul></div>' : '';
   const note = s => s.note ? '<p class="bo-note"><span class="bo-k">' + esc(t('note')) + ':</span> ' + md(x(s.note)) + '</p>' : '';
   function extra(i) {
+    if (F === 1 && i === 2 && noUs && !done.has(2)) return '<p class="fl-left-n" role="status">' + md(t('noUs')) + '</p>';
     if (F === 1 && i === 7 && passed) return '<p class="fl-pass">✓ ' + esc(t('pass')) + '</p>';
     if (F === 1 && i === 8 && remind && !done.has(8)) {
       // min and max are one check item (Outside the limits): listed once, with the side still to try when only one is left
@@ -784,6 +787,7 @@ window.NT_FLOW = {
     if (F === 2 && a === 'ptp_paid') pair = { ord: m.ord, amt: m.amount };
     if (F === 2 && a === 'ptp_return') pair = null;
     if (F === 1 && a === 'check_ok') passed = true;
+    if (F === 1 && a === 'name_saved' && !done.has(2) && !seqOk(2)) noUs = true;
     if (a === 'proof_error') errs.add('upload');
     const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)) && seqOk(k));
     mark(a);
