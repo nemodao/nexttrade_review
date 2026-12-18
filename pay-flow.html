@@ -736,6 +736,11 @@ window.NT_FLOW = {
     const r = el.getBoundingClientRect(), c = col.getBoundingClientRect();
     if (rn || r.top < c.top + 8 || r.bottom > c.bottom - 8) col.scrollTo({ top: Math.max(0, col.scrollTop + r.top - c.top - (rn ? Math.max(16, c.height / 2 - r.height) : 16)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
+  // start the flow again from step 1: a fresh load without &step (a plain reload would reopen the preset step)
+  function restart() {
+    const u = new URL(location.href); u.searchParams.delete('step'); u.hash = 'l=' + lang;
+    if (u.search === location.search) location.reload(); else location.replace(u.href);
+  }
   const tickTo = i => { for (let k = 0; k <= i; k++) done.add(k); cur = firstOpen(); };
   // L1 step 9 only closes once the method and account errors were tried
   const canClose = i => !(F === 1 && i >= 8) || MUST.every(k => errs.has(k));
@@ -747,14 +752,14 @@ window.NT_FLOW = {
     const got = e.target.closest('[data-got]');
     if (got) { const i = +got.dataset.got; if (i === cur) { tickTo(i); render(); } return; }
     if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; flash = true; render(); return; } tickTo(cur); render(); } return; }
-    if (e.target.closest('#bo-reset')) { location.reload(); return; }
+    if (e.target.closest('#bo-reset')) { restart(); return; }
     const li = e.target.closest('li.fl-st');
     if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else { remind = true; flash = true; } render(); }
   });
   // back to the canvas: this page was opened from it in a new tab, so close the tab; if the browser keeps it open, say so under the button
   let closeTried = false;
   $('fl-left').addEventListener('click', e => {
-    if (e.target.closest('#fl-again')) { location.reload(); return; }
+    if (e.target.closest('#fl-again')) { restart(); return; }
     if (e.target.closest('#fl-canvas')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeTried = true; const n = $('fl-canvas-n'); if (!n) return; n.hidden = false; fit();
       const lf = $('fl-left'), d = n.getBoundingClientRect().bottom - lf.getBoundingClientRect().bottom + 16; if (lf.scrollHeight > lf.clientHeight + 1 && d > 0) lf.scrollBy({ top: d }); }, 300); }
   });
