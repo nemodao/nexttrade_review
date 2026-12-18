@@ -605,8 +605,9 @@ window.NT_FLOW = {
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
   const $ = id => document.getElementById(id);
   // what the phone reports that ticks each step (sim contract §3), and the simulations a step needs before its event counts
-  // the Deposit canvas: the end box's main button opens it in this window (the one outside link on the page, asked for by the owner)
-  const CANVAS = 'https://claude.ai/artifact/Q6NJPyW6DWH23LTEmNT4cB';
+  // the Deposit canvas: the end box's main button opens it in this window, on the tab of the language being read (#page-vi/en/zh);
+  // the one outside link on the page, asked for by the owner
+  const CANVAS = 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
   const ACTS = {
     1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['open_deposit'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
@@ -655,7 +656,7 @@ window.NT_FLOW = {
   function notes() {
     const red = FL.red ? '<div class="fl-red" role="note"><b>' + md(x(FL.red.h)) + '</b><ul>' + x(FL.red.items).map(s => '<li>' + md(s).replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>') + '</li>').join('') + '</ul></div>' : '';
     const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + x(FL.kt).map(s => '<p>' + md(s) + '</p>').join('') +
-      '<div class="fl-kt-acts"><a class="fl-kt-btn" id="fl-canvas" href="' + CANVAS + '" target="_top">' + esc(t('canvas')) + '</a><button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div></div>' : '';
+      '<div class="fl-kt-acts"><a class="fl-kt-btn" id="fl-canvas" href="' + CANVAS + '#page-' + lang + '" target="_top">' + esc(t('canvas')) + '</a><button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div></div>' : '';
     $('fl-notes').innerHTML = red + kt;
     $('fl-notes').style.display = red || kt ? 'contents' : 'none';
   }
