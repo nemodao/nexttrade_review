@@ -8030,14 +8030,15 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
   // the amount screen: Real 8800123 picked, empty, the first-deposit box until a deposit is paid
   function bizD1(fromName) { resetD1('DepositEmpty'); S.d1 = null; S.bonus = !B.deposited; S.fromName = !!fromName; }
-  // ---------- experience pages (flow=1|2|3): the client NGUYEN VAN AN (Vietnam), Real 8800123 and Real 8800456 ----------
+  // ---------- experience pages (flow=1|2|3): the client 陈佳慧 CHEN JIAHUI (China), Real 8800123 and Real 8800456 ----------
   // simulations the viewer can't do in the app
+  const FL_CN = '陈佳慧', FL_PY = 'CHEN JIAHUI';
   function flowSim(a) {
-    const named = () => { B.named = true; S.nat = 'VN'; S.nen = 'NGUYEN VAN AN'; S.ncn = S.npy = ''; };
-    if (a === 'returning_client') { named(); B.nat = 'VN'; B.deposited = true; S.view = 'pos'; }
+    const named = () => { B.named = true; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; S.nen = ''; };
+    if (a === 'returning_client') { named(); B.nat = 'CN'; B.deposited = true; S.view = 'pos'; }
     else if (a === 'staff_set_us') { if (!B.named) { named(); B.deposited = true; } B.nat = 'US'; S.view = 'pos'; }
-    else if (a === 'staff_reset_vn') { if (!B.named) { named(); B.deposited = true; } B.nat = 'VN'; S.view = 'pos'; }
-    // the client has picked Bank transfer, then it is switched off for Vietnam: Continue shows the banner, the sheet no longer lists it
+    else if (a === 'staff_reset_vn') { if (!B.named) { named(); B.deposited = true; } B.nat = 'CN'; S.view = 'pos'; }
+    // the client has picked Bank transfer, then it is switched off for China: Continue shows the banner, the sheet no longer lists it
     else if (a === 'method_unavailable') { SIM.bankOff = true; S.pm = 'bank'; if (S.chk === 'method') S.chk = ''; }
     else if (a === 'account_inactive') SIM.accOff = 'a1';
     else if (a === 'upload_error') SIM.upErr = true;
@@ -8053,11 +8054,11 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // &at=n: the phone as it is when step n of the page starts (steps before it done); flow 2 at=9: back in the app after paying
   function flowStart(f, n) {
     resetD0('DepositName'); S.view = 'pos'; B.n = 10;
-    const named = () => { B.named = true; B.nat = 'VN'; S.nat = 'VN'; S.nen = 'NGUYEN VAN AN'; };
+    const named = () => { B.named = true; B.nat = 'CN'; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; S.nen = ''; };
     const amount = (v, fromName) => { S.view = 'dep1'; bizD1(fromName); if (v) { S.amount = v; S.touched = true; } };
     if (f === 1) {
       if (n === 2) S.view = 'dep0';
-      else if (n === 3) { S.view = 'dep0'; S.nat = 'VN'; S.nen = 'NGUYEN VAN AN'; }
+      else if (n === 3) { S.view = 'dep0'; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; }
       else if (n === 4) { named(); amount('', true); }
       else if (n >= 5) { named(); B.deposited = true; amount(n >= 7 ? '500' : ''); }
       return;
@@ -8066,14 +8067,14 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (f === 3) { amount('500'); if (n >= 2) S.pm = 'bank'; if (n >= 3) { S.view = 'bt'; resetBT(n >= 6 ? 'BankTransferProof' : 'BankTransfer'); if (n >= 4) S.bcopy = ''; } return; }
     amount(q.get('amt') && /^\d{1,7}(\.\d{1,2})?$/.test(q.get('amt')) ? q.get('amt') : '500');
     if (n < 3) return;
-    S.intl = true; S.ord = /^D\d{14}$/.test(q.get('ord') || '') ? q.get('ord') : 'D20261216' + String(++B.n).padStart(6, '0');
+    S.intl = false; S.ord = /^D\d{14}$/.test(q.get('ord') || '') ? q.get('ord') : 'D20261216' + String(++B.n).padStart(6, '0');
     if (/^D20261216\d{6}$/.test(S.ord)) B.n = Math.min(49, +S.ord.slice(-6));   // the same order shows the same created time on both phones
-    S.view = 'ptp'; resetPP('PtpCashierIntl');
+    S.view = 'ptp'; resetPP('PtpCashier');
     if (n === 3) return;
     bizDeposit('pending');
-    if (n >= 7) { S.view = 'ptp'; resetPP('PtpCashierIntl'); S.ord = S.rec; }
+    if (n >= 7) { S.view = 'ptp'; resetPP('PtpCashier'); S.ord = S.rec; }
     if (n === 8) { S.pp = 'result'; S.ppx = null; S.ppsc = 'PtpResult'; }
-    if (n >= 9) { S.method = 'cardi'; bizDeposit('processing'); }
+    if (n >= 9) { S.method = 'alipay'; bizDeposit('processing'); }
   }
   // a deposit or withdrawal the viewer made: kept as a record (status screen, history)
   function bizDeposit(st) {
@@ -8148,8 +8149,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function example(f) {
     const fv = (k, v) => () => { S.fv[k] = v; S.ft[k] = true; S.b3 = null; S.dd = null; };
     switch (f) {
-      case 'ncn': return S.nat === 'CN' ? ['王小明', () => { S.ncn = '王小明'; S.nT.ncn = true; }] : null;
-      case 'npy': return S.nat === 'CN' ? ['WANG XIAOMING', () => { S.npy = 'WANG XIAOMING'; S.nT.npy = true; }] : null;
+      case 'ncn': { const v = FLOW ? FL_CN : '王小明'; return S.nat === 'CN' ? [v, () => { S.ncn = v; S.nT.ncn = true; }] : null; }
+      case 'npy': { const v = FLOW ? FL_PY : 'WANG XIAOMING'; return S.nat === 'CN' ? [v, () => { S.npy = v; S.nT.npy = true; }] : null; }
       case 'nen': return S.nat && S.nat !== 'CN' ? ['NGUYEN VAN AN', () => { S.nen = 'NGUYEN VAN AN'; S.nT.nen = true; }] : null;
       case 'amount': return ['100', () => { S.amount = '100'; S.touched = true; }];
       case 'bank': return ['CCB 建设银行', fv('bank', 'CCB')];
