@@ -215,14 +215,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     crm: { base: 'crm-demo/index.html', ready: CRM_READY, list: '#/payments/deposits?demo=1', order: '#/payments/deposits/{id}?demo=1' },
     // the simulated Pass to Pay admin portal: [Transaction ID, Merchant order, Amount (USD), Status, Payer, Payer email, Time]
     ptp: [
-      ['PTP-7781-0042', 'D20261218000042', '100.00', 'Paid', 'Alex MORGAN', 'alex.morgan@example.com', '18 Dec 2026, 09:14'],
-      ['PTP-7781-0043', 'D20261218000043', '100.00', 'Paid', 'Alex MORGAN', 'alex.morgan@example.com', '18 Dec 2026, 10:37'],
-      ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'TRAN T LINH', 'linh.tran@example.com', '18 Dec 2026, 10:02']
+      ['PTP-7781-0042', 'D20261218000042', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 09:14'],
+      ['PTP-7781-0043', 'D20261218000043', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 10:37'],
+      ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'JINGYI HUANG', 'jingyi.huang@example.com', '18 Dec 2026, 10:02']
     ],
     // the simulated company bank statement (flow 8, B2): [Date, Reference, Description, Sender, Credit (USD)]; the first row is the step's
     bank: [
-      ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 · 8800339', 'BUDI SANTOSO', '180.00'],
-      ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 · 8800331', 'MARIA SANTOS', '1,000.00'],
+      ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 · 8800339', 'LIN JUN', '180.00'],
+      ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 · 8800331', 'WU XIAOLING', '1,000.00'],
       ['18 Dec 2026, 08:02', 'BNK-20261218-5430', 'Interest credit', '—', '3.12']
     ],
     end: {
@@ -251,26 +251,26 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['你是 Payment staff。你在 Pass to Pay 管理后台核实交易是否真实，然后在 back office 中找到对应的订单。', ['[[金额和交易编号一致：]]手动批准该订单，并填写理由。系统将资金入账到 MT5。', '[[金额不一致：]]拒绝原订单，然后按实际收到的金额创建新的入金订单。', '[[入账 MT5 失败：]]报告产品团队。']]
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Alex MORGAN:', 'Nhận phàn nàn của Alex.', 'Tra giao dịch trên Pass to Pay.', 'Tìm lệnh của Alex, so số tiền và mã giao dịch, rồi duyệt.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.', 'Thử trường hợp lệch tiền: reject rồi tạo lệnh mới.'],
-            ['You play Payment staff, with the sample client Alex MORGAN:', 'Receive Alex\'s complaint.', 'Look up the transaction on Pass to Pay.', 'Find Alex\'s order, compare the amount and the transaction ID, then approve it.', 'Watch the money reach MT5, and try the case where MT5 fails.', 'Try the mismatched-amount case: reject, then create a new order.'],
-            ['你扮演 Payment staff，示例客户为 Alex MORGAN：', '接收 Alex 的投诉。', '在 Pass to Pay 上查询交易。', '找到 Alex 的订单，核对金额和交易编号，然后批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。', '尝试金额不一致的情况：拒绝后创建新订单。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Hao LIU:', 'Nhận phàn nàn của Hao.', 'Tra giao dịch trên Pass to Pay.', 'Tìm lệnh của Hao, so số tiền và mã giao dịch, rồi duyệt.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.', 'Thử trường hợp lệch tiền: reject rồi tạo lệnh mới.'],
+            ['You play Payment staff, with the sample client Hao LIU:', 'Receive Hao\'s complaint.', 'Look up the transaction on Pass to Pay.', 'Find Hao\'s order, compare the amount and the transaction ID, then approve it.', 'Watch the money reach MT5, and try the case where MT5 fails.', 'Try the mismatched-amount case: reject, then create a new order.'],
+            ['你扮演 Payment staff，示例客户为 Hao LIU：', '接收 Hao 的投诉。', '在 Pass to Pay 上查询交易。', '找到 Hao 的订单，核对金额和交易编号，然后批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。', '尝试金额不一致的情况：拒绝后创建新订单。']
           ]
         },
         steps: [
           { at: 'out', node: '22', still: 1, l: [
-            ['', 'Giả sử Alex đã trả [[100.00 USD]] trên Pass to Pay, cổng báo thành công, nhưng tin báo không về được hệ thống.', 'Suppose Alex paid [[100.00 USD]] on Pass to Pay: the gateway shows success, but the notice never reached the system.', '假设 Alex 在 Pass to Pay 支付了 [[100.00 USD]]，通道显示成功，但通知没有到达系统。'],
-            ['', 'Trên back office, lệnh [[D20261218000042]] của Alex vẫn [[Unpaid]].', 'In the back office, Alex\'s order [[D20261218000042]] is still [[Unpaid]].', '在 back office 中，Alex 的订单 [[D20261218000042]] 仍为 [[Unpaid]]。']] },
+            ['', 'Giả sử Hao đã trả [[100.00 USD]] trên Pass to Pay, cổng báo thành công, nhưng tin báo không về được hệ thống.', 'Suppose Hao paid [[100.00 USD]] on Pass to Pay: the gateway shows success, but the notice never reached the system.', '假设 Hao 在 Pass to Pay 支付了 [[100.00 USD]]，通道显示成功，但通知没有到达系统。'],
+            ['', 'Trên back office, lệnh [[D20261218000042]] của Hao vẫn [[Unpaid]].', 'In the back office, Hao\'s order [[D20261218000042]] is still [[Unpaid]].', '在 back office 中，Hao 的订单 [[D20261218000042]] 仍为 [[Unpaid]]。']] },
           { at: 'out', ax: 'chat', node: '37', still: 1, l: [
-            ['', 'Giả sử khách hàng Alex nhắn cho bạn: "Tôi nạp thành công rồi, sao tiền chưa vào tài khoản?"', 'Suppose Alex messages you: "My deposit went through, so why hasn\'t the money reached my account?"', '假设 Alex 给你发消息：“我已经入金成功了，为什么钱还没到账？”'],
+            ['', 'Giả sử khách hàng Hao nhắn cho bạn: "Tôi nạp thành công rồi, sao tiền chưa vào tài khoản?"', 'Suppose Hao messages you: "My deposit went through, so why hasn\'t the money reached my account?"', '假设 Hao 给你发消息：“我已经入金成功了，为什么钱还没到账？”'],
             ['', 'Bạn rà lại bằng cách vào trang quản trị của Pass to Pay, xem có giao dịch này không.', 'You check by going to the Pass to Pay admin portal to see whether the transaction is there.', '你登录 Pass to Pay 管理后台，查看是否有这笔交易。']] },
-          { at: 'psp', node: '37', sim: { a: 'ptp', row: 'PTP-7781-0042' }, s: PTP_OPEN, sn: ptpN('Alex'), l: [
+          { at: 'psp', node: '37', sim: { a: 'ptp', row: 'PTP-7781-0042' }, s: PTP_OPEN, sn: ptpN('Hao'), l: [
             ['sim'],
-            ['see', 'giao dịch [[PTP-7781-0042]], [[100.00 USD]], trạng thái [[Paid]], người trả Alex MORGAN.', 'transaction [[PTP-7781-0042]], [[100.00 USD]], status [[Paid]], payer Alex MORGAN.', '交易 [[PTP-7781-0042]]，[[100.00 USD]]，状态 [[Paid]]，付款人 Alex MORGAN。'],
+            ['see', 'giao dịch [[PTP-7781-0042]], [[100.00 USD]], trạng thái [[Paid]], người trả LIU HAO.', 'transaction [[PTP-7781-0042]], [[100.00 USD]], status [[Paid]], payer LIU HAO.', '交易 [[PTP-7781-0042]]，[[100.00 USD]]，状态 [[Paid]]，付款人 LIU HAO。'],
             ['res', 'Pass to Pay đã nhận tiền thật. Ghi nhớ số tiền và mã giao dịch, rồi đóng trang.', 'Pass to Pay really received the money. Remember the amount and the transaction ID, then close the page.', 'Pass to Pay 确实已收到资金。记住金额和交易编号，然后关闭页面。']] },
           { at: 'bo', node: '38', tr: BO_NEXT, act: 'open_case', id: 'D20261218000042', l: [
             ['see', 'trang [[Deposits]].', 'the [[Deposits]] page.', '[[Deposits]] 页面。'],
-            ['click', 'ô tìm kiếm, gõ [[100318]] (mã khách của Alex), rồi Enter.', 'the search box, type [[100318]] (Alex\'s client ID), then press Enter.', '搜索框，输入 [[100318]]（Alex 的客户编号），然后按 Enter。', '100318'],
-            ['res', 'thấy 2 lệnh [[Unpaid]] của Alex. Lệnh cần xem là [[D20261218000042]], [[100.00 USD]].', 'Alex\'s 2 [[Unpaid]] orders appear. The one to look at is [[D20261218000042]], [[100.00 USD]].', '出现 Alex 的 2 笔 [[Unpaid]] 订单。要查看的是 [[D20261218000042]]，[[100.00 USD]]。'],
+            ['click', 'ô tìm kiếm, gõ [[100318]] (mã khách của Hao), rồi Enter.', 'the search box, type [[100318]] (Hao\'s client ID), then press Enter.', '搜索框，输入 [[100318]]（Hao 的客户编号），然后按 Enter。', '100318'],
+            ['res', 'thấy 2 lệnh [[Unpaid]] của Hao. Lệnh cần xem là [[D20261218000042]], [[100.00 USD]].', 'Hao\'s 2 [[Unpaid]] orders appear. The one to look at is [[D20261218000042]], [[100.00 USD]].', '出现 Hao 的 2 笔 [[Unpaid]] 订单。要查看的是 [[D20261218000042]]，[[100.00 USD]]。'],
             ['click', '[[View]] ở dòng lệnh 100.00 USD.', '[[View]] on the row of the 100.00 USD order.', '100.00 USD 那笔订单所在行的 [[View]]。'],
             ['res', 'panel chi tiết mở bên phải.', 'the detail panel opens on the right.', '右侧打开详情面板。']] },
           { at: 'bo', node: '38 → 31', act: 'approve', id: 'D20261218000042', l: [
@@ -284,14 +284,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             note: ['Duyệt tay một lệnh mà hệ thống chưa tự ghi nhận thì bắt buộc ghi lý do.', 'When you approve by hand an order the system hasn\'t recorded on its own, a reason is required.', '手动批准系统尚未自动记录的订单时，必须填写理由。'] },
           { at: 'bo', node: '34', act: 'credited', id: 'D20261218000042', l: [
             ['see', 'hệ thống tự cộng [[100.00 USD]] vào MT5 [[8800318]].', 'the system credits [[100.00 USD]] to MT5 [[8800318]] on its own.', '系统自动将 [[100.00 USD]] 入账到 MT5 [[8800318]]。'],
-            ['res', 'lệnh thành [[Credited]], panel hiện số dư trước và sau. Alex nhận email báo nạp thành công.', 'the order becomes [[Credited]], and the panel shows the balance before and after. Alex gets an email saying the deposit succeeded.', '订单变为 [[Credited]]，面板显示入账前后的余额。Alex 收到入金成功的邮件。']] },
-          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000042' }, act: 'incident', id: 'D20261218000042', s: MT5_ERR, sn: incN('Alex'), l: [
+            ['res', 'lệnh thành [[Credited]], panel hiện số dư trước và sau. Hao nhận email báo nạp thành công.', 'the order becomes [[Credited]], and the panel shows the balance before and after. Hao gets an email saying the deposit succeeded.', '订单变为 [[Credited]]，面板显示入账前后的余额。Hao 收到入金成功的邮件。']] },
+          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000042' }, act: 'incident', id: 'D20261218000042', s: MT5_ERR, sn: incN('Hao'), l: [
             ['', 'Giả sử ở bước 6, lúc cộng tiền thì hệ thống hoặc MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose that in step 6, the system or MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设在第 6 步入账时，系统或 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
             ['sim'],
             ['res', 'thay cho kết quả ở bước 6, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of the result in step 6, the order becomes [[Incident]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '取代第 6 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。'],
             ['do'].concat(CONTACT2)] },
-          { at: 'psp', node: '38 → 40', h: IF_DIFF, tr: ['Bạn mở lại trang quản trị Pass to Pay.', 'You open the Pass to Pay admin portal again.', '你再次打开 Pass to Pay 管理后台。'], sim: { a: 'ptp', row: 'PTP-7781-0043' }, s: PTP_AGAIN, sn: ptpN('Alex'), l: [
-            ['', 'Giả sử một lần khác, Alex trả [[100.00 USD]] trên Pass to Pay, nhưng lệnh của Alex trong hệ thống ghi [[110.00 USD]].', 'Suppose that another time, Alex pays [[100.00 USD]] on Pass to Pay, but Alex\'s order in the system says [[110.00 USD]].', '假设另一次，Alex 在 Pass to Pay 支付了 [[100.00 USD]]，但系统中 Alex 的订单金额为 [[110.00 USD]]。'],
+          { at: 'psp', node: '38 → 40', h: IF_DIFF, tr: ['Bạn mở lại trang quản trị Pass to Pay.', 'You open the Pass to Pay admin portal again.', '你再次打开 Pass to Pay 管理后台。'], sim: { a: 'ptp', row: 'PTP-7781-0043' }, s: PTP_AGAIN, sn: ptpN('Hao'), l: [
+            ['', 'Giả sử một lần khác, Hao trả [[100.00 USD]] trên Pass to Pay, nhưng lệnh của Hao trong hệ thống ghi [[110.00 USD]].', 'Suppose that another time, Hao pays [[100.00 USD]] on Pass to Pay, but Hao\'s order in the system says [[110.00 USD]].', '假设另一次，Hao 在 Pass to Pay 支付了 [[100.00 USD]]，但系统中 Hao 的订单金额为 [[110.00 USD]]。'],
             ['sim'],
             ['see', 'giao dịch [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', 'transaction [[PTP-7781-0043]], [[100.00 USD]], [[Paid]].', '交易 [[PTP-7781-0043]]，[[100.00 USD]]，[[Paid]]。']] },
           { at: 'bo', node: '38 → 40', tr: BO_BACK, sim: { a: 'open_order', id: 'D20261218000043' }, simKeep: 1, act: 'reject', id: 'D20261218000043',
@@ -303,7 +303,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['res', 'lệnh thành [[Rejected]]. Panel hiện nút [[Create deposit record]].', 'the order becomes [[Rejected]]. The panel shows a [[Create deposit record]] button.', '订单变为 [[Rejected]]。面板显示 [[Create deposit record]] 按钮。']] },
           { at: 'bo', node: '40', act: 'create_record', l: [
             ['click', '[[Create deposit record]].', '[[Create deposit record]].', '[[Create deposit record]]。'],
-            ['res', 'form mở với dữ liệu điền sẵn: Alex MORGAN, MT5 8800318, Pass to Pay, [[100.00 USD]] (số thực nhận), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', 'a form opens, already filled in: Alex MORGAN, MT5 8800318, Pass to Pay, [[100.00 USD]] (the amount actually received), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', '打开已预填的表单：Alex MORGAN，MT5 8800318，Pass to Pay，[[100.00 USD]]（实际收到的金额），External ID [[PTP-7781-0043]]，Linked to [[D20261218000043]]。'],
+            ['res', 'form mở với dữ liệu điền sẵn: Hao LIU, MT5 8800318, Pass to Pay, [[100.00 USD]] (số thực nhận), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', 'a form opens, already filled in: Hao LIU, MT5 8800318, Pass to Pay, [[100.00 USD]] (the amount actually received), External ID [[PTP-7781-0043]], Linked to [[D20261218000043]].', '打开已预填的表单：Hao LIU，MT5 8800318，Pass to Pay，[[100.00 USD]]（实际收到的金额），External ID [[PTP-7781-0043]]，Linked to [[D20261218000043]]。'],
             ['click', '[[Create]], tick ô xác nhận, rồi [[Confirm]].', '[[Create]], tick the confirmation box, then [[Confirm]].', '[[Create]]，勾选确认框，然后点击 [[Confirm]]。'],
             ['res', 'có lệnh mới ở trạng thái [[Pending review]]. Panel mở lệnh mới.', 'a new order appears at [[Pending review]]. The panel opens the new order.', '出现一笔状态为 [[Pending review]] 的新订单。面板打开新订单。']] },
           { at: 'bo', node: NODE_40_34, act: 'approve', l: [
@@ -328,9 +328,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['你打开订单，查看哪一项不通过，然后调查：在 Pass to Pay 上查询，必要时询问客户。', ['[[有效：]]手动批准，并填写理由。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。', '[[无效：]]按不通过的那一项标准拒绝。客户只看到 "Deposit unsuccessful"。']]
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Linh TRAN:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt có lý do.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
-            ['You play Payment staff, with the sample client Linh TRAN:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve with a reason.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
-            ['你扮演 Payment staff，示例客户为 Linh TRAN：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后填写理由批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt có lý do.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
+            ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve with a reason.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
+            ['你扮演 Payment staff，示例客户为 Jingyi HUANG：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后填写理由批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
           ]
         },
         steps: [
@@ -339,25 +339,25 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['do', 'đọc 5 tiêu chí máy vừa kiểm cho mỗi lệnh Pass to Pay:', 'read the 5 criteria the system has just checked for each Pass to Pay order:', '阅读系统刚才对每笔 Pass to Pay 订单检查的 5 项标准：'],
             ['ol'].concat(CRIT_PSP)] },
           { at: 'bo', node: '30', act: 'open_case', id: 'D20261218000051', l: [
-            ['', 'Giả sử lệnh của Linh trượt tiêu chí 4.', 'Suppose Linh\'s order failed criterion 4.', '假设 Linh 的订单第 4 项标准不通过。'],
-            view('D20261218000051', 'Linh TRAN', '250.00', '[[Failed validation]]'),
+            ['', 'Giả sử lệnh của Jingyi trượt tiêu chí 4.', 'Suppose Jingyi\'s order failed criterion 4.', '假设 Jingyi 的订单第 4 项标准不通过。'],
+            view('D20261218000051', 'Jingyi HUANG', '250.00', '[[Failed validation]]'),
             ['res', 'panel mở. Khối [[Validation]] ở trên cùng:', 'the panel opens. The [[Validation]] block is at the top:', '面板打开。顶部是 [[Validation]] 区块：'],
             ['ul',
-              ['Tiêu chí 4 ✗: "Payer TRAN T LINH · KYC name TRAN THUY LINH".', '4 tiêu chí còn lại ✓: khớp lệnh (mã lệnh đúng), đã nhận tiền (Paid), số tiền 250.00 USD đúng lệnh, External ID PTP-7781-0051 chưa dùng.'],
-              ['Criterion 4 ✗: "Payer TRAN T LINH · KYC name TRAN THUY LINH".', 'The other 4 ✓: order match (the right order number), money received (Paid), 250.00 USD as ordered, External ID PTP-7781-0051 not used before.'],
-              ['标准 4 ✗："Payer TRAN T LINH · KYC name TRAN THUY LINH"。', '其余 4 项 ✓：订单匹配（订单号正确），已收款（Paid），金额 250.00 USD 与订单一致，External ID PTP-7781-0051 未被使用。']]] },
-          { at: 'psp', node: '38', tr: ['Bạn mở trang quản trị Pass to Pay để điều tra.', 'You open the Pass to Pay admin portal to investigate.', '你打开 Pass to Pay 管理后台进行调查。'], sim: { a: 'ptp', row: 'PTP-7781-0051' }, s: PTP_OPEN, sn: ptpN('Linh'), l: [
+              ['Tiêu chí 4 ✗: "Payer JINGYI HUANG · KYC name HUANG JINGYI".', '4 tiêu chí còn lại ✓: khớp lệnh (mã lệnh đúng), đã nhận tiền (Paid), số tiền 250.00 USD đúng lệnh, External ID PTP-7781-0051 chưa dùng.'],
+              ['Criterion 4 ✗: "Payer JINGYI HUANG · KYC name HUANG JINGYI".', 'The other 4 ✓: order match (the right order number), money received (Paid), 250.00 USD as ordered, External ID PTP-7781-0051 not used before.'],
+              ['标准 4 ✗："Payer JINGYI HUANG · KYC name HUANG JINGYI"。', '其余 4 项 ✓：订单匹配（订单号正确），已收款（Paid），金额 250.00 USD 与订单一致，External ID PTP-7781-0051 未被使用。']]] },
+          { at: 'psp', node: '38', tr: ['Bạn mở trang quản trị Pass to Pay để điều tra.', 'You open the Pass to Pay admin portal to investigate.', '你打开 Pass to Pay 管理后台进行调查。'], sim: { a: 'ptp', row: 'PTP-7781-0051' }, s: PTP_OPEN, sn: ptpN('Jingyi'), l: [
             ['sim'],
-            ['see', 'giao dịch [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. Người trả [[TRAN T LINH]], cùng email với hồ sơ của Linh.', 'transaction [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. The payer is [[TRAN T LINH]], with the same email as Linh\'s profile.', '交易 [[PTP-7781-0051]]，[[250.00 USD]]，[[Paid]]。付款人为 [[TRAN T LINH]]，邮箱与 Linh 的资料相同。'],
-            ['res', 'ngân hàng của Linh chỉ in chữ cái đầu của tên đệm. Đây là cùng một người.', 'Linh\'s bank prints only the initial of the middle name. It\'s the same person.', 'Linh 的银行只打印中间名的首字母。这是同一个人。']] },
+            ['see', 'giao dịch [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. Người trả [[JINGYI HUANG]], cùng email với hồ sơ của Jingyi.', 'transaction [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. The payer is [[JINGYI HUANG]], with the same email as Jingyi\'s profile.', '交易 [[PTP-7781-0051]]，[[250.00 USD]]，[[Paid]]。付款人为 [[JINGYI HUANG]]，邮箱与 Jingyi 的资料相同。'],
+            ['res', 'ngân hàng của Jingyi ghi tên trước, họ sau. Đây là cùng một người.', 'Jingyi\'s bank puts the given name first and the family name last. It\'s the same person.', 'Jingyi 的银行把名写在前、姓写在后。这是同一个人。']] },
           { at: 'bo', node: '38 → 31', tr: BO_BACK, act: 'approve', id: 'D20261218000051', l: [
-            reason('Same person: bank shows middle name initial. Checked in Pass to Pay'),
+            reason('Same person: bank shows given name first. Checked in Pass to Pay'),
             ['res', 'lệnh thành [[Approved]].', 'the order becomes [[Approved]].', '订单变为 [[Approved]]。']],
             note: ['Nếu tra ra là người khác trả, bấm [[Reject]], nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Payer name doesn\'t match]]. Khách chỉ thấy "Deposit unsuccessful".', 'If the lookup shows someone else paid, click [[Reject]], group [[Doesn\'t meet the criteria]], criterion [[Payer name doesn\'t match]]. The client only sees "Deposit unsuccessful".', '如果查询发现是其他人付款，点击 [[Reject]]，分组 [[Doesn\'t meet the criteria]]，标准 [[Payer name doesn\'t match]]。客户只看到 "Deposit unsuccessful"。'],
             note2: ['Nếu tra ra Pass to Pay nhận số tiền khác lệnh, thì [[Reject]] với tiêu chí [[Amount mismatch]], bấm [[Create deposit record]] (form điền sẵn khách, MT5, External ID), sửa số tiền thành số thực nhận, [[Create]] → tick → [[Confirm]], rồi [[Approve]] lệnh mới có ghi lý do.', 'If the lookup shows Pass to Pay received a different amount from the order, [[Reject]] with the criterion [[Amount mismatch]], click [[Create deposit record]] (the form is filled in with the client, MT5 and External ID), change the amount to the amount actually received, [[Create]] → tick → [[Confirm]], then [[Approve]] the new order with a reason.', '如果查询发现 Pass to Pay 收到的金额与订单不同，则以标准 [[Amount mismatch]] [[Reject]]，点击 [[Create deposit record]]（表单已预填客户、MT5 和 External ID），将金额改为实际收到的金额，[[Create]] → 勾选 → [[Confirm]]，然后填写理由 [[Approve]] 新订单。'] },
           { at: 'bo', node: '34', act: 'credited', id: 'D20261218000051', l: [
             ['res', 'hệ thống cộng [[250.00 USD]] vào MT5 [[8800322]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau.', 'the system credits [[250.00 USD]] to MT5 [[8800322]]. The order becomes [[Credited]], and the panel shows the balance before and after.', '系统将 [[250.00 USD]] 入账到 MT5 [[8800322]]。订单变为 [[Credited]]，面板显示入账前后的余额。']] },
-          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000051' }, act: 'incident', id: 'D20261218000051', s: MT5_ERR, sn: incN('Linh'), l: [
+          { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000051' }, act: 'incident', id: 'D20261218000051', s: MT5_ERR, sn: incN('Jingyi'), l: [
             ['', 'Giả sử lúc cộng tiền, MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设入账时 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
             ['sim'],
             ['res', 'thay cho kết quả ở bước 5, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi.', 'instead of the result in step 5, the order becomes [[Incident]], with a red high-priority flag and the error message.', '取代第 5 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息。'],
@@ -382,9 +382,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             [['[[成功的订单：]]只需查看。', '[[Incident 订单：]]联系产品团队，发送订单号和错误信息。', '[[如果确实有问题且无法入账：]]标记为已退款给客户，或关闭案例。两者都必须填写备注。']]
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Somchai PRASERT:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xem cách xử lý Incident.'],
-            ['You play Payment staff, with the sample client Somchai PRASERT:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'See how to handle the Incident.'],
-            ['你扮演 Payment staff，示例客户为 Somchai PRASERT：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '了解如何处理 Incident。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xem cách xử lý Incident.'],
+            ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'See how to handle the Incident.'],
+            ['你扮演 Payment staff，示例客户为 Yang ZHOU：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '了解如何处理 Incident。']
           ]
         },
         steps: [
@@ -393,10 +393,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['do', 'đọc 5 tiêu chí máy kiểm cho mỗi lệnh Pass to Pay:', 'read the 5 criteria the system checks for each Pass to Pay order:', '阅读系统对每笔 Pass to Pay 订单检查的 5 项标准：'],
             ['ol'].concat(CRIT_PSP)] },
           { at: 'bo', node: '31, 34', act: 'open_case', id: 'D20261218000060', l: [
-            ['', 'Giả sử lệnh của Somchai đã qua cả 5 tiêu chí.', 'Suppose Somchai\'s order passed all 5 criteria.', '假设 Somchai 的订单通过了全部 5 项标准。'],
-            view('D20261218000060', 'Somchai PRASERT', '300.00', '[[Credited]]'),
+            ['', 'Giả sử lệnh của Yang đã qua cả 5 tiêu chí.', 'Suppose Yang\'s order passed all 5 criteria.', '假设 Yang 的订单通过了全部 5 项标准。'],
+            view('D20261218000060', 'Yang ZHOU', '300.00', '[[Credited]]'),
             ['res', 'panel mở. Khối [[Validation]] có 5 dấu ✓. Người duyệt ghi [[System]]. Có số dư trước và sau khi cộng tiền.', 'the panel opens. The [[Validation]] block shows 5 ✓. The approver is [[System]]. The balance before and after the credit is shown.', '面板打开。[[Validation]] 区块显示 5 个 ✓。审批人为 [[System]]。显示入账前后的余额。']] },
-          { at: 'bo', node: '36', sim: { a: 'mt5_error', id: 'D20261218000060' }, act: 'incident', id: 'D20261218000060', s: MT5_ERR, sn: incN('Somchai'), l: [
+          { at: 'bo', node: '36', sim: { a: 'mt5_error', id: 'D20261218000060' }, act: 'incident', id: 'D20261218000060', s: MT5_ERR, sn: incN('Yang'), l: [
             ['', 'Giả sử lúc cộng tiền, MT5 đang bảo trì. Hệ thống tự thử lại vài lần vẫn không cộng được.', 'Suppose MT5 was under maintenance during the credit. The system retried a few times on its own and still couldn\'t credit it.', '假设入账时 MT5 正在维护。系统自动重试几次后仍无法入账。'],
             ['sim'],
             ['res', 'thay cho [[Credited]], lệnh thành [[Incident]]. Lệnh nằm trên cùng [[Needs action]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of [[Credited]], the order becomes [[Incident]]. It sits at the top of [[Needs action]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '订单从 [[Credited]] 变为 [[Incident]]，位于 [[Needs action]] 顶部，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。']] },
@@ -426,29 +426,29 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['审核员按系统使用的[[同样 5 项标准]]检查订单：查看回单，核对参考编号、金额、付款人姓名和交易编号。', '全部通过就点击 Approve，系统随即入账。']
           ],
           do: [
-            ['Bạn đóng vai người duyệt, với khách mẫu Maria SANTOS:', 'Mở lệnh chờ duyệt.', 'So biên lai với 5 tiêu chí.', 'Approve.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
-            ['You play the reviewer, with the sample client Maria SANTOS:', 'Open the order waiting for review.', 'Check the receipt against the 5 criteria.', 'Approve.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
-            ['你扮演审核员，示例客户为 Maria SANTOS：', '打开待审核的订单。', '对照 5 项标准检查回单。', '批准（Approve）。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+            ['Bạn đóng vai người duyệt, với khách mẫu Xiaoling WU:', 'Mở lệnh chờ duyệt.', 'So biên lai với 5 tiêu chí.', 'Approve.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
+            ['You play the reviewer, with the sample client Xiaoling WU:', 'Open the order waiting for review.', 'Check the receipt against the 5 criteria.', 'Approve.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
+            ['你扮演审核员，示例客户为 Xiaoling WU：', '打开待审核的订单。', '对照 5 项标准检查回单。', '批准（Approve）。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
           ]
         },
         steps: [
           { at: 'rev', node: '26', act: 'open_case', id: 'D20261218000071', l: [
             ['see', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]].', '[[Deposits]] › [[Needs action]]。'],
-            view('D20261218000071', 'Maria SANTOS', '1,000.00', 'Bank transfer, [[Pending review]]'),
+            view('D20261218000071', 'Xiaoling WU', '1,000.00', 'Bank transfer, [[Pending review]]'),
             ['res', 'panel mở, biên lai ở trên cùng.', 'the panel opens, with the receipt at the top.', '面板打开，回单在最上方。']] },
           { at: 'rev', node: '29', l: [
             ['do', 'so biên lai với 5 tiêu chí:', 'check the receipt against the 5 criteria:', '对照 5 项标准检查回单：'],
             ['ol',
-              ['[[Khớp lệnh:]] nội dung chuyển khoản có [[100331 · 8800331]], trỏ đúng lệnh của Maria.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã chuyển tới tài khoản công ty.', '[[Số USD nhận:]] [[1,000.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[MARIA SANTOS]], khớp tên KYC.', '[[Mã giao dịch:]] mã ngân hàng trên biên lai chưa dùng cho lệnh khác.'],
-              ['[[Order match:]] the transfer description contains [[100331 · 8800331]], pointing to Maria\'s order.', '[[Money received:]] the receipt shows the money was sent to the company account.', '[[USD received:]] [[1,000.00 USD]], matching the order.', '[[Payer\'s name:]] [[MARIA SANTOS]], matching the KYC name.', '[[Transaction ID:]] the bank reference on the receipt hasn\'t been used for another order.'],
-              ['[[订单匹配：]]转账附言含 [[100331 · 8800331]]，指向 Maria 的订单。', '[[已收款：]]回单显示资金已转入公司账户。', '[[收到的 USD 金额：]][[1,000.00 USD]]，与订单一致。', '[[付款人姓名：]][[MARIA SANTOS]]，与 KYC 姓名一致。', '[[交易编号：]]回单上的银行编号未被其他订单使用。']],
+              ['[[Khớp lệnh:]] nội dung chuyển khoản có [[100331 · 8800331]], trỏ đúng lệnh của Xiaoling.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã chuyển tới tài khoản công ty.', '[[Số USD nhận:]] [[1,000.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[WU XIAOLING]], khớp tên KYC.', '[[Mã giao dịch:]] mã ngân hàng trên biên lai chưa dùng cho lệnh khác.'],
+              ['[[Order match:]] the transfer description contains [[100331 · 8800331]], pointing to Xiaoling\'s order.', '[[Money received:]] the receipt shows the money was sent to the company account.', '[[USD received:]] [[1,000.00 USD]], matching the order.', '[[Payer\'s name:]] [[WU XIAOLING]], matching the KYC name.', '[[Transaction ID:]] the bank reference on the receipt hasn\'t been used for another order.'],
+              ['[[订单匹配：]]转账附言含 [[100331 · 8800331]]，指向 Xiaoling 的订单。', '[[已收款：]]回单显示资金已转入公司账户。', '[[收到的 USD 金额：]][[1,000.00 USD]]，与订单一致。', '[[付款人姓名：]][[WU XIAOLING]]，与 KYC 姓名一致。', '[[交易编号：]]回单上的银行编号未被其他订单使用。']],
             ['res', 'đạt cả 5.', 'all 5 pass.', '5 项全部通过。']] },
           { at: 'rev', node: '31', act: 'approve', id: 'D20261218000071', l: [
             ['click', '[[Approve]]. Ghi chú không bắt buộc. Tick rồi [[Confirm]].', '[[Approve]]. A note is optional. Tick the box, then [[Confirm]].', '[[Approve]]。备注可不填。勾选后点击 [[Confirm]]。'],
             ['res', 'lệnh thành [[Approved]]. Panel ở lại lệnh này và tải lại.', 'the order becomes [[Approved]]. The panel stays on this order and reloads.', '订单变为 [[Approved]]。面板停留在此订单并重新加载。']] },
           { at: 'rev', node: '34', act: 'credited', id: 'D20261218000071', l: [
-            ['res', 'hệ thống cộng [[1,000.00 USD]] vào MT5 [[8800331]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau. Maria nhận email.', 'the system credits [[1,000.00 USD]] to MT5 [[8800331]]. The order becomes [[Credited]], and the panel shows the balance before and after. Maria gets an email.', '系统将 [[1,000.00 USD]] 入账到 MT5 [[8800331]]。订单变为 [[Credited]]，面板显示入账前后的余额。Maria 收到邮件。']] },
-          { at: 'rev', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000071' }, act: 'incident', id: 'D20261218000071', s: MT5_ERR, sn: incN('Maria'), l: [
+            ['res', 'hệ thống cộng [[1,000.00 USD]] vào MT5 [[8800331]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau. Xiaoling nhận email.', 'the system credits [[1,000.00 USD]] to MT5 [[8800331]]. The order becomes [[Credited]], and the panel shows the balance before and after. Xiaoling gets an email.', '系统将 [[1,000.00 USD]] 入账到 MT5 [[8800331]]。订单变为 [[Credited]]，面板显示入账前后的余额。Xiaoling 收到邮件。']] },
+          { at: 'rev', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000071' }, act: 'incident', id: 'D20261218000071', s: MT5_ERR, sn: incN('Xiaoling'), l: [
             ['', 'Giả sử lúc cộng tiền, MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设入账时 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
             ['sim'],
             ['res', 'thay cho kết quả ở bước 4, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi.', 'instead of the result in step 4, the order becomes [[Incident]], with a red high-priority flag and the error message.', '取代第 4 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息。'],
@@ -476,9 +476,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['[[原因 1：]]以分组 [[Junk order]] [[Reject]]。客户只看到 "Deposit unsuccessful"。', '[[原因 2：]]核对资金来源（银行流水，询问客户）。', ['[[全部相符：]]填写理由批准。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。']]
           ],
           do: [
-            ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject.', '[[Nhánh B · cần điều tra:]] mở lệnh của Budi SANTOSO, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
-            ['You play the reviewer and go through 2 separate branches:', '[[Branch A · junk order:]] open Wei ZHANG\'s order, see the empty receipt, and reject it.', '[[Branch B · needs investigating:]] open Budi SANTOSO\'s order, see that the amount differs, check the bank statement, then create an order for the right amount.'],
-            ['你扮演审核员，分别走 2 条分支：', '[[分支 A · 垃圾订单：]]打开 Wei ZHANG 的订单，看到空白回单，拒绝。', '[[分支 B · 需要调查：]]打开 Budi SANTOSO 的订单，看到金额不一致，核对银行流水，然后按正确金额创建订单。']
+            ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject.', '[[Nhánh B · cần điều tra:]] mở lệnh của Jun LIN, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
+            ['You play the reviewer and go through 2 separate branches:', '[[Branch A · junk order:]] open Wei ZHANG\'s order, see the empty receipt, and reject it.', '[[Branch B · needs investigating:]] open Jun LIN\'s order, see that the amount differs, check the bank statement, then create an order for the right amount.'],
+            ['你扮演审核员，分别走 2 条分支：', '[[分支 A · 垃圾订单：]]打开 Wei ZHANG 的订单，看到空白回单，拒绝。', '[[分支 B · 需要调查：]]打开 Jun LIN 的订单，看到金额不一致，核对银行流水，然后按正确金额创建订单。']
           ]
         },
         steps: [
@@ -500,15 +500,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
               ['Tick the rows in the table.', 'Click [[Reject]] on the bulk bar and pick one shared reason.', 'In the summary table, change the reason for each row if needed, then tick the box and [[Confirm]].'],
               ['在表格中勾选各行。', '点击批量栏上的 [[Reject]]，选择一个共同理由。', '在汇总表中按需逐行修改理由，然后勾选并点击 [[Confirm]]。']] },
           { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', id: 'D20261218000081', l: [
-            ['', 'Giả sử Budi chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Budi really sent money, but the receipt shows a different amount from the order.', '假设 Budi 确实转了钱，但回单上的金额与订单不同。'],
-            view('D20261218000081', 'Budi SANTOSO', '200.00', '[[Pending review]]'),
-            ['see', 'biên lai thật, người chuyển BUDI SANTOSO, nhưng ghi [[180.00 USD]]. Không đạt tiêu chí 3.', 'a real receipt from the sender BUDI SANTOSO, but it shows [[180.00 USD]]. It fails criterion 3.', '真实的回单，汇款人为 BUDI SANTOSO，但金额为 [[180.00 USD]]。不符合标准 3。'],
+            ['', 'Giả sử Jun chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Jun really sent money, but the receipt shows a different amount from the order.', '假设 Jun 确实转了钱，但回单上的金额与订单不同。'],
+            view('D20261218000081', 'Jun LIN', '200.00', '[[Pending review]]'),
+            ['see', 'biên lai thật, người chuyển LIN JUN, nhưng ghi [[180.00 USD]]. Không đạt tiêu chí 3.', 'a real receipt from the sender LIN JUN, but it shows [[180.00 USD]]. It fails criterion 3.', '真实的回单，汇款人为 LIN JUN，但金额为 [[180.00 USD]]。不符合标准 3。'],
             ['', '[[Chưa bấm Reject.]] Khách có chuyển tiền thật, nên phải điều tra trước (node 38).', '[[Don\'t click Reject yet.]] The client really sent money, so you have to investigate first (node 38).', '[[先不要点击 Reject。]]客户确实转了钱，所以必须先调查（node 38）。']] },
           { at: 'out', ax: 'bank', node: '38', n: 'B2', tr: ['Bạn mở sao kê tài khoản nhận của công ty để đối chiếu.', 'You open the statement of the company\'s receiving account to check.', '你打开公司收款账户的流水进行核对。'], sim: { a: 'bank' },
             s: ['mở sao kê ngân hàng công ty', 'open the company bank statement', '打开公司银行流水'],
-            sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng của Budi được tô nổi.', 'Opens a simulated company bank statement on the right, with Budi\'s row highlighted.', '在右侧打开模拟的公司银行流水，Budi 的那一行会高亮显示。'], l: [
+            sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng của Jun được tô nổi.', 'Opens a simulated company bank statement on the right, with Jun\'s row highlighted.', '在右侧打开模拟的公司银行流水，Jun 的那一行会高亮显示。'], l: [
             ['sim'],
-            ['see', 'dòng nhận [[180.00 USD]] từ BUDI SANTOSO, nội dung "100339 · 8800339", mã [[BNK-20261218-5521]].', 'a line receiving [[180.00 USD]] from BUDI SANTOSO, description "100339 · 8800339", reference [[BNK-20261218-5521]].', '一笔来自 BUDI SANTOSO 的 [[180.00 USD]] 入账，附言 "100339 · 8800339"，编号 [[BNK-20261218-5521]]。'],
+            ['see', 'dòng nhận [[180.00 USD]] từ LIN JUN, nội dung "100339 · 8800339", mã [[BNK-20261218-5521]].', 'a line receiving [[180.00 USD]] from LIN JUN, description "100339 · 8800339", reference [[BNK-20261218-5521]].', '一笔来自 LIN JUN 的 [[180.00 USD]] 入账，附言 "100339 · 8800339"，编号 [[BNK-20261218-5521]]。'],
             ['res', 'tiền thật về là [[180.00 USD]], không phải 200.00.', 'the money that actually arrived is [[180.00 USD]], not 200.00.', '实际到账 [[180.00 USD]]，而不是 200.00。']] },
           { at: 'rev', node: '38', n: 'B3', tr: BO_BACK, act: 'reject', id: 'D20261218000081', l: [
             ['see', 'panel lệnh [[D20261218000081]].', 'the panel for order [[D20261218000081]].', '订单 [[D20261218000081]] 的面板。'],
@@ -516,7 +516,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['res', 'lệnh thành [[Rejected]]. Panel hiện nút [[Create deposit record]]. Lệnh có thêm nhãn [[To refund]], vì tiền đã về mà lệnh bị reject. Ở bước sau, khi bạn tạo record mới, nhãn này tự gỡ, vì tiền chuyển sang record mới.', 'the order becomes [[Rejected]]. The panel shows a [[Create deposit record]] button. The order also gets a [[To refund]] tag, because the money arrived but the order was rejected. In the next step, when you create the new record, the tag comes off by itself, because the money moves to the new record.', '订单变为 [[Rejected]]。面板显示 [[Create deposit record]] 按钮。订单还会多一个 [[To refund]] 标签，因为钱已到账但订单被拒绝。在下一步创建新 record 时，该标签会自动移除，因为资金转到了新 record。']] },
           { at: 'rev', node: '40', n: 'B4', act: 'create_record', l: [
             ['click', '[[Create deposit record]].', '[[Create deposit record]].', '[[Create deposit record]]。'],
-            ['res', 'form mở với dữ liệu điền sẵn: Budi SANTOSO, MT5 8800339, Bank transfer, [[180.00 USD]] (theo sao kê), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', 'a form opens, already filled in: Budi SANTOSO, MT5 8800339, Bank transfer, [[180.00 USD]] (from the statement), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', '打开已预填的表单：Budi SANTOSO，MT5 8800339，Bank transfer，[[180.00 USD]]（以流水为准），External ID [[BNK-20261218-5521]]，Linked to [[D20261218000081]]。'],
+            ['res', 'form mở với dữ liệu điền sẵn: Jun LIN, MT5 8800339, Bank transfer, [[180.00 USD]] (theo sao kê), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', 'a form opens, already filled in: Jun LIN, MT5 8800339, Bank transfer, [[180.00 USD]] (from the statement), External ID [[BNK-20261218-5521]], Linked to [[D20261218000081]].', '打开已预填的表单：Jun LIN，MT5 8800339，Bank transfer，[[180.00 USD]]（以流水为准），External ID [[BNK-20261218-5521]]，Linked to [[D20261218000081]]。'],
             ['click', '[[Create]], tick ô xác nhận, rồi [[Confirm]].', '[[Create]], tick the confirmation box, then [[Confirm]].', '[[Create]]，勾选确认框，然后点击 [[Confirm]]。'],
             ['res', 'có lệnh mới ở [[Pending review]]. Panel mở lệnh mới.', 'a new order appears at [[Pending review]]. The panel opens the new order.', '出现一笔状态为 [[Pending review]] 的新订单。面板打开新订单。']] },
           { at: 'rev', node: NODE_40_34, n: 'B5', act: 'approve', l: [
