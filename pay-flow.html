@@ -381,32 +381,9 @@ window.NT_FLOW = {
       nodes: '7-8-9-10-11-12-13-14-15',
       intro: {
         sit: [
-          ['Đây là cách nạp chính. Khách trả tiền trên trang của cổng thanh toán Pass to Pay. Cổng báo về hệ thống, hệ thống tự kiểm rồi tự cộng tiền.',
-            'Vừa bấm [[Continue]] là lệnh nạp đã được tạo, kể cả khi khách chưa trả tiền.'],
-          ['This is the main way to deposit. The client pays on the page of the Pass to Pay payment gateway. The gateway reports back to the system, which checks the payment and adds the money on its own.',
-            'As soon as [[Continue]] is tapped, the deposit order is created, even if the client hasn\'t paid yet.'],
-          ['这是主要的入金方式。客户在 Pass to Pay 支付网关的页面上付款。网关将结果回传给系统，系统自动检查并自动入账。',
-            '一点击 [[Continue]]，入金订单就已创建，即使客户还没有付款。']
-        ],
-        how: [
-          ['Trên trang Pass to Pay, khách chọn cách trả rồi trả tiền.',
-            'Nếu khách thoát giữa chừng:',
-            '• Lệnh vẫn còn, ở trạng thái [[Awaiting payment]].',
-            '• Khách bấm [[Continue payment]] để quay lại.',
-            '• Nếu khách bỏ hẳn, lệnh sẽ không bao giờ được trả. Nhân viên back office reject nó như lệnh rác.',
-            'Hạn thanh toán do Pass to Pay tự đặt. Hệ thống của chúng ta không đặt hạn.'],
-          ['On the Pass to Pay page, the client picks how to pay, then pays.',
-            'If the client leaves halfway:',
-            '• The order stays, with the status [[Awaiting payment]].',
-            '• The client taps [[Continue payment]] to come back.',
-            '• If the client gives up for good, the order will never be paid. Back office staff reject it as a junk order.',
-            'The payment deadline is set by Pass to Pay itself. Our system doesn\'t set one.'],
-          ['在 Pass to Pay 页面上，客户选择付款方式，然后付款。',
-            '如果客户中途退出：',
-            '• 订单仍然存在，状态为 [[Awaiting payment]]。',
-            '• 客户点击 [[Continue payment]] 即可返回。',
-            '• 如果客户彻底放弃，这笔订单永远不会被支付。back office 员工会把它当作垃圾单拒绝。',
-            '付款期限由 Pass to Pay 自行设定。我们的系统不设期限。']
+          ['Đây là cách nạp chính. Khách trả tiền trên trang của cổng thanh toán Pass to Pay. Cổng báo về hệ thống, hệ thống tự kiểm rồi tự cộng tiền.'],
+          ['This is the main way to deposit. The client pays on the page of the Pass to Pay payment gateway. The gateway reports back to the system, which checks the payment and adds the money on its own.'],
+          ['这是主要的入金方式。客户在 Pass to Pay 支付网关的页面上付款。网关将结果回传给系统，系统自动检查并自动入账。']
         ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI:',
@@ -494,14 +471,6 @@ window.NT_FLOW = {
             'Unlike the Pass to Pay flow, [[the order is only created when the client taps Submit]], with the receipt.'],
           ['客户自行从银行转账到公司账户，然后在 App 中提交回单（proof）。',
             '与 Pass to Pay 流程不同，[[只有当客户点击 Submit 时才会创建订单]]，并附上回单。']
-        ],
-        how: [
-          ['App đưa khách đủ thông tin để chuyển khoản. Quan trọng nhất là dòng [[Reference]]: mã khách và số tài khoản giao dịch. Khách ghi dòng này vào nội dung chuyển khoản, để nhân viên biết khoản tiền là của ai.',
-            'Gửi xong, lệnh chờ nhân viên back office duyệt. Khách thấy [[Under review]].'],
-          ['The app gives the client all the details needed for the transfer. The most important is the [[Reference]] line: the client ID and the trading account number. The client puts this line in the transfer description, so staff know whose money it is.',
-            'Once sent, the order waits for back office staff to review it. The client sees [[Under review]].'],
-          ['App 会向客户提供转账所需的全部信息。最重要的是 [[Reference]] 这一行：客户编号和交易账户号码。客户把这一行填写在转账附言中，以便员工知道这笔钱是谁的。',
-            '提交后，订单等待 back office 员工审核。客户看到 [[Under review]]。']
         ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI:',
