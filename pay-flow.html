@@ -44,8 +44,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .fl-kt p { margin: 0; color: #D6EEF3; }
 .fl-kt p.fl-kt-x { color: #9FC9D2; font-size: 13px; line-height: 19px; }
 .fl-kt b { color: #fff; font-weight: 600; }
-.fl-kt button { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
-.fl-kt button:hover { background: #3CC6DE; }
+.fl-kt button, .fl-kt a.fl-kt-btn { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.fl-kt button:hover, .fl-kt a.fl-kt-btn:hover { background: #3CC6DE; }
+.fl-kt a.fl-kt-btn { display: inline-block; text-decoration: none; }
 .fl-kt-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
 .fl-kt button.is-2 { color: #D6EEF3; background: transparent; box-shadow: inset 0 0 0 1px #2E5A63; }
 .fl-kt button.is-2:hover { background: #1A3A41; }
@@ -228,7 +229,6 @@ window.NT_FLOW = {
     },
     ktH: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'],
     canvas: ['Quay lại canvas', 'Back to the canvas', '返回 canvas'],
-    canvasN: ['Hãy đóng tab này để quay lại canvas.', 'Close this tab to go back to the canvas.', '请关闭此标签页以返回 canvas。'],
     ktMark: ['Đã xong luồng này. Khung kết thúc ở dưới điện thoại.', 'This flow is done. The closing box is below the phone.', '此流程已完成。结束框在手机下方。'],
     // L1: shown in the panel on a passing Continue at step 8 (05 v2: panel báo "Đạt bước kiểm").
     pass: ['Đạt bước kiểm', 'Passed the check', '已通过检查'],
@@ -604,6 +604,8 @@ window.NT_FLOW = {
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
   const $ = id => document.getElementById(id);
   // what the phone reports that ticks each step (sim contract §3), and the simulations a step needs before its event counts
+  // the Deposit canvas: the end box's main button opens it in this window (the one outside link on the page, asked for by the owner)
+  const CANVAS = 'https://claude.ai/artifact/Q6NJPyW6DWH23LTEmNT4cB';
   const ACTS = {
     1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['us_blocked'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
@@ -640,8 +642,7 @@ window.NT_FLOW = {
   function notes() {
     const red = FL.red ? '<div class="fl-red" role="note"><b>' + md(x(FL.red.h)) + '</b><ul>' + x(FL.red.items).map(s => '<li>' + md(s).replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>') + '</li>').join('') + '</ul></div>' : '';
     const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + x(FL.kt).map(s => '<p>' + md(s) + '</p>').join('') +
-      '<div class="fl-kt-acts"><button type="button" id="fl-canvas">' + esc(t('canvas')) + '</button><button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div>' +
-      '<p class="fl-kt-x" id="fl-canvas-n"' + (closeTried ? '' : ' hidden') + '>' + esc(t('canvasN')) + '</p></div>' : '';
+      '<div class="fl-kt-acts"><a class="fl-kt-btn" id="fl-canvas" href="' + CANVAS + '" target="_top">' + esc(t('canvas')) + '</a><button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div></div>' : '';
     $('fl-notes').innerHTML = red + kt;
     $('fl-notes').style.display = red || kt ? 'contents' : 'none';
   }
@@ -758,13 +759,7 @@ window.NT_FLOW = {
     const li = e.target.closest('li.fl-st');
     if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else { remind = true; flash = true; } render(); }
   });
-  // back to the canvas: this page was opened from it in a new tab, so close the tab; if the browser keeps it open, say so under the button
-  let closeTried = false;
-  $('fl-left').addEventListener('click', e => {
-    if (e.target.closest('#fl-again')) { restart(); return; }
-    if (e.target.closest('#fl-canvas')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeTried = true; const n = $('fl-canvas-n'); if (!n) return; n.hidden = false; fit();
-      const lf = $('fl-left'), d = n.getBoundingClientRect().bottom - lf.getBoundingClientRect().bottom + 16; if (lf.scrollHeight > lf.clientHeight + 1 && d > 0) lf.scrollBy({ top: d }); }, 300); }
-  });
+  $('fl-left').addEventListener('click', e => { if (e.target.closest('#fl-again')) restart(); });
   $('fl-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
   // what the viewer did on the phone (only the main phone, this page's origin)
   addEventListener('message', e => {
