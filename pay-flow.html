@@ -235,56 +235,30 @@ window.NT_FLOW = {
       nodes: '1–9',
       intro: {
         sit: [
-          ['Đây là phần đầu của mọi lần nạp tiền. Khách có 2 cách đi vào.',
-            '• Lần nạp đầu tiên: khách chưa khai tên. App hỏi quốc tịch và họ tên trước, để sau này so với tên người trả tiền.',
-            '• Từ lần nạp thứ 2: khách vào thẳng màn nhập số tiền.',
-            'Cả 2 cách gặp nhau ở màn nhập số tiền. Ở đó khách chọn tài khoản, nhập số USD, chọn phương thức thanh toán, rồi bấm [[Continue]].'],
-          ['This is the start of every deposit. The client can come in 2 ways.',
-            '• First deposit: the client hasn\'t given their name yet. The app asks for nationality and full name first, to compare later with the name of the person who pays.',
-            '• From the 2nd deposit on: the client goes straight to the amount screen.',
-            'Both ways meet at the amount screen. There the client picks an account, enters the amount in USD, picks a payment method, then taps [[Continue]].'],
-          ['这是每次入金的开头部分。客户有 2 种进入方式。',
-            '• 首次入金：客户还没有填写姓名。App 会先询问国籍和姓名，以便之后与付款人的姓名核对。',
-            '• 从第 2 次入金起：客户直接进入金额输入页面。',
-            '两种方式在金额输入页面汇合。客户在这里选择账户，输入 USD 金额，选择支付方式，然后点击 [[Continue]]。']
-        ],
-        how: [
-          ['Trước khi tạo lệnh, hệ thống kiểm 4 điều:',
-            '1. Quốc tịch không phải Mỹ.',
-            '2. Phương thức đang mở cho nước của khách.',
-            '3. Số tiền trong hạn mức.',
-            '4. Tài khoản giao dịch còn hoạt động.',
-            'Sai một điều thì app báo ngay, [[không tạo lệnh]]. Khách sửa rồi bấm lại.',
-            'Trong luồng này, [[Continue chỉ dừng ở bước kiểm]]. Phần thanh toán có ở luồng 2 (Pass to Pay) và luồng 3 (chuyển khoản).'],
-          ['Before creating an order, the system checks 4 things:',
-            '1. The nationality is not US.',
-            '2. The method is open for the client\'s country.',
-            '3. The amount is within the limits.',
-            '4. The trading account is still active.',
-            'If one fails, the app says so right away and [[no order is created]]. The client fixes it and taps again.',
-            'In this flow, [[Continue stops at the check]]. Payment is in flow 2 (Pass to Pay) and flow 3 (bank transfer).'],
-          ['创建订单前，系统会检查 4 项：',
-            '1. 国籍不是美国。',
-            '2. 该支付方式对客户所在国家开放。',
-            '3. 金额在限额范围内。',
-            '4. 交易账户仍处于活跃状态。',
-            '只要有一项不符，App 会立即提示，[[不会创建订单]]。客户修改后再点击一次。',
-            '在这个流程中，[[Continue 只停在检查步骤]]。付款部分在流程 2（Pass to Pay）和流程 3（银行转账）中。']
+          ['Thử trải nghiệm nạp tiền với 2 tình huống:',
+            '• Tình huống 1: Nạp tiền lần đầu.',
+            '• Tình huống 2: Nạp tiền từ lần thứ 2 khi đã được KYC.'],
+          ['Try the deposit experience in 2 situations:',
+            '• Situation 1: Depositing for the first time.',
+            '• Situation 2: Depositing from the 2nd time on, once KYC is done.'],
+          ['通过 2 种情境体验入金：',
+            '• 情境 1：首次入金。',
+            '• 情境 2：完成 KYC 后，第 2 次及以后入金。']
         ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI:',
-            'Cách 1: nạp lần đầu, khai quốc tịch và họ tên, thử chọn United States để thấy bị chặn.',
-            'Cách 2: nạp từ lần thứ 2, thử trường hợp nhân viên đã đổi quốc tịch của bạn thành Mỹ.',
+            'Tình huống 1: nạp lần đầu, khai quốc tịch và họ tên, thử chọn United States để thấy bị chặn.',
+            'Tình huống 2: nạp từ lần thứ 2 khi đã được KYC, thử trường hợp nhân viên đã đổi quốc tịch của bạn thành Mỹ.',
             'Nhập số tiền, chọn tài khoản và phương thức.',
             'Bấm Continue, rồi lần lượt bật các lỗi của bước kiểm.'],
           ['You play the client CHEN JIAHUI:',
-            'Way 1: make a first deposit, enter your nationality and full name, and try United States to see the block.',
-            'Way 2: deposit from the 2nd time on, and try the case where staff have changed your nationality to US.',
+            'Situation 1: make a first deposit, enter your nationality and full name, and try United States to see the block.',
+            'Situation 2: deposit from the 2nd time on once KYC is done, and try the case where staff have changed your nationality to US.',
             'Enter the amount, pick the account and the method.',
             'Tap Continue, then turn on the check errors one by one.'],
           ['你扮演客户 CHEN JIAHUI：',
-            '方式 1：首次入金，填写国籍和姓名，并试着选择 United States，看看被拦截的情况。',
-            '方式 2：第 2 次及以后入金，试一下员工已把你的国籍改为美国的情况。',
+            '情境 1：首次入金，填写国籍和姓名，并试着选择 United States，看看被拦截的情况。',
+            '情境 2：完成 KYC 后第 2 次及以后入金，试一下员工已把你的国籍改为美国的情况。',
             '输入金额，选择账户和支付方式。',
             '点击 Continue，然后逐一触发检查步骤的各种错误。']
         ]
@@ -295,7 +269,7 @@ window.NT_FLOW = {
       red: null,
       steps: [
         { node: '1', at: 'app', act: 'open_deposit',
-          sec: ['Cách 1 · Nạp lần đầu', 'Way 1 · First deposit', '方式 1 · 首次入金'],
+          sec: ['Tình huống 1 · Nạp tiền lần đầu', 'Situation 1 · Depositing for the first time', '情境 1 · 首次入金'],
           l: [
             ['see', 'màn Position.', 'the Position screen.', 'Position 页面。'],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
@@ -317,11 +291,11 @@ window.NT_FLOW = {
           ],
           note: ['bạn đổi được quốc tịch vì lúc bị chặn app chưa lưu. Sau khi lưu thành công, khách không tự sửa tên và quốc tịch được nữa.', 'you could change the nationality because the app hadn\'t saved anything when it blocked you. Once saved, the client can no longer change their name and nationality themselves.', '你之所以能修改国籍，是因为被拦截时 App 还没有保存。保存成功后，客户就不能再自行修改姓名和国籍了。'] },
         { node: '4', at: 'app', act: 'open_deposit',
-          sec: ['Cách 2 · Nạp từ lần thứ 2', 'Way 2 · From the 2nd deposit on', '方式 2 · 第 2 次及以后入金'],
+          sec: ['Tình huống 2 · Nạp tiền từ lần thứ 2 khi đã được KYC', 'Situation 2 · Depositing from the 2nd time on, once KYC is done', '情境 2 · 完成 KYC 后，第 2 次及以后入金'],
           l: [
-            ['', 'Giả sử bạn đã từng nạp, nên tên và quốc tịch đã có.', 'Suppose you have deposited before, so your name and nationality are already on file.', '假设你以前入金过，因此姓名和国籍已经有了。'],
+            ['', 'Giả sử bạn đã nạp lần đầu và đã được KYC, nên tên và quốc tịch đã có.', 'Suppose you have made your first deposit and KYC is done, so your name and nationality are already on file.', '假设你已完成首次入金并已通过 KYC，因此姓名和国籍已经有了。'],
             ['sim', 'returning_client',
-              ['chuyển sang khách đã từng nạp', 'switch to a client who has deposited before', '切换为以前入金过的客户'],
+              ['chuyển sang khách đã được KYC', 'switch to a client whose KYC is done', '切换为已通过 KYC 的客户'],
               ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
             ['res', 'vào thẳng màn nhập số tiền, không hỏi tên.', 'you go straight to the amount screen, with no name question.', '直接进入金额输入页面，不再询问姓名。']
@@ -340,7 +314,7 @@ window.NT_FLOW = {
             ['', 'Rồi bấm [[Deposit]] lần nữa để đi tiếp.', 'Then tap [[Deposit]] again to go on.', '然后再点击一次 [[Deposit]] 继续。']
           ] },
         { node: '6', at: 'app',
-          sec: ['Hai cách gặp nhau ở đây', 'The two ways meet here', '两种方式在这里汇合'],
+          sec: ['Hai tình huống gặp nhau ở đây', 'The two situations meet here', '两种情境在这里汇合'],
           l: [
             ['see', 'màn nhập số tiền. Ô tài khoản đã chọn sẵn [[Real 8800123]].', 'the amount screen. The account field already shows [[Real 8800123]].', '金额输入页面。账户栏已预选 [[Real 8800123]]。'],
             ['tap', 'ô tài khoản để xem bottom sheet, giữ [[Real 8800123]]. Nhập [[500]], hoặc bấm một chip số nhanh.', 'the account field to see the bottom sheet, and keep [[Real 8800123]]. Enter [[500]], or tap a quick amount chip.', '账户栏，查看底部弹窗，保留 [[Real 8800123]]。输入 [[500]]，或点击一个快捷金额标签。'],
@@ -723,7 +697,7 @@ window.NT_FLOW = {
     $('bo-col').innerHTML = '<div><div class="bo-now">' + esc(t('now')) + '</div><h1>' + esc(t('flowN').replace('{n}', F)) + ' · ' + md(x(FL.name)) + '</h1>' +
       '<p class="fl-nodes">' + esc(t('node')) + ' ' + esc(FL.nodes) + '</p><p class="bo-sep">' + md(t('sep')) + '</p></div>' +
       '<div class="bo-card"><h2>' + esc(t('sit')) + '</h2>' + paras(x(FL.intro.sit)) + '</div>' +
-      '<div class="bo-card"><h2>' + esc(t('how')) + '</h2>' + paras(x(FL.intro.how)) + '</div>' +
+      (FL.intro.how ? '<div class="bo-card"><h2>' + esc(t('how')) + '</h2>' + paras(x(FL.intro.how)) + '</div>' : '') +
       '<div class="bo-card"><h2>' + esc(t('do')) + '</h2><p>' + md(d[0]) + '</p><ol class="bo-do">' + d.slice(1).map(s => '<li>' + md(s) + '</li>').join('') + '</ol></div>' +
       '<div class="bo-steps-h"><h2>' + esc(t('steps')) + '</h2><span' + (end ? ' class="is-end"' : '') + '>' + esc(end ? t('ktMark') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
       '<ol class="bo-steps">' + steps.map((s, i) => (s.sec ? '<li class="fl-sec" aria-hidden="true">' + md(x(s.sec)) + '</li>' : '') +
