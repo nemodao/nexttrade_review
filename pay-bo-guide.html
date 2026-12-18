@@ -221,10 +221,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     '[[Approve]]. Ghi chú (không bắt buộc): "' + r + '". ' + CONFIRM[0] + (more ? ' ' + more[0] : ''),
     '[[Approve]]. Note (optional): "' + r + '". ' + CONFIRM[1] + (more ? ' ' + more[1] : ''),
     '[[Approve]]。备注（可不填）："' + r + '"。' + CONFIRM[2] + (more ? more[2] : ''), r];
-  const reason = (r, more) => ['click',
-    '[[Approve]]. Ghi lý do: "' + r + '". ' + CONFIRM[0] + (more ? ' ' + more[0] : ''),
-    '[[Approve]]. Enter the reason: "' + r + '". ' + CONFIRM[1] + (more ? ' ' + more[1] : ''),
-    '[[Approve]]。填写理由："' + r + '"。' + CONFIRM[2] + (more ? more[2] : ''), r];
+  // approving a Pass to Pay order by hand: no reason any more, two ticks
+  const PTP_APPROVE = ['click',
+    '[[Approve]]. Tick [[I have checked and confirmed that the company has received this payment from the client.]] và [[I agree to approve this deposit.]], rồi [[Confirm]].',
+    '[[Approve]]. Tick [[I have checked and confirmed that the company has received this payment from the client.]] and [[I agree to approve this deposit.]], then [[Confirm]].',
+    '[[Approve]]。勾选 [[I have checked and confirmed that the company has received this payment from the client.]] 和 [[I agree to approve this deposit.]]，然后点击 [[Confirm]]。'];
 
   // the end box (KT), one per flow, after Nemo's flow 1 model: done → what happens in real life → what this flow taught → where next → reassurance
   const END_H = ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'];
@@ -292,9 +293,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
               ['Số tiền [[100.00 USD]]: khớp.', '[[External ID]] trong panel là [[PTP-7781-0042]]: khớp mã giao dịch trên Pass to Pay.'],
               ['Amount [[100.00 USD]]: matches.', 'The [[External ID]] in the panel is [[PTP-7781-0042]]: it matches the transaction ID on Pass to Pay.'],
               ['金额 [[100.00 USD]]：一致。', '面板中的 [[External ID]] 为 [[PTP-7781-0042]]：与 Pass to Pay 上的交易编号一致。']],
-            ['click', '[[Approve]]. Ghi lý do: "Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042". Tick ô xác nhận, rồi [[Confirm]].', '[[Approve]]. Enter the reason: "Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042". Tick the confirmation box, then [[Confirm]].', '[[Approve]]。填写理由："Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042"。勾选确认框，然后点击 [[Confirm]]。', 'Checked in Pass to Pay: paid 100.00 USD, PTP-7781-0042'],
+            PTP_APPROVE,
             ['res', 'lệnh thành [[Approved]]. Panel ở lại lệnh này và tải lại.', 'the order becomes [[Approved]]. The panel stays on this order and reloads.', '订单变为 [[Approved]]。面板停留在此订单并重新加载。']],
-            note: ['Duyệt tay một lệnh mà hệ thống chưa tự ghi nhận thì bắt buộc ghi lý do.', 'When you approve by hand an order the system hasn\'t recorded on its own, a reason is required.', '手动批准系统尚未自动记录的订单时，必须填写理由。'] },
+            note: ['Duyệt tay lệnh Pass to Pay thì không ghi lý do. Bạn tick xác nhận đã kiểm tra và công ty đã nhận được tiền.', 'When you approve a Pass to Pay order by hand, there\'s no reason to enter. You tick to confirm you\'ve checked it and the company has received the money.', '手动批准 Pass to Pay 订单时无需填写理由。你只需勾选，确认已核对且公司已收到款项。'] },
           { at: 'bo', node: '34', ro: 1, l: [
             ['see', 'hệ thống tự cộng [[100.00 USD]] vào MT5 [[8800318]].', 'the system credits [[100.00 USD]] to MT5 [[8800318]] on its own.', '系统自动将 [[100.00 USD]] 入账到 MT5 [[8800318]]。'],
             ['res', 'lệnh thành [[Credited]], panel hiện số dư trước và sau. Hao nhận email báo nạp thành công.', 'the order becomes [[Credited]], and the panel shows the balance before and after. Hao gets an email saying the deposit succeeded.', '订单变为 [[Credited]]，面板显示入账前后的余额。Hao 收到入金成功的邮件。']] },
@@ -340,9 +341,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['Pass to Pay 发回了完整的通知。系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt có lý do.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
-            ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve with a reason.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
-            ['你扮演 Payment staff，示例客户为 Jingyi HUANG：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后填写理由批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt với tick xác nhận đã nhận tiền.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
+            ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve, ticking to confirm the money was received.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
+            ['你扮演 Payment staff，示例客户为 Jingyi HUANG：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后勾选确认已收款并批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
           ]
         },
         steps: [
@@ -363,10 +364,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['see', 'giao dịch [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. Người trả [[JINGYI HUANG]], cùng email với hồ sơ của Jingyi.', 'transaction [[PTP-7781-0051]], [[250.00 USD]], [[Paid]]. The payer is [[JINGYI HUANG]], with the same email as Jingyi\'s profile.', '交易 [[PTP-7781-0051]]，[[250.00 USD]]，[[Paid]]。付款人为 [[JINGYI HUANG]]，邮箱与 Jingyi 的资料相同。'],
             ['res', 'ngân hàng của Jingyi ghi tên trước, họ sau. Đây là cùng một người.', 'Jingyi\'s bank puts the given name first and the family name last. It\'s the same person.', 'Jingyi 的银行把名写在前、姓写在后。这是同一个人。']] },
           { at: 'bo', node: '38 → 31', tr: BO_BACK, act: 'approve', id: 'D20261218000051', l: [
-            reason('Same person: bank shows given name first. Checked in Pass to Pay'),
+            PTP_APPROVE,
             ['res', 'lệnh thành [[Approved]].', 'the order becomes [[Approved]].', '订单变为 [[Approved]]。']],
             note: ['Nếu tra ra là người khác trả, bấm [[Reject]], nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Payer name doesn\'t match]]. Khách chỉ thấy "Deposit unsuccessful".', 'If the lookup shows someone else paid, click [[Reject]], group [[Doesn\'t meet the criteria]], criterion [[Payer name doesn\'t match]]. The client only sees "Deposit unsuccessful".', '如果查询发现是其他人付款，点击 [[Reject]]，分组 [[Doesn\'t meet the criteria]]，标准 [[Payer name doesn\'t match]]。客户只看到 "Deposit unsuccessful"。'],
-            note2: ['Nếu tra ra Pass to Pay nhận số tiền khác lệnh, thì [[Reject]] với tiêu chí [[Amount mismatch]], bấm [[Create deposit record]] (form điền sẵn khách, MT5, External ID), sửa số tiền thành số thực nhận, [[Create]] → tick → [[Confirm]], rồi [[Approve]] lệnh mới có ghi lý do.', 'If the lookup shows Pass to Pay received a different amount from the order, [[Reject]] with the criterion [[Amount mismatch]], click [[Create deposit record]] (the form is filled in with the client, MT5 and External ID), change the amount to the amount actually received, [[Create]] → tick → [[Confirm]], then [[Approve]] the new order with a reason.', '如果查询发现 Pass to Pay 收到的金额与订单不同，则以标准 [[Amount mismatch]] [[Reject]]，点击 [[Create deposit record]]（表单已预填客户、MT5 和 External ID），将金额改为实际收到的金额，[[Create]] → 勾选 → [[Confirm]]，然后填写理由 [[Approve]] 新订单。'] },
+            note2: ['Nếu tra ra Pass to Pay nhận số tiền khác lệnh, thì [[Reject]] với tiêu chí [[Amount mismatch]], bấm [[Create deposit record]] (form điền sẵn khách, MT5, External ID), sửa số tiền thành số thực nhận, [[Create]] → tick → [[Confirm]], rồi [[Approve]] lệnh mới.', 'If the lookup shows Pass to Pay received a different amount from the order, [[Reject]] with the criterion [[Amount mismatch]], click [[Create deposit record]] (the form is filled in with the client, MT5 and External ID), change the amount to the amount actually received, [[Create]] → tick → [[Confirm]], then [[Approve]] the new order.', '如果查询发现 Pass to Pay 收到的金额与订单不同，则以标准 [[Amount mismatch]] [[Reject]]，点击 [[Create deposit record]]（表单已预填客户、MT5 和 External ID），将金额改为实际收到的金额，[[Create]] → 勾选 → [[Confirm]]，然后 [[Approve]] 新订单。'] },
           { at: 'bo', node: '34', ro: 1, l: [
             ['res', 'hệ thống cộng [[250.00 USD]] vào MT5 [[8800322]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau.', 'the system credits [[250.00 USD]] to MT5 [[8800322]]. The order becomes [[Credited]], and the panel shows the balance before and after.', '系统将 [[250.00 USD]] 入账到 MT5 [[8800322]]。订单变为 [[Credited]]，面板显示入账前后的余额。']] },
           { at: 'bo', node: '36', h: IF_MT5, sim: { a: 'mt5_error', id: 'D20261218000051' }, act: 'incident', id: 'D20261218000051', s: MT5_ERR, sn: incN('Jingyi'), l: [
