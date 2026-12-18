@@ -104,6 +104,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
 .bo-next:hover { background: #3CC6DE; }
 .bo-next[disabled] { background: #2C2C30; color: #8E8E93; cursor: default; }
+.fl-read { margin: 0 0 2px; font-weight: 700; color: #fff; }
+.fl-got { justify-self: start; margin-top: 6px; }
 .bo-reset { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; padding: 10px 6px; cursor: pointer; }
 .bo-reset:hover { color: #fff; }
 .bo-tip { margin: 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
@@ -193,6 +195,9 @@ window.NT_FLOW = {
     all: ['Đã xong mọi bước', 'All steps done', '所有步骤已完成'],
     next: ['Bước tiếp', 'Next step', '下一步'],
     fin: ['Xong', 'Done', '完成'],
+    // read-only steps: nothing to do on the phone, the viewer confirms with "Got it"
+    readN: ['Chú ý: Bạn không cần làm gì ở bước này, chỉ cần đọc hiểu tình huống và click nút "Đã hiểu" để sang bước tiếp.', 'Note: You don\'t need to do anything in this step. Just read and understand the situation, then click "Got it" to go to the next step.', '注意：这一步你不需要做任何操作，只需读懂情况，然后点击"已了解"进入下一步。'],
+    gotIt: ['Đã hiểu', 'Got it', '已了解'],
     reset: ['Làm lại từ đầu', 'Start over', '从头再来'],
     tip: ['Làm theo trên điện thoại bên trái: bước tự tick khi bạn làm đúng trên điện thoại, hoặc khi bạn bấm "Bước tiếp", hoặc bấm vào một bước để tick tay.', 'Follow along on the phone on the left: a step ticks itself when you do it right on the phone, or when you click "Next step", or click a step to tick it by hand.', '请在左侧手机上跟着操作：在手机上操作正确时，步骤会自动打勾；也可以点击"下一步"，或点击某个步骤手动打勾。'],
     sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
@@ -435,12 +440,12 @@ window.NT_FLOW = {
             ['tap', 'nút đóng (X) ở góc trên để thoát giữa chừng.', 'the close button (X) at the top to leave halfway.', '顶部的关闭按钮（X），中途退出。'],
             ['res', 'về app.', 'you\'re back in the app.', '回到 App。']
           ] },
-        { node: '12', at: 'app',
+        { node: '12', at: 'app', read: true,
           tr: ['Bạn đã về app.', 'You\'re back in the app.', '你已回到 App。'],
           l: [
             ['see', 'lệnh ở [[Awaiting payment]], có nút [[Continue payment]]. Không có nút huỷ: khách thoát ra thì lệnh vẫn nằm đó.', 'the order in [[Awaiting payment]], with a [[Continue payment]] button. There\'s no cancel button: if the client leaves, the order just stays there.', '订单处于 [[Awaiting payment]]，并有 [[Continue payment]] 按钮。没有取消按钮：客户退出后，订单仍然留在那里。']
           ] },
-        { node: '13', at: 'app',
+        { node: '13', at: 'app', read: true,
           l: [
             ['', 'Giả sử bạn bỏ hẳn, không quay lại trả tiền.', 'Suppose you give up for good and never come back to pay.', '假设你彻底放弃，不再回来付款。'],
             ['', 'Lệnh này không có giao dịch thật, nên gọi là [[lệnh rác]]. Nhân viên back office sẽ reject nó để dọn. Khi đó bạn chỉ thấy lệnh "Deposit unsuccessful".', 'This order has no real transaction behind it, so it\'s called a [[junk order]]. Back office staff will reject it to clean up. You then just see the order as "Deposit unsuccessful".', '这笔订单没有真实交易，因此称为[[垃圾单]]。back office 员工会拒绝它以作清理。届时你只会看到订单显示 "Deposit unsuccessful"。'],
@@ -538,7 +543,7 @@ window.NT_FLOW = {
             ['tap', '[[Copy]] cạnh [[Reference]].', '[[Copy]] next to [[Reference]].', '[[Reference]] 旁边的 [[Copy]]。'],
             ['res', 'chữ đổi thành "Copied". Reference giúp nhân viên biết khoản tiền này là của bạn.', 'the text changes to "Copied". The Reference lets staff know this money is yours.', '文字变为 "Copied"。Reference 让员工知道这笔钱是你的。']
           ] },
-        { node: '17', at: 'bank',
+        { node: '17', at: 'bank', read: true,
           tr: ['Bước này diễn ra ngoài app.', 'This step happens outside the app.', '这一步在 App 外进行。'],
           l: [
             ['', 'Khách mở app ngân hàng, chuyển đúng số USD, và dán Reference vào nội dung chuyển khoản.', 'The client opens their banking app, sends the exact USD amount, and pastes the Reference into the transfer description.', '客户打开银行 App，转入准确的 USD 金额，并把 Reference 粘贴到转账附言中。'],
@@ -670,7 +675,7 @@ window.NT_FLOW = {
     // L1 step 9: the closing lines ("…press Continue with valid details" and its result) sit outside the last check item
     const l = s.l, last = l.map(ln => ln[0]).lastIndexOf('chk'), close = last < 0 ? -1 : l.findIndex((ln, k) => k > last && ln[0] === '' && /\[\[Continue\]\]/.test(ln[2]));
     const body = close > 0 ? lines(l.slice(0, close)) + l.slice(close).map(line).join('') : lines(l);
-    return '<div class="bo-blk">' + tags(s, out) + (s.tr ? '<p class="bo-tr">' + md(x(s.tr)) + '</p>' : '') + (s.title ? '<p class="bo-l"><b>' + md(x(s.title)) + '</b></p>' : '') + body + extra(i) + note(s) + '</div>';
+    return '<div class="bo-blk">' + tags(s, out) + (s.read ? '<p class="fl-read">' + esc(t('readN')) + '</p>' : '') + (s.tr ? '<p class="bo-tr">' + md(x(s.tr)) + '</p>' : '') + (s.title ? '<p class="bo-l"><b>' + md(x(s.title)) + '</b></p>' : '') + body + extra(i) + note(s) + (s.read && i === cur && !done.has(i) ? '<button type="button" class="bo-next fl-got" data-got="' + i + '">' + esc(t('gotIt')) + '</button>' : '') + '</div>';
   }
   const tags = (s, out) => '<div class="fl-tags"><span class="bo-pill ' + (out ? 'p-out' : 'p-app') + '">' + esc(D.ui.at[s.at][L()]) + '</span><span class="fl-node">' + esc(t('node')) + ' ' + esc(s.node) + '</span></div>';
   const note = s => s.note ? '<p class="bo-note"><span class="bo-k">' + esc(t('note')) + ':</span> ' + md(x(s.note)) + '</p>' : '';
@@ -697,7 +702,7 @@ window.NT_FLOW = {
       '<div class="bo-steps-h"><h2>' + esc(t('steps')) + '</h2><span' + (end ? ' class="is-end"' : '') + '>' + esc(end ? t('ktMark') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
       '<ol class="bo-steps">' + steps.map((s, i) => (s.sec ? '<li class="fl-sec" aria-hidden="true">' + md(x(s.sec)) + '</li>' : '') +
         '<li data-i="' + i + '" class="fl-st ' + (done.has(i) ? 'is-done' : i === cur && !end ? 'is-on' : '') + '"' + (i === cur && !end ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i>' + block(s, i) + '</li>').join('') + '</ol>' +
-      '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (end ? ' disabled' : '') + '>' + esc(end ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + esc(t('reset')) + '</button></div>' +
+      '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (end ? ' disabled' : '') + (!end && steps[cur] && steps[cur].read ? ' hidden' : '') + '>' + esc(end ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + esc(t('reset')) + '</button></div>' +
       '<p class="bo-tip">' + md(t('tip')) + '</p>' +
       '<div><div class="bo-now" style="margin-bottom:8px">' + esc(t('others')) + '</div><div class="bo-cases">' + [1, 2, 3].map(k => '<a href="pay-flow.html?f=' + k + '#l=' + lang + '" aria-current="' + (k === F) + '">' + esc(t('flowN').replace('{n}', k)) + ' · ' + md(x(D.flows[k].name)) + '</a>').join('') + '</div></div>';
     const had = !!$('fl-kt');
@@ -728,6 +733,8 @@ window.NT_FLOW = {
     if (e.target.closest('a')) return;
     const sb = e.target.closest('[data-sim]');
     if (sb) { if (!sb.disabled && fr()) { fr().contentWindow.postMessage({ type: 'nt-pay-sim', action: sb.dataset.sim }, /^https?:/.test(location.origin) ? location.origin : '*'); simDone.add(sb.dataset.sim); render(); } return; }
+    const got = e.target.closest('[data-got]');
+    if (got) { const i = +got.dataset.got; if (i === cur) { tickTo(i); render(); } return; }
     if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; flash = true; render(); return; } tickTo(cur); render(); } return; }
     if (e.target.closest('#bo-reset')) { location.reload(); return; }
     const li = e.target.closest('li.fl-st');
