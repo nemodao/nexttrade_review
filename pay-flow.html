@@ -607,18 +607,29 @@ window.NT_FLOW = {
   // the Deposit canvas: the end box's main button opens it in this window (the one outside link on the page, asked for by the owner)
   const CANVAS = 'https://claude.ai/artifact/Q6NJPyW6DWH23LTEmNT4cB';
   const ACTS = {
-    1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['us_blocked'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
+    1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['open_deposit'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
     3: [['method_set'], ['check_ok'], ['copy_reference'], [], ['proof_ok'], ['submitted']]
   }[F];
   const NEED = { 1: { 3: ['returning_client'], 4: ['staff_set_us'] } }[F] || {};
   // errors the phone must have shown before a step's event counts (L3 step 5: a failed upload, then a good one)
   const NEEDE = { 3: { 4: ['upload'] } }[F] || {};
-  // L1 step 9 (the check errors) ticks once the method and the account errors were tried; the last step (Continue with correct data) needs it
-  const MUST = F === 1 ? ['method', 'account'] : [];
+  // a step with several actions ticks only once every one was done, in this order, before its own event (owner 18 Dec):
+  // L1 step 3 = the US block, then China + Continue; step 5 = the US block, then "set the nationality back", then Deposit again ('sim:' = a Simulate button)
+  const SEQ = { 1: { 2: ['us_blocked'], 4: ['us_blocked', 'sim:staff_reset_vn'] } }[F] || {};
+  const prog = {};
+  // L1 step 9 (the check errors) ticks once the method, both limit and the account errors were tried; the last step (Continue with correct data) needs it
+  const MUST = F === 1 ? ['method', 'min', 'max', 'account'] : [];
   let done = new Set(), simDone = new Set(), errs = new Set(), cur = 0, passed = false, remind = false, pair = null;
   const st0 = parseInt(q.get('step') || h.get('step'), 10), at = st0 >= 1 && st0 <= N ? st0 : 1;
   for (let k = 0; k < at - 1; k++) { done.add(k); steps[k].l.forEach(ln => { if (ln[0] === 'sim') simDone.add(ln[1]); }); }
+  // record an action for the steps still open whose earlier actions are done (sims the step needs first included)
+  // an action only counts for its own step: not once a later step was ticked or a later step's Simulate button used (the US block of step 5 is not step 3's)
+  const past = k => [...done].some(j => j > k) || steps.some((s, j) => j > k && s.l.some(ln => ln[0] === 'sim' && simDone.has(ln[1])));
+  const mark = tok => Object.keys(SEQ).forEach(k => { k = +k; const q = SEQ[k], n = prog[k] || 0; if (!done.has(k) && !past(k) && n < q.length && q[n] === tok && (NEED[k] || []).every(v => simDone.has(v))) prog[k] = n + 1; });
+  const seqOk = k => !SEQ[k] || (prog[k] || 0) >= SEQ[k].length;
+  // a later step's event never ticks past a step whose actions aren't all done (the viewer can still press Next step)
+  const held = i => Object.keys(SEQ).some(k => +k < i && !done.has(+k) && !seqOk(+k));
   cur = at - 1; if (F === 1 && at >= 9) passed = true; if (F === 1 && at >= 4) errs.add('us'); if (F === 1 && at === 10) ['method', 'min', 'max', 'account'].forEach(k => errs.add(k)); if (F === 2 && at === 8) pair = {};   // steps 3 and 5 tried the US block; L2 step 8 shows both screens
   const allDone = () => done.size === N;
   const firstOpen = () => { for (let i = 0; i < N; i++) if (!done.has(i)) return i; return N; };
@@ -696,7 +707,9 @@ window.NT_FLOW = {
   function extra(i) {
     if (F === 1 && i === 7 && passed) return '<p class="fl-pass">✓ ' + esc(t('pass')) + '</p>';
     if (F === 1 && i === 8 && remind && !done.has(8)) {
-      const miss = MUST.filter(k => !errs.has(k)).map(k => { const c = steps[8].l.find(ln => ln[0] === 'chk' && ln[1] === k); return c ? c[2 + L()] : k; });
+      // min and max are one check item (Outside the limits): listed once, with the side still to try when only one is left
+      const lab = k => { const c = steps[8].l.find(ln => ln[0] === 'chk' && ln[1] === k); return c ? c[2 + L()] : k; };
+      const miss = ['method', 'limit', 'account'].filter(k => !errOn(k)).map(k => k !== 'limit' ? lab(k) : lab(k) + (errs.has('min') ? ' (Maximum)' : errs.has('max') ? ' (Minimum)' : ''));
       if (miss.length) return '<p class="fl-left-n" id="fl-left-n">' + md(t('left').replace('{n}', miss.length).replace('{x}', miss.join(x(X.and))).replace(/^1 errors/, '1 error')) + '</p>';
     }
     return '';
@@ -751,7 +764,7 @@ window.NT_FLOW = {
   $('bo-col').addEventListener('click', e => {
     if (e.target.closest('a')) return;
     const sb = e.target.closest('[data-sim]');
-    if (sb) { if (!sb.disabled && fr()) { fr().contentWindow.postMessage({ type: 'nt-pay-sim', action: sb.dataset.sim }, /^https?:/.test(location.origin) ? location.origin : '*'); simDone.add(sb.dataset.sim); render(); } return; }
+    if (sb) { if (!sb.disabled && fr()) { fr().contentWindow.postMessage({ type: 'nt-pay-sim', action: sb.dataset.sim }, /^https?:/.test(location.origin) ? location.origin : '*'); simDone.add(sb.dataset.sim); mark('sim:' + sb.dataset.sim); render(); } return; }
     const got = e.target.closest('[data-got]');
     if (got) { const i = +got.dataset.got; if (i === cur) { tickTo(i); render(); } return; }
     if (e.target.closest('#bo-next')) { if (cur < N) { if (!canClose(cur)) { remind = true; flash = true; render(); return; } tickTo(cur); render(); } return; }
@@ -772,10 +785,11 @@ window.NT_FLOW = {
     if (F === 2 && a === 'ptp_return') pair = null;
     if (F === 1 && a === 'check_ok') passed = true;
     if (a === 'proof_error') errs.add('upload');
-    const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)));
-    if (i >= 0) { if (canClose(i)) tickTo(i); else { tickTo(F === 1 ? 7 : i - 1); if (!remind) flash = true; remind = true; } }
+    const i = steps.findIndex((s, k) => !done.has(k) && ACTS[k].includes(a) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)) && seqOk(k));
+    mark(a);
+    if (i >= 0 && !held(i)) { if (canClose(i)) tickTo(i); else { tickTo(F === 1 ? 7 : i - 1); if (!remind) flash = true; remind = true; } }
     // L1: trying the last required error ticks step 9
-    if (F === 1 && a === 'check_failed' && !done.has(8) && MUST.every(k => errs.has(k))) tickTo(8);
+    if (F === 1 && a === 'check_failed' && !done.has(8) && MUST.every(k => errs.has(k)) && !held(8)) tickTo(8);
     render();
   });
   addEventListener('resize', () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
