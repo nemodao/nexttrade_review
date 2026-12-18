@@ -336,9 +336,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         sub: 'D20261218000051',
         intro: {
           sit: [
-            ['Pass to Pay báo về đầy đủ. Hệ thống tự kiểm lệnh theo 5 tiêu chí (danh sách ở bước 1). Đạt hết thì tự cộng tiền.', '[[Trượt dù chỉ một tiêu chí]] thì lệnh dừng ở [[Failed validation]], chờ người xem.'],
-            ['Pass to Pay sends a complete notice. The system checks the order against 5 criteria (listed in step 1). If all pass, the money is credited automatically.', '[[If even one criterion fails]], the order stops at [[Failed validation]] and waits for someone to look at it.'],
-            ['Pass to Pay 发回了完整的通知。系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
+            ['Khách đã nạp tiền thành công trên Pass to Pay. Trong tình huống này, Pass to Pay đã báo về hệ thống đầy đủ dữ liệu của giao dịch.', 'Hệ thống tự kiểm lệnh theo 5 tiêu chí (danh sách ở bước 1). Đạt hết thì tự cộng tiền.', '[[Trượt dù chỉ một tiêu chí]] thì lệnh dừng ở [[Failed validation]], chờ người xem.'],
+            ['The client deposited successfully on Pass to Pay. In this case, Pass to Pay sent the system the full data of the transaction.', 'The system checks the order against 5 criteria (listed in step 1). If all pass, the money is credited automatically.', '[[If even one criterion fails]], the order stops at [[Failed validation]] and waits for someone to look at it.'],
+            ['客户已在 Pass to Pay 成功入金。在这种情况下，Pass to Pay 已将该交易的完整数据发回系统。', '系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
           ],
           do: [
             ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt với tick xác nhận đã nhận tiền.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
