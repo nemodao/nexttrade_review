@@ -7575,7 +7575,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 
   // ---------- D2 · bank transfer (manual): the transfer details, the receipt, Submit; the order is made only on Submit ----------
   const BT = { ben: 'NextTrade Markets Ltd', bank: 'Harbour Commercial Bank', acct: '0123 4567 8901', client: '100412' };
-  const btRef = () => BT.client + ' · ' + (ACCS.find(a => a.id === S.acc) || ACCS[0]).label.replace(/\D/g, '');
+  const btRef = () => BT.client + ' ' + (ACCS.find(a => a.id === S.acc) || ACCS[0]).label.replace(/\D/g, '');
   const SC_BT = { BankTransfer: 'empty', BankTransferProof: 'done', BankTransferProofError: 'error', BankTransferSubmitting: 'busy', BankTransferNetworkError: 'net' };
   const resetBT = v => { const k = SC_BT[v] || 'empty'; S.btsc = v; S.bup = k === 'empty' ? 'empty' : k === 'error' ? 'error' : 'done'; S.bfile = 'receipt.jpg';
     S.bbusy = k === 'busy'; S.bnet = k === 'net'; S.bcopy = ''; S.bsheet = false; S.bprev = false; clearTimeout(S.bupT); };

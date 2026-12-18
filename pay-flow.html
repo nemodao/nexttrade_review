@@ -217,7 +217,8 @@ window.NT_FLOW = {
       tap: ['Bấm', 'Tap', '点击'],
       res: ['Kết quả', 'Result', '结果'],
       do: ['Làm', 'Do', '操作'],
-      nt: ['Lưu ý', 'Note', '注意']
+      nt: ['Lưu ý', 'Note', '注意'],
+      cm: ['Chú thích', 'Explanation', '说明']
     },
     at: {
       app: ['App · Bạn là khách', 'App · You\'re the client', 'App · 你是客户'],
@@ -549,9 +550,10 @@ window.NT_FLOW = {
           l: [
             ['see', 'số USD cần chuyển.', 'the amount in USD to transfer.', '需要转账的 USD 金额。'],
             ['', '• [[Beneficiary]] (tên công ty), [[Bank name]], [[Account number]].', '• [[Beneficiary]] (the company name), [[Bank name]], [[Account number]].', '• [[Beneficiary]]（公司名称）、[[Bank name]]、[[Account number]]。'],
-            ['', '• [[Reference]]: [[100412 · 8800123]].', '• [[Reference]]: [[100412 · 8800123]].', '• [[Reference]]：[[100412 · 8800123]]。'],
+            ['', '• [[Reference]]: [[100412 8800123]].', '• [[Reference]]: [[100412 8800123]].', '• [[Reference]]：[[100412 8800123]]。'],
             ['tap', '[[Copy]] cạnh [[Reference]].', '[[Copy]] next to [[Reference]].', '[[Reference]] 旁边的 [[Copy]]。'],
-            ['res', 'chữ đổi thành "Copied". Reference giúp nhân viên biết khoản tiền này là của bạn.', 'the text changes to "Copied". The Reference lets staff know this money is yours.', '文字变为 "Copied"。Reference 让员工知道这笔钱是你的。']
+            ['res', 'chữ đổi thành "Copied".', 'the text changes to "Copied".', '文字变为 "Copied"。'],
+            ['cm', 'field [[Reference]] giúp hệ thống xác định tài khoản nào đang nạp tiền. Khách ghi Reference vào mục ghi chú chuyển tiền, nên nó hiện trên biên lai ngân hàng.', 'the [[Reference]] field lets the system tell which account the money is for. The client writes the Reference in the transfer note, so it shows on the bank receipt.', '[[Reference]] 字段帮助系统识别是哪个账户在入金。客户把 Reference 写在转账备注里，因此它会显示在银行回单上。']
           ] },
         { node: '17', at: 'bank', read: true,
           tr: ['Bước này diễn ra ngoài app.', 'This step happens outside the app.', '这一步在 App 外进行。'],
