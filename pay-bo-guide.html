@@ -11,7 +11,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
 .bz-brand > svg { width: 28px; height: 28px; flex: none; display: block; }
 .bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
-.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+/* the zoom hint: always in the top bar, small, between the title and the language switch */
+.pb-zoom { flex: 1; min-width: 0; margin: 0; text-align: right; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { flex: none; display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
 .bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
 .bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
 .bo-narrow { display: none; margin: 0; padding: 10px 24px; background: #2A2312; color: #F5D58A; font-size: 13px; line-height: 19px; }
@@ -90,7 +92,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-blk .pb-ro { margin: 0 0 2px; color: #fff; font-weight: 700; }
 .pb-ok { justify-self: start; margin-top: 6px; font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
 .pb-ok:hover { background: #3CC6DE; }
-/* same end box as the app flows (L1-L3): main button Back to the canvas, second button Start this flow again */
+/* same end box as the app flows (L1-L3): main button Back to the canvas (a link to the canvas), second button Start this flow again */
 .pb-end { padding: 16px 18px; border-radius: 16px; background: linear-gradient(180deg, #11323A 0%, #15191C 100%); box-shadow: inset 0 0 0 1px #17B6D3, 0 10px 30px rgba(23,182,211,.12); display: grid; gap: 8px; }
 .pb-end h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center; }
 .pb-end h2 i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #1F4D33; color: #8FE3B0; font: 700 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; }
@@ -98,8 +100,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-end p.pb-closed { color: #9FC9D2; font-size: 13px; line-height: 19px; }
 .pb-end b { color: #fff; font-weight: 600; }
 .pb-end-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
-.pb-end button { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
-.pb-end button:hover { background: #3CC6DE; }
+.pb-end button, .pb-end .pb-btn { justify-self: start; text-decoration: none; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.pb-end button:hover, .pb-end .pb-btn:hover { background: #3CC6DE; }
 .pb-end button.is-2 { color: #D6EEF3; background: transparent; box-shadow: inset 0 0 0 1px #2E5A63; }
 .pb-end button.is-2:hover { background: #1A3A41; }
 .bo-view { flex: 1; min-width: 0; display: flex; position: relative; height: calc(100vh - 57px); }
@@ -155,6 +157,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 </head><body>
 <header class="bz-top">
   <div class="bz-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00A8C6"/><g transform="translate(4.120 26.560) scale(0.52800)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="#00181C"/><path d="M19.772 0.000L28.188 0.000A1.200 1.200 0 0 0 29.302 -0.754L44.342 -38.354A1.200 1.200 0 0 0 43.228 -40.000L34.812 -40.000A1.200 1.200 0 0 0 33.698 -39.246L18.658 -1.646A1.200 1.200 0 0 0 19.772 0.000Z" fill="#00181C"/></g></svg><span><span data-t="title"></span><small data-t="sub"></small></span></div>
+  <p class="pb-zoom" data-t="zoom"></p>
   <div class="bz-seg" id="bo-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
 </header>
 <p class="bo-narrow" data-t="narrow"></p>
@@ -240,8 +243,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     ],
     // the simulated company bank statement (flow 8, B2): [Date, Reference, Description, Sender, Credit (USD)]; the first row is the step's
     bank: [
-      ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 · 8800339', 'LIN JUN', '180.00'],
-      ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 · 8800331', 'WU XIAOLING', '1,000.00'],
+      ['18 Dec 2026, 11:20', 'BNK-20261218-5521', '100339 8800339', 'LIN JUN', '180.00'],
+      ['18 Dec 2026, 10:45', 'BNK-20261218-5498', '100331 8800331', 'WU XIAOLING', '1,000.00'],
       ['18 Dec 2026, 08:02', 'BNK-20261218-5430', 'Interest credit', '—', '3.12']
     ],
     cases: {
@@ -446,9 +449,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           { at: 'rev', node: '29', ro: 1, l: [
             ['', 'Người duyệt so biên lai với 5 tiêu chí:', 'The reviewer checks the receipt against the 5 criteria:', '审核员对照 5 项标准检查回单：'],
             ['ol',
-              ['[[Khớp lệnh:]] nội dung chuyển khoản có [[100331 · 8800331]], trỏ đúng lệnh của Xiaoling.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã chuyển tới tài khoản công ty.', '[[Số USD nhận:]] [[1,000.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[WU XIAOLING]], khớp tên KYC.', '[[Mã giao dịch:]] mã ngân hàng trên biên lai chưa dùng cho lệnh khác.'],
-              ['[[Order match:]] the transfer description contains [[100331 · 8800331]], pointing to Xiaoling\'s order.', '[[Money received:]] the receipt shows the money was sent to the company account.', '[[USD received:]] [[1,000.00 USD]], matching the order.', '[[Payer\'s name:]] [[WU XIAOLING]], matching the KYC name.', '[[Transaction ID:]] the bank reference on the receipt hasn\'t been used for another order.'],
-              ['[[订单匹配：]]转账附言含 [[100331 · 8800331]]，指向 Xiaoling 的订单。', '[[已收款：]]回单显示资金已转入公司账户。', '[[收到的 USD 金额：]][[1,000.00 USD]]，与订单一致。', '[[付款人姓名：]][[WU XIAOLING]]，与 KYC 姓名一致。', '[[交易编号：]]回单上的银行编号未被其他订单使用。']],
+              ['[[Khớp lệnh:]] nội dung chuyển khoản có [[100331 8800331]], trỏ đúng lệnh của Xiaoling.', '[[Đã nhận tiền:]] biên lai cho thấy tiền đã chuyển tới tài khoản công ty.', '[[Số USD nhận:]] [[1,000.00 USD]], khớp lệnh.', '[[Tên người trả:]] [[WU XIAOLING]], khớp tên KYC.', '[[Mã giao dịch:]] mã ngân hàng trên biên lai chưa dùng cho lệnh khác.'],
+              ['[[Order match:]] the transfer description contains [[100331 8800331]], pointing to Xiaoling\'s order.', '[[Money received:]] the receipt shows the money was sent to the company account.', '[[USD received:]] [[1,000.00 USD]], matching the order.', '[[Payer\'s name:]] [[WU XIAOLING]], matching the KYC name.', '[[Transaction ID:]] the bank reference on the receipt hasn\'t been used for another order.'],
+              ['[[订单匹配：]]转账附言含 [[100331 8800331]]，指向 Xiaoling 的订单。', '[[已收款：]]回单显示资金已转入公司账户。', '[[收到的 USD 金额：]][[1,000.00 USD]]，与订单一致。', '[[付款人姓名：]][[WU XIAOLING]]，与 KYC 姓名一致。', '[[交易编号：]]回单上的银行编号未被其他订单使用。']],
             ['res', 'đạt cả 5.', 'all 5 pass.', '5 项全部通过。']] },
           { at: 'rev', node: '31', act: 'approve', id: 'D20261218000071', l: [
             ['click', '[[Approve]]. Ghi chú không bắt buộc. Tick rồi [[Confirm]].', '[[Approve]]. A note is optional. Tick the box, then [[Confirm]].', '[[Approve]]。备注可不填。勾选后点击 [[Confirm]]。'],
@@ -514,7 +517,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             s: ['mở sao kê ngân hàng công ty', 'open the company bank statement', '打开公司银行流水'],
             sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng của Jun được tô nổi.', 'Opens a simulated company bank statement on the right, with Jun\'s row highlighted.', '在右侧打开模拟的公司银行流水，Jun 的那一行会高亮显示。'], l: [
             ['sim'],
-            ['see', 'dòng nhận [[180.00 USD]] từ LIN JUN, nội dung "100339 · 8800339", mã [[BNK-20261218-5521]].', 'a line receiving [[180.00 USD]] from LIN JUN, description "100339 · 8800339", reference [[BNK-20261218-5521]].', '一笔来自 LIN JUN 的 [[180.00 USD]] 入账，附言 "100339 · 8800339"，编号 [[BNK-20261218-5521]]。'],
+            ['see', 'dòng nhận [[180.00 USD]] từ LIN JUN, nội dung "100339 8800339", mã [[BNK-20261218-5521]].', 'a line receiving [[180.00 USD]] from LIN JUN, description "100339 8800339", reference [[BNK-20261218-5521]].', '一笔来自 LIN JUN 的 [[180.00 USD]] 入账，附言 "100339 8800339"，编号 [[BNK-20261218-5521]]。'],
             ['res', 'tiền thật về là [[180.00 USD]], không phải 200.00.', 'the money that actually arrived is [[180.00 USD]], not 200.00.', '实际到账 [[180.00 USD]]，而不是 200.00。']] },
           { at: 'rev', node: '38', n: 'B3', tr: BO_BACK, act: 'reject', id: 'D20261218000081', l: [
             ['see', 'panel lệnh [[D20261218000081]].', 'the panel for order [[D20261218000081]].', '订单 [[D20261218000081]] 的面板。'],
@@ -576,6 +579,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     close: ['Đóng', 'Close', '关闭'],
     back: ['Quay lại canvas', 'Back to the canvas', '返回 canvas'],
     backNo: ['Hãy đóng tab này để quay lại canvas.', 'Close this tab to go back to the canvas.', '请关闭此标签页以返回 canvas。'],
+    zoom: ['Hãy zoom out (Cmd - hoặc Ctrl -) nếu bạn thấy phần CRM hiển thị bị giới hạn.', 'Zoom out (Cmd - or Ctrl -) if the CRM area looks cramped.', '如果 CRM 部分显示不全，请缩小页面（Cmd - 或 Ctrl -）。'],
     roN: ['Chú ý: Bạn không cần làm gì ở bước này, chỉ cần đọc hiểu tình huống và click nút "Đã hiểu" để sang bước tiếp.', 'Note: You don\'t need to do anything in this step. Just read and understand the situation, then click "Got it" to go to the next step.', '注意：这一步你不需要做任何操作，只需读懂情况，然后点击"已了解"进入下一步。'],
     ok: ['Đã hiểu', 'Got it', '已了解'],
     again: ['Làm lại luồng này', 'Start this flow again', '重新体验此流程'],
@@ -593,6 +597,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   if (preset) { for (let k = 0; k < st0 - 1; k++) { done.add(k); if (C.steps[k].sim && !C.steps[k].simKeep) simDone.add(k); } cur = st0 - 1; }
   const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>';
   const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  // Back to the canvas: opens the Deposit canvas in this window when the build gives its link (build_pay_bo.py --canvas);
+  // without one it closes this tab (the canvas tab is still open behind it), and says so if the browser keeps the tab open
+  const CANVAS = '';
   const L = () => LANGS.indexOf(lang), t = k => T[k][L()];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
@@ -707,8 +714,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
       steps(allDone) +
       (allDone ? '<div class="pb-end" id="pb-end" role="status"><h2><i>✓</i>' + esc(C.end.h[L()]) + '</h2>' + C.end.p[L()].map(x => '<p>' + md(x) + '</p>').join('') +
-        '<div class="pb-end-acts"><button type="button" id="pb-back">' + t('back') + '</button><button type="button" class="is-2" id="pb-again">' + t('again') + '</button></div>' +
-        (closeNo ? '<p class="pb-closed" id="pb-closed">' + t('backNo') + '</p>' : '') + '</div>' : '') +
+        '<div class="pb-end-acts">' + (CANVAS ? '<a class="pb-btn" id="pb-back" href="' + esc(CANVAS) + '" target="_top">' + t('back') + '</a>' : '<button type="button" id="pb-back">' + t('back') + '</button>') +
+        '<button type="button" class="is-2" id="pb-again">' + t('again') + '</button></div>' + (closeNo ? '<p class="pb-closed" id="pb-closed">' + t('backNo') + '</p>' : '') + '</div>' : '') +
       '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : !allDone && C.steps[cur] && C.steps[cur].ro ? ' hidden' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
       '<p class="bo-tip">' + t('tip') + '</p>';
     overlay();
@@ -757,7 +764,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const okb = e.target.closest('[data-ok]'); if (okb) { const i = +okb.dataset.ok; upTo(i); tick(i); toCur(); return; }
     const li = e.target.closest('li.pb-st');
     if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
-    if (e.target.closest('#pb-back')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeNo = true; render(); endIn($('pb-closed')); }, 300); return; }
+    if (!CANVAS && e.target.closest('#pb-back')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeNo = true; render(); endIn($('pb-closed')); }, 300); return; }
     if (e.target.closest('#pb-again')) { reset(); return; }
     if (e.target.closest('#bo-next')) { tick(cur); return; }
     if (e.target.closest('#bo-reset')) reset();
