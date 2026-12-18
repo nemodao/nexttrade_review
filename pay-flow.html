@@ -39,6 +39,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .fl-kt b { color: #fff; font-weight: 600; }
 .fl-kt button { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
 .fl-kt button:hover { background: #3CC6DE; }
+.fl-kt-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.fl-kt button.is-2 { color: #D6EEF3; background: transparent; box-shadow: inset 0 0 0 1px #2E5A63; }
+.fl-kt button.is-2:hover { background: #1A3A41; }
 /* the guide column */
 .bo-col { width: 470px; flex: none; box-sizing: border-box; padding: 20px 20px 40px; border-left: 1px solid #222225; overflow-y: auto; height: calc(100vh - 57px); display: grid; align-content: start; gap: 14px; }
 .bo-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
@@ -201,7 +204,8 @@ window.NT_FLOW = {
       see: ['Bạn đang thấy', 'You see', '你看到'],
       tap: ['Bấm', 'Tap', '点击'],
       res: ['Kết quả', 'Result', '结果'],
-      do: ['Làm', 'Do', '操作']
+      do: ['Làm', 'Do', '操作'],
+      nt: ['Lưu ý', 'Note', '注意']
     },
     at: {
       app: ['App · Bạn là khách', 'App · You\'re the client', 'App · 你是客户'],
@@ -210,9 +214,8 @@ window.NT_FLOW = {
       ptpapp: ['Trang Pass to Pay → App', 'Pass to Pay page → App', 'Pass to Pay 页面 → App']
     },
     ktH: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'],
-    kt1: ['Chúng tôi chia trải nghiệm theo từng cụm hành động, để bạn đi đủ 100% tình huống mà không sót.', 'We split the experience into groups of actions, so you go through 100% of the cases without missing any.', '我们按操作分组拆分体验，让你完整走完 100% 的情况，不会遗漏。'],
-    kt2: ['Hãy quay lại sơ đồ canvas Nạp tiền và bấm nút trải nghiệm tiếp theo.', 'Go back to the Deposit canvas diagram and click the next experience button.', '请回到入金 canvas 流程图，点击下一个体验按钮。'],
-    kt3: ['Muốn thử lại luồng này: tải lại trang. Mọi tình huống giả lập sẽ về ban đầu.', 'To try this flow again: reload the page. All simulated cases go back to the start.', '想再试一次这个流程：重新加载页面。所有模拟情况都会恢复到初始状态。'],
+    canvas: ['Quay lại canvas', 'Back to the canvas', '返回 canvas'],
+    canvasN: ['Hãy đóng tab này để quay lại canvas.', 'Close this tab to go back to the canvas.', '请关闭此标签页以返回 canvas。'],
     ktMark: ['Đã xong luồng này. Khung kết thúc ở dưới điện thoại.', 'This flow is done. The closing box is below the phone.', '此流程已完成。结束框在手机下方。'],
     // L1: shown in the panel on a passing Continue at step 8 (05 v2: panel báo "Đạt bước kiểm").
     pass: ['Đạt bước kiểm', 'Passed the check', '已通过检查'],
@@ -263,9 +266,12 @@ window.NT_FLOW = {
             '点击 Continue，然后逐一触发检查步骤的各种错误。']
         ]
       },
-      kt: ['Ở luồng này, Continue chỉ dừng ở bước kiểm dữ liệu. Phần thanh toán có ở luồng 2 (Pass to Pay) và luồng 3 (chuyển khoản).',
-        'In this flow, Continue only goes as far as the data check. Payment is in flow 2 (Pass to Pay) and flow 3 (bank transfer).',
-        '在这个流程中，Continue 只到数据检查为止。付款部分在流程 2（Pass to Pay）和流程 3（银行转账）中。'],
+      // end box: paragraphs per language
+      kt: [
+        ["Trên thực tế, ấn nút \"Continue\" sẽ đưa bạn đến trang tiếp theo để tiến hành thanh toán.", "Nhưng luồng này sẽ chỉ dừng ở đây để bạn hiểu các tình huống khách gặp phải trước khi bấm nút \"Continue\" này.", "Để trải nghiệm sau nút \"Continue\", hãy quay lại Canvas và tiếp tục với luồng 2, xong luồng 2 đến luồng 3.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
+        ["In the real app, tapping \"Continue\" takes you to the next page to make the payment.", "But this flow stops here, so you can understand the situations a client runs into before tapping that \"Continue\" button.", "To see what comes after \"Continue\", go back to the Canvas and carry on with flow 2, then flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["实际上，点击 \"Continue\" 会带你进入下一页进行付款。", "不过这个流程只到这里为止，好让你了解客户在点击这个 \"Continue\" 按钮之前会遇到的各种情况。", "想体验 \"Continue\" 之后的部分，请回到 Canvas，继续流程 2，完成流程 2 后再进入流程 3。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
+      ],
       red: null,
       steps: [
         { node: '1', at: 'app', act: 'open_deposit',
@@ -403,7 +409,11 @@ window.NT_FLOW = {
             '返回付款，并查看 Pass to Pay 如何把你带回 App。']
         ]
       },
-      kt: null,
+      kt: [
+        ["Trên thực tế, sau khi khách trả tiền thành công trên Pass to Pay, hệ thống sẽ tự kiểm và tự cộng tiền vào tài khoản giao dịch. Khách không phải làm gì thêm.", "Luồng này dừng ở đây để bạn hiểu khách đi qua trang Pass to Pay thế nào: thoát giữa chừng, quay lại trả tiền, rồi về app.", "Để trải nghiệm cách nạp bằng chuyển khoản, hãy quay lại Canvas và tiếp tục với luồng 3.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
+        ["In the real app, once the client has paid on Pass to Pay, the system checks the payment and adds the money to the trading account on its own. The client doesn't need to do anything else.", "This flow stops here so you can see how a client goes through the Pass to Pay page: leaving halfway, coming back to pay, then returning to the app.", "To try depositing by bank transfer, go back to the Canvas and carry on with flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["实际上，客户在 Pass to Pay 付款成功后，系统会自动检查并自动把钱加到交易账户中。客户不需要再做任何操作。", "这个流程到这里为止，好让你了解客户如何经过 Pass to Pay 页面：中途退出、回来付款，然后回到 App。", "想体验银行转账入金，请回到 Canvas，继续流程 3。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
+      ],
       red: null,
       steps: [
         { node: '7', at: 'app', act: 'method_set',
@@ -434,6 +444,7 @@ window.NT_FLOW = {
           l: [
             ['', 'Giả sử bạn bỏ hẳn, không quay lại trả tiền.', 'Suppose you give up for good and never come back to pay.', '假设你彻底放弃，不再回来付款。'],
             ['', 'Lệnh này không có giao dịch thật, nên gọi là [[lệnh rác]]. Nhân viên back office sẽ reject nó để dọn. Khi đó bạn chỉ thấy lệnh "Deposit unsuccessful".', 'This order has no real transaction behind it, so it\'s called a [[junk order]]. Back office staff will reject it to clean up. You then just see the order as "Deposit unsuccessful".', '这笔订单没有真实交易，因此称为[[垃圾单]]。back office 员工会拒绝它以作清理。届时你只会看到订单显示 "Deposit unsuccessful"。'],
+            ['nt', 'hạn thanh toán do Pass to Pay tự đặt. Hệ thống của chúng ta không đặt hạn.', 'the payment deadline is set by Pass to Pay itself. Our system doesn\'t set one.', '付款期限由 Pass to Pay 自行设定。我们的系统不设期限。'],
             ['', 'Màn hình không đổi. Đi tiếp bước 6 để xem trường hợp bạn quay lại trả.', 'The screen doesn\'t change. Go on to step 6 to see what happens when you come back to pay.', '页面不变。继续第 6 步，看看你返回付款时的情况。']
           ] },
         { node: '12 → 11', at: 'app', act: 'continue_payment',
@@ -490,7 +501,11 @@ window.NT_FLOW = {
             '上传回单，提交，并查看状态。']
         ]
       },
-      kt: null,
+      kt: [
+        ["Trên thực tế, sau khi khách gửi biên lai, nhân viên back office sẽ kiểm và duyệt lệnh. Duyệt xong, hệ thống cộng tiền và gửi email cho khách.", "Luồng này dừng ở đây để bạn hiểu khách cần làm gì khi chuyển khoản: lấy thông tin, ghi đúng Reference, rồi gửi biên lai.", "Bạn đã đi xong 3 luồng trên app. Để xem nhân viên back office xử lý lệnh nạp thế nào, hãy quay lại Canvas và tiếp tục với luồng 4, rồi lần lượt đến luồng 8.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
+        ["In the real app, once the client sends the receipt, back office staff check and approve the order. After approval, the system adds the money and emails the client.", "This flow stops here so you can see what a client needs to do for a bank transfer: get the details, enter the right Reference, then send the receipt.", "You've now finished the 3 app flows. To see how back office staff handle a deposit order, go back to the Canvas and carry on with flow 4, then on through to flow 8.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["实际上，客户提交回单后，back office 员工会检查并审批订单。审批通过后，系统入账并给客户发送邮件。", "这个流程到这里为止，好让你了解客户银行转账时需要做什么：获取转账信息、填写正确的 Reference，然后提交回单。", "你已完成 App 上的 3 个流程。想看 back office 员工如何处理入金订单，请回到 Canvas，继续流程 4，然后依次到流程 8。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
+      ],
       red: {
         h: ['Quan trọng: luồng này chỉ để tham khảo.', 'Important: this flow is for reference only.', '重要：此流程仅供参考。'],
         items: [
@@ -607,8 +622,9 @@ window.NT_FLOW = {
   }
   function notes() {
     const red = FL.red ? '<div class="fl-red" role="note"><b>' + md(x(FL.red.h)) + '</b><ul>' + x(FL.red.items).map(s => '<li>' + md(s).replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>') + '</li>').join('') + '</ul></div>' : '';
-    const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + (FL.kt ? '<p>' + md(x(FL.kt)) + '</p>' : '') +
-      '<p>' + md(t('kt1')) + '</p><p><b>' + md(t('kt2')) + '</b></p><p class="fl-kt-x">' + md(t('kt3')) + '</p><button type="button" id="fl-again">' + esc(x(X.again)) + '</button></div>' : '';
+    const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + x(FL.kt).map(s => '<p>' + md(s) + '</p>').join('') +
+      '<div class="fl-kt-acts"><button type="button" id="fl-canvas">' + esc(t('canvas')) + '</button><button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div>' +
+      '<p class="fl-kt-x" id="fl-canvas-n"' + (closeTried ? '' : ' hidden') + '>' + esc(t('canvasN')) + '</p></div>' : '';
     $('fl-notes').innerHTML = red + kt;
     $('fl-notes').style.display = red || kt ? 'contents' : 'none';
   }
@@ -684,7 +700,14 @@ window.NT_FLOW = {
       '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (end ? ' disabled' : '') + '>' + esc(end ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + esc(t('reset')) + '</button></div>' +
       '<p class="bo-tip">' + md(t('tip')) + '</p>' +
       '<div><div class="bo-now" style="margin-bottom:8px">' + esc(t('others')) + '</div><div class="bo-cases">' + [1, 2, 3].map(k => '<a href="pay-flow.html?f=' + k + '#l=' + lang + '" aria-current="' + (k === F) + '">' + esc(t('flowN').replace('{n}', k)) + ' · ' + md(x(D.flows[k].name)) + '</a>').join('') + '</div></div>';
+    const had = !!$('fl-kt');
     phones(); notes(); fit(); follow();
+    // the end box just appeared: bring it (and its Back to the canvas button) into view
+    if (!had && $('fl-kt')) requestAnimationFrame(() => {
+      const k = $('fl-kt'), lf = $('fl-left'), sm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      if (lf.scrollHeight > lf.clientHeight + 1) { const d = k.getBoundingClientRect().bottom - lf.getBoundingClientRect().bottom + 16; if (d > 0) lf.scrollBy({ top: d, behavior: sm }); }
+      else k.scrollIntoView({ block: 'nearest', behavior: sm });
+    });
   }
   // the guide scrolls itself to the step being done, and to the L1 step 9 reminder (which flashes) when it shows or Next step is pressed there
   let seen = at > 1 ? -1 : 0, flash = false;   // opened at step 1: the intro stays in view
@@ -710,7 +733,13 @@ window.NT_FLOW = {
     const li = e.target.closest('li.fl-st');
     if (li && !e.target.closest('button')) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); } else if (canClose(i)) { done.add(i); cur = firstOpen(); } else { remind = true; flash = true; } render(); }
   });
-  $('fl-left').addEventListener('click', e => { if (e.target.closest('#fl-again')) location.reload(); });
+  // back to the canvas: this page was opened from it in a new tab, so close the tab; if the browser keeps it open, say so under the button
+  let closeTried = false;
+  $('fl-left').addEventListener('click', e => {
+    if (e.target.closest('#fl-again')) { location.reload(); return; }
+    if (e.target.closest('#fl-canvas')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeTried = true; const n = $('fl-canvas-n'); if (!n) return; n.hidden = false; fit();
+      const lf = $('fl-left'), d = n.getBoundingClientRect().bottom - lf.getBoundingClientRect().bottom + 16; if (lf.scrollHeight > lf.clientHeight + 1 && d > 0) lf.scrollBy({ top: d }); }, 300); }
+  });
   $('fl-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; lang = b.dataset.v; history.replaceState(null, '', location.pathname + location.search + '#l=' + lang); render(); });
   // what the viewer did on the phone (only the main phone, this page's origin)
   addEventListener('message', e => {
