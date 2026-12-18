@@ -89,6 +89,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-tip { margin: 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
 /* the end card: shown once the last step is done */
 /* read-only steps (same as the app flows L1-L3): a bold note opens the step, Got it closes it */
+.bo-blk .pb-why-k { color: #fff; font-weight: 700; }
 .bo-blk .pb-ro { margin: 0 0 2px; color: #fff; font-weight: 700; }
 .pb-ok { justify-self: start; margin-top: 6px; font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
 .pb-ok:hover { background: #3CC6DE; }
@@ -140,6 +141,19 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-ptp th { color: #57534E; border-bottom: 1px solid #FED7AA; }
 .pb-ptp td { border-top: 1px solid #F5F5F4; }
 .pb-ptp tr.is-hl td { background: #FFEDD5; font-weight: 600; }
+.pb-rfd { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #F5F5F4; color: #44403C; white-space: nowrap; }
+.pb-rf { font: 600 12px/1 'Plus Jakarta Sans', sans-serif; color: #9A3412; background: #FFFFFF; border: 1px solid #FDBA74; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.pb-rf:hover { background: #FFEDD5; }
+.pb-ptp .pb-win { position: relative; }
+.pb-rfbox { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(28,25,23,.35); }
+.pb-rfbox > div { width: min(360px, calc(100% - 32px)); box-sizing: border-box; padding: 18px; border-radius: 12px; background: #FFFFFF; color: #1C1917; box-shadow: 0 12px 32px rgba(28,25,23,.25); }
+.pb-rfbox h4 { margin: 0 0 6px; font-size: 15px; line-height: 20px; }
+.pb-rfbox p { margin: 0; font-size: 13px; line-height: 19px; color: #44403C; }
+.pb-rfacts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.pb-rfacts button { font: 600 13px/1 'Plus Jakarta Sans', sans-serif; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+.pb-rfno { color: #44403C; background: #F5F5F4; border: 0; }
+.pb-rfok { color: #FFFFFF; background: #C2410C; border: 0; }
+.pb-rfok:hover { background: #9A3412; }
 .pb-ptp tr.is-hl td:first-child { box-shadow: inset 3px 0 0 #C2410C; }
 .pb-bank .pb-win { background: #F8FAFC; color: #0F172A; }
 .pb-bank .pb-bar { background: #0F2942; color: #FFFFFF; }
@@ -182,6 +196,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 // {action: 'sim_done', sim, ok}; { a: 'ptp', row } and { a: 'bank' } open this page's own simulated partner screens
 // (row = the transaction to highlight). s = the button's words, sn = what changes once it's pressed.
 // ro = a read-only step: nothing to do but read; a note opens it and its Got it button ticks it (no CRM event does).
+// refund = a Pass to Pay row: the step opens the portal and ticks once that row is refunded there (not on opening).
+// line kinds: 'why' = a bold lead-in up to the first colon; 'doOut' = Do (in real life).
 // simKeep = the Simulate button doesn't tick the step (it ticks on its act). No act and no sim: "Next step" ticks it.
 (() => {
   const CRIT_PSP = [
@@ -200,6 +216,16 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const PTP_AGAIN = ['mở lại trang quản trị Pass to Pay', 'open the Pass to Pay admin portal again', '再次打开 Pass to Pay 管理后台'];   // its own words, so it can't be taken for the first one
   const MT5_ERR = ['cho lần cộng tiền này bị lỗi MT5', 'make this credit fail on MT5', '让这次入账在 MT5 出错'];
   const IF_MT5 = ['Nếu MT5 lỗi', 'If MT5 fails', '如果 MT5 出错'];
+  const REFUND_H = ['Hoàn tiền trên Pass to Pay', 'Refund on Pass to Pay', '在 Pass to Pay 上退款'];
+  const MARK_H = ['Mark as refunded', 'Mark as refunded', 'Mark as refunded'];
+  const CLOSE_H = ['Close', 'Close', 'Close'];
+  const PTP_REFUND = ['mở trang quản trị Pass to Pay để hoàn tiền', 'open the Pass to Pay admin portal to refund', '打开 Pass to Pay 管理后台进行退款'];
+  const NO_API = ['Hiện chưa có tài liệu API của Pass to Pay. Ở đây giả định nhân viên hoàn tiền trên trang quản trị Pass to Pay.', 'There\'s no Pass to Pay API documentation yet. Here we assume staff refund on the Pass to Pay admin portal.', '目前还没有 Pass to Pay 的 API 文档。这里假设员工在 Pass to Pay 管理后台退款。'];
+  const MARK_NOTE = ['[[Mark as refunded]] chỉ ghi nhận việc đã hoàn tiền. Phải hoàn tiền thật trên Pass to Pay trước, rồi mới bấm.', '[[Mark as refunded]] only records that the refund was made. Refund for real on Pass to Pay first, then click it.', '[[Mark as refunded]] 只是记录已退款。必须先在 Pass to Pay 上真正退款，然后再点击。'];
+  const ptpRow = id => [
+    'Mở trang quản trị Pass to Pay mô phỏng (dữ liệu giả) bên phải, dòng ' + id + ' được tô nổi.',
+    'Opens a simulated Pass to Pay admin portal on the right, with the row ' + id + ' highlighted.',
+    '在右侧打开模拟的 Pass to Pay 管理后台，' + id + ' 这一行会高亮显示。'];
   const IF_DIFF = ['Nếu số tiền lệch', 'If the amounts differ', '如果金额不一致'];
   const CONTACT = ['liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi.', 'contact the product team and send them the order number and the error.', '联系产品团队，发送订单号和错误信息。'];
   const CONTACT2 = ['liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, bạn không tự xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; you don\'t fix it yourself.', '联系产品团队，发送订单号和错误信息。这是技术故障，你无需自行处理。'];
@@ -227,7 +253,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     '[[Approve]]. Tick [[I have checked and confirmed that the company has received this payment from the client.]] and [[I agree to approve this deposit.]], then [[Confirm]].',
     '[[Approve]]。勾选 [[I have checked and confirmed that the company has received this payment from the client.]] 和 [[I agree to approve this deposit.]]，然后点击 [[Confirm]]。'];
 
-  // the end box (KT), one per flow, after Nemo's flow 1 model: done → what happens in real life → what this flow taught → where next → reassurance
+  // the end box (KT), one per flow, after the flow 1 model: done → what happens in real life → what this flow taught → where next → reassurance
   const END_H = ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'];
   const END_SURE = ['Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit.',
     'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Deposit.',
@@ -240,7 +266,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     ptp: [
       ['PTP-7781-0042', 'D20261218000042', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 09:14'],
       ['PTP-7781-0043', 'D20261218000043', '100.00', 'Paid', 'LIU HAO', 'hao.liu@example.com', '18 Dec 2026, 10:37'],
-      ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'JINGYI HUANG', 'jingyi.huang@example.com', '18 Dec 2026, 10:02']
+      ['PTP-7781-0051', 'D20261218000051', '250.00', 'Paid', 'JINGYI HUANG', 'jingyi.huang@example.com', '18 Dec 2026, 10:02'],
+      ['PTP-7781-0052', 'D20261218000052', '150.00', 'Paid', 'ZHAO LEI', 'zhao.lei@example.com', '18 Dec 2026, 10:21'],
+      ['PTP-7781-0060', 'D20261218000060', '300.00', 'Paid', 'Yang ZHOU', 'yang.zhou@example.com', '18 Dec 2026, 08:47']
     ],
     // the simulated company bank statement (flow 8, B2): [Date, Reference, Description, Sender, Credit (USD)]; the first row is the step's
     bank: [
@@ -328,12 +356,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
       l5: {
         end: end(
-          ['Trên thực tế, phần lớn lệnh Pass to Pay đạt đủ 5 tiêu chí và được hệ thống tự duyệt. Chỉ lệnh trượt tiêu chí mới cần nhân viên xem.', 'Luồng này giúp bạn biết cách đọc tiêu chí bị trượt, điều tra trên Pass to Pay, rồi quyết định duyệt hay reject.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 6.', END_SURE[0]],
-          ['In real life, most Pass to Pay orders meet all 5 criteria and the system approves them on its own. Only orders that fail a criterion need staff to look at them.', 'This flow shows you how to read the failed criterion, investigate on Pass to Pay, then decide whether to approve or reject.', 'Next, go back to the Canvas and carry on with flow 6.', END_SURE[1]],
-          ['实际上，大多数 Pass to Pay 订单都满足全部 5 项标准，由系统自动批准。只有未通过标准的订单才需要员工查看。', '这个流程让你了解如何查看未通过的标准，在 Pass to Pay 上调查，然后决定批准还是拒绝。', '接下来，请返回 Canvas，继续流程 6。', END_SURE[2]]),
+          ['Trên thực tế, phần lớn lệnh Pass to Pay đạt đủ 5 tiêu chí và được hệ thống tự duyệt. Chỉ lệnh trượt tiêu chí mới cần nhân viên xem.', 'Luồng này giúp bạn biết cách đọc tiêu chí bị trượt, điều tra trên Pass to Pay, rồi quyết định duyệt hay reject. Khi phải reject một khoản tiền đã nhận, bạn cũng biết cách hoàn tiền và ghi nhận [[Mark as refunded]].', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 6.', END_SURE[0]],
+          ['In real life, most Pass to Pay orders meet all 5 criteria and the system approves them on its own. Only orders that fail a criterion need staff to look at them.', 'This flow shows you how to read the failed criterion, investigate on Pass to Pay, then decide whether to approve or reject. When you have to reject money that has already been received, you also know how to refund it and record it with [[Mark as refunded]].', 'Next, go back to the Canvas and carry on with flow 6.', END_SURE[1]],
+          ['实际上，大多数 Pass to Pay 订单都满足全部 5 项标准，由系统自动批准。只有未通过标准的订单才需要员工查看。', '这个流程让你了解如何查看未通过的标准，在 Pass to Pay 上调查，然后决定批准还是拒绝。当必须拒绝一笔已收到的款项时，你也知道如何退款，并用 [[Mark as refunded]] 记录。', '接下来，请返回 Canvas，继续流程 6。', END_SURE[2]]),
         name: ['Luồng 5 · Validate tự động thất bại', 'Flow 5 · Automatic validation fails', '流程 5 · 自动校验失败'],
         nodes: ['Node 24 · 28 · 30 · 38, rồi 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38, then 31 · 34 · 36 / 40', 'Node 24 · 28 · 30 · 38，之后 31 · 34 · 36 / 40'],
         sub: 'D20261218000051',
+        br: { R: { t: ['Nếu người khác trả tiền: reject rồi hoàn tiền', 'If someone else paid: reject, then refund', '如果是其他人付款：先拒绝，再退款'], node: '30 → 38 → 32 → 38 → 39', tag: '' } },
         intro: {
           sit: [
             ['Khách đã nạp tiền thành công trên Pass to Pay. Trong tình huống này, Pass to Pay đã báo về hệ thống đầy đủ dữ liệu của giao dịch.', 'Hệ thống tự kiểm lệnh theo 5 tiêu chí (danh sách ở bước 1). Đạt hết thì tự cộng tiền.', '[[Trượt dù chỉ một tiêu chí]] thì lệnh dừng ở [[Failed validation]], chờ người xem.'],
@@ -341,9 +370,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['客户已在 Pass to Pay 成功入金。在这种情况下，Pass to Pay 已将该交易的完整数据发回系统。', '系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt với tick xác nhận đã nhận tiền.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
-            ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve, ticking to confirm the money was received.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
-            ['你扮演 Payment staff，示例客户为 Jingyi HUANG：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后勾选确认已收款并批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt với tick xác nhận đã nhận tiền.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.', 'Thử lệnh do người khác trả: reject, hoàn tiền trên Pass to Pay, rồi [[Mark as refunded]].'],
+            ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve, ticking to confirm the money was received.', 'Watch the money reach MT5, and try the case where MT5 fails.', 'Try an order paid by someone else: reject it, refund on Pass to Pay, then [[Mark as refunded]].'],
+            ['你扮演 Payment staff，示例客户为 Jingyi HUANG：', '阅读系统检查的 5 项标准。', '打开 Failed validation 订单，看到付款人姓名一项不通过。', '在 Pass to Pay 上查询，然后勾选确认已收款并批准。', '查看资金进入 MT5，并尝试 MT5 出错的情况。', '体验由其他人付款的订单：拒绝，在 Pass to Pay 上退款，然后 [[Mark as refunded]]。']
           ]
         },
         steps: [
@@ -366,7 +395,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           { at: 'bo', node: '38 → 31', tr: BO_BACK, act: 'approve', id: 'D20261218000051', l: [
             PTP_APPROVE,
             ['res', 'lệnh thành [[Approved]].', 'the order becomes [[Approved]].', '订单变为 [[Approved]]。']],
-            note: ['Nếu tra ra là người khác trả, bấm [[Reject]], nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Payer name doesn\'t match]]. Khách chỉ thấy "Deposit unsuccessful".', 'If the lookup shows someone else paid, click [[Reject]], group [[Doesn\'t meet the criteria]], criterion [[Payer name doesn\'t match]]. The client only sees "Deposit unsuccessful".', '如果查询发现是其他人付款，点击 [[Reject]]，分组 [[Doesn\'t meet the criteria]]，标准 [[Payer name doesn\'t match]]。客户只看到 "Deposit unsuccessful"。'],
+            note: ['Nếu tra ra là người khác trả, bạn sẽ thử ở bước 7 đến 11.', 'If the lookup shows someone else paid, you\'ll try that in steps 7 to 11.', '如果查询发现是其他人付款，你将在第 7 到 11 步中体验。'],
             note2: ['Nếu tra ra Pass to Pay nhận số tiền khác lệnh, thì [[Reject]] với tiêu chí [[Amount mismatch]], bấm [[Create deposit record]] (form điền sẵn khách, MT5, External ID), sửa số tiền thành số thực nhận, [[Create]] → tick → [[Confirm]], rồi [[Approve]] lệnh mới.', 'If the lookup shows Pass to Pay received a different amount from the order, [[Reject]] with the criterion [[Amount mismatch]], click [[Create deposit record]] (the form is filled in with the client, MT5 and External ID), change the amount to the amount actually received, [[Create]] → tick → [[Confirm]], then [[Approve]] the new order.', '如果查询发现 Pass to Pay 收到的金额与订单不同，则以标准 [[Amount mismatch]] [[Reject]]，点击 [[Create deposit record]]（表单已预填客户、MT5 和 External ID），将金额改为实际收到的金额，[[Create]] → 勾选 → [[Confirm]]，然后 [[Approve]] 新订单。'] },
           { at: 'bo', node: '34', ro: 1, l: [
             ['res', 'hệ thống cộng [[250.00 USD]] vào MT5 [[8800322]]. Lệnh thành [[Credited]], panel hiện số dư trước và sau.', 'the system credits [[250.00 USD]] to MT5 [[8800322]]. The order becomes [[Credited]], and the panel shows the balance before and after.', '系统将 [[250.00 USD]] 入账到 MT5 [[8800322]]。订单变为 [[Credited]]，面板显示入账前后的余额。']] },
@@ -374,29 +403,55 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['', 'Giả sử lúc cộng tiền, MT5 gặp sự cố. Hệ thống đã tự thử lại vài lần nhưng vẫn lỗi.', 'Suppose MT5 had a problem while crediting. The system retried a few times on its own, but it still failed.', '假设入账时 MT5 出现故障。系统已自动重试几次，但仍然失败。'],
             ['sim'],
             ['res', 'thay cho kết quả ở bước 5, lệnh thành [[Incident]], có cờ đỏ ưu tiên cao và câu lỗi.', 'instead of the result in step 5, the order becomes [[Incident]], with a red high-priority flag and the error message.', '取代第 5 步的结果，订单变为 [[Incident]]，带红色高优先级标记和错误信息。'],
-            ['do'].concat(CONTACT)] }
+            ['do'].concat(CONTACT)] },
+          // someone else paid: reject, refund on Pass to Pay, then Mark as refunded (one titled section, like a flow 8 branch)
+          { at: 'bo', node: '30', br: 'R', act: 'open_case', id: 'D20261218000052', l: [
+            ['', 'Giả sử một lệnh khác của Jingyi cũng trượt tiêu chí 4, nhưng lần này người trả là một người khác.', 'Suppose another of Jingyi\'s orders also failed criterion 4, but this time someone else paid.', '假设 Jingyi 的另一笔订单也未通过第 4 项标准，但这次付款人是其他人。'],
+            view('D20261218000052', 'Jingyi HUANG', '150.00', '[[Failed validation]]'),
+            ['res', 'khối [[Validation]] báo tiêu chí 4 ✗: "Payer ZHAO LEI · KYC name HUANG JINGYI".', 'the [[Validation]] block shows criterion 4 ✗: "Payer ZHAO LEI · KYC name HUANG JINGYI".', '[[Validation]] 区块显示标准 4 ✗："Payer ZHAO LEI · KYC name HUANG JINGYI"。']] },
+          { at: 'psp', node: '38', sim: { a: 'ptp', row: 'PTP-7781-0052' }, s: PTP_AGAIN, sn: ptpRow('PTP-7781-0052'), l: [
+            ['sim'],
+            ['see', 'giao dịch [[PTP-7781-0052]], [[150.00 USD]], [[Paid]]. Người trả [[ZHAO LEI]], email khác hồ sơ của Jingyi.', 'transaction [[PTP-7781-0052]], [[150.00 USD]], [[Paid]]. The payer is [[ZHAO LEI]], with an email that differs from Jingyi\'s profile.', '交易 [[PTP-7781-0052]]，[[150.00 USD]]，[[Paid]]。付款人为 [[ZHAO LEI]]，邮箱与 Jingyi 的资料不同。'],
+            ['res', 'tiền do người khác trả, không phải chủ tài khoản. Không được cộng khoản này cho Jingyi.', 'the money was paid by someone else, not the account holder. This amount must not be credited to Jingyi.', '这笔钱由其他人支付，而非账户持有人。不能将这笔款项入账给 Jingyi。']] },
+          { at: 'bo', node: '32', tr: BO_BACK, act: 'reject', id: 'D20261218000052', l: [
+            ['click', '[[Reject]], nhóm [[Doesn\'t meet the criteria]], tiêu chí [[Payer name doesn\'t match]], ghi chú "Paid by ZHAO LEI, not the account holder". Tick rồi [[Confirm reject]].', '[[Reject]], group [[Doesn\'t meet the criteria]], criterion [[Payer name doesn\'t match]], note "Paid by ZHAO LEI, not the account holder". Tick the box, then [[Confirm reject]].', '[[Reject]]，分组 [[Doesn\'t meet the criteria]]，标准 [[Payer name doesn\'t match]]，备注 "Paid by ZHAO LEI, not the account holder"。勾选后点击 [[Confirm reject]]。', 'Paid by ZHAO LEI, not the account holder'],
+            ['res', 'lệnh thành [[Rejected]], có thêm nhãn [[To refund]] và nằm trong [[Needs action]]. Khách chỉ thấy "Deposit unsuccessful".', 'the order becomes [[Rejected]], gets a [[To refund]] tag and stays in [[Needs action]]. The client only sees "Deposit unsuccessful".', '订单变为 [[Rejected]]，多了 [[To refund]] 标签，并留在 [[Needs action]] 中。客户只看到 "Deposit unsuccessful"。'],
+            ['why', 'Vì sao phải hoàn tiền: Pass to Pay đã nhận 150.00 USD, nghĩa là tiền đã về công ty. Nhưng lệnh bị reject nên khoản này không vào tài khoản của ai. Công ty không được giữ khoản tiền này, mà phải trả lại đúng người đã trả. Nhãn [[To refund]] nhắc bạn còn khoản hoàn này chưa làm.', 'Why you must refund: Pass to Pay received 150.00 USD, so the money has reached the company. But the order was rejected, so the amount doesn\'t go into anyone\'s account. The company must not keep this money; it has to go back to the person who paid it. The [[To refund]] tag reminds you this refund is still to do.', '为什么必须退款：Pass to Pay 已收到 150.00 USD，也就是说钱已到公司。但订单被拒绝，这笔款项不会进入任何人的账户。公司不能留下这笔钱，必须退还给付款的那个人。[[To refund]] 标签提醒你这笔退款还没有完成。']] },
+          { at: 'psp', node: '32 → 38', h: REFUND_H, sim: { a: 'ptp', row: 'PTP-7781-0052' }, refund: 'PTP-7781-0052', s: PTP_REFUND, sn: ptpRow('PTP-7781-0052'), l: [
+            ['sim'],
+            ['click', '[[Refund]] ở dòng [[PTP-7781-0052]], xác nhận hoàn [[150.00 USD]].', '[[Refund]] on the row [[PTP-7781-0052]], and confirm the refund of [[150.00 USD]].', '[[PTP-7781-0052]] 这一行的 [[Refund]]，确认退款 [[150.00 USD]]。'],
+            ['res', 'Pass to Pay hoàn tiền về đúng phương thức người trả đã dùng, và cấp mã hoàn tiền [[PTP-R-0052]]. Ghi nhớ mã này.', 'Pass to Pay refunds the money to the payment method the payer used, and issues the refund ID [[PTP-R-0052]]. Note this ID.', 'Pass to Pay 将款项退回付款人使用的原支付方式，并生成退款编号 [[PTP-R-0052]]。记下这个编号。']],
+            note: NO_API },
+          { at: 'bo', node: '39', h: MARK_H, tr: BO_BACK, act: 'close_case', id: 'D20261218000052', l: [
+            ['click', '[[Mark as refunded]] trong panel lệnh [[D20261218000052]]. Nhập [[Partner refund ID]] [[PTP-R-0052]], ghi chú "Refunded to ZHAO LEI on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]] rồi [[Confirm]].', '[[Mark as refunded]] in the panel of order [[D20261218000052]]. Enter the [[Partner refund ID]] [[PTP-R-0052]] and the note "Refunded to ZHAO LEI on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]], then [[Confirm]].', '订单 [[D20261218000052]] 面板中的 [[Mark as refunded]]。填写 [[Partner refund ID]] [[PTP-R-0052]]，备注 "Refunded to ZHAO LEI on Pass to Pay"。勾选 [[I agree to mark this deposit as refunded.]]，然后点击 [[Confirm]]。', 'PTP-R-0052'],
+            ['res', 'nhãn [[To refund]] đổi thành [[Refunded]]. Lệnh rời [[Needs action]].', 'the [[To refund]] tag changes to [[Refunded]]. The order leaves [[Needs action]].', '[[To refund]] 标签变为 [[Refunded]]。订单离开 [[Needs action]]。']],
+            note: MARK_NOTE }
         ]
       },
 
       l6: {
         end: end(
-          ['Trên thực tế, đây là trường hợp thường gặp nhất: hệ thống tự duyệt và tự cộng tiền, nhân viên không phải làm gì.', 'Luồng này giúp bạn biết lúc nào phải ra tay: khi cộng tiền vào MT5 bị lỗi và lệnh thành Incident.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 7, để xem nhân viên duyệt tay lệnh chuyển khoản.', END_SURE[0]],
-          ['In real life, this is the most common case: the system approves the order and credits the money on its own, and staff don\'t need to do anything.', 'This flow shows you when you need to step in: when crediting MT5 fails and the order becomes an Incident.', 'Next, go back to the Canvas and carry on with flow 7, to see staff review a bank transfer order by hand.', END_SURE[1]],
-          ['实际上，这是最常见的情况：系统自动批准并自动入账，员工无需任何操作。', '这个流程让你了解何时需要介入：当 MT5 入账失败、订单变为 Incident 时。', '接下来，请返回 Canvas，继续流程 7，看看员工如何手动审核银行转账订单。', END_SURE[2]]),
+          ['Trên thực tế, đây là trường hợp thường gặp nhất: hệ thống tự duyệt và tự cộng tiền, nhân viên không phải làm gì.', 'Luồng này giúp bạn biết lúc nào phải ra tay: khi cộng tiền vào MT5 bị lỗi và lệnh thành Incident. Khi đó bạn hoàn tiền ([[Mark as refunded]]) hoặc đóng case ([[Close]]), tuỳ đội sản phẩm trả lời.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 7, để xem nhân viên duyệt tay lệnh chuyển khoản.', END_SURE[0]],
+          ['In real life, this is the most common case: the system approves the order and credits the money on its own, and staff don\'t need to do anything.', 'This flow shows you when you need to step in: when crediting MT5 fails and the order becomes an Incident. Then you refund ([[Mark as refunded]]) or close the case ([[Close]]), depending on the product team\'s answer.', 'Next, go back to the Canvas and carry on with flow 7, to see staff review a bank transfer order by hand.', END_SURE[1]],
+          ['实际上，这是最常见的情况：系统自动批准并自动入账，员工无需任何操作。', '这个流程让你了解何时需要介入：当 MT5 入账失败、订单变为 Incident 时。这时你根据产品团队的答复，退款（[[Mark as refunded]]）或关闭案例（[[Close]]）。', '接下来，请返回 Canvas，继续流程 7，看看员工如何手动审核银行转账订单。', END_SURE[2]]),
         name: ['Luồng 6 · Validate tự động thành công', 'Flow 6 · Automatic validation passes', '流程 6 · 自动校验通过'],
-        nodes: ['Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38', 'Node 24 · 28 · 31 · 34 · 36 · 38'],
+        nodes: ['Node 24 · 28 · 31 · 34 · 36 · 38 · 39', 'Node 24 · 28 · 31 · 34 · 36 · 38 · 39', 'Node 24 · 28 · 31 · 34 · 36 · 38 · 39'],
         sub: 'D20261218000060',
+        br: {
+          A: { t: ['Nhánh A · Không cộng được tiền: hoàn tiền', 'Branch A · Can\'t be credited: refund', '分支 A · 无法入账：退款'], node: '38 → 39' },
+          B: { t: ['Nhánh B · Đã xử lý xong bằng cách khác: đóng case', 'Branch B · Already resolved another way: close the case', '分支 B · 已通过其他方式处理：关闭案例'], node: '36 → 38 → 39' }
+        },
         list: '#/payments/deposits?demo=1&view=all',   // the order is Credited: not in Needs action
         intro: {
           sit: [
-            ['Đây là trường hợp thường gặp nhất của luồng Pass to Pay. Hệ thống kiểm đạt cả 5 tiêu chí, tự duyệt và tự cộng tiền. Bạn không phải làm gì.', 'Bạn chỉ phải ra tay khi bước cộng tiền vào MT5 bị lỗi. Khi đó lệnh được gắn cờ [[Incident]] để xử lý thủ công.'],
-            ['This is the most common case in the Pass to Pay flow. The order passes all 5 criteria, and the system approves it and credits the money on its own. You don\'t have to do anything.', 'You only step in when crediting MT5 fails. The order is then flagged [[Incident]] to be handled by hand.'],
-            ['这是 Pass to Pay 流程中最常见的情况。订单通过全部 5 项标准，系统自动批准并自动入账。你什么都不用做。', '只有在入账 MT5 失败时你才需要介入。这时订单会被标记为 [[Incident]]，需要人工处理。']
+            ['Khách đã nạp tiền thành công trên Pass to Pay. Trong tình huống này, Pass to Pay đã báo về hệ thống đầy đủ dữ liệu của giao dịch.', 'Hệ thống tự kiểm lệnh theo 5 tiêu chí (danh sách ở bước 1), và lệnh đạt cả 5. Hệ thống tự duyệt và tự cộng tiền, bạn không phải làm gì. Đây là trường hợp thường gặp nhất của luồng Pass to Pay.', 'Bạn chỉ phải ra tay khi bước cộng tiền vào MT5 bị lỗi. Khi đó lệnh được gắn cờ [[Incident]] để xử lý thủ công.'],
+            ['The client has paid successfully on Pass to Pay. In this case, Pass to Pay has sent the system the full data of the transaction.', 'The system checks the order against 5 criteria (listed in step 1), and the order meets all 5. The system approves it and credits the money on its own; you don\'t have to do anything. This is the most common case in the Pass to Pay flow.', 'You only step in when crediting MT5 fails. The order is then flagged [[Incident]] to be handled by hand.'],
+            ['客户已在 Pass to Pay 成功付款。在这种情况下，Pass to Pay 已将交易的完整数据发送给系统。', '系统按 5 项标准自动检查订单（列表见第 1 步），订单全部通过。系统自动批准并自动入账，你什么都不用做。这是 Pass to Pay 流程中最常见的情况。', '只有在入账 MT5 失败时你才需要介入。这时订单会被标记为 [[Incident]]，需要人工处理。']
           ],
           do: [
-            ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xem cách xử lý Incident.'],
-            ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'See how to handle the Incident.'],
-            ['你扮演 Payment staff，示例客户为 Yang ZHOU：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '了解如何处理 Incident。']
+            ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xử lý Incident theo 2 nhánh: hoàn tiền ([[Mark as refunded]]), hoặc đóng case ([[Close]]).'],
+            ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'Handle the Incident in 2 branches: refund ([[Mark as refunded]]), or close the case ([[Close]]).'],
+            ['你扮演 Payment staff，示例客户为 Yang ZHOU：', '阅读系统检查的 5 项标准。', '查看一笔全部通过、已自动批准并入账的订单。', '模拟 MT5 出错，查看 Incident。', '按 2 条分支处理 Incident：退款（[[Mark as refunded]]），或关闭案例（[[Close]]）。']
           ]
         },
         steps: [
@@ -412,13 +467,34 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['', 'Giả sử lúc cộng tiền, MT5 đang bảo trì. Hệ thống tự thử lại vài lần vẫn không cộng được.', 'Suppose MT5 was under maintenance during the credit. The system retried a few times on its own and still couldn\'t credit it.', '假设入账时 MT5 正在维护。系统自动重试几次后仍无法入账。'],
             ['sim'],
             ['res', 'thay cho [[Credited]], lệnh thành [[Incident]]. Lệnh nằm trên cùng [[Needs action]], có cờ đỏ ưu tiên cao và câu lỗi "MT5 credit failed: server not responding".', 'instead of [[Credited]], the order becomes [[Incident]]. It sits at the top of [[Needs action]], with a red high-priority flag and the error "MT5 credit failed: server not responding".', '订单从 [[Credited]] 变为 [[Incident]]，位于 [[Needs action]] 顶部，带红色高优先级标记和错误信息 "MT5 credit failed: server not responding"。']] },
-          { at: 'bo', node: '36 → 38 → 39', act: 'close_case', id: 'D20261218000060', l: [
-            ['do', 'liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, đội sản phẩm xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; the product team handles it.', '联系产品团队，发送订单号和错误信息。这是技术故障，由产品团队处理。'],
+          { at: 'bo', node: '36 → 38', ro: 1, l: [
+            ['doOut', 'liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi. Đây là lỗi kỹ thuật, đội sản phẩm xử lý.', 'contact the product team and send them the order number and the error. This is a technical fault; the product team handles it.', '联系产品团队，发送订单号和错误信息。这是技术故障，由产品团队处理。'],
             ['see', 'trong panel Incident có 2 nút: [[Mark as refunded]] và [[Close]].', 'the Incident panel has 2 buttons: [[Mark as refunded]] and [[Close]].', 'Incident 面板中有 2 个按钮：[[Mark as refunded]] 和 [[Close]]。'],
-            ['', 'Giả sử case này không cộng được tiền và khách đã được hoàn tiền.', 'Suppose this case can\'t be credited and the client has been refunded.', '假设此案例无法入账，且客户已获退款。'],
-            ['click', '[[Mark as refunded]], nhập [[Partner refund ID]] [[PTP-R-0060]], ghi chú "Credit failed, client refunded". Tick rồi [[Confirm]].', '[[Mark as refunded]], enter the [[Partner refund ID]] [[PTP-R-0060]] and the note "Credit failed, client refunded". Tick the box, then [[Confirm]].', '[[Mark as refunded]]，输入 [[Partner refund ID]] [[PTP-R-0060]]，备注 "Credit failed, client refunded"。勾选后点击 [[Confirm]]。', 'Credit failed, client refunded'],
-            ['res', 'lệnh thành [[Refunded]].', 'the order becomes [[Refunded]].', '订单变为 [[Refunded]]。']],
-            note: ['Chỉ dùng 2 nút này khi đội sản phẩm xác nhận không cộng được tiền. Không hoàn tiền mà cần đóng case thì dùng [[Close]]. Cả hai đều bắt buộc ghi chú.', 'Only use these 2 buttons when the product team confirms the money can\'t be credited. To close the case without a refund, use [[Close]]. Both require a note.', '只有在产品团队确认无法入账时才使用这 2 个按钮。不退款但需要关闭案例时，使用 [[Close]]。两者都必须填写备注。'] }
+            ['', 'Đội sản phẩm sẽ trả lời 1 trong 2 kết quả. Bạn đi lần lượt 2 nhánh bên dưới, từ trên xuống.', 'The product team will come back with 1 of 2 outcomes. Go through the 2 branches below in turn, from top to bottom.', '产品团队会给出 2 种结果之一。请从上到下依次体验下面的 2 条分支。']] },
+          // branch A: the money can't be credited, so it goes back to the client
+          { at: 'bo', node: '38', n: 'A1', br: 'A', ro: 1, l: [
+            ['', 'Giả sử đội sản phẩm trả lời: tài khoản MT5 [[8800327]] của Yang đã bị đóng, không cộng tiền được.', 'Suppose the product team replies: Yang\'s MT5 account [[8800327]] has been closed, so the money can\'t be credited.', '假设产品团队回复：Yang 的 MT5 账户 [[8800327]] 已关闭，无法入账。'],
+            ['why', 'Vì sao phải hoàn tiền: Yang đã trả [[300.00 USD]] và tiền đã về công ty, nhưng không vào được tài khoản giao dịch. Công ty không giữ tiền của khách, nên phải trả lại cho Yang.', 'Why you must refund: Yang paid [[300.00 USD]] and the money has reached the company, but it can\'t go into the trading account. The company doesn\'t keep clients\' money, so it has to go back to Yang.', '为什么必须退款：Yang 已支付 [[300.00 USD]]，钱已到公司，但无法进入交易账户。公司不保留客户的钱，因此必须退还给 Yang。']] },
+          { at: 'psp', node: '39', n: 'A2', h: REFUND_H, sim: { a: 'ptp', row: 'PTP-7781-0060' }, refund: 'PTP-7781-0060', s: PTP_REFUND, sn: ptpRow('PTP-7781-0060'), l: [
+            ['sim'],
+            ['click', '[[Refund]] ở dòng [[PTP-7781-0060]], xác nhận hoàn [[300.00 USD]].', '[[Refund]] on the row [[PTP-7781-0060]], and confirm the refund of [[300.00 USD]].', '[[PTP-7781-0060]] 这一行的 [[Refund]]，确认退款 [[300.00 USD]]。'],
+            ['res', 'Pass to Pay hoàn tiền về đúng phương thức Yang đã dùng, và cấp mã hoàn tiền [[PTP-R-0060]]. Ghi nhớ mã này.', 'Pass to Pay refunds the money to the payment method Yang used, and issues the refund ID [[PTP-R-0060]]. Note this ID.', 'Pass to Pay 将款项退回 Yang 使用的原支付方式，并生成退款编号 [[PTP-R-0060]]。记下这个编号。']],
+            note: NO_API },
+          { at: 'bo', node: '39', n: 'A3', h: MARK_H, tr: BO_BACK, act: 'close_case', id: 'D20261218000060', l: [
+            ['click', '[[Mark as refunded]] trong panel lệnh [[D20261218000060]]. Nhập [[Partner refund ID]] [[PTP-R-0060]], ghi chú "MT5 account closed, refunded on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]] rồi [[Confirm]].', '[[Mark as refunded]] in the panel of order [[D20261218000060]]. Enter the [[Partner refund ID]] [[PTP-R-0060]] and the note "MT5 account closed, refunded on Pass to Pay". Tick [[I agree to mark this deposit as refunded.]], then [[Confirm]].', '订单 [[D20261218000060]] 面板中的 [[Mark as refunded]]。填写 [[Partner refund ID]] [[PTP-R-0060]]，备注 "MT5 account closed, refunded on Pass to Pay"。勾选 [[I agree to mark this deposit as refunded.]]，然后点击 [[Confirm]]。', 'PTP-R-0060'],
+            ['res', 'lệnh thành [[Refunded]] và rời [[Needs action]].', 'the order becomes [[Refunded]] and leaves [[Needs action]].', '订单变为 [[Refunded]]，并离开 [[Needs action]]。']],
+            note: MARK_NOTE },
+          // branch B: already handled another way, so the case is closed
+          { at: 'bo', node: '36 → 38', n: 'B1', br: 'B', sim: { a: 'reset_incident', id: 'D20261218000060' }, s: ['đưa lệnh D20261218000060 về lại Incident', 'put order D20261218000060 back to Incident', '将订单 D20261218000060 恢复为 Incident'],
+            sn: ['Back office bên phải đưa lệnh D20261218000060 về lại Incident, để thử nhánh đóng case.', 'The back office on the right puts order D20261218000060 back to Incident, so you can try the close branch.', '右侧 back office 将订单 D20261218000060 恢复为 Incident，以便体验关闭案例分支。'], l: [
+            ['sim'],
+            ['', 'Giả sử lần này đội sản phẩm trả lời: đã sửa lỗi MT5 và cộng tay [[300.00 USD]] vào MT5 [[8800327]], mã giao dịch MT5 [[77120060]].', 'Suppose this time the product team replies: they fixed the MT5 fault and credited [[300.00 USD]] by hand to MT5 [[8800327]], MT5 deal number [[77120060]].', '假设这次产品团队回复：已修复 MT5 故障，并手动将 [[300.00 USD]] 入账到 MT5 [[8800327]]，MT5 交易编号 [[77120060]]。'],
+            ['why', 'Vì sao phải đóng case: tiền đã vào tài khoản của Yang, nên không cần hoàn. Nhưng lệnh vẫn ở [[Incident]] và nằm trên cùng [[Needs action]]. Bạn đóng case để lệnh rời danh sách cần xử lý, và ghi lại cách đã xử lý.', 'Why you must close the case: the money has reached Yang\'s account, so there\'s nothing to refund. But the order is still [[Incident]], at the top of [[Needs action]]. You close the case so the order leaves the to-do list, and you record how it was handled.', '为什么必须关闭案例：钱已进入 Yang 的账户，因此无需退款。但订单仍为 [[Incident]]，位于 [[Needs action]] 顶部。你关闭案例，让订单离开待处理列表，并记录处理方式。'],
+            ['', 'Cộng tiền tay chỉ là một ví dụ. Case có thể đã được xử lý xong vì bất kỳ lý do nào khác. Lý do không cố định, xét từng case.', 'A manual credit is just one example. A case can be resolved for any other reason. There\'s no fixed list of reasons; judge each case on its own.', '手动入账只是一个例子。案例也可能因任何其他原因已处理完毕。原因不固定，需逐案判断。']] },
+          { at: 'bo', node: '39', n: 'B2', h: CLOSE_H, act: 'close_case', id: 'D20261218000060', l: [
+            ['click', '[[Close]] trong panel lệnh. Ghi chú "Credited manually by product team, MT5 deal 77120060". Tick [[I agree to close this deposit.]] rồi [[Confirm]].', '[[Close]] in the order panel. Note "Credited manually by product team, MT5 deal 77120060". Tick [[I agree to close this deposit.]], then [[Confirm]].', '订单面板中的 [[Close]]。备注 "Credited manually by product team, MT5 deal 77120060"。勾选 [[I agree to close this deposit.]]，然后点击 [[Confirm]]。', 'Credited manually by product team, MT5 deal 77120060'],
+            ['res', 'lệnh thành [[Closed]] và rời [[Needs action]].', 'the order becomes [[Closed]] and leaves [[Needs action]].', '订单变为 [[Closed]]，并离开 [[Needs action]]。']],
+            note: ['[[Close]] không hoàn tiền và không cộng tiền. Dùng khi case đã được xử lý xong, vì bất kỳ lý do nào. Chỉ cần ghi rõ lý do trong ghi chú.', '[[Close]] doesn\'t refund and doesn\'t credit. Use it when the case has been resolved, for any reason. Just write the reason clearly in the note.', '[[Close]] 既不退款也不入账。案例已处理完毕时使用，无论原因为何。只需在备注中写清原因。'] }
         ]
       },
 
@@ -563,7 +639,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       out: ['Ngoài hệ thống', 'Outside the system', '系统之外']
     },
     ax: { chat: ['Chat với khách', 'Chat with the client', '与客户聊天'], bank: ['Sao kê ngân hàng công ty', 'Company bank statement', '公司银行流水'] },
-    k: { see: ['Bạn đang thấy', 'You see', '你看到'], click: ['Bấm', 'Click', '点击'], do: ['Làm', 'Do', '操作'], res: ['Kết quả', 'Result', '结果'] },
+    k: { see: ['Bạn đang thấy', 'You see', '你看到'], click: ['Bấm', 'Click', '点击'], do: ['Làm', 'Do', '操作'], doOut: ['Làm (ngoài đời)', 'Do (in real life)', '操作（现实中）'], res: ['Kết quả', 'Result', '结果'] },
     still: ['Màn hình không đổi.', 'Nothing changes on screen.', '屏幕上没有变化。'],
     note: ['Lưu ý', 'Note', '注意'],
     copy: ['Chép', 'Copy', '复制'],
@@ -596,6 +672,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const st0 = parseInt(q.get('step') || h.get('step'), 10);
   let preset = st0 > 1 && st0 <= N ? st0 : 0;
   if (preset) { for (let k = 0; k < st0 - 1; k++) { done.add(k); if (C.steps[k].sim && !C.steps[k].simKeep) simDone.add(k); } cur = st0 - 1; }
+  const PRE_RF = preset ? C.steps.slice(0, st0 - 1).filter(s => s.refund).map(s => s.refund) : [];
   const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>';
   const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Back to the canvas: opens the Deposit canvas in this window when the build gives its link (build_pay_bo.py --canvas);
@@ -635,6 +712,16 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   if (D.crm.ready) fetch(D.crm.base, { method: 'HEAD', cache: 'no-store' }).then(r => { if (r.ok) { live = true; view(); hook(); render(); } }).catch(() => {});
 
   // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement), over the back office pane
+  // Pass to Pay refunds (this page only): Refund on a row → a confirm box → the row reads Refunded · PTP-R-xxxx
+  let refunded = new Set(PRE_RF), rfAsk = null;
+  const rfId = row => 'PTP-R-' + row.slice(-4);
+  function refundBox() {
+    if (!rfAsk) return '';
+    const r = D.ptp.find(x => x[0] === rfAsk);
+    return '<div class="pb-rfbox" role="alertdialog" aria-label="Refund ' + esc(r[0]) + '"><div><h4>Refund ' + esc(r[0]) + '</h4>' +
+      '<p>Refund <b>' + esc(r[2]) + ' USD</b> to <b>' + esc(r[4]) + '</b>, back to the payment method used.</p>' +
+      '<div class="pb-rfacts"><button type="button" class="pb-rfno" data-rfno="1">Cancel</button><button type="button" class="pb-rfok" data-rfok="' + esc(r[0]) + '">Confirm refund</button></div></div></div>';
+  }
   function overlay() {
     const box = $('pb-ov');
     if (!ov) { box.innerHTML = ''; return; }
@@ -643,9 +730,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       box.innerHTML = '<div class="pb-ov pb-ptp" role="dialog" aria-label="Pass to Pay · Merchant portal (Simulated)"><div class="pb-win">' +
         '<div class="pb-bar"><b>Pass to Pay <span>·</span> Merchant portal</b><em>Simulated</em>' + close + '</div>' +
         '<div class="pb-body"><div class="pb-sub"><h3>Transactions</h3><span>Merchant: NextTrade · 18 Dec 2026</span></div>' +
-        '<div class="pb-tw"><table><thead><tr><th>Transaction ID</th><th>Merchant order</th><th class="r">Amount (USD)</th><th>Status</th><th>Payer</th><th>Payer email</th><th>Time</th></tr></thead><tbody>' +
-        D.ptp.map(r => '<tr' + (r[0] === ov.row ? ' class="is-hl"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="r">' + esc(r[2]) + '</td><td><span class="pb-paid">' + esc(r[3]) + '</span></td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td class="w">' + esc(r[6]).replace(', ', ',<br>') + '</td></tr>').join('') +
-        '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div></div></div>';
+        '<div class="pb-tw"><table><thead><tr><th>Transaction ID</th><th>Merchant order</th><th class="r">Amount (USD)</th><th>Status</th><th>Payer</th><th>Payer email</th><th>Time</th><th></th></tr></thead><tbody>' +
+        D.ptp.map(r => '<tr' + (r[0] === ov.row ? ' class="is-hl"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="r">' + esc(r[2]) + '</td><td>' +
+          (refunded.has(r[0]) ? '<span class="pb-rfd">Refunded · ' + esc(rfId(r[0])) + '</span>' : '<span class="pb-paid">' + esc(r[3]) + '</span>') + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td class="w">' + esc(r[6]).replace(', ', ',<br>') + '</td>' +
+          '<td>' + (refunded.has(r[0]) ? '' : '<button type="button" class="pb-rf" data-rf="' + esc(r[0]) + '">Refund</button>') + '</td></tr>').join('') +
+        '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div>' + refundBox() + '</div></div>';
     } else {
       box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="Company bank statement (Simulated)"><div class="pb-win">' +
         '<div class="pb-bar"><b>Company bank statement</b><em>Simulated</em>' + close + '</div>' +
@@ -655,8 +744,19 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div></div></div>';
     }
   }
-  $('pb-ov').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) { ov = null; overlay(); } });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && ov) { ov = null; overlay(); } });
+  $('pb-ov').addEventListener('click', e => {
+    const rf = e.target.closest('[data-rf]'); if (rf) { rfAsk = rf.dataset.rf; overlay(); return; }
+    if (e.target.closest('[data-rfno]')) { rfAsk = null; overlay(); return; }
+    const ok = e.target.closest('[data-rfok]');
+    if (ok) {   // refunded: the step waiting for this refund ticks
+      const row = ok.dataset.rfok; refunded.add(row); rfAsk = null;
+      const i = C.steps.findIndex((s, k) => s.refund === row && !done.has(k));
+      if (i >= 0) { upTo(i); tick(i); toCur(); } else overlay();
+      return;
+    }
+    if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) { ov = null; rfAsk = null; overlay(); }
+  });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && ov) { if (rfAsk) rfAsk = null; else ov = null; overlay(); } });
 
   // ---- the guide column
   const OWN = { ptp: 1, bank: 1 };   // simulations this page plays itself (no CRM needed)
@@ -670,6 +770,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   function line(s, i, ln) {
     if (ln[0] === 'sim') return s.sim ? simB(s, i) : '';
     if (ln[0] === 'ol' || ln[0] === 'ul') return list(ln[0], ln[1 + L()]);
+    if (ln[0] === 'why') { const x = ln[1 + L()], k = x.search(/[:：]/); return '<p class="bo-l pb-why"><b class="pb-why-k">' + esc(x.slice(0, k + 1)) + '</b>' + md(x.slice(k + 1)) + '</p>'; }
     if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
     return '<p class="bo-l">' + (ln[0] ? '<span class="bo-k">' + T.k[ln[0]][L()] + ':</span> ' : '') + md(ln[1 + L()]) +
       (ln[4] ? '<button type="button" class="pb-copy" data-copy="' + esc(ln[4]) + '">' + t('copy') + '</button>' : '') + '</p>';
@@ -697,7 +798,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     C.steps.forEach((s, i) => {
       if (s.br) {
         const b = C.br[s.br];
-        out += (open ? '</ol></section>' : '</ol>') + '<section class="pb-br" aria-label="' + esc(b.t[L()]) + '"><div class="pb-br-h"><h3><span class="pb-br-tag">' + s.br + '</span>' + esc(b.t[L()]) + '</h3><span>Node ' + esc(b.node) + '</span></div><ol class="bo-steps">';
+        out += (open ? '</ol></section>' : '</ol>') + '<section class="pb-br" aria-label="' + esc(b.t[L()]) + '"><div class="pb-br-h"><h3>' + (b.tag === '' ? '' : '<span class="pb-br-tag">' + s.br + '</span>') + esc(b.t[L()]) + '</h3><span>Node ' + esc(b.node) + '</span></div><ol class="bo-steps">';
         open = true;
       }
       out += li(s, i);
@@ -745,7 +846,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -755,7 +856,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       simErr = -1;
       if (OWN[s.sim.a]) {   // this page's own partner screen: open it; the step is done
         ov = { kind: s.sim.a, row: s.sim.row }; simDone.add(i);
-        if (!s.simKeep && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
+        if (!s.simKeep && !s.refund && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
         return;
       }
       toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
