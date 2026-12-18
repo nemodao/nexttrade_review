@@ -153,8 +153,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 <script>const CRM_READY = true;</script>
 <script>// Deposit back office guide (pay-bo-guide.html?case=l4 … l8): how Payment staff handle each deposit flow in the back office.
 // Every text is [vi, en, zh]; on-screen labels stay in English in every language. [[…]] = bold (a button, a label, a sample value).
-// A case: name, nodes (the canvas nodes it covers), sub (the order the CRM demo is preset on), intro { sit, how, do }, steps,
-// and for flow 8 the branch titles (br). intro.sit / intro.how: [[vi paras], [en paras], [zh paras]]; a para is a string or
+// A case: name, nodes (the canvas nodes it covers), sub (the order the CRM demo is preset on), intro { sit, do }, steps,
+// and for flow 8 the branch titles (br). intro.sit: [[vi paras], [en paras], [zh paras]]; a para is a string or
 // an array (a bullet list). intro.do: the lead line, then the numbered tasks.
 // A step: at = where it happens (bo: Payment staff, rev: the reviewer, psp: the Pass to Pay admin portal (simulated),
 // out: outside the system); ax = what 'outside' is (chat, bank); node = the canvas node(s) (a string, or [vi, en, zh] when it has words); n = the step's own label
@@ -245,11 +245,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['The client paid successfully on Pass to Pay. But the notice from Pass to Pay never reached our system, because of a communication error between the two systems. The deposit order is still unpaid, and the money hasn\'t reached the account.', 'The system can\'t detect this error on its own. Usually the client complains, or staff spot something odd when reconciling figures in the PSP\'s admin portal.'],
             ['客户已在 Pass to Pay 成功付款。但由于两个系统之间的通信错误，Pass to Pay 的通知没有到达我们的系统。入金订单仍为未付款状态，资金尚未进入账户。', '系统无法自行发现这个错误。通常是客户投诉，或员工在 PSP 管理后台对账时发现异常。']
           ],
-          how: [
-            ['Bạn là Payment staff. Bạn tra trang quản trị Pass to Pay xem giao dịch có thật không, rồi tìm lệnh tương ứng trong back office.', ['[[Khớp số tiền và mã giao dịch:]] duyệt tay lệnh đó, có ghi lý do. Hệ thống cộng tiền vào MT5.', '[[Lệch số tiền:]] reject lệnh cũ, rồi tạo một lệnh nạp mới theo đúng số tiền thực nhận.', '[[Cộng tiền vào MT5 bị lỗi:]] báo đội ngũ sản phẩm.']],
-            ['You\'re Payment staff. You check the Pass to Pay admin portal to see whether the transaction is real, then find the matching order in the back office.', ['[[Amount and transaction ID match:]] approve the order by hand, with a reason. The system credits the money to MT5.', '[[Amount differs:]] reject the old order, then create a new deposit order for the amount actually received.', '[[Crediting MT5 fails:]] report it to the product team.']],
-            ['你是 Payment staff。你在 Pass to Pay 管理后台核实交易是否真实，然后在 back office 中找到对应的订单。', ['[[金额和交易编号一致：]]手动批准该订单，并填写理由。系统将资金入账到 MT5。', '[[金额不一致：]]拒绝原订单，然后按实际收到的金额创建新的入金订单。', '[[入账 MT5 失败：]]报告产品团队。']]
-          ],
           do: [
             ['Bạn đóng vai Payment staff, với khách mẫu Hao LIU:', 'Nhận phàn nàn của Hao.', 'Tra giao dịch trên Pass to Pay.', 'Tìm lệnh của Hao, so số tiền và mã giao dịch, rồi duyệt.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.', 'Thử trường hợp lệch tiền: reject rồi tạo lệnh mới.'],
             ['You play Payment staff, with the sample client Hao LIU:', 'Receive Hao\'s complaint.', 'Look up the transaction on Pass to Pay.', 'Find Hao\'s order, compare the amount and the transaction ID, then approve it.', 'Watch the money reach MT5, and try the case where MT5 fails.', 'Try the mismatched-amount case: reject, then create a new order.'],
@@ -322,11 +317,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['Pass to Pay sends a complete notice. The system checks the order against 5 criteria (listed in step 1). If all pass, the money is credited automatically.', '[[If even one criterion fails]], the order stops at [[Failed validation]] and waits for someone to look at it.'],
             ['Pass to Pay 发回了完整的通知。系统按 5 项标准检查订单（列表见第 1 步）。全部通过则自动入账。', '[[哪怕只有一项不通过]]，订单就会停在 [[Failed validation]]，等待人工查看。']
           ],
-          how: [
-            ['Bạn mở lệnh, xem tiêu chí nào trượt, rồi điều tra: tra trên Pass to Pay, hỏi khách nếu cần.', ['[[Hợp lệ:]] duyệt tay, có ghi lý do.', '[[Số tiền lệch:]] reject, rồi tạo lệnh mới theo số thực nhận.', '[[Không hợp lệ:]] reject đúng tiêu chí trượt. Khách chỉ thấy "Deposit unsuccessful".']],
-            ['You open the order, see which criterion failed, then investigate: look it up on Pass to Pay, and ask the client if needed.', ['[[Valid:]] approve by hand, with a reason.', '[[Amount differs:]] reject, then create a new order for the amount actually received.', '[[Not valid:]] reject with the exact criterion that failed. The client only sees "Deposit unsuccessful".']],
-            ['你打开订单，查看哪一项不通过，然后调查：在 Pass to Pay 上查询，必要时询问客户。', ['[[有效：]]手动批准，并填写理由。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。', '[[无效：]]按不通过的那一项标准拒绝。客户只看到 "Deposit unsuccessful"。']]
-          ],
           do: [
             ['Bạn đóng vai Payment staff, với khách mẫu Jingyi HUANG:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Mở lệnh Failed validation, thấy tiêu chí tên người trả bị trượt.', 'Tra trên Pass to Pay, rồi duyệt có lý do.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
             ['You play Payment staff, with the sample client Jingyi HUANG:', 'Read the 5 criteria the system checked.', 'Open the Failed validation order and see that the payer-name criterion failed.', 'Look it up on Pass to Pay, then approve with a reason.', 'Watch the money reach MT5, and try the case where MT5 fails.'],
@@ -376,11 +366,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['This is the most common case in the Pass to Pay flow. The order passes all 5 criteria, and the system approves it and credits the money on its own. You don\'t have to do anything.', 'You only step in when crediting MT5 fails. The order is then flagged [[Incident]] to be handled by hand.'],
             ['这是 Pass to Pay 流程中最常见的情况。订单通过全部 5 项标准，系统自动批准并自动入账。你什么都不用做。', '只有在入账 MT5 失败时你才需要介入。这时订单会被标记为 [[Incident]]，需要人工处理。']
           ],
-          how: [
-            [['[[Lệnh thành công:]] chỉ cần xem.', '[[Lệnh Incident:]] liên hệ đội ngũ sản phẩm, gửi mã lệnh và câu lỗi.', '[[Nếu là case có vấn đề thật và không cộng được tiền:]] đánh dấu đã hoàn tiền cho khách, hoặc đóng case. Cả hai đều phải ghi chú.']],
-            [['[[Successful orders:]] you only need to look.', '[[Incident orders:]] contact the product team and send them the order number and the error.', '[[If the case has a real problem and the money can\'t be credited:]] mark it as refunded to the client, or close the case. Both need a note.']],
-            [['[[成功的订单：]]只需查看。', '[[Incident 订单：]]联系产品团队，发送订单号和错误信息。', '[[如果确实有问题且无法入账：]]标记为已退款给客户，或关闭案例。两者都必须填写备注。']]
-          ],
           do: [
             ['Bạn đóng vai Payment staff, với khách mẫu Yang ZHOU:', 'Đọc 5 tiêu chí máy đã kiểm.', 'Xem một lệnh đạt hết, đã tự duyệt và cộng tiền.', 'Giả lập MT5 lỗi để thấy Incident.', 'Xem cách xử lý Incident.'],
             ['You play Payment staff, with the sample client Yang ZHOU:', 'Read the 5 criteria the system checked.', 'Look at an order that passed them all and was approved and credited automatically.', 'Simulate an MT5 failure to see an Incident.', 'See how to handle the Incident.'],
@@ -419,11 +404,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['Một số lệnh phải có người duyệt:', ['Lệnh chuyển khoản ngân hàng có biên lai.', 'Lệnh của phương thức đã tắt [[Auto-credit]] trong cài đặt.'], 'Các lệnh này nằm ở [[Pending review]].'],
             ['Some orders need a person to review them:', ['Bank transfer orders with a receipt.', 'Orders from a payment method with [[Auto-credit]] turned off in the settings.'], 'These orders sit at [[Pending review]].'],
             ['有些订单必须由人工审核：', ['附有回单的银行转账订单。', '在设置中关闭了 [[Auto-credit]] 的支付方式的订单。'], '这些订单处于 [[Pending review]]。']
-          ],
-          how: [
-            ['Người duyệt kiểm lệnh theo [[đúng 5 tiêu chí]] mà máy dùng: xem biên lai, so mã tham chiếu, số tiền, tên người trả, mã giao dịch.', 'Đạt hết thì Approve, hệ thống cộng tiền.'],
-            ['The reviewer checks the order against [[the same 5 criteria]] the system uses: look at the receipt, and compare the reference, the amount, the payer\'s name and the transaction ID.', 'If all pass, approve it, and the system credits the money.'],
-            ['审核员按系统使用的[[同样 5 项标准]]检查订单：查看回单，核对参考编号、金额、付款人姓名和交易编号。', '全部通过就点击 Approve，系统随即入账。']
           ],
           do: [
             ['Bạn đóng vai người duyệt, với khách mẫu Xiaoling WU:', 'Mở lệnh chờ duyệt.', 'So biên lai với 5 tiêu chí.', 'Approve.', 'Xem tiền vào MT5, và thử trường hợp MT5 lỗi.'],
@@ -469,11 +449,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['Có 2 kiểu lệnh không duyệt được, và cách xử lý [[rất khác nhau]].', '[[Lý do 1, lệnh rác.]]', ['Lệnh không phải là một lần thanh toán thật. Ví dụ: khách tạo phiên thanh toán rồi bỏ đó, hoặc gửi biên lai rỗng.', 'Tình huống này thường gặp và hoàn toàn bình thường. Cứ reject thẳng tay để dọn.'], '[[Lý do 2, chưa đạt tiêu chí, cần điều tra.]]', ['Khách có chuyển tiền thật, nhưng có điểm chưa khớp.', '[[Chưa được reject ngay.]] Bạn phải điều tra trước, xem đang chưa đạt điều gì.']],
             ['There are 2 kinds of orders you can\'t approve, and they\'re handled [[very differently]].', '[[Reason 1, junk orders.]]', ['The order isn\'t a real payment. For example, the client started a payment session and left it, or sent an empty receipt.', 'This is common and completely normal. Just reject them to clean up.'], '[[Reason 2, criteria not met, needs investigating.]]', ['The client really sent money, but something doesn\'t match.', '[[Don\'t reject it straight away.]] You have to investigate first and find out what isn\'t met.']],
             ['有 2 类订单无法批准，处理方式[[完全不同]]。', '[[原因 1，垃圾订单。]]', ['订单并不是一次真实付款。例如：客户发起支付后放弃，或上传了空白回单。', '这种情况很常见，而且完全正常。直接拒绝清理即可。'], '[[原因 2，未达标准，需要调查。]]', ['客户确实转了钱，但有地方对不上。', '[[不要马上拒绝。]]你必须先调查，弄清楚哪一项未达标。']]
-          ],
-          how: [
-            ['[[Lý do 1:]] [[Reject]] với nhóm [[Junk order]]. Khách chỉ thấy "Deposit unsuccessful".', '[[Lý do 2:]] đối chiếu nguồn tiền (sao kê ngân hàng, hỏi khách).', ['[[Khớp hết:]] duyệt có lý do.', '[[Lệch số tiền:]] reject, rồi tạo lệnh mới theo số thực nhận.']],
-            ['[[Reason 1:]] [[Reject]] with the group [[Junk order]]. The client only sees "Deposit unsuccessful".', '[[Reason 2:]] trace the money (the bank statement, asking the client).', ['[[Everything matches:]] approve with a reason.', '[[Amount differs:]] reject, then create a new order for the amount actually received.']],
-            ['[[原因 1：]]以分组 [[Junk order]] [[Reject]]。客户只看到 "Deposit unsuccessful"。', '[[原因 2：]]核对资金来源（银行流水，询问客户）。', ['[[全部相符：]]填写理由批准。', '[[金额不一致：]]拒绝，然后按实际收到的金额创建新订单。']]
           ],
           do: [
             ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject.', '[[Nhánh B · cần điều tra:]] mở lệnh của Jun LIN, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
@@ -540,7 +515,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     now: ['Bạn đang xem: back office (CRM), phần Nạp tiền', 'You\'re viewing: the back office (CRM), Deposits', '你正在查看：back office（CRM）的入金部分'],
     appN: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
     sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
-    how: ['Cách xử lý', 'How to handle it', '处理方式'],
     do: ['Bạn sẽ làm gì bên dưới', 'What you\'ll do below', '你将在下方完成的操作'],
     sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
     simD: ['Đã giả lập: ', 'Done: ', '已模拟：'],
@@ -669,7 +643,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   function intro(c) {
     const d = c.do[L()];
     return '<div class="bo-card"><h2>' + t('sit') + '</h2>' + paras(c.sit[L()]) + '</div>' +
-      '<div class="bo-card"><h2>' + t('how') + '</h2>' + paras(c.how[L()]) + '</div>' +
       '<div class="bo-card"><h2>' + t('do') + '</h2><p>' + md(d[0]) + '</p><ol>' + d.slice(1).map(x => '<li>' + md(x) + '</li>').join('') + '</ol></div>';
   }
   function steps(allDone) {
