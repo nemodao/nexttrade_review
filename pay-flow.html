@@ -107,6 +107,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-sim:hover { background: rgba(23,182,211,.14); color: #fff; }
 .bo-sim svg { width: 16px; height: 16px; flex: none; }
 .bo-sim[disabled] { cursor: default; color: #8FE3B0; background: #15281E; border: 1px solid #1F4D33; }
+/* waiting for an earlier step's tick: greyed, still dashed (not done) */
+.bo-sim.is-lock, .bo-sim.is-lock:hover { cursor: not-allowed; color: #6E6E73; background: transparent; border: 1px dashed #3A3A3C; }
 .bo-sim-n { display: block; margin-top: 4px; font-size: 12px; line-height: 17px; color: #8E8E93; }
 .bo-acts { display: flex; gap: 8px; align-items: center; }
 .bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
@@ -173,7 +175,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   <aside class="bo-col" id="bo-col"></aside>
 </main>
 <script>// Guide text for the Deposit "experience" pages L1-L3 (app flows), in Vietnamese, English and 中文.
-// Source: Payment's 05_flows_content.md v2 (Luồng 1-3). VI is copied from it; EN is translated from VI, 中文 from EN.
+// VI is the source text; EN is translated from VI, 中文 from EN.
 // [[...]] = a screen label or a stressed word: shown bold. Screen labels stay in English in every language.
 // ui = page chrome strings [vi, en, zh]; {n}, {a}, {b}, {x} are filled in by the page.
 // Flow: `name` [vi, en, zh]; `nodes` = node list on the Deposit canvas;
@@ -586,7 +588,7 @@ window.NT_FLOW = {
       ]
     },
     // ───────────────────────── Luồng R1 (Withdrawal) ─────────────────────────
-    // Source: rut_05_flows_content.md v2 "Luồng R1". Button names follow the app screens (Continue on the confirm screen, Confirm withdrawal on the code screen).
+    // Luồng R1. Button names follow the app screens (Continue on the confirm screen, Confirm withdrawal on the code screen).
     r1: {
       name: ['Rút tiền', 'Withdraw', '出金'],
       nodes: '1 → 2, 3, 4, 5, 6 → 7',
@@ -643,17 +645,17 @@ window.NT_FLOW = {
       kt: [
         ['Trên thực tế, lệnh 500.00 USD vừa gửi sẽ được hệ thống hoặc back office duyệt, rồi tiền mới được chuyển tới tài khoản nhận.',
           'Luồng này giúp bạn biết các lớp kiểm trước khi tạo lệnh rút, và khách thấy gì khi hệ thống lỗi. Phía back office, lệnh lỗi này hiện với lý do lỗi hệ thống.',
-          'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 2, để xem cách khách thêm tài khoản nhận tiền.',
+          'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R2, để xem cách khách thêm tài khoản nhận tiền.',
           'Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Withdrawal.',
           'Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.'],
         ['In practice, the 500.00 USD order you just sent is reviewed by the system or by back office, and only then is the money sent to the receiving account.',
           'This flow shows you the checks before a withdrawal order is created, and what the client sees when the system fails. On the back office side, this failed order shows a system error as its reason.',
-          'Next, go back to the Canvas and carry on with flow 2, to see how a client adds a withdrawal account.',
+          'Next, go back to the Canvas and carry on with flow R2, to see how a client adds a withdrawal account.',
           'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Withdrawal.',
           'To try this flow again, reload the page. The simulated situations go back to the start.'],
         ['实际上，刚提交的 500.00 USD 订单会由系统或 back office 审核，之后资金才会转到收款账户。',
           '这个流程让你了解创建出金订单前的各项检查，以及系统出错时客户看到什么。在 back office 一侧，这笔出错的订单会显示系统错误这一原因。',
-          '接下来，请回到 Canvas，继续流程 2，看看客户如何添加收款账户。',
+          '接下来，请回到 Canvas，继续流程 R2，看看客户如何添加收款账户。',
           '请放心：走完所有流程后，你就覆盖了 Withdrawal 中会遇到的 100% 基本情况。',
           '想再试一次这个流程，请重新加载页面。模拟的情况会回到初始状态。']
       ],
@@ -688,7 +690,7 @@ window.NT_FLOW = {
           l: [
             ['see', 'màn Rút.', 'the Withdraw screen.', '出金页面。'],
             ['', '• Ô [[From account]]: [[Real 8800123]], Available [[3,000.00 USD]].', '• [[From account]]: [[Real 8800123]], Available [[3,000.00 USD]].', '• [[From account]]：[[Real 8800123]]，Available [[3,000.00 USD]]。'],
-            ['', '• Ô [[To account]]: [[UnionPay · ICBC ****6621]].', '• [[To account]]: [[UnionPay · ICBC ****6621]].', '• [[To account]]：[[UnionPay · ICBC ****6621]]。'],
+            ['', '• Ô [[To account]]: [[ICBC 工商银行 · Bank card ****6621]].', '• [[To account]]: [[ICBC 工商银行 · Bank card ****6621]].', '• [[To account]]：[[ICBC 工商银行 · Bank card ****6621]]。'],
             ['', 'Nhập [[20]], rồi bấm ra ngoài ô.', 'Enter [[20]], then click outside the field.', '输入 [[20]]，然后点击输入框外。'],
             ['res', 'lỗi dưới tối thiểu 50.00 USD.', 'the below-minimum error, 50.00 USD.', '低于最低限额 50.00 USD 的错误。'],
             ['', 'Nhập [[2,500]].', 'Enter [[2,500]].', '输入 [[2,500]]。'],
@@ -701,20 +703,23 @@ window.NT_FLOW = {
           ] },
         { node: '4', at: 'app', act: 'wd_otp_open',
           l: [
-            ['see', 'màn xác nhận: [[500.00 USD]] từ Real 8800123 về UnionPay ****6621.', 'the confirmation screen: [[500.00 USD]] from Real 8800123 to UnionPay ****6621.', '确认页面：从 Real 8800123 提取 [[500.00 USD]] 到 UnionPay ****6621。'],
+            ['see', 'màn xác nhận: [[500.00 USD]] từ Real 8800123 về ICBC ****6621.', 'the confirmation screen: [[500.00 USD]] from Real 8800123 to ICBC ****6621.', '确认页面：从 Real 8800123 提取 [[500.00 USD]] 到 ICBC ****6621。'],
             ['tap', '[[Continue]].', '[[Continue]].', '[[Continue]]。'],
             ['res', 'màn nhập mã email. Chưa nhập mã vội.', 'the email code screen. Don\'t enter the code yet.', '邮箱验证码页面。先别输入验证码。']
           ] },
         { node: '5', at: 'app', act: 'wd_submitted',
           l: [
-            ['', 'Giả sử đúng lúc này, back office bấm [[Deactivate]] tài khoản nhận UnionPay ****6621.', 'Suppose that right now, back office clicks [[Deactivate]] on the receiving account UnionPay ****6621.', '假设就在此时，back office 对收款账户 UnionPay ****6621 点击了 [[Deactivate]]。'],
+            ['', 'Giả sử đúng lúc này, back office bấm [[Deactivate]] tài khoản nhận ICBC ****6621.', 'Suppose that right now, back office clicks [[Deactivate]] on the receiving account ICBC ****6621.', '假设就在此时，back office 对收款账户 ICBC ****6621 点击了 [[Deactivate]]。'],
             ['sim', 'account_deactivated',
               ['back office vừa Deactivate tài khoản nhận', 'back office has just deactivated the receiving account', 'back office 刚停用了收款账户'],
               ['Màn hình chưa đổi.', 'The screen doesn\'t change yet.', '页面暂时不变。']],
             ['tap', 'nút [[Điền giúp]] để điền mã [[246810]], rồi [[Confirm withdrawal]].', 'the [[Fill in]] button to fill in the code [[246810]], then [[Confirm withdrawal]].', '[[帮我填写]] 按钮，填入验证码 [[246810]]，然后点击 [[Confirm withdrawal]]。'],
             ['fill', 'fill_otp', ['Điền giúp: mã 246810', 'Fill in: code 246810', '帮我填写：验证码 246810']],
             ['res', 'hệ thống kiểm lần cuối trước khi tạo lệnh và thấy tài khoản nhận không còn dùng được. App quay về màn Rút, báo "This account can\'t receive withdrawals right now. Choose another account." Không tạo lệnh, tiền không bị trừ.', 'the system runs a last check before creating the order and finds the receiving account can no longer be used. The app goes back to the Withdraw screen and says "This account can\'t receive withdrawals right now. Choose another account." No order is created and no money is taken.', '系统在创建订单前做最后检查，发现收款账户已不能使用。App 回到出金页面，提示 "This account can\'t receive withdrawals right now. Choose another account."。不创建订单，资金不被扣除。'],
-            ['tap', 'ô [[To account]], chọn [[Alipay ****8892]]. Bấm [[Continue]], [[Continue]], [[Điền giúp]], [[Confirm withdrawal]].', 'the [[To account]] field and choose [[Alipay ****8892]]. Tap [[Continue]], [[Continue]], [[Fill in]], [[Confirm withdrawal]].', '[[To account]] 栏，选择 [[Alipay ****8892]]。依次点击 [[Continue]]、[[Continue]]、[[帮我填写]]、[[Confirm withdrawal]]。'],
+            ['tap', 'ô [[To account]], chọn [[Alipay ****8892]].', 'the [[To account]] field and choose [[Alipay ****8892]].', '[[To account]] 栏，选择 [[Alipay ****8892]]。'],
+            ['tap', '[[Continue]] ở màn Rút, rồi [[Continue]] ở màn xác nhận.', '[[Continue]] on the Withdraw screen, then [[Continue]] on the confirmation screen.', '在出金页面点击 [[Continue]]，然后在确认页面点击 [[Continue]]。'],
+            ['', 'Ở màn mã, bấm [[Điền giúp]], rồi [[Confirm withdrawal]].', 'On the code screen, click [[Fill in]], then [[Confirm withdrawal]].', '在验证码页面，点击 [[帮我填写]]，然后点击 [[Confirm withdrawal]]。'],
+            ['fill', 'fill_otp', ['Điền giúp: mã 246810', 'Fill in: code 246810', '帮我填写：验证码 246810']],
             ['res', 'hệ thống kiểm lần cuối đạt.', 'the last check passes.', '最后检查通过。'],
             ['', 'Bước này chỉ tick khi bạn đã thấy lỗi tài khoản nhận và gửi lại thành công bằng Alipay.', 'This step ticks only once you have seen the receiving account error and sent it again successfully with Alipay.', '只有看到收款账户错误，并用 Alipay 重新提交成功后，这一步才会打勾。']
           ] },
@@ -723,7 +728,7 @@ window.NT_FLOW = {
             ['see', 'màn [[Withdrawal submitted]], kèm câu báo kết quả qua email.', 'the [[Withdrawal submitted]] screen, with a line saying the result will come by email.', '[[Withdrawal submitted]] 页面，并说明结果将通过邮件通知。'],
             ['res', 'hệ thống đã tạo lệnh và trừ [[500.00 USD]] trong MT5.', 'the system has created the order and taken [[500.00 USD]] from MT5.', '系统已创建订单，并从 MT5 扣除 [[500.00 USD]]。'],
             ['nt', 'từ đây, lệnh chuyển sang back office duyệt. Cách duyệt có ở các luồng back office trên canvas.', 'from here, the order goes to back office for review. How it is reviewed is in the back office flows on the canvas.', '从这里开始，订单转给 back office 审核。审核方式见 canvas 上的 back office 流程。'],
-            ['tap', '[[Close]] để về màn Position.', '[[Close]] to go back to the Position screen.', '[[Close]]，回到 Position 页面。']
+            ['tap', '[[Done]] để về màn Position.', '[[Done]] to go back to the Position screen.', '[[Done]]，回到 Position 页面。']
           ] },
         { node: '7', at: 'app', act: 'wd_unsuccessful',
           title: ['Nếu trừ tiền MT5 bị lỗi', 'If taking the money from MT5 fails', '如果 MT5 扣款出错'],
@@ -731,8 +736,10 @@ window.NT_FLOW = {
             ['', 'Giả sử lần rút tiếp theo, hệ thống gặp lỗi khi trừ tiền trong MT5.', 'Suppose that on the next withdrawal, the system hits an error while taking the money from MT5.', '假设下一次出金时，系统从 MT5 扣款时出错。'],
             ['sim', 'mt5_debit_error',
               ['MT5 lỗi khi trừ tiền', 'MT5 fails while taking the money', 'MT5 扣款出错'],
-              ['', '', '']],
-            ['tap', '[[Withdrawal]], nhập [[100]], rồi [[Continue]], [[Continue]], [[Điền giúp]], [[Confirm withdrawal]].', '[[Withdrawal]], enter [[100]], then [[Continue]], [[Continue]], [[Fill in]], [[Confirm withdrawal]].', '[[Withdrawal]]，输入 [[100]]，然后依次点击 [[Continue]]、[[Continue]]、[[帮我填写]]、[[Confirm withdrawal]]。'],
+              ['Nút này chỉ bấm được sau khi bước 6 đã tick.', 'You can only press this button once step 6 is ticked.', '第 6 步打勾后才能点击这个按钮。']],
+            ['tap', '[[Withdrawal]], nhập [[100]], rồi [[Continue]].', '[[Withdrawal]], enter [[100]], then [[Continue]].', '[[Withdrawal]]，输入 [[100]]，然后点击 [[Continue]]。'],
+            ['', 'Ở màn xác nhận, bấm [[Continue]].', 'On the confirmation screen, tap [[Continue]].', '在确认页面，点击 [[Continue]]。'],
+            ['', 'Ở màn mã, bấm [[Điền giúp]], rồi [[Confirm withdrawal]].', 'On the code screen, click [[Fill in]], then [[Confirm withdrawal]].', '在验证码页面，点击 [[帮我填写]]，然后点击 [[Confirm withdrawal]]。'],
             ['fill', 'fill_otp', ['Điền giúp: mã 246810', 'Fill in: code 246810', '帮我填写：验证码 246810']],
             ['res', 'màn [[Withdrawal unsuccessful]]: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', 'the [[Withdrawal unsuccessful]] screen: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', '[[Withdrawal unsuccessful]] 页面："Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."。'],
             ['', '• Tiền không bị trừ.', '• No money is taken.', '• 资金未被扣除。'],
@@ -741,7 +748,7 @@ window.NT_FLOW = {
       ]
     },
     // ───────────────────────── Luồng R2 (Withdrawal) ─────────────────────────
-    // Source: rut_05_flows_content.md v2 "Luồng R2". Button names follow the app (Continue on the form, Submit on the code screen).
+    // Luồng R2. Button names follow the app (Continue on the form, Submit on the code screen).
     r2: {
       name: ['Thêm tài khoản nhận tiền', 'Add a withdrawal account', '添加收款账户'],
       nodes: '1 → 22 → 23 → 24 → 22 · 23 → 3',
@@ -777,17 +784,17 @@ window.NT_FLOW = {
       kt: [
         ['Trên thực tế, việc duyệt tài khoản do nhân viên back office làm.',
           'Luồng này giúp bạn biết khách thêm tài khoản nhận tiền thế nào, và chỉ tài khoản đã duyệt mới rút được.',
-          'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 3, để xem back office duyệt tài khoản này ra sao.',
+          'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R3, để xem back office duyệt tài khoản này ra sao.',
           'Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Withdrawal.',
           'Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.'],
         ['In practice, accounts are reviewed by back office staff.',
           'This flow shows you how a client adds a withdrawal account, and that only an approved account can be withdrawn to.',
-          'Next, go back to the Canvas and carry on with flow 3, to see how back office reviews this account.',
+          'Next, go back to the Canvas and carry on with flow R3, to see how back office reviews this account.',
           'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Withdrawal.',
           'To try this flow again, reload the page. The simulated situations go back to the start.'],
         ['实际上，账户审核由 back office 员工完成。',
           '这个流程让你了解客户如何添加收款账户，以及只有审核通过的账户才能出金。',
-          '接下来，请回到 Canvas，继续流程 3，看看 back office 如何审核这个账户。',
+          '接下来，请回到 Canvas，继续流程 R3，看看 back office 如何审核这个账户。',
           '请放心：走完所有流程后，你就覆盖了 Withdrawal 中会遇到的 100% 基本情况。',
           '想再试一次这个流程，请重新加载页面。模拟的情况会回到初始状态。']
       ],
@@ -817,21 +824,27 @@ window.NT_FLOW = {
             ['sim', 'bo_account_approved',
               ['back office đã duyệt', 'back office has approved it', 'back office 已审核通过'],
               ['', '', '']],
-            ['res', 'tài khoản [[ICBC ****7345]] thành [[Approved]].', 'the account [[ICBC ****7345]] becomes [[Approved]].', '账户 [[ICBC ****7345]] 变为 [[Approved]]。'],
-            ['tap', 'về màn Position, bấm [[Withdrawal]].', 'go back to the Position screen and tap [[Withdrawal]].', '回到 Position 页面，点击 [[Withdrawal]]。'],
-            ['res', 'màn Rút mở. Ô [[To account]] có [[ICBC ****7345]]. Từ đây bạn rút được như luồng 1.', 'the Withdraw screen opens. The [[To account]] field has [[ICBC ****7345]]. From here you can withdraw as in flow 1.', '出金页面打开。[[To account]] 栏显示 [[ICBC ****7345]]。从这里起，你可以像流程 1 那样出金。']
+            ['tap', '[[Done]] ở màn Account submitted.', '[[Done]] on the Account submitted screen.', '在 Account submitted 页面点击 [[Done]]。'],
+            ['res', 'danh sách tài khoản nhận tiền, [[ICBC ****7345]] hiện [[Approved]].', 'the list of withdrawal accounts, where [[ICBC ****7345]] shows [[Approved]].', '收款账户列表，[[ICBC ****7345]] 显示 [[Approved]]。'],
+            ['tap', '[[Back]] về màn Position, rồi [[Withdrawal]].', '[[Back]] to the Position screen, then [[Withdrawal]].', '[[Back]] 回到 Position 页面，然后点击 [[Withdrawal]]。'],
+            ['res', 'màn Rút mở. Ô [[To account]] có [[ICBC ****7345]]. Từ đây bạn rút được như luồng R1.', 'the Withdraw screen opens. The [[To account]] field has [[ICBC ****7345]]. From here you can withdraw as in flow R1.', '出金页面打开。[[To account]] 栏显示 [[ICBC ****7345]]。从这里起，你可以像流程 R1 那样出金。']
           ] },
         { node: '24', at: 'app', act: 'account_rejected_view',
           l: [
-            ['tap', 'vào [[Withdrawal accounts]] (nút [[Manage]] ở ô [[To account]]), [[Add account]], chọn [[Alipay 支付宝]]. Bấm [[Điền giúp]] để điền tài khoản [[jiahui.chen@example.com]], [[Dùng ảnh mẫu]], [[Continue]], [[Điền giúp]] mã, [[Submit]].', 'go into [[Withdrawal accounts]] (the [[Manage]] link by the [[To account]] field), [[Add account]], choose [[Alipay 支付宝]]. Click [[Fill in]] to fill in the account [[jiahui.chen@example.com]], [[Use the sample image]], [[Continue]], [[Fill in]] the code, [[Submit]].', '进入 [[Withdrawal accounts]]（[[To account]] 栏旁的 [[Manage]]），点击 [[Add account]]，选择 [[Alipay 支付宝]]。点击 [[帮我填写]] 填入账户 [[jiahui.chen@example.com]]，[[使用示例图片]]，[[Continue]]，[[帮我填写]] 验证码，[[Submit]]。'],
+            ['tap', '[[Manage]] ở ô [[To account]] để vào danh sách tài khoản nhận tiền.', '[[Manage]] by the [[To account]] field to open the list of withdrawal accounts.', '[[To account]] 栏旁的 [[Manage]]，进入收款账户列表。'],
+            ['tap', '[[Add account]], chọn [[Alipay 支付宝]].', '[[Add account]], choose [[Alipay 支付宝]].', '[[Add account]]，选择 [[Alipay 支付宝]]。'],
+            ['', 'Bấm [[Điền giúp]] để điền tài khoản [[jiahui.chen@example.com]], rồi [[Dùng ảnh mẫu]].', 'Click [[Fill in]] to fill in the account [[jiahui.chen@example.com]], then [[Use the sample image]].', '点击 [[帮我填写]] 填入账户 [[jiahui.chen@example.com]]，然后点击 [[使用示例图片]]。'],
             ['fill', 'fill_account_form', ['Điền giúp: form', 'Fill in: the form', '帮我填写：表单']],
             ['fill', 'sample_proof', ['Dùng ảnh mẫu', 'Use the sample image', '使用示例图片']],
+            ['', 'Bấm [[Continue]]. Ở màn mã, bấm [[Điền giúp]], rồi [[Submit]].', 'Tap [[Continue]]. On the code screen, click [[Fill in]], then [[Submit]].', '点击 [[Continue]]。在验证码页面，点击 [[帮我填写]]，然后点击 [[Submit]]。'],
             ['fill', 'fill_otp', ['Điền giúp: mã 246810', 'Fill in: code 246810', '帮我填写：验证码 246810']],
+            ['res', 'màn Account submitted.', 'the Account submitted screen.', 'Account submitted 页面。'],
             ['', 'Giả sử back office thấy ảnh chứng minh không hiện tên chủ tài khoản, nên Reject.', 'Suppose back office finds the proof image doesn\'t show the account holder\'s name, so it rejects the account.', '假设 back office 发现证明图片没有显示账户持有人姓名，于是点击了 Reject。'],
             ['sim', 'bo_account_rejected',
               ['back office từ chối', 'back office rejects it', 'back office 拒绝'],
               ['', '', '']],
-            ['res', 'tài khoản Alipay thành [[Rejected]]. Mở tài khoản đó để thấy lý do: "The proof doesn\'t show the account holder\'s name." Bạn cũng nhận email.', 'the Alipay account becomes [[Rejected]]. Open it to see the reason: "The proof doesn\'t show the account holder\'s name." You also get an email.', 'Alipay 账户变为 [[Rejected]]。打开该账户可看到原因："The proof doesn\'t show the account holder\'s name."。你也会收到邮件。'],
+            ['tap', '[[Done]], rồi mở dòng Alipay trong danh sách.', '[[Done]], then open the Alipay row in the list.', '[[Done]]，然后打开列表中的 Alipay 一行。'],
+            ['res', 'tài khoản Alipay [[Rejected]], có lý do: "The proof doesn\'t show the account holder\'s name." Bạn cũng nhận email.', 'the Alipay account is [[Rejected]], with the reason: "The proof doesn\'t show the account holder\'s name." You also get an email.', 'Alipay 账户显示 [[Rejected]]，并附原因："The proof doesn\'t show the account holder\'s name."。你也会收到邮件。'],
             ['', 'Bước này chỉ tick khi bạn đã nộp tài khoản Alipay, bấm giả lập, và mở chi tiết tài khoản bị từ chối.', 'This step ticks only once you have submitted the Alipay account, clicked the simulation, and opened the rejected account\'s details.', '只有提交了 Alipay 账户、点击了模拟按钮，并打开被拒绝账户的详情后，这一步才会打勾。']
           ] },
         { node: '24 → 22', at: 'app', act: 'add_new_from_rejected',
@@ -864,29 +877,33 @@ window.NT_FLOW = {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
   const $ = id => document.getElementById(id);
-  // what the phone reports that ticks each step (sim contract §3), and the simulations a step needs before its event counts
+  // what the phone reports that ticks each step and the simulations a step needs before its event counts
   // the Deposit canvas: the end box's main button opens it in this window, on the tab of the language being read (#page-vi/en/zh);
-  // the one outside link on the page, asked for by the owner
+  // the one outside link on the page
   const CANVAS = 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
-  // the Withdrawal canvas (R1, R2), approved by the owner like the Deposit one
+  // the Withdrawal canvas (R1, R2)
   const CANVAS_W = 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9';
   const ACTS = {
     1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['open_deposit'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
     3: [['method_set'], ['check_ok'], ['copy_reference'], [], ['proof_ok'], ['submitted']],
-    // Withdrawal (rut_06 §3): an event with a reason or kind is matched as 'action:reason'
+    // Withdrawal: an event with a reason or kind is matched as 'action:reason'
     r1: [['open_withdraw'], ['open_withdraw'], ['wd_confirm_open'], ['wd_otp_open'], ['wd_submitted'], ['wd_status_close'], ['wd_unsuccessful']],
     r2: [['wd_blocked:no_account'], ['account_submitted:bank'], ['to_account_listed'], ['account_rejected_view'], ['add_new_from_rejected']]
   }[F];
   const NEED = { 1: { 3: ['returning_client'], 4: ['staff_set_us'] }, r1: { 4: ['account_deactivated'], 6: ['mt5_debit_error'] }, r2: { 2: ['bo_account_approved'] } }[F] || {};
   // errors the phone must have shown before a step's event counts (L3 step 5: a failed upload, then a good one)
   const NEEDE = { 3: { 4: ['upload'] } }[F] || {};
-  // a step with several actions ticks only once every one was done, in this order, before its own event (owner 18 Dec):
+  // a step with several actions ticks only once every one was done, in this order, before its own event:
   // L1 step 3 = the US block, then China + Continue; step 5 = the US block, then "set the nationality back", then Deposit again ('sim:' = a Simulate button)
   // an item that is a list = all of them, in any order
   const SEQ = { 1: { 2: ['us_blocked'], 4: ['us_blocked', 'sim:staff_reset_vn'] },
     r1: { 1: [['wd_blocked:kyc', 'wd_blocked:volume'], 'sim:reset_normal'], 2: [['wd_field_error:min', 'wd_field_error:max', 'wd_field_error:available']], 4: ['wd_check_failed:account'] },
     r2: { 3: [['account_submitted:alipay', 'sim:bo_account_rejected']] } }[F] || {};
+  // a step whose Simulate buttons wait for an earlier step's tick (R1 step 7: only after step 6, so a resend in step 5 can't fail early)
+  const LOCK = { r1: { 6: 5 } }[F] || {};
+  const locked = i => LOCK[i] != null && !done.has(LOCK[i]);
+  let blk = -1;   // the step whose lines are being drawn
   const prog = {};
   let noUs = false;   // L1: the name was saved before the US case was tried (step 3 stays open and says so)
   // L1 step 9 (the check errors) ticks once the method, both limit and the account errors were tried; the last step (Continue with correct data) needs it
@@ -952,8 +969,8 @@ window.NT_FLOW = {
     // a helper button (fill in a code or a form, use the sample image): it can be pressed again and ticks nothing
     if (ln[0] === 'fill') return '<div><button type="button" class="bo-sim fl-fill" data-fill="' + esc(ln[1]) + '">' + FILLI + '<span>' + md(x(ln[2])) + '</span></button></div>';
     if (ln[0] === 'sim') {
-      const on = simDone.has(ln[1]), after = x(ln[3]);
-      return '<div><button type="button" class="bo-sim" data-sim="' + esc(ln[1]) + '"' + (on ? ' disabled' : '') + '>' + SIMI + '<span>' + esc(on ? t('simD') : t('sim')) + md(x(ln[2])) + (on ? ' ✓' : '') + '</span></button>' +
+      const on = simDone.has(ln[1]), off = !on && locked(blk), after = x(ln[3]);
+      return '<div><button type="button" class="bo-sim' + (off ? ' is-lock' : '') + '" data-sim="' + esc(ln[1]) + '"' + (on || off ? ' disabled' : '') + '>' + SIMI + '<span>' + esc(on ? t('simD') : t('sim')) + md(x(ln[2])) + (on ? ' ✓' : '') + '</span></button>' +
         '<small class="bo-sim-n">' + (after ? md(after) : esc(t('simN'))) + '</small></div>';
     }
     if (ln[0] === 'chk') return '<p class="fl-chk' + (errOn(ln[1]) ? ' is-on' : '') + '"><i>✓</i><span>' + md(ln[2 + L()]) + '</span></p>';
@@ -972,7 +989,7 @@ window.NT_FLOW = {
     return out;
   }
   function block(s, i) {
-    const out = s.at !== 'app';
+    const out = s.at !== 'app'; blk = i;
     // L1 step 9: the closing lines ("…press Continue with valid details" and its result) sit outside the last check item
     const l = s.l, last = l.map(ln => ln[0]).lastIndexOf('chk'), close = last < 0 ? -1 : l.findIndex((ln, k) => k > last && ln[0] === '' && /\[\[Continue\]\]/.test(ln[2]));
     const body = close > 0 ? lines(l.slice(0, close)) + l.slice(close).map(line).join('') : lines(l);
@@ -1066,7 +1083,10 @@ window.NT_FLOW = {
     if (F === 1 && a === 'check_ok') passed = true;
     if (F === 1 && a === 'name_saved' && !done.has(2) && !seqOk(2)) noUs = true;
     if (a === 'proof_error') errs.add('upload');
-    const i = steps.findIndex((s, k) => !done.has(k) && (ACTS[k].includes(a) || ACTS[k].includes(tok)) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)) && seqOk(k));
+    const fits = k => !done.has(k) && (ACTS[k].includes(a) || ACTS[k].includes(tok)) && (NEED[k] || []).every(v => simDone.has(v)) && (NEEDE[k] || []).every(v => errs.has(v)) && seqOk(k);
+    let i = steps.findIndex((s, k) => fits(k));
+    // the next step wants the same event and its actions are all done already (R1: both blocking screens seen before the first Withdrawal): one event ticks both
+    while (i >= 0 && i + 1 < N && SEQ[i + 1] && fits(i + 1)) i++;
     mark(tok);
     if (i >= 0 && !held(i)) { if (canClose(i)) tickTo(i); else { tickTo(F === 1 ? 7 : i - 1); if (!remind) flash = true; remind = true; } }
     // L1: trying the last required error ticks step 9
