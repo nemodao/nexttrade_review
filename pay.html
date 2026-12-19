@@ -6275,6 +6275,8 @@ html[data-biz] .dev { margin: 0; }
 /* D3 order status: hero, line, rows; two buttons */
 .py-st { padding-top: 28px; }
 .py-st .py-rows { width: 100%; box-sizing: border-box; margin-top: 14px; text-align: left; }
+/* re-review: the new proof under the account rows, laid out as in the Add account form */
+.py-st .py-rr { width: 100%; box-sizing: border-box; margin-top: 22px; text-align: left; align-self: stretch; }
 .py-st .nt-disc.is-warn { background: var(--tag-warn-fill); color: var(--tag-warn-text); }
 .py-st .nt-hero.is-warn::before { background: radial-gradient(circle, color-mix(in srgb, var(--tag-warn-text) 24%, transparent) 0%, transparent 62%); }
 .py-st .nt-hero.is-mute::before { display: none; }
@@ -6518,18 +6520,19 @@ html[data-biz] .dev { margin: 0; }
     <div class="rv-seg" id="b4-sc"><button data-v="Otp">Otp · nhập mã</button><button data-v="OtpError">OtpError · sai mã</button><button data-v="OtpExpired">OtpExpired · mã hết hạn</button><button data-v="OtpLocked">OtpLocked · khoá 30 phút</button></div>
   </div>
   <div class="rv-row" data-step="wdet"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button><button data-v="AccountDetailUsdt">AccountDetailUsdt · USDT đã duyệt</button><button data-v="AccountDetailSwiftPending">AccountDetailSwiftPending · SWIFT đang duyệt</button></div>
+    <div class="rv-seg" id="b5-sc"><button data-v="AccountDetail">AccountDetail · đã duyệt</button><button data-v="AccountDetailPending">AccountDetailPending · đang duyệt</button><button data-v="AccountDetailRejected">AccountDetailRejected · bị từ chối</button><button data-v="AccountSubmitted">AccountSubmitted · đã nộp</button><button data-v="AccountDetailUsdt">AccountDetailUsdt · USDT đã duyệt</button><button data-v="AccountDetailSwiftPending">AccountDetailSwiftPending · SWIFT đang duyệt</button>
+      <button data-v="AccountDetailReReview">AccountDetailReReview · duyệt lại, chưa tải ảnh</button><button data-v="AccountDetailReReviewDone">AccountDetailReReview · đã tải ảnh</button><button data-v="AccountDetailReReviewError">AccountDetailReReview · ảnh tải lỗi</button><button data-v="AccountDetailReReviewSent">AccountDetailReReview · đã nộp, Under review</button></div>
   </div>
   <div class="rv-row" data-step="wd"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="c1-sc"><button data-v="Withdraw">Withdraw · đã nhập</button><button data-v="WithdrawSheetFrom">WithdrawSheetFrom · chọn tài khoản giao dịch</button><button data-v="WithdrawSheetTo">WithdrawSheetTo · chọn tài khoản nhận</button><button data-v="WithdrawIntl">WithdrawIntl · khách nước khác</button><button data-v="WithdrawEmpty">WithdrawEmpty · trống</button><button data-v="WithdrawBelowMin">WithdrawBelowMin · dưới tối thiểu</button><button data-v="WithdrawOverAvailable">WithdrawOverAvailable · vượt số có thể rút</button>
-      <button data-v="WithdrawKycRequired">WithdrawKycRequired · chưa KYC</button><button data-v="WithdrawKycPending">WithdrawKycPending · KYC đang duyệt</button><button data-v="WithdrawKycRejected">WithdrawKycRejected · KYC bị từ chối</button><button data-v="WithdrawNotEligible">WithdrawNotEligible · không đủ điều kiện</button><button data-v="WithdrawVolume">WithdrawVolume · chưa đủ khối lượng</button><button data-v="WithdrawNoAccount">WithdrawNoAccount · chưa có tài khoản duyệt</button></div>
+    <div class="rv-seg" id="c1-sc"><button data-v="Withdraw">Withdraw · đã nhập</button><button data-v="WithdrawSheetFrom">WithdrawSheetFrom · chọn tài khoản giao dịch</button><button data-v="WithdrawSheetTo">WithdrawSheetTo · chọn tài khoản nhận</button><button data-v="WithdrawIntl">WithdrawIntl · khách nước khác</button><button data-v="WithdrawEmpty">WithdrawEmpty · trống</button><button data-v="WithdrawBelowMin">WithdrawBelowMin · dưới tối thiểu</button><button data-v="WithdrawOverAvailable">WithdrawOverAvailable · vượt số có thể rút</button><button data-v="WithdrawAboveMax">WithdrawAboveMax · vượt mức tối đa mỗi lần</button><button data-v="WithdrawCheckAccount">WithdrawCheckAccount · tài khoản nhận không dùng được</button><button data-v="WithdrawCheckBalance">WithdrawCheckBalance · số dư đã đổi</button>
+      <button data-v="WithdrawKycRequired">WithdrawKycRequired · chưa KYC</button><button data-v="WithdrawKycPending">WithdrawKycPending · KYC đang duyệt</button><button data-v="WithdrawKycRejected">WithdrawKycRejected · KYC bị từ chối</button><button data-v="WithdrawNotEligible">WithdrawNotEligible · không đủ điều kiện</button><button data-v="WithdrawVolume">WithdrawVolume · chưa đủ khối lượng</button><button data-v="WithdrawNoAccount">WithdrawNoAccount · chưa có tài khoản duyệt</button><button data-v="WithdrawAccountsPending">WithdrawAccountsPending · mọi tài khoản đang duyệt</button></div>
   </div>
   <div class="rv-row" data-step="wotpw"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="c3-sc"><button data-v="OtpWithdraw">OtpWithdraw · nhập mã</button><button data-v="OtpWithdrawIntl">OtpWithdrawIntl · khách nước khác</button><button data-v="OtpSubmitting">OtpSubmitting · đang gửi</button><button data-v="OtpNetworkError">OtpNetworkError · mất mạng</button></div>
   </div>
   <div class="rv-row" data-step="wst"><span class="rv-lab">Tình huống</span>
-    <div class="rv-seg" id="c4-sc"><button data-v="WithdrawStatus">WithdrawStatus · đã gửi</button><button data-v="WithdrawStatusProcessing">WithdrawStatusProcessing · đang xử lý</button><button data-v="WithdrawStatusCompleted">WithdrawStatusCompleted · hoàn tất</button>
-      <button data-v="WithdrawStatusRejected">WithdrawStatusRejected · bị từ chối</button><button data-v="WithdrawStatusFailed">WithdrawStatusFailed · thất bại</button><button data-v="WithdrawStatusIntlSubmitted">WithdrawStatusIntlSubmitted · USDT đã gửi</button><button data-v="WithdrawStatusIntl">WithdrawStatusIntl · USDT hoàn tất</button></div>
+    <div class="rv-seg" id="c4-sc"><button data-v="WithdrawStatus">WithdrawStatus · đã gửi</button><button data-v="WithdrawStatusUnderReview">WithdrawStatusUnderReview · đang duyệt</button><button data-v="WithdrawStatusCompleted">WithdrawStatusCompleted · hoàn tất</button>
+      <button data-v="WithdrawStatusRejected">WithdrawStatusRejected · bị từ chối</button><button data-v="WithdrawStatusSystemError">WithdrawStatusSystemError · lỗi hệ thống, tiền chưa trừ</button><button data-v="WithdrawStatusFailed">WithdrawStatusFailed · không chuyển được, đã hoàn</button><button data-v="WithdrawStatusIntlSubmitted">WithdrawStatusIntlSubmitted · USDT đã gửi</button><button data-v="WithdrawStatusIntl">WithdrawStatusIntl · USDT hoàn tất</button></div>
   </div>
   <div class="rv-row">
     <div class="rv-seg" id="modes"><button data-v="light">Sáng</button><button data-v="dark">Tối</button></div>
@@ -7701,9 +7704,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // ---------- H1 · history ----------
   const HIST = [
     { d: 'dep', amount: '+100.00 USD', meta: 'D20261214000001 · 14 Dec, 21:40', status: 'Processing', tag: 'info', go: 'DepositStatus' },
-    { d: 'wd', amount: '−100.00 USD', meta: 'W20261213000004 · 13 Dec, 10:05', status: 'Processing', tag: 'info', go: 'WithdrawStatusProcessing' },
+    { d: 'wd', amount: '−100.00 USD', meta: 'W20261213000004 · 13 Dec, 10:05', status: 'Under review', tag: 'warn', go: 'WithdrawStatusUnderReview' },
     { d: 'dep', amount: '+200.00 USD', meta: 'D20261212000007 · 12 Dec, 18:22', status: 'Completed', tag: 'up', go: 'DepositStatusSuccess' },
+    { d: 'wd', amount: '−200.00 USD', meta: 'W20261211000008 · 11 Dec, 14:30', status: 'Unsuccessful', tag: 'down', go: 'WithdrawStatusSystemError' },
+    { d: 'wd', amount: '−500.00 USD', meta: 'W20261210000006 · 10 Dec, 09:12', status: 'Unsuccessful', tag: 'down', go: 'WithdrawStatusFailed' },
     { d: 'dep', amount: '+100.00 USD', meta: 'D20261209000003 · 9 Dec, 08:15', status: 'Unsuccessful', tag: 'down', go: 'DepositStatusFailed' },
+    { d: 'wd', amount: '−150.00 USD', meta: 'W20261205000005 · 5 Dec, 17:40', status: 'Rejected', tag: 'down', go: 'WithdrawStatusRejected' },
     { d: 'wd', amount: '−300.00 USD', meta: 'W20261201000002 · 1 Dec, 16:48', status: 'Completed', tag: 'up', go: 'WithdrawStatusCompleted' }
   ];
   const SC_H1 = { History: 'default', HistoryEmpty: 'empty', HistoryFromWithdraw: 'default' };
@@ -7728,7 +7734,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const ACC_ROWS = [
     { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', status: 'Approved', tag: 'up', go: 'AccountDetail' },
     { lg: 'alipay', name: 'Alipay 支付宝', number: '•••• 5678', status: 'Under review', tag: 'warn', go: 'AccountDetailPending' },
-    { lg: 'unionpay', name: 'CMB 招商银行', number: 'Bank card •••• 9012', status: 'Rejected', tag: 'down', go: 'AccountDetailRejected' }
+    { lg: 'unionpay', name: 'CMB 招商银行', number: 'Bank card •••• 9012', status: 'Rejected', tag: 'down', go: 'AccountDetailRejected' },
+    { lg: 'unionpay', name: 'BOC 中国银行', number: 'Bank card •••• 3456', status: 'Under review', tag: 'warn', go: 'AccountDetailReReview' }
   ];
   // other nationalities (from KYC): SWIFT and USDT
   const ACC_ROWS_I = [
@@ -7838,12 +7845,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       const inner = '<input class="ky-inp" id="f-' + d.id + '" data-ff="' + d.id + '" type="text" inputmode="' + (d.mode || 'text') + '" placeholder="' + d.ph + '" value="' + esc(f.v) + '" autocomplete="off"></span>';
       return '<div class="f-col ky-grp"><label class="ky-grp-l" for="f-' + d.id + '">' + d.label + '</label><div class="f-tf k-box k-bubble f-pf ky-tf ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in">' + inner + '</div>' +
         (f.show ? '<div class="ky-err" role="alert"><span>' + f.e + '</span></div>' : hintOf(d) ? '<div class="ky-hint">' + hintOf(d) + '</div>' : '') + '</div>'; };
-    const act = (a, l) => '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="' + a + '">' + l + '</span>';
-    const thumb = dim => '<div class="ky-thumb' + (dim ? ' is-dim' : '') + '" aria-hidden="true"><i style="width:70%"></i><i style="width:50%"></i><i style="width:60%"></i></div>';
-    const up = S.up === 'empty' ? '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="upadd">' + ic('camera') + '<span>Add photo</span></div>'
-      : S.up === 'uploading' ? '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div></div>'
-      : S.up === 'done' ? '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b>proof.jpg</b></div>' + act('upremove', 'Remove') + '</div>'
-      : '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b></div>' + act('upadd', 'Retry') + '</div>';
+    const up = upBox();
     const holder = '<div class="f-col ky-grp"><span class="ky-grp-l">Account holder</span><div class="f-tf k-box f-pf ky-tf py-ro k-rim"><span class="f-tf-in"><span class="py-ro-v">' + holderName() + '</span></span><span class="ky-tf-ic">' + ic('lock') + '</span></div></div>';
     const proof = '<div class="ky-grp"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">' + (t === 'alipay' ? 'Screenshot of your Alipay profile showing your name and account.' : t === 'usdt' ? 'Screenshot showing your name and this address.' : 'Screenshot or photo showing the holder name and account number.') + '</div>' + up + '</div>';
     const foot = missing.length ? btn('Continue', null, 'off') + why('Still needed: ' + missing.join(', ') + '.') : btn('Continue', 'fnext');
@@ -7867,7 +7869,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const cta = wd ? 'Confirm withdrawal' : 'Submit';
     const foot = (busy ? busyBtn(cta) : ok ? btn(cta, wd ? 'wsubmit' : 'osubmit') : btn(cta, null, 'off')) + why(!full && !locked ? 'Still needed: code.' : '');
     const net = wd && S.onet ? '<div class="ky-ban py-ban1" role="alert">' + ic('wifi-off') + '<div><span>Couldn\'t connect. Check your connection.</span></div></div>' : '';
-    return '<div class="ky">' + head(['chevron-left', wd ? 'c3back' : 'b4back', 'Back'], wd ? 'Withdraw' : 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' + net +
+    return '<div class="ky">' + head(['chevron-left', wd ? 'c3back' : 'b4back', 'Back'], wd ? 'Withdraw' : S.rr ? 'Account details' : 'Add account') + '<div class="ky-scroll"><div class="ky-in py-otp">' + net +
       '<div class="o-hero-c"><div class="k-box k-rim o-hc-ic">' + ic('mail') + '</div><div class="o-title">Enter the code</div><div class="o-hero-t">Sent to <b>' + ((wd || BIZ) && S.intl ? 'n' : 'w') + '•••@example.com</b></div></div>' +
       '<div class="ot-code"><label class="ky-grp-l" for="otp">6-digit code</label><div class="py-ot">' + '<div class="ot-boxes">' + boxes + '</div>' +
       '<input class="py-ot-in" id="otp" data-f="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="' + S.code + '"' + (locked ? ' disabled' : '') + ' aria-label="6-digit code"></div>' +
@@ -7875,56 +7877,81 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
 
   // account detail · submitted
-  const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted', AccountDetailUsdt: 'usdt', AccountDetailSwiftPending: 'swiftPending' };
-  const setB5 = v => { S.b5 = v; S.intl = v === 'AccountDetailUsdt' || v === 'AccountDetailSwiftPending'; };
+  // re-review (node 25): the KYC name changed, the account needs a new proof: upload empty / done / failed, then Submit → email code → Under review
+  const SC_B5 = { AccountDetail: 'approved', AccountDetailPending: 'pending', AccountDetailRejected: 'rejected', AccountSubmitted: 'submitted', AccountDetailUsdt: 'usdt', AccountDetailSwiftPending: 'swiftPending',
+    AccountDetailReReview: 'rereview', AccountDetailReReviewDone: 'rereview', AccountDetailReReviewError: 'rereview', AccountDetailReReviewSent: 'rrSent' };
+  const setB5 = v => { S.b5 = v; S.intl = v === 'AccountDetailUsdt' || v === 'AccountDetailSwiftPending';
+    if (SC_B5[v] === 'rereview') { S.up = v === 'AccountDetailReReviewDone' ? 'done' : v === 'AccountDetailReReviewError' ? 'error' : 'empty'; clearTimeout(S.upT); } };
+  // the upload box (Add account form and re-review): empty / uploading / done / failed
+  const upBox = () => {
+    const act = (a, l) => '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="' + a + '">' + l + '</span>';
+    const thumb = dim => '<div class="ky-thumb' + (dim ? ' is-dim' : '') + '" aria-hidden="true"><i style="width:70%"></i><i style="width:50%"></i><i style="width:60%"></i></div>';
+    return S.up === 'empty' ? '<div class="ky-add k-box k-rim k-bubble f-pf" role="button" data-act="upadd">' + ic('camera') + '<span>Add photo</span></div>'
+      : S.up === 'uploading' ? '<div class="ky-up k-box k-rim" role="status">' + thumb(true) + '<div class="ky-up-tx"><b>Uploading… 60%</b><div class="ky-bar"><i></i></div></div></div>'
+      : S.up === 'done' ? '<div class="ky-up k-box k-rim">' + thumb() + '<div class="ky-up-tx"><b>proof.jpg</b></div>' + act('upremove', 'Remove') + '</div>'
+      : '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">Upload failed</b></div>' + act('upadd', 'Retry') + '</div>'; };
   function b5Screen() {
     const ba = BIZ && B.accts.find(a => a.id === S.bacc), k = ba ? (S.b5 === 'AccountSubmitted' ? 'submitted' : ba.status === 'approved' ? 'approved' : ba.status === 'rejected' ? 'rejected' : 'pending') : SC_B5[S.b5] || 'approved';
     const T = { approved: ['is-ok', 'check', 'Approved', ''], usdt: ['is-ok', 'check', 'Approved', ''], pending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'],
       swiftPending: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>n•••@example.com</b>.'],
-      rejected: ['is-bad', 'x', 'Rejected', ''], submitted: ['is-warn', 'clock', 'Account submitted', 'You can withdraw to this account once it\'s approved. We\'ll email the result to <b>w•••@example.com</b>.'] }[k];
+      rejected: ['is-bad', 'x', 'Rejected', ''], submitted: ['is-warn', 'clock', 'Account submitted', 'You can withdraw to this account once it\'s approved. We\'ll email the result to <b>w•••@example.com</b>.'],
+      rereview: ['is-warn', 'id-card', 'Your name has changed', 'Upload a new proof to keep using this account.'], rrSent: ['is-warn', 'clock', 'Under review', 'We\'ll email the result to <b>w•••@example.com</b>.'] }[k];
     const data = ba ? bizData(ba) : k === 'usdt' ? [['Type', 'USDT'], ['Network', 'TRC20'], ['Wallet address', '•••• 9kQe'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '3 Dec 2026']]
       : k === 'swiftPending' ? [['Type', 'International bank transfer'], ['Bank', 'DBS Bank'], ['Bank country', 'Singapore'], ['Account number', '•••• 7781'], ['SWIFT / BIC', 'DBSSSGSG'], ['Account holder', 'NGUYEN VAN AN'], ['Added', '14 Dec 2026']]
       : k === 'pending' ? [['Type', 'Alipay'], ['Alipay account', '•••• 5678'], ['Account holder', '王小明'], ['Added', '13 Dec 2026']]
       : k === 'submitted' ? [['Type', 'Bank card in China'], ['Bank', 'CCB 建设银行'], ['Card number', '•••• 7788'], ['Branch', 'Shanghai Xuhui Branch'], ['Account holder', '王小明']]
+      : k === 'rereview' || k === 'rrSent' ? [['Type', 'Bank card in China'], ['Bank', 'BOC 中国银行'], ['Card number', '•••• 3456'], ['Branch', 'Shanghai Jing\'an Branch'], ['Account holder', '王小明'], ['Added', '5 Dec 2026']]
       : k === 'rejected' ? [['Type', 'Bank card in China'], ['Bank', 'CMB 招商银行'], ['Card number', '•••• 9012'], ['Branch', 'Beijing Chaoyang Branch'], ['Account holder', '王小明'], ['Added', '10 Dec 2026']]
       : [['Type', 'Bank card in China'], ['Bank', 'ICBC 工商银行'], ['Card number', '•••• 1234'], ['Branch', 'Shanghai Pudong Branch'], ['Account holder', '王小明'], ['Added', '2 Dec 2026']];
     if (BIZ && S.intl && T[3]) T[3] = T[3].replace('w•••', 'n•••');
     const tone = T[0] === 'is-ok' ? '' : T[0];
     const hd = k === 'submitted' ? '<div class="ky-head ky-head-plain"><h1 class="ky-title">Add account</h1></div>' : head(['chevron-left', 'b5back', 'Back'], 'Account details');
-    const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' || k === 'usdt' ? btn('Remove account', 'b5remove', 'glass') : '';
+    const foot = k === 'submitted' ? btn('Done', 'b5done') : k === 'rejected' ? btn('Add a new account', 'addacc') : k === 'approved' || k === 'usdt' ? btn('Remove account', 'b5remove', 'glass')
+      : k === 'rereview' ? (S.up === 'done' ? btn('Submit', 'rrsubmit') : btn('Submit', null, 'off')) : '';
+    const proof = k === 'rereview' ? '<div class="ky-grp py-rr"><span class="ky-grp-l">Proof of account</span><div class="ky-hint py-hint0">Screenshot or photo showing the holder name and account number.</div>' + upBox() + '</div>' : '';
     const lg = { USDT: 'usdt', Alipay: 'alipay', 'Bank card in China': 'unionpay' }[data[0][1]] || 'bank';
     const typeRow = '<div class="py-row py-row-t">' + logo(lg) + '<b>' + data[0][1] + '</b></div>';
     return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
       (k === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>The screenshot doesn\'t show the account holder name.</b></div>' : '') +
-      '<div class="py-rows k-box k-rim">' + typeRow + data.slice(1).map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div></div></div>' +
+      '<div class="py-rows k-box k-rim">' + typeRow + data.slice(1).map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div>' + proof + '</div></div>' +
       (foot ? '<div class="ky-foot">' + foot + '</div>' : '') + '</div>';
   }
 
   // ---------- C · withdraw ----------
-  const WACCS = [{ id: 'a1', label: 'Real 8800123', avail: '1,250.00 USD', max: 1250 }, { id: 'a2', label: 'Real 8800456', avail: '0.00 USD', max: 0 }];
+  // limits per withdrawal: min 50, max 2,000 USD; Real 8800123 has more than the maximum, Real 8800456 less (Withdrawal round 2 sample)
+  const WACCS = [{ id: 'a1', label: 'Real 8800123', avail: '3,000.00 USD', max: 3000 }, { id: 'a2', label: 'Real 8800456', avail: '800.00 USD', max: 800 }];
+  const W_MIN = 50, W_MAX = 2000;
   // payees in the To sheet: approved accounts only
   const PAYEE = { cn: { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', short: 'ICBC 工商银行 •••• 1234', ccy: 'CNY' },
     intl: { lg: 'usdt', name: 'USDT · TRC20', number: '•••• 9kQe', short: 'USDT · TRC20 •••• 9kQe', ccy: 'USDT' } };
   const payee = () => BIZ ? bizPayee() : PAYEE[S.intl ? 'intl' : 'cn'];
-  const SC_C1 = { Withdraw: 'filled', WithdrawSheetFrom: 'sheetFrom', WithdrawSheetTo: 'sheetTo', WithdrawIntl: 'intl', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable',
-    WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawKycRejected: 'kycRejected', WithdrawNotEligible: 'notEligible', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount' };
-  const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k; S.wamt = { filled: '100', sheetFrom: '100', sheetTo: '100', intl: '100', overAvailable: '1500', belowMin: '5' }[k] || ''; S.wacc = 'a1';
-    S.wtouched = k === 'overAvailable' || k === 'belowMin'; S.wsheet = k === 'sheetFrom' ? 'from' : k === 'sheetTo' ? 'to' : ''; S.intl = k === 'intl'; };
+  const SC_C1 = { Withdraw: 'filled', WithdrawSheetFrom: 'sheetFrom', WithdrawSheetTo: 'sheetTo', WithdrawIntl: 'intl', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable', WithdrawAboveMax: 'aboveMax',
+    WithdrawCheckAccount: 'checkAccount', WithdrawCheckBalance: 'checkBalance',
+    WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawKycRejected: 'kycRejected', WithdrawNotEligible: 'notEligible', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount', WithdrawAccountsPending: 'accountsPending' };
+  // the server check after the email code (node 5) failed: back on this screen with a banner, no order. 'account': the To account can't receive;
+  // 'balance': the available balance changed meanwhile (the From field shows the new figure)
+  const WCHK = { account: 'This account can\'t receive withdrawals right now. Choose another account.', balance: 'Your available balance has changed. Check the amount and try again.' };
+  const resetC1 = v => { const k = SC_C1[v] || 'filled'; S.c1 = v; S.wk = k;
+    S.wamt = { filled: '100', sheetFrom: '100', sheetTo: '100', intl: '100', overAvailable: '1000', belowMin: '5', aboveMax: '2500', checkAccount: '500', checkBalance: '500' }[k] || ''; S.wacc = k === 'overAvailable' ? 'a2' : 'a1';
+    S.wtouched = ['overAvailable', 'belowMin', 'aboveMax', 'checkBalance'].includes(k); S.wsheet = k === 'sheetFrom' ? 'from' : k === 'sheetTo' ? 'to' : ''; S.intl = k === 'intl';
+    S.wchk = k === 'checkAccount' ? 'account' : k === 'checkBalance' ? 'balance' : ''; S.wbal = k === 'checkBalance' ? { a1: 300 } : {}; };
   function wvals() {
-    const cur = WACCS.find(a => a.id === S.wacc) || WACCS[0], raw = (S.wamt || '').replace(/,/g, ''), n = parseFloat(raw);
+    const c0 = WACCS.find(a => a.id === S.wacc) || WACCS[0], nb = (S.wbal || {})[c0.id], raw = (S.wamt || '').replace(/,/g, ''), n = parseFloat(raw);
+    const cur = nb == null ? c0 : Object.assign({}, c0, { max: nb, avail: fmt(nb) + ' USD' });
     let error = '';
     if (raw !== '' && (isNaN(n) || !/^\d+(\.\d{0,2})?$/.test(raw))) error = 'Enter a valid amount';
     else if (raw !== '' && n > cur.max) error = 'More than your available balance';
-    else if (raw !== '' && n < 10) error = 'Minimum is 10.00 USD';
-    else if (raw !== '' && n > 5000) error = 'Maximum is 5,000.00 USD';
+    else if (raw !== '' && n < W_MIN) error = 'Minimum is 50.00 USD';
+    else if (raw !== '' && n > W_MAX) error = 'Maximum per withdrawal is 2,000.00 USD.';
     return { cur, raw, n, error, valid: raw !== '' && !error, showError: !!error && S.wtouched };
   }
   function c1Screen() {
     const hd = head(['chevron-left', 'back', 'Back'], 'Withdraw', ['history', 'whist', 'History']);
     const G = { kycRequired: ['is-warn', 'lock', 'Verify your identity first', '', 'Verify identity', 'kyc'], kycPending: ['is-warn', 'lock', 'Verification under review', 'You can withdraw once it\'s approved.', '', ''],
       kycRejected: ['is-warn', 'lock', NOTV, '', '', ''], notEligible: ['is-mute', 'lock', NOTV, 'If you have funds in your real account, contact support.', '', ''],
-      volume: ['is-info', 'chart-column', 'Trade 3.20 more lots to withdraw', '', 'Trade now', 'funds'], noAccount: ['is-mute', 'landmark', 'Add a withdrawal account', '', 'Add account', 'addacc'] }[S.wk];
+      volume: ['is-info', 'chart-column', 'Trade 3.20 more lots to withdraw', '', 'Trade now', 'funds'], noAccount: ['is-mute', 'landmark', 'Add a withdrawal account', '', 'Add account', 'addacc'],
+      accountsPending: ['is-warn', 'clock', 'Your withdrawal accounts are under review', 'We\'ll email you when they\'re ready.', 'Add account', 'addacc'] }[S.wk];
     if (G) {
       const prog = S.wk === 'volume' ? '<div class="py-prog"><div class="py-prog-t" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1.8" aria-label="Trading volume"><i style="width:36%"></i></div><div class="py-prog-l"><span>1.80 lots traded</span><span>5.00 lots</span></div></div>' : '';
       return '<div class="ky">' + hd + '<div class="ky-scroll py-b1"><div class="ky-msg"><div class="nt-hero ' + G[0] + '"><div class="nt-disc k-rim ' + G[0] + '">' + ic(G[1]) + '</div></div><h1>' + G[2] + '</h1>' + (G[3] ? '<p>' + G[3] + '</p>' : '') + prog + '</div></div>' +
@@ -7933,15 +7960,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const v = wvals(), p = payee();
     const from = accField('wfrom', 'From account', accTx(v.cur.label, 'Available ' + v.cur.avail), 'wfrom');
     const to = accField('wto', 'To account', logo(p.lg) + accTx(p.name, p.number), 'wto',
-      '<div class="py-lrow"><span class="ky-grp-l" id="wtoL">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div>');
+      '<div class="py-lrow"><span class="ky-grp-l" id="wtoL">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div>', S.wchk === 'account');
+    const ban = S.wchk ? '<div class="ky-ban py-ban1" role="alert">' + ic('circle-alert') + '<div><span>' + WCHK[S.wchk] + '</span></div></div>' : '';
     const sheet = S.wsheet === 'from' ? pickSheet('wallet', 'From account', 'wsclose', '', WACCS.map(a => optRow(a.id === S.wacc, 'wacc', a.id, accTx(a.label, 'Available ' + a.avail))).join(''))
       : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', optRow(true, 'wpayee', 'p', logo(p.lg) + accTx(p.name, p.number))) : '';
     const foot = v.valid ? btn('Continue', 'wnext') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : '');
-    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' + from + to +
+    return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' + ban + from + to +
       '<div class="f-col ky-grp"><label class="ky-grp-l" for="wamt">Amount</label>' +
       '<div class="f-tf k-box k-bubble f-pf ky-tf py-amt ' + (v.showError ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp py-amt-in" id="wamt" data-f="wamt" type="text" inputmode="decimal" placeholder="0.00" value="' + esc(S.wamt) + '" autocomplete="off"></span><span class="py-cur py-cur-s">USD</span>' +
       '<span class="b-btn b-sm b-glass k-bubble k-press-neutral k-rim py-max" role="button" data-act="wmax"><span class="b-label">Max</span></span></div>' +
-      (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 10.00 · Max 5,000.00 USD</div>') + '</div>' +
+      (v.showError ? '<div class="ky-err" role="alert"><span>' + v.error + '</span></div>' : '<div class="ky-hint">Min 50.00 · Max 2,000.00 USD</div>') + '</div>' +
       '</div></div><div class="ky-foot">' + foot + '</div>' + sheet + '</div>';
   }
   function c2Screen() {
@@ -7953,15 +7981,23 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '</div></div><div class="ky-foot">' + btn('Continue', 'c2next') + '</div></div>';
   }
   const WREC = { W20261214000001: { amount: '100.00 USD', paidOut: '¥710.00', created: '14 Dec 2026, 22:05' }, W20261213000004: { amount: '100.00 USD', paidOut: '¥710.00', created: '13 Dec 2026, 10:05' },
+    W20261211000008: { amount: '200.00 USD', paidOut: '¥1,420.00', created: '11 Dec 2026, 14:30' }, W20261210000006: { amount: '500.00 USD', paidOut: '¥3,550.00', created: '10 Dec 2026, 09:12' },
+    W20261205000005: { amount: '150.00 USD', paidOut: '¥1,065.00', created: '5 Dec 2026, 17:40' },
     W20261201000002: { amount: '300.00 USD', paidOut: '¥2,130.00', created: '1 Dec 2026, 16:48' },
     W20261215000009: { amount: '100.00 USD', paidOut: '100.00 USDT', created: '15 Dec 2026, 09:30', intl: true } };
-  const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusProcessing: ['processing', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected'], WithdrawStatusFailed: ['failed'],
+  // an open order (awaiting review, approved and waiting, at the PSP, incident) reopened from History is always "under review"; the client never sees "incident"
+  const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusUnderReview: ['review', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected', 'W20261205000005'],
+    WithdrawStatusSystemError: ['systemError', 'W20261211000008'], WithdrawStatusFailed: ['failed', 'W20261210000006'],
     WithdrawStatusIntlSubmitted: ['submitted', 'W20261215000009'], WithdrawStatusIntl: ['completed', 'W20261215000009'] };
   const resetC4 = v => { const x = SC_C4[v] || SC_C4.WithdrawStatus; S.c4 = v; S.wst = x[0]; S.wrec = x[1] || 'W20261214000001'; S.intl = !!(WREC[S.wrec] || {}).intl; };
   function c4Screen() {
-    const r = WREC[S.wrec] || WREC.W20261214000001, mail = 'We\'ll email the result to <b>' + (r.intl ? 'n' : 'w') + '•••@example.com</b>.', p = r.p || PAYEE[r.intl ? 'intl' : 'cn'];
-    const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], processing: ['is-info', 'clock', 'Withdrawal processing', mail], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
-      rejected: ['is-bad', 'x', 'Withdrawal rejected', r.amount + ' has been returned to ' + (r.from || 'Real 8800123') + '.'], failed: ['is-bad', 'x', 'Withdrawal failed', r.amount + ' is in ' + (r.from || 'Real 8800123') + '.'] }[S.wst];
+    // money in a sentence never breaks between the figure and the currency
+    const r = WREC[S.wrec] || WREC.W20261214000001, amtS = r.amount.replace(' ', '&nbsp;'), mail = 'We\'ll email the result to <b>' + (r.intl ? 'n' : 'w') + '•••@example.com</b>.', p = r.p || PAYEE[r.intl ? 'intl' : 'cn'];
+    // unsuccessful: systemError = the MT5 debit failed (node 7), nothing taken; failed = not sent, refunded to MT5 (node 21). Both: Contact support
+    const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], review: ['is-warn', 'clock', 'Withdrawal under review', 'We\'re checking your withdrawal. We\'ll email you when it\'s done.'], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
+      rejected: ['is-bad', 'x', 'Withdrawal rejected', amtS + ' has been returned to ' + (r.from || 'Real 8800123') + '.'],
+      systemError: ['is-bad', 'circle-alert', 'Withdrawal unsuccessful', 'Something went wrong on our side. Your balance wasn\'t changed. We\'ll email you when you can try again.'],
+      failed: ['is-bad', 'x', 'Withdrawal unsuccessful', 'We couldn\'t send your money. ' + amtS + ' has been returned to ' + (r.from || 'Real 8800123') + '.'] }[S.wst] || [];
     const row = (l, v) => '<div class="py-row"><span>' + l + '</span><b>' + v + '</b></div>';
     const tone = T[0] === 'is-ok' ? '' : T[0];
     return '<div class="ky">' + head(null, 'Withdraw', ['x', 'wclose', 'Close']) +
@@ -7970,7 +8006,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>Additional checks are needed. Contact support.</b></div>' : '') +
       '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', r.from || 'Real 8800123') + row('To', '<span class="py-to">' + logo(p.lg, 'is-20') + p.short + '</span>') +
       row('Order no.', S.wrec) + row('Created', r.created) + '</div></div></div>' +
-      '<div class="ky-foot py-foot2">' + btn('Done', 'wdone') + btn('View history', 'whist', 'glass') + '</div></div>';
+      '<div class="ky-foot py-foot2">' + (S.wst === 'systemError' || S.wst === 'failed' ? btn('Contact support', 'support') + btn('Done', 'wdone', 'glass') : btn('Done', 'wdone') + btn('View history', 'whist', 'glass')) + '</div></div>';
   }
 
   // ---------- Position: the approved page is the way in (its Transaction History / Deposit / Withdrawal tiles) ----------
@@ -8089,7 +8125,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function bizWithdraw() {
     const v = wvals(), p = bizPayee(), id = 'W20261216' + String(++B.n).padStart(6, '0');
     WREC[id] = { amount: fmt(v.n) + ' USD', paidOut: p.ccy === 'CNY' ? '¥' + fmt(v.n * 7.1) : p.ccy === 'USDT' ? fmt(v.n) + ' USDT' : fmt(v.n) + ' USD', created: '16 Dec 2026, 11:' + String(10 + B.n).slice(-2), intl: S.intl, p, from: v.cur.label };
-    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Submitted', tag: 'warn', go: id });
+    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Under review', tag: 'warn', go: id });
     S.view = 'wst'; S.wst = 'submitted'; S.wrec = id; S.c4 = null; B.wd = id; bizSave();
   }
   // the details stay in this browser only (same origin, a key per walkthrough); nothing goes over the network or into the address
@@ -8097,7 +8133,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const OUTS = { depOk: 'success', depReview: 'review', depRefund: 'refunded', accOk: 'approved', accRej: 'rejected', wdOk: 'completed', wdRej: 'rejected', wdFail: 'failed' };
   const BZO = BIZ && Object.prototype.hasOwnProperty.call(OUTS, q.get('o')) ? q.get('o') : null;
   const DEP_TAG = { success: ['Completed', 'up'], review: ['Under review', 'warn'], refunded: ['Refunded', 'neutral'] };
-  const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Failed', 'down'] };
+  const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Unsuccessful', 'down'] };
   // a made-up client name per country, for result tabs with no saved entries
   const SAMPLE_NAME = { VN: 'NGUYEN VAN AN', MY: 'AMIR HAKIM', SG: 'TAN WEI JIE', HK: 'CHAN KA MING', TH: 'SOMCHAI DEE' };
   function bzOpen(o) {
@@ -8236,7 +8272,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     else if (f === 'ncn') { S.ncn = e.target.value; S.d0 = null; render(); }
     else if (f === 'cq') { S.cq = e.target.value; render(); }
     else if (f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); }
-    else if (f === 'wamt') { S.wamt = e.target.value; S.c1 = null; render(); }
+    else if (f === 'wamt') { S.wamt = e.target.value; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; render(); }
     else if (f === 'code') { S.code = e.target.value.replace(/\D/g, '').slice(0, 6); if (S.oerr !== 'locked') S.oerr = ''; S.b4 = null; render(); }
     else if (ff) { S.fv[ff] = e.target.value; S.b3 = null; if (e.target.tagName === 'SELECT') S.ft[ff] = true; render(); }
   });
@@ -8338,7 +8374,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'history': case 'hist': S.view = 'hist'; resetH1('History'); break;
       case 'hback': S.view = S.hFromW ? 'wd' : S.hFromP ? 'pos' : 'dep1'; break;
       case 'tab': S.tab = dv; break;
-      case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = WREC[dv].st || 'submitted'; } else return false; break; }
+      case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = WREC[dv].st || 'review'; } else return false; break; }
         if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
       // withdrawal accounts
       case 'accrow': if (BIZ) { S.view = 'wdet'; S.bacc = dv; S.b5 = null; break; } S.view = 'wdet'; setB5(dv); break;
@@ -8348,23 +8384,27 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'b3back': S.view = 'wtype'; break;
       case 'phclose': S.psheet = false; break;
       case 'phpick': S.psheet = false; S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
-      case 'upadd': if (BIZ) { S.psheet = true; break; } S.up = 'uploading'; S.b3 = null; clearTimeout(S.upT); S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wform') render(); } }, 1400); break;
-      case 'upremove': S.up = 'empty'; S.b3 = null; break;
+      case 'upadd': if (BIZ && S.view === 'wform') { S.psheet = true; break; } S.up = 'uploading'; S.b3 = null; if (S.view === 'wdet') S.b5 = 'AccountDetailReReview'; clearTimeout(S.upT);
+        S.upT = setTimeout(() => { if (S.up === 'uploading') { S.up = 'done'; if (S.view === 'wdet') S.b5 = 'AccountDetailReReviewDone'; if (S.view === 'wform' || S.view === 'wdet') render(); } }, 1400); break;
+      case 'upremove': S.up = 'empty'; S.b3 = null; if (S.view === 'wdet') S.b5 = 'AccountDetailReReview'; break;
+      // re-review: Submit → the email code → Under review
+      case 'rrsubmit': if (S.up !== 'done') return false; S.view = 'wotp'; resetB4('Otp'); S.rr = true; break;
       case 'dd': S.dd = el.dataset.dd; break;
       case 'ddclose': S.dd = null; break;
       case 'ddpick': S.fv[S.dd] = dv; S.ft[S.dd] = true; S.b3 = null; S.dd = null; break;
-      case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); break;
-      case 'b4back': S.view = 'wform'; break;
+      case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); S.rr = false; break;
+      case 'b4back': if (S.rr) { S.view = 'wdet'; S.b5 = S.up === 'done' ? 'AccountDetailReReviewDone' : 'AccountDetailReReview'; break; } S.view = 'wform'; break;
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
       case 'osubmit': if (BIZ) { if (S.code === '000000') { S.oerr = 'error'; break; } const x = bizAcct(S.ftype, S.fv, 'review'); B.accts.push(x); S.view = 'wdet'; S.b5 = 'AccountSubmitted'; S.bacc = x.id; bizSave(); break; }
-        S.view = 'wdet'; S.b5 = 'AccountSubmitted'; break;
+        S.view = 'wdet'; S.b5 = S.rr ? 'AccountDetailReReviewSent' : 'AccountSubmitted'; S.rr = false; break;
       case 'b5back': case 'b5done': case 'b5remove': if (BIZ) { if (a === 'b5remove') { B.accts = B.accts.filter(x => x.id !== S.bacc); if (B.gate === 'ready' && !approved()) B.gate = 'noAccount'; } bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       // withdraw
-      case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; break;
+      case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break;
       case 'wfrom': S.wsheet = 'from'; S.c1 = null; break;
       case 'wto': S.wsheet = 'to'; S.c1 = null; break;
-      case 'wpayee': case 'wsclose': S.wsheet = ''; S.c1 = null; break;
-      case 'wmax': { const c = wvals().cur; S.wamt = (c.max > 5000 ? 5000 : c.max).toFixed(2); S.wtouched = true; S.c1 = null; break; }
+      case 'wpayee': S.wsheet = ''; S.c1 = null; if (S.wchk === 'account') S.wchk = ''; break;
+      case 'wsclose': S.wsheet = ''; S.c1 = null; break;
+      case 'wmax': { const c = wvals().cur; S.wamt = Math.min(c.max, W_MAX).toFixed(2); S.wtouched = true; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break; }
       case 'manage': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
       case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; break;
@@ -8402,7 +8442,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   bind('b2-sc', v => { S.view = 'wtype'; S.intl = v === 'AddTypeIntl'; });
   bind('b3-sc', v => { S.view = 'wform'; resetB3(v); });
   bind('b4-sc', v => { S.view = 'wotp'; resetB4(v); });
-  bind('b5-sc', v => { S.view = 'wdet'; setB5(v); });
+  bind('b5-sc', v => { S.view = 'wdet'; setB5(v); S.rr = false; });
   bind('c1-sc', v => { S.view = 'wd'; resetC1(v); });
   bind('c2-sc', v => { S.view = 'wconf'; S.intl = v === 'WithdrawConfirmIntl'; S.wacc = 'a1'; S.wamt = '100'; });
   bind('c3-sc', v => { S.view = 'wotpw'; resetC3(v); });
@@ -8451,15 +8491,20 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
     ['Chi tiết (dòng loại có logo): đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
     ['Chi tiết khách nước khác: USDT đã duyệt / SWIFT đang duyệt · AccountDetailUsdt, AccountDetailSwiftPending', 'Tình huống tương ứng; hoặc bấm dòng ở <code>AccountsListIntl</code>'],
+    ['Duyệt lại vì KYC đổi họ tên (node 25): ảnh mới trống / đã tải / tải lỗi, Submit → mã email → Under review; trong danh sách hiện Under review · AccountDetailReReview', 'Tình huống <code>AccountDetailReReview…</code>; hoặc bấm dòng BOC ở <code>AccountsList</code>'],
     ['Rút: tài khoản giao dịch và tài khoản nhận là 2 ô mở sheet (chỉ tài khoản đã duyệt), nút Max · Withdraw, WithdrawSheetFrom, WithdrawSheetTo', '<code>Rút · số tiền</code>, tình huống tương ứng'],
     ['Khách nước khác: nhận USDT → xác nhận → mã email → đã gửi → hoàn tất · WithdrawIntl, WithdrawConfirmIntl, OtpWithdrawIntl, WithdrawStatusIntlSubmitted, WithdrawStatusIntl', 'Tình huống <code>WithdrawIntl</code>, bấm Continue đi hết luồng'],
-    ['Trống / dưới tối thiểu / vượt số có thể rút · WithdrawEmpty, WithdrawBelowMin, WithdrawOverAvailable', 'Tình huống tương ứng; hoặc gõ 5 / 1500 rồi rời ô'],
-    ['Chặn: chưa KYC / KYC đang duyệt / chưa đủ khối lượng / chưa có tài khoản duyệt · WithdrawKycRequired, WithdrawKycPending, WithdrawVolume, WithdrawNoAccount', 'Tình huống tương ứng'],
+    ['Trống / dưới tối thiểu / vượt số có thể rút / vượt mức tối đa mỗi lần (min 50, max 2,000; Real 8800123 có 3,000, Real 8800456 có 800) · WithdrawEmpty, WithdrawBelowMin, WithdrawOverAvailable, WithdrawAboveMax', 'Tình huống tương ứng; hoặc gõ 5 / 2500 rồi rời ô, chọn Real 8800456 rồi gõ 1000'],
+    ['Kiểm sau mã email không đạt, quay về màn Rút + banner, không tạo lệnh: tài khoản nhận không dùng được / số dư đã đổi · WithdrawCheckAccount, WithdrawCheckBalance', 'Tình huống tương ứng'],
+    ['Chặn: chưa KYC / KYC đang duyệt / chưa đủ khối lượng / chưa có tài khoản duyệt / mọi tài khoản đang duyệt · WithdrawKycRequired, WithdrawKycPending, WithdrawVolume, WithdrawNoAccount, WithdrawAccountsPending', 'Tình huống tương ứng'],
     ['Chặn: KYC bị từ chối ("Fix verification" + "Contact support") / không đủ điều kiện (chỉ "Contact support") · WithdrawKycRejected, WithdrawNotEligible', 'Tình huống tương ứng'],
     ['Xác nhận (dòng To có logo) · WithdrawConfirm, WithdrawConfirmIntl', '<code>Rút · xác nhận</code>, tình huống tương ứng; hoặc Continue ở màn số tiền'],
     ['Mã email, đang gửi, mất mạng · OtpWithdraw, OtpSubmitting, OtpNetworkError', '<code>Rút · mã email xác nhận</code>, tình huống tương ứng'],
-    ['Đã gửi / đang xử lý (báo kết quả qua email) · WithdrawStatus, WithdrawStatusProcessing', '<code>Rút · trạng thái lệnh</code>, tình huống tương ứng; hoặc "Confirm withdrawal"'],
-    ['Hoàn tất / bị từ chối (có lý do) / thất bại · WithdrawStatusCompleted, WithdrawStatusRejected, WithdrawStatusFailed', 'Tình huống tương ứng'],
+    ['Đã gửi (báo kết quả qua email) · WithdrawStatus', '<code>Rút · trạng thái lệnh</code>, tình huống tương ứng; hoặc "Confirm withdrawal"'],
+    ['Mọi lệnh còn mở mở lại từ Lịch sử (kể cả Incident): "Withdrawal under review" · WithdrawStatusUnderReview', 'Tình huống tương ứng; hoặc dòng Under review ở <code>History</code>'],
+    ['Hoàn tất / bị từ chối (có lý do) · WithdrawStatusCompleted, WithdrawStatusRejected', 'Tình huống tương ứng'],
+    ['Không thành công: lỗi hệ thống khi trừ tiền, tiền chưa trừ / không chuyển được, đã hoàn về MT5; nút Contact support · WithdrawStatusSystemError, WithdrawStatusFailed', 'Tình huống tương ứng; hoặc 2 dòng Unsuccessful ở <code>History</code>'],
+    ['Lịch sử: dòng lệnh rút chỉ có 4 nhãn Under review / Completed / Rejected / Unsuccessful · History', '<code>Lịch sử</code>, tab Withdrawals'],
     ['Lịch sử mở từ màn Rút (Back về Rút) · HistoryFromWithdraw', '<code>Lịch sử</code>, tình huống <code>HistoryFromWithdraw</code>; hoặc nút lịch sử ở màn Rút'],
   ];
   document.getElementById('ky-map').innerHTML = '<h2>Nạp · danh sách tình huống</h2><table><tr><th>Tình huống</th><th>Xem trên trang này</th></tr>' + MAP.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') + '</table>';
