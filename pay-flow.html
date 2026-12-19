@@ -969,7 +969,7 @@ window.NT_FLOW = {
     // a helper button (fill in a code or a form, use the sample image): it can be pressed again and ticks nothing
     if (ln[0] === 'fill') return '<div><button type="button" class="bo-sim fl-fill" data-fill="' + esc(ln[1]) + '">' + FILLI + '<span>' + md(x(ln[2])) + '</span></button></div>';
     if (ln[0] === 'sim') {
-      const on = simDone.has(ln[1]), off = !on && locked(blk), after = x(ln[3]);
+      const on = simDone.has(ln[1]), off = !on && locked(blk), after = LOCK[blk] != null && !off ? '' : x(ln[3]);   // the lock note only while it is locked
       return '<div><button type="button" class="bo-sim' + (off ? ' is-lock' : '') + '" data-sim="' + esc(ln[1]) + '"' + (on || off ? ' disabled' : '') + '>' + SIMI + '<span>' + esc(on ? t('simD') : t('sim')) + md(x(ln[2])) + (on ? ' ✓' : '') + '</span></button>' +
         '<small class="bo-sim-n">' + (after ? md(after) : esc(t('simN'))) + '</small></div>';
     }
