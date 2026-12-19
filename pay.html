@@ -6514,7 +6514,7 @@ html[data-biz] .dev { margin: 0; }
   </div>
   <div class="rv-row" data-step="wform"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="b3-sc"><button data-v="AddForm">AddForm · thẻ ngân hàng TQ</button><button data-v="AddFormAlipay">AddFormAlipay · Alipay</button><button data-v="AddFormIntl">AddFormIntl · chuyển khoản quốc tế (SWIFT)</button><button data-v="AddFormUsdt">AddFormUsdt · USDT</button><button data-v="AddFormUsdtErrors">AddFormUsdtErrors · USDT lỗi</button>
-      <button data-v="AddFormEmpty">AddFormEmpty · trống</button><button data-v="AddFormErrors">AddFormErrors · lỗi field</button><button data-v="AddFormUploadError">AddFormUploadError · ảnh tải lỗi</button></div>
+      <button data-v="AddFormEmpty">AddFormEmpty · trống</button><button data-v="AddFormErrors">AddFormErrors · lỗi field</button><button data-v="AddFormUploadError">AddFormUploadError · ảnh tải lỗi</button><button data-v="AddFormDuplicate">AddFormDuplicate · tài khoản đã được thêm</button></div>
   </div>
   <div class="rv-row" data-step="wotp"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="b4-sc"><button data-v="Otp">Otp · nhập mã</button><button data-v="OtpError">OtpError · sai mã</button><button data-v="OtpExpired">OtpExpired · mã hết hạn</button><button data-v="OtpLocked">OtpLocked · khoá 30 phút</button></div>
@@ -7809,17 +7809,26 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   };
   const FILLED = { cnBank: { bank: 'CCB', card: '6217 0012 3456 7788', branch: 'Shanghai Xuhui Branch' }, alipay: { alipay: '13812345678' }, intl: { country: 'SG', bankName: 'DBS Bank', accountNo: '072 345 7781', swift: 'DBSSSGSG' }, usdt: { network: 'TRC20', address: 'TXa3bH7mQp2LwR5sNcV8yKdE4fGjZt9kQe' } };
   const BAD = { cnBank: { bank: 'ICBC', card: '6222 0212 34', branch: '' }, alipay: { alipay: '1381234' }, intl: { country: 'MY', bankName: '', accountNo: '51', swift: 'MBBEMY' }, usdt: { network: 'TRC20', address: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' } };
-  const SC_B3 = { AddForm: ['cnBank', 'filled'], AddFormAlipay: ['alipay', 'filled'], AddFormIntl: ['intl', 'filled'], AddFormEmpty: ['cnBank', 'empty'], AddFormErrors: ['cnBank', 'errors'], AddFormUploadError: ['cnBank', 'uploadError'], AddFormUsdt: ['usdt', 'filled'], AddFormUsdtErrors: ['usdt', 'errors'] };
+  // an account number / card / wallet already added (by this client or another): blocked on Continue, error under the number field (M1).
+  // Counted: under review, approved, re-review, deactivated; a rejected or removed account can be added again. Other clients' numbers: sample.
+  const NUMF = { cnBank: 'card', alipay: 'alipay', intl: 'accountNo', usdt: 'address' };
+  const TAKEN = ['6222021234561234', '6216610100013456', '13900005678', '5550123456', 'tqh4nz8rkw2ycvx5p3jm7ldsbgf6ea9u1k'];
+  const numKey = x => clean(x).toLowerCase();
+  const isDup = () => { const f = NUMF[S.ftype], v = numKey(S.fv[f]); if (!v) return false;
+    const own = BIZ ? B.accts.filter(a => a.status !== 'rejected').concat(SIM.wGone ? [SIM.wGone] : []).filter(a => a.type === S.ftype).map(a => numKey(a.fv[f])) : [];
+    return TAKEN.includes(v) || own.includes(v); };
+  const SC_B3 = { AddFormDuplicate: ['cnBank', 'dup'], AddForm: ['cnBank', 'filled'], AddFormAlipay: ['alipay', 'filled'], AddFormIntl: ['intl', 'filled'], AddFormEmpty: ['cnBank', 'empty'], AddFormErrors: ['cnBank', 'errors'], AddFormUploadError: ['cnBank', 'uploadError'], AddFormUsdt: ['usdt', 'filled'], AddFormUsdtErrors: ['usdt', 'errors'] };
   function resetB3(v) {
     const [type, sc] = SC_B3[v] || SC_B3.AddForm; S.b3 = v; S.ftype = type; S.dd = null; S.intl = type === 'intl' || type === 'usdt';
-    S.fv = Object.assign({}, sc === 'empty' ? {} : sc === 'errors' ? BAD[type] : FILLED[type]);
+    S.fv = Object.assign({}, sc === 'empty' ? {} : sc === 'errors' ? BAD[type] : FILLED[type], sc === 'dup' ? { card: '6222 0212 3456 1234' } : {}); S.fdup = sc === 'dup' ? NUMF[type] : '';
     S.ft = {}; S.freq = sc === 'errors'; if (S.freq) Object.keys(S.fv).forEach(k => { S.ft[k] = true; });
-    S.up = sc === 'filled' ? 'done' : sc === 'uploadError' ? 'error' : 'empty'; clearTimeout(S.upT);
+    S.up = sc === 'filled' || sc === 'dup' ? 'done' : sc === 'uploadError' ? 'error' : 'empty'; clearTimeout(S.upT);
   }
   const newForm = type => { resetB3({ cnBank: 'AddFormEmpty', alipay: 'AddFormAlipay', intl: 'AddFormIntl', usdt: 'AddFormUsdt' }[type]); S.ftype = type; S.fv = {}; S.ft = {}; S.freq = false; S.up = 'empty'; S.b3 = null; };
   function fvals() {
     const missing = [], fields = DEFS[S.ftype].map(d => { const v = S.fv[d.id] || '', e = d.check(v); if (e) missing.push(d.need);
-      return { d, v, e, show: !!e && !!S.ft[d.id] && (v !== '' || S.freq) }; });
+      // the duplicate error only shows once Continue found it, until the number changes
+      return S.fdup === d.id && !e ? { d, v, e: 'This account has already been added.', show: true } : { d, v, e, show: !!e && !!S.ft[d.id] && (v !== '' || S.freq) }; });
     if (S.up !== 'done') missing.push('proof of account');
     return { fields, missing };
   }
@@ -8339,7 +8348,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     else if (f === 'amount') { S.amount = e.target.value; S.d1 = null; render(); }
     else if (f === 'wamt') { S.wamt = e.target.value; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; render(); }
     else if (f === 'code') { S.code = e.target.value.replace(/\D/g, '').slice(0, 6); if (S.oerr !== 'locked') S.oerr = ''; S.b4 = null; render(); }
-    else if (ff) { S.fv[ff] = e.target.value; S.b3 = null; if (e.target.tagName === 'SELECT') S.ft[ff] = true; render(); }
+    else if (ff) { S.fv[ff] = e.target.value; S.b3 = null; if (S.fdup === ff) S.fdup = ''; if (e.target.tagName === 'SELECT') S.ft[ff] = true; render(); }
   });
   // the caret box follows focus without a re-render (a re-render moves focus and would loop)
   const paintCaret = () => { const bs = root.querySelectorAll('.ot-box'); if (!bs.length || S.oerr || (S.view === 'wotpw' && S.obusy)) return;
@@ -8458,7 +8467,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'dd': S.dd = el.dataset.dd; break;
       case 'ddclose': S.dd = null; break;
       case 'ddpick': S.fv[S.dd] = dv; S.ft[S.dd] = true; S.b3 = null; S.dd = null; break;
-      case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); S.rr = false; break;
+      case 'fnext': if (fvals().missing.length) return false; if (isDup()) { S.fdup = NUMF[S.ftype]; S.b3 = null; break; } S.view = 'wotp'; resetB4('Otp'); S.rr = false; break;
       case 'b4back': if (S.rr) { S.view = 'wdet'; S.b5 = S.up === 'done' ? 'AccountDetailReReviewDone' : 'AccountDetailReReview'; break; } S.view = 'wform'; break;
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
       case 'osubmit': if (BIZ) { if (S.code === '000000') { S.oerr = 'error'; break; } const x = bizAcct(S.ftype, S.fv, 'review'); B.accts.push(x); S.view = 'wdet'; S.b5 = 'AccountSubmitted'; S.bacc = x.id; bizSave();
@@ -8556,6 +8565,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Form thẻ ngân hàng TQ / Alipay / chuyển khoản quốc tế, logo ở tiêu đề, tên chủ tài khoản khoá · AddForm, AddFormAlipay, AddFormIntl', '<code>Rút · thêm tài khoản</code>, tình huống tương ứng'],
     ['Form USDT: mạng TRC20 / ERC20, địa chỉ ví kiểm theo mạng, ảnh chứng minh · AddFormUsdt, AddFormUsdtErrors', 'Tình huống tương ứng; đổi mạng sang ERC20 để địa chỉ 0x… hợp lệ'],
     ['Form trống / lỗi field / ảnh tải lỗi · AddFormEmpty, AddFormErrors, AddFormUploadError', 'Tình huống tương ứng; gõ sai rồi rời ô để thấy lỗi'],
+    ['Tài khoản đã được thêm (của khách hoặc khách khác): bấm Continue thì lỗi dưới ô số tài khoản, không sang màn mã; sửa số thì lỗi mất; mọi loại · AddFormDuplicate', 'Tình huống <code>AddFormDuplicate</code>; hoặc nhập số thẻ 6222 0212 3456 1234 rồi Continue'],
     ['Mã email: nhập / sai / hết hạn / khoá 30 phút · Otp, OtpError, OtpExpired, OtpLocked', '<code>Rút · mã email</code>, tình huống tương ứng; hoặc Continue ở form'],
     ['Đã nộp · AccountSubmitted', 'Tình huống <code>AccountSubmitted</code>; hoặc Submit ở màn mã email'],
     ['Chi tiết (dòng loại có logo): đã duyệt / đang duyệt / bị từ chối · AccountDetail, AccountDetailPending, AccountDetailRejected', '<code>Rút · chi tiết tài khoản</code>, tình huống tương ứng'],
