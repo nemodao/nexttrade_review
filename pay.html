@@ -8005,8 +8005,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     // unsuccessful: systemError = the MT5 debit failed (node 7), nothing taken; failed = not sent, refunded to MT5 (node 21). Both: Contact support
     const T = { submitted: ['is-warn', 'clock', 'Withdrawal submitted', mail], review: ['is-warn', 'clock', 'Withdrawal under review', 'We\'re checking your withdrawal. We\'ll email you when it\'s done.'], completed: ['is-ok', 'check', 'Withdrawal completed', ''],
       rejected: ['is-bad', 'x', 'Withdrawal rejected', amtS + ' has been returned to ' + (r.from || 'Real 8800123') + '.'],
-      systemError: ['is-bad', 'circle-alert', 'Withdrawal unsuccessful', 'Something went wrong on our side. Your balance wasn\'t changed. We\'ll email you when you can try again.'],
-      failed: ['is-bad', 'x', 'Withdrawal unsuccessful', 'We couldn\'t send your money. ' + amtS + ' has been returned to ' + (r.from || 'Real 8800123') + '.'] }[S.wst] || [];
+      systemError: ['is-bad', 'circle-alert', 'Withdrawal unsuccessful', 'Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help.'],
+      failed: ['is-bad', 'x', 'Withdrawal unsuccessful', 'Your withdrawal request for ' + amtS + ' couldn\'t be processed. We\'ve refunded it to your trading account ' + (r.from || 'Real 8800123') + '.'] }[S.wst] || [];
     const row = (l, v) => '<div class="py-row"><span>' + l + '</span><b>' + v + '</b></div>';
     const tone = T[0] === 'is-ok' ? '' : T[0];
     return '<div class="ky">' + head(null, 'Withdraw', ['x', 'wclose', 'Close']) +
@@ -8572,7 +8572,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     ['Đã gửi (báo kết quả qua email) · WithdrawStatus', '<code>Rút · trạng thái lệnh</code>, tình huống tương ứng; hoặc "Confirm withdrawal"'],
     ['Mọi lệnh còn mở mở lại từ Lịch sử (kể cả Incident): "Withdrawal under review" · WithdrawStatusUnderReview', 'Tình huống tương ứng; hoặc dòng Under review ở <code>History</code>'],
     ['Hoàn tất / bị từ chối (có lý do) · WithdrawStatusCompleted, WithdrawStatusRejected', 'Tình huống tương ứng'],
-    ['Không thành công: lỗi hệ thống khi trừ tiền, tiền chưa trừ / không chuyển được, đã hoàn về MT5; nút Contact support · WithdrawStatusSystemError, WithdrawStatusFailed', 'Tình huống tương ứng; hoặc 2 dòng Unsuccessful ở <code>History</code>'],
+    ['Không thành công: lỗi hệ thống khi trừ tiền, tiền chưa trừ / không xử lý được, đã hoàn về tài khoản giao dịch; nút Contact support · WithdrawStatusSystemError, WithdrawStatusFailed', 'Tình huống tương ứng; hoặc 2 dòng Unsuccessful ở <code>History</code>'],
     ['Lịch sử: dòng lệnh rút chỉ có 4 nhãn Under review / Completed / Rejected / Unsuccessful · History', '<code>Lịch sử</code>, tab Withdrawals'],
     ['Lịch sử mở từ màn Rút (Back về Rút) · HistoryFromWithdraw', '<code>Lịch sử</code>, tình huống <code>HistoryFromWithdraw</code>; hoặc nút lịch sử ở màn Rút'],
   ];

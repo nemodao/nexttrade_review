@@ -734,7 +734,7 @@ window.NT_FLOW = {
               ['', '', '']],
             ['tap', '[[Withdrawal]], nhập [[100]], rồi [[Continue]], [[Continue]], [[Điền giúp]], [[Confirm withdrawal]].', '[[Withdrawal]], enter [[100]], then [[Continue]], [[Continue]], [[Fill in]], [[Confirm withdrawal]].', '[[Withdrawal]]，输入 [[100]]，然后依次点击 [[Continue]]、[[Continue]]、[[帮我填写]]、[[Confirm withdrawal]]。'],
             ['fill', 'fill_otp', ['Điền giúp: mã 246810', 'Fill in: code 246810', '帮我填写：验证码 246810']],
-            ['res', 'màn [[Withdrawal unsuccessful]]: "Something went wrong on our side. Your balance wasn\'t changed. We\'ll email you when you can try again."', 'the [[Withdrawal unsuccessful]] screen: "Something went wrong on our side. Your balance wasn\'t changed. We\'ll email you when you can try again."', '[[Withdrawal unsuccessful]] 页面："Something went wrong on our side. Your balance wasn\'t changed. We\'ll email you when you can try again."。'],
+            ['res', 'màn [[Withdrawal unsuccessful]]: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', 'the [[Withdrawal unsuccessful]] screen: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', '[[Withdrawal unsuccessful]] 页面："Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."。'],
             ['', '• Tiền không bị trừ.', '• No money is taken.', '• 资金未被扣除。'],
             ['', 'Bước này chỉ tick khi màn [[Withdrawal unsuccessful]] hiện ra.', 'This step ticks only when the [[Withdrawal unsuccessful]] screen appears.', '只有出现 [[Withdrawal unsuccessful]] 页面时，这一步才会打勾。']
           ] }
@@ -868,8 +868,8 @@ window.NT_FLOW = {
   // the Deposit canvas: the end box's main button opens it in this window, on the tab of the language being read (#page-vi/en/zh);
   // the one outside link on the page, asked for by the owner
   const CANVAS = 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
-  // the Withdrawal canvas: none until the owner confirms its link (the end box then has only "Start this flow again")
-  const CANVAS_W = '';
+  // the Withdrawal canvas (R1, R2), approved by the owner like the Deposit one
+  const CANVAS_W = 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9';
   const ACTS = {
     1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['open_deposit'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
