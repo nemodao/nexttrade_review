@@ -7427,8 +7427,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const B = { nat: '', named: false, deposited: false, accts: [], tx: [], gate: 'noAccount', n: 0 };
   // ?biz=1&flow=1|2|3: one deposit experience page (pay-flow.html) around the phone. Nothing is kept between loads.
   // The page sends simulations ({type: 'nt-pay-sim', action}); the phone reports what the viewer did ({type: 'nt-pay', action}).
-  const FLOW = BIZ && /^[123]$/.test(q.get('flow') || '') ? +q.get('flow') : 0;
-  const SIM = { bankOff: false, accOff: '', upErr: false };
+  // withdrawal experience pages: flow=r1 (withdraw) / r2 (add a withdrawal account), pay-flow.html?f=r1|r2
+  const FLOW = BIZ && /^[123]$/.test(q.get('flow') || '') ? +q.get('flow') : BIZ && /^r[12]$/.test(q.get('flow') || '') ? q.get('flow') : 0;
+  const WF = FLOW === 'r1' || FLOW === 'r2';
+  // "View as the client" (back-office pages R5–R7): pay.html?biz=1&wst=under_review|completed|rejected|refunded&amt&from&to&intl=1&reason&note[&ord]
+  // one withdrawal status screen built from the address; nothing on it does anything
+  const GVS = { under_review: 'review', completed: 'completed', rejected: 'rejected', refunded: 'failed' };
+  const GV = BIZ && !FLOW && Object.prototype.hasOwnProperty.call(GVS, q.get('wst')) ? GVS[q.get('wst')] : '';
+  // wGone: the To account back office just deactivated; wOff: it is deactivated at the next code Submit; mt5: the next MT5 debit fails;
+  // okBank / rejAli: back office approves the bank card / rejects the Alipay account as soon as it is submitted (Simulate pressed early)
+  const SIM = { bankOff: false, accOff: '', upErr: false, wOff: '', mt5: false, okBank: false, rejAli: false };
   const flowEv = (action, extra) => { if (!FLOW || parent === self) return; parent.postMessage(Object.assign({ type: 'nt-pay', action }, extra || {}), /^https?:/.test(location.origin) ? location.origin : '*'); };
   const ic = (n, st) => IC[n].replace('<svg ', '<svg class="k-icon"' + (st ? ' style="' + st + '"' : '') + ' ');
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -7913,7 +7921,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     const typeRow = '<div class="py-row py-row-t">' + logo(lg) + '<b>' + data[0][1] + '</b></div>';
     return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
-      (k === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>The screenshot doesn\'t show the account holder name.</b></div>' : '') +
+      (k === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>' + (ba && ba.reason || 'The screenshot doesn\'t show the account holder name.') + '</b></div>' : '') +
       '<div class="py-rows k-box k-rim">' + typeRow + data.slice(1).map(([a, b]) => '<div class="py-row"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div>' + proof + '</div></div>' +
       (foot ? '<div class="ky-foot">' + foot + '</div>' : '') + '</div>';
   }
@@ -7926,6 +7934,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const PAYEE = { cn: { lg: 'unionpay', name: 'ICBC 工商银行', number: 'Bank card •••• 1234', short: 'ICBC 工商银行 •••• 1234', ccy: 'CNY' },
     intl: { lg: 'usdt', name: 'USDT · TRC20', number: '•••• 9kQe', short: 'USDT · TRC20 •••• 9kQe', ccy: 'USDT' } };
   const payee = () => BIZ ? bizPayee() : PAYEE[S.intl ? 'intl' : 'cn'];
+  const payees = () => BIZ ? (B.accts.filter(a => a.status === 'approved').length ? B.accts.filter(a => a.status === 'approved') : [bizPayee()]) : [payee()];
   const SC_C1 = { Withdraw: 'filled', WithdrawSheetFrom: 'sheetFrom', WithdrawSheetTo: 'sheetTo', WithdrawIntl: 'intl', WithdrawEmpty: 'empty', WithdrawBelowMin: 'belowMin', WithdrawOverAvailable: 'overAvailable', WithdrawAboveMax: 'aboveMax',
     WithdrawCheckAccount: 'checkAccount', WithdrawCheckBalance: 'checkBalance',
     WithdrawKycRequired: 'kycRequired', WithdrawKycPending: 'kycPending', WithdrawKycRejected: 'kycRejected', WithdrawNotEligible: 'notEligible', WithdrawVolume: 'volume', WithdrawNoAccount: 'noAccount', WithdrawAccountsPending: 'accountsPending' };
@@ -7963,7 +7972,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       '<div class="py-lrow"><span class="ky-grp-l" id="wtoL">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div>', S.wchk === 'account');
     const ban = S.wchk ? '<div class="ky-ban py-ban1" role="alert">' + ic('circle-alert') + '<div><span>' + WCHK[S.wchk] + '</span></div></div>' : '';
     const sheet = S.wsheet === 'from' ? pickSheet('wallet', 'From account', 'wsclose', '', WACCS.map(a => optRow(a.id === S.wacc, 'wacc', a.id, accTx(a.label, 'Available ' + a.avail))).join(''))
-      : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', optRow(true, 'wpayee', 'p', logo(p.lg) + accTx(p.name, p.number))) : '';
+      : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', payees().map(a => optRow(a === p, 'wpayee', a.id || 'p', logo(a.lg) + accTx(a.name, a.number))).join('')) : '';
     const foot = v.valid ? btn('Continue', 'wnext') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : '');
     return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' + ban + from + to +
       '<div class="f-col ky-grp"><label class="ky-grp-l" for="wamt">Amount</label>' +
@@ -8003,9 +8012,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     return '<div class="ky">' + head(null, 'Withdraw', ['x', 'wclose', 'Close']) +
       '<div class="ky-scroll"><div class="ky-msg ky-ne py-st"><div class="nt-hero ' + T[0] + '"><div class="nt-disc k-rim ' + tone + '">' + ic(T[1]) + '</div></div>' +
       '<h1>' + T[2] + '</h1>' + (T[3] ? '<p>' + T[3] + '</p>' : '') +
-      (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>Additional checks are needed. Contact support.</b></div>' : '') +
+      (S.wst === 'rejected' ? '<div class="py-reason k-box k-rim"><span>Reason</span><b>' + (r.gv && r.reason ? esc(r.reason) : 'Additional checks are needed. Contact support.') + '</b>' + (r.gv && r.note ? '<b>' + esc(r.note) + '</b>' : '') + '</div>' : '') +
       '<div class="py-rows k-box k-rim">' + row('Amount', r.amount) + (S.wst === 'completed' ? row('Paid out', r.paidOut) : '') + row('From account', r.from || 'Real 8800123') + row('To', '<span class="py-to">' + logo(p.lg, 'is-20') + p.short + '</span>') +
-      row('Order no.', S.wrec) + row('Created', r.created) + '</div></div></div>' +
+      (r.gv ? (r.ord ? row('Order no.', r.ord) : '') : row('Order no.', S.wrec) + row('Created', r.created)) + '</div></div></div>' +
       '<div class="ky-foot py-foot2">' + (S.wst === 'systemError' || S.wst === 'failed' ? btn('Contact support', 'support') + btn('Done', 'wdone', 'glass') : btn('Done', 'wdone') + btn('View history', 'whist', 'glass')) + '</div></div>';
   }
 
@@ -8042,7 +8051,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   let SAMPLE = null;
   const sampleAcct = () => SAMPLE || (SAMPLE = Object.assign((B.nat || 'CN') === 'CN' ? bizAcct('cnBank', FILLED.cnBank, 'approved') : bizAcct('usdt', FILLED.usdt, 'approved'), { sample: true }));
   const approved = () => B.accts.filter(a => a.status === 'approved').pop();
-  const bizPayee = () => approved() || sampleAcct();
+  const bizPayee = () => (S.wpay && (B.accts.find(a => a.id === S.wpay && a.status === 'approved') || (SIM.wGone && SIM.wGone.id === S.wpay && SIM.wGone))) || approved() || sampleAcct();
   const TAGS = { approved: ['Approved', 'up'], review: ['Under review', 'warn'], rejected: ['Rejected', 'down'] };
   const bizRows = () => B.accts.slice().reverse().map(a => ({ lg: a.lg, name: a.name, number: a.number, status: TAGS[a.status][0], tag: TAGS[a.status][1], go: a.id }));
   function bizData(a) {
@@ -8056,7 +8065,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
   // the customer state picked on the panel → the withdraw screen and the account list
   const WK = { notVerified: 'kycRequired', review: 'kycPending', volume: 'volume', noAccount: 'noAccount', ready: 'filled' };
-  function bizWd() { S.view = 'wd'; S.c1 = null; S.wk = B.gate === 'noAccount' && approved() ? 'filled' : WK[B.gate]; S.wamt = ''; S.wacc = 'a1'; S.wtouched = false; S.wsheet = ''; }
+  function bizWd() { S.view = 'wd'; S.c1 = null; S.wk = B.gate === 'noAccount' && approved() ? 'filled' : WK[B.gate]; S.wamt = ''; S.wacc = 'a1'; S.wtouched = false; S.wsheet = ''; S.wchk = ''; S.wbal = {}; }
   function bizAccs() { S.view = 'wacc'; S.b1 = B.gate === 'notVerified' ? 'AccountsKycRequired' : B.gate === 'review' ? 'AccountsKycPending' : B.accts.length ? 'AccountsList' : 'AccountsEmpty'; }
   function bizState(v) {
     if (!Object.prototype.hasOwnProperty.call(WK, v)) return; B.gate = v;
@@ -8078,8 +8087,54 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     else if (a === 'method_unavailable') { SIM.bankOff = true; S.pm = 'bank'; if (S.chk === 'method') S.chk = ''; }
     else if (a === 'account_inactive') SIM.accOff = 'a1';
     else if (a === 'upload_error') SIM.upErr = true;
-    else return;
+    else if (WF && !wfSim(a)) return;
+    else if (!WF) return;
     S.natSheet = S.accSheet = S.pmSheet = false; render();
+  }
+  // ---------- withdrawal experience pages (flow=r1|r2): CHEN JIAHUI, Real 8800123 (3,000.00) and 8800456 (800.00) ----------
+  const wfAcct = (type, fv) => { const a = bizAcct(type, fv, 'approved'); a.holder = FL_CN; return a; };
+  const WF_FORM = { cnBank: { bank: 'ICBC', card: '6222 0210 0011 7345', branch: 'Shanghai Pudong Branch' }, alipay: { alipay: 'jiahui.chen@example.com' } };
+  const WF_REJ = 'The proof doesn\'t show the account holder\'s name.';
+  const wfLast = (type, st) => B.accts.filter(a => a.type === type && a.status === st).pop();
+  function wfSim(a) {
+    if (a === 'kyc_pending' || a === 'volume_low' || a === 'reset_normal') { B.gate = { kyc_pending: 'review', volume_low: 'volume', reset_normal: 'ready' }[a]; S.view = 'pos'; }
+    else if (a === 'account_deactivated') SIM.wOff = S.wpay || (approved() || {}).id || '';
+    else if (a === 'mt5_debit_error') SIM.mt5 = true;
+    // the utility buttons: fill the open code / form, attach the sample proof (the screen stays where it is)
+    else if (a === 'fill_otp') { if (S.view !== 'wotpw' && S.view !== 'wotp') return true; S.code = '246810'; S.oerr = ''; S.b4 = null; S.c3 = null; }
+    else if (a === 'fill_account_form') { if (S.view !== 'wform' || !WF_FORM[S.ftype]) return true; Object.assign(S.fv, WF_FORM[S.ftype]); Object.keys(WF_FORM[S.ftype]).forEach(k => { S.ft[k] = true; }); S.b3 = null; S.dd = null; }
+    else if (a === 'sample_proof') { if (S.view !== 'wform') return true; S.psheet = false; S.up = 'done'; S.b3 = null; }
+    else if (a === 'bo_account_approved') { const x = wfLast('cnBank', 'review'); if (x) x.status = 'approved'; else SIM.okBank = true; }
+    else if (a === 'bo_account_rejected') { const x = wfLast('alipay', 'review'); if (x) { x.status = 'rejected'; x.reason = WF_REJ; } else SIM.rejAli = true; }
+    else return false;
+    S.wsheet = ''; return true;
+  }
+  // what the viewer sees on the withdraw screen, told once per change: an amount error, the To account listed
+  let wfErr = '', wfTo = '';
+  function wfHooks() {
+    const v = S.view === 'wd' && S.wk === 'filled' ? wvals() : null;
+    const k = v && v.showError ? (v.error.indexOf('Minimum') === 0 ? 'min' : v.error.indexOf('Maximum') === 0 ? 'max' : v.error.indexOf('More than') === 0 ? 'available' : '') : '';
+    if (k && k !== wfErr) flowEv('wd_field_error', { reason: k }); wfErr = k;
+    const to = v ? payees().map(a => a.id).join(',') : '';
+    if (to && to !== wfTo) flowEv('to_account_listed'); wfTo = to;
+  }
+  // &at=n: the phone as it is when step n starts (rut_06 §2b)
+  function wfStart(f, n) {
+    B.named = true; B.nat = 'CN'; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; S.nen = ''; B.deposited = true; B.n = 100; S.view = 'pos';
+    if (f === 'r1') {
+      const up = wfAcct('cnBank', { bank: 'ICBC', card: '6222 0000 0000 6621', branch: 'Shanghai Pudong Branch' }), ali = wfAcct('alipay', { alipay: '138 0000 8892' });
+      B.accts = [up, ali]; B.gate = 'ready'; S.wpay = up.id;
+      if (n === 3) bizWd();
+      else if (n === 4 || n === 5) { bizWd(); S.wamt = '500'; S.wtouched = true; S.view = n === 4 ? 'wconf' : 'wotpw'; S.code = ''; S.oerr = ''; S.obusy = S.onet = false; S.c3 = null; }
+      else if (n >= 6) { SIM.wGone = up; B.accts = [ali]; bizWd(); S.wpay = ali.id; S.wamt = '500'; bizWithdraw(); if (n === 7) S.view = 'pos'; }
+      return;
+    }
+    B.accts = []; B.gate = 'noAccount';
+    if (n === 2) S.view = 'wtype';
+    else if (n >= 3) {
+      const card = Object.assign(wfAcct('cnBank', WF_FORM.cnBank), { status: n === 3 ? 'review' : 'approved' }); B.accts = [card]; S.view = 'wacc'; S.b1 = B.accts.length ? 'AccountsList' : 'AccountsEmpty';
+      if (n === 5) { const al = Object.assign(wfAcct('alipay', WF_FORM.alipay), { status: 'rejected', reason: WF_REJ }); B.accts.push(al); S.view = 'wdet'; S.bacc = al.id; S.b5 = null; }
+    }
   }
   // the amount field's own check (below the minimum / above the maximum) counts as the limits error of node 9
   let flowLim = '';
@@ -8112,6 +8167,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (n === 8) { S.pp = 'result'; S.ppx = null; S.ppsc = 'PtpResult'; }
     if (n >= 9) { S.method = 'alipay'; bizDeposit('processing'); }
   }
+  // the code was submitted (node 5): the To account must still be usable; then the MT5 debit (node 6, or node 7 when it fails)
+  function wfSubmit() {
+    const p = bizPayee();
+    if (SIM.wOff && p.id === SIM.wOff) { SIM.wGone = p; B.accts = B.accts.filter(a => a.id !== p.id); SIM.wOff = ''; S.view = 'wd'; S.wk = 'filled'; S.wchk = 'account'; S.c1 = null; flowEv('wd_check_failed', { reason: 'account' }); return; }
+    if (SIM.wGone && p === SIM.wGone) { S.view = 'wd'; S.wk = 'filled'; S.wchk = 'account'; flowEv('wd_check_failed', { reason: 'account' }); return; }
+    const fail = SIM.mt5; SIM.mt5 = false; bizWithdraw(fail); flowEv(fail ? 'wd_unsuccessful' : 'wd_submitted');
+  }
   // a deposit or withdrawal the viewer made: kept as a record (status screen, history)
   function bizDeposit(st) {
     const usd = depUsd(), intl = S.intl, m = (intl ? METHODS_I : METHODS).find(x => x[0] === S.method) || (intl ? METHODS_I[0] : METHODS[0]), bank = S.pm === 'bank';
@@ -8122,11 +8184,14 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (st !== 'pending') B.deposited = true;
     S.view = 'dep3'; S.st = st; S.rec = S.ord; S.d3 = null; bizSave();
   }
-  function bizWithdraw() {
-    const v = wvals(), p = bizPayee(), id = 'W20261216' + String(++B.n).padStart(6, '0');
-    WREC[id] = { amount: fmt(v.n) + ' USD', paidOut: p.ccy === 'CNY' ? '¥' + fmt(v.n * 7.1) : p.ccy === 'USDT' ? fmt(v.n) + ' USDT' : fmt(v.n) + ' USD', created: '16 Dec 2026, 11:' + String(10 + B.n).slice(-2), intl: S.intl, p, from: v.cur.label };
-    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · 16 Dec, 11:' + String(10 + B.n).slice(-2), status: 'Under review', tag: 'warn', go: id });
-    S.view = 'wst'; S.wst = 'submitted'; S.wrec = id; S.c4 = null; B.wd = id; bizSave();
+  function bizWithdraw(fail) {
+    const v = wvals(), p = bizPayee(), id = (WF ? 'W20261219' : 'W20261216') + String(++B.n).padStart(6, '0');
+    WREC[id] = { amount: fmt(v.n) + ' USD', paidOut: p.ccy === 'CNY' ? '¥' + fmt(v.n * 7.1) : p.ccy === 'USDT' ? fmt(v.n) + ' USDT' : fmt(v.n) + ' USD', created: (WF ? '19' : '16') + ' Dec 2026, 11:' + String(10 + B.n).slice(-2), intl: S.intl, p, from: v.cur.label };
+    // the MT5 debit failed (node 7): the order is kept as Unsuccessful, nothing is taken
+    if (fail) WREC[id].st = 'systemError';
+    else if (WF) { const a = WACCS.find(x => x.id === v.cur.id); if (a) { a.max = Math.round((a.max - v.n) * 100) / 100; a.avail = fmt(a.max) + ' USD'; } }
+    B.tx.unshift({ d: 'wd', amount: '−' + fmt(v.n) + ' USD', meta: id + ' · ' + (WF ? '19' : '16') + ' Dec, 11:' + String(10 + B.n).slice(-2), status: fail ? 'Unsuccessful' : 'Under review', tag: fail ? 'down' : 'warn', go: id });
+    S.view = 'wst'; S.wst = fail ? 'systemError' : 'submitted'; S.wrec = id; S.c4 = null; B.wd = id; bizSave();
   }
   // the details stay in this browser only (same origin, a key per walkthrough); nothing goes over the network or into the address
   const BZK = (q.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 16);
@@ -8212,7 +8277,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const FOCUS = { ncn: 'ncn', npy: 'npy', nen: 'nen', amount: 'amount', wamt: 'wamt', code: 'code' };
   let bzKey = null, bzScreen = null;
   function bizPost() {
-    if (!BIZ || FLOW || parent === self) return;
+    if (!BIZ || FLOW || GV || parent === self) return;
     if (S.view !== bzScreen) { bzScreen = S.view; S.bzField = S.view === 'ptp' ? 'method' : S.view === 'wtype' ? 'accountType' : null; }
     const field = S.view === 'dep0' && S.natSheet ? 'nationality' : S.view === 'wform' && S.dd ? S.dd : S.bzField || null;
     const m = { type: 'nt-pay', view: S.view, area: AREA[S.view] || 'dep', field, nat: S.view === 'dep0' ? S.nat : B.nat, named: B.named, intl: !!S.intl, gate: B.gate, wk: S.view === 'wd' ? S.wk : null,
@@ -8253,7 +8318,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     lastView = S.view;
     if (id) { const el = document.getElementById(id); if (el) { el.focus({ preventScroll: true }); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} } }
     redraw = false;
-    marks(); kit(); bizPost(); if (FLOW) flowLimit();
+    marks(); kit(); bizPost(); if (FLOW && !WF) flowLimit(); if (WF) wfHooks();
   }
   const kit = () => { if (window.hsbKit) { hsbKit.grounds(); hsbKit.rims(); } };
   function marks() {
@@ -8305,6 +8370,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (act(el.dataset.act, el) !== false) render();
   });
   function act(a, el) {
+    if (GV) return false;
     const dv = el ? el.dataset.v : null;
     switch (a) {
       case 'acc': S.acc = dv; S.accSheet = false; S.d1 = null; if (S.chk === 'account') S.chk = ''; break;
@@ -8377,8 +8443,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'hrow': if (BIZ) { if (REC[dv]) { S.view = 'dep3'; S.rec = dv; S.st = REC[dv].st || 'processing'; } else if (WREC[dv]) { S.view = 'wst'; S.wrec = dv; S.wst = WREC[dv].st || 'review'; } else return false; break; }
         if (SC_D3[dv]) { S.view = 'dep3'; resetD3(dv); } else if (SC_C4[dv]) { S.view = 'wst'; resetC4(dv); } else return false; break;
       // withdrawal accounts
-      case 'accrow': if (BIZ) { S.view = 'wdet'; S.bacc = dv; S.b5 = null; break; } S.view = 'wdet'; setB5(dv); break;
-      case 'addacc': S.view = 'wtype'; break;
+      case 'accrow': if (BIZ) { S.view = 'wdet'; S.bacc = dv; S.b5 = null; if ((B.accts.find(a => a.id === dv) || {}).status === 'rejected') flowEv('account_rejected_view'); break; } S.view = 'wdet'; setB5(dv); break;
+      case 'addacc': if (S.view === 'wdet' && BIZ && (B.accts.find(a => a.id === S.bacc) || {}).status === 'rejected') flowEv('add_new_from_rejected'); S.view = 'wtype'; break;
       case 'b2back': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'atype': S.view = 'wform'; newForm(dv); break;
       case 'b3back': S.view = 'wtype'; break;
@@ -8395,33 +8461,36 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'fnext': if (fvals().missing.length) return false; S.view = 'wotp'; resetB4('Otp'); S.rr = false; break;
       case 'b4back': if (S.rr) { S.view = 'wdet'; S.b5 = S.up === 'done' ? 'AccountDetailReReviewDone' : 'AccountDetailReReview'; break; } S.view = 'wform'; break;
       case 'resend': S.oerr = ''; S.code = ''; S.b4 = null; break;
-      case 'osubmit': if (BIZ) { if (S.code === '000000') { S.oerr = 'error'; break; } const x = bizAcct(S.ftype, S.fv, 'review'); B.accts.push(x); S.view = 'wdet'; S.b5 = 'AccountSubmitted'; S.bacc = x.id; bizSave(); break; }
+      case 'osubmit': if (BIZ) { if (S.code === '000000') { S.oerr = 'error'; break; } const x = bizAcct(S.ftype, S.fv, 'review'); B.accts.push(x); S.view = 'wdet'; S.b5 = 'AccountSubmitted'; S.bacc = x.id; bizSave();
+          if (WF) { if (x.type === 'cnBank' && SIM.okBank) { x.status = 'approved'; SIM.okBank = false; } if (x.type === 'alipay' && SIM.rejAli) { x.status = 'rejected'; x.reason = WF_REJ; SIM.rejAli = false; }
+            flowEv('account_submitted', { kind: x.type === 'cnBank' ? 'bank' : x.type }); }
+          break; }
         S.view = 'wdet'; S.b5 = S.rr ? 'AccountDetailReReviewSent' : 'AccountSubmitted'; S.rr = false; break;
       case 'b5back': case 'b5done': case 'b5remove': if (BIZ) { if (a === 'b5remove') { B.accts = B.accts.filter(x => x.id !== S.bacc); if (B.gate === 'ready' && !approved()) B.gate = 'noAccount'; } bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       // withdraw
       case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break;
       case 'wfrom': S.wsheet = 'from'; S.c1 = null; break;
       case 'wto': S.wsheet = 'to'; S.c1 = null; break;
-      case 'wpayee': S.wsheet = ''; S.c1 = null; if (S.wchk === 'account') S.wchk = ''; break;
+      case 'wpayee': S.wsheet = ''; S.c1 = null; if (BIZ && dv !== 'p') S.wpay = dv; if (S.wchk === 'account') S.wchk = ''; break;
       case 'wsclose': S.wsheet = ''; S.c1 = null; break;
       case 'wmax': { const c = wvals().cur; S.wamt = Math.min(c.max, W_MAX).toFixed(2); S.wtouched = true; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break; }
       case 'manage': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
-      case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; break;
+      case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; flowEv('wd_confirm_open'); break;
       case 'c2back': S.view = 'wd'; break;
-      case 'c2next': { const i = S.intl; S.view = 'wotpw'; resetC3(i ? 'OtpWithdrawIntl' : 'OtpWithdraw'); break; }
+      case 'c2next': { const i = S.intl; S.view = 'wotpw'; resetC3(i ? 'OtpWithdrawIntl' : 'OtpWithdraw'); flowEv('wd_otp_open'); break; }
       case 'c3back': S.view = 'wconf'; break;
       case 'wsubmit': {
         if (BIZ && S.code === '000000') { S.oerr = 'error'; break; }
         S.obusy = true; S.onet = false; S.c3 = null; render();
-        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { if (BIZ) bizWithdraw(); else { S.view = 'wst'; resetC4(S.intl ? 'WithdrawStatusIntlSubmitted' : 'WithdrawStatus'); } } render(); }, 1400);
+        setTimeout(() => { S.obusy = false; if (S.view === 'wotpw') { if (WF) wfSubmit(); else if (BIZ) bizWithdraw(); else { S.view = 'wst'; resetC4(S.intl ? 'WithdrawStatusIntlSubmitted' : 'WithdrawStatus'); } } render(); }, 1400);
         return false;
       }
-      case 'wclose': case 'wdone': if (BIZ) { S.view = 'pos'; break; } { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
+      case 'wclose': case 'wdone': if (BIZ) { if (S.wst === 'submitted') flowEv('wd_status_close'); S.view = 'pos'; break; } { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
       // Position (the way in) and the ways back to it
       case 'back': case 'funds': S.view = 'pos'; break;
       case 'go-dep': if (BIZ) { flowEv('open_deposit'); if (B.named && B.nat === 'US') { S.view = 'usblock'; flowEv('us_blocked'); } else if (B.named) { S.view = 'dep1'; bizD1(); } else { S.view = 'dep0'; S.natSheet = false; } break; } S.view = 'dep1'; resetD1('Main'); break;
-      case 'go-wd': if (BIZ) { bizWd(); break; } S.view = 'wd'; resetC1('Withdraw'); break;
+      case 'go-wd': if (BIZ) { bizWd(); if (WF) flowEv(S.wk === 'filled' ? 'open_withdraw' : 'wd_blocked', { reason: { kycPending: 'kyc', volume: 'volume', noAccount: 'no_account', kycRequired: 'kyc' }[S.wk] }); break; } S.view = 'wd'; resetC1('Withdraw'); break;
       case 'go-wacc': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1('AccountsList'); break;
       case 'go-hist': S.view = 'hist'; resetH1('History'); S.hFromP = true; break;
       case 'kyc': case 'kycfix': if (BIZ) window.open('kyc-business.html', '_blank', 'noopener'); return false;
@@ -8521,7 +8590,16 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   if (['wtype', 'wconf', 'pos'].includes(q.get('view'))) S.view = q.get('view');
   // Business: one trading account throughout, the one the Position page shows
   if (BIZ && !FLOW) { ACCS.length = 1; WACCS.length = 1; ACCS[0].label = WACCS[0].label = 'Real 7100231'; resetD0('DepositName'); S.view = 'pos'; if (!BZO) bzResume(); if (BZO) { bzOpen(BZO); if (S.wst && WREC[S.wrec]) WREC[S.wrec].st = S.wst; } }
-  if (FLOW) { const n = parseInt(q.get('at'), 10); flowStart(FLOW, n >= 1 && n <= 10 ? n : 1); }
+  if (FLOW) { const n = parseInt(q.get('at'), 10); (WF ? wfStart : flowStart)(FLOW, n >= 1 && n <= 10 ? n : 1); }
+  if (GV) {
+    const txt = (k, max) => (q.get(k) || '').replace(/[<>]/g, '').trim().slice(0, max), n = parseFloat(txt('amt', 14).replace(/,/g, '')), amt = isFinite(n) && n > 0 ? n : 100;
+    const intl = q.get('intl') === '1', to = txt('to', 60), ord = /^W\d{14}$/.test(q.get('ord') || '') ? q.get('ord') : '';
+    const lg = /alipay/i.test(to) ? 'alipay' : intl || /swift|bank of|hsbc/i.test(to) ? 'bank' : /usdt/i.test(to) ? 'usdt' : 'unionpay';
+    const p = { lg, short: to || (intl ? 'International bank transfer' : 'ICBC 工商银行 •••• 1234') };
+    WREC.GV = { amount: fmt(amt) + ' USD', paidOut: intl ? fmt(amt) + ' USD' : '¥' + fmt(amt * 7.1), from: txt('from', 30) || 'Real 8800123', intl, p, gv: true, ord,
+      reason: txt('reason', 120), note: txt('note', 160) };
+    B.named = true; B.nat = intl ? 'HK' : 'CN'; S.view = 'wst'; S.wst = GV; S.wrec = 'GV'; S.c4 = null;
+  }
   render();
   if (document.fonts) document.fonts.ready.then(kit);
 })();
