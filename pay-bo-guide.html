@@ -199,6 +199,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-cust svg { width: 15px; height: 15px; flex: none; }
 .bo-sim-ok { color: #8FE3B0; font-weight: 600; }
 .pb-early { color: #F0B95E; }
+.pb-nw { white-space: nowrap; }
 .pb-again2 { font: inherit; font-weight: 700; color: #F0B95E; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 </style>
 </head><body>
@@ -1087,6 +1088,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     copy: ['Chép', 'Copy', '复制'],
     copied: ['Đã chép', 'Copied', '已复制'],
     early: ['Bấm giả lập trước. Để làm lại, bấm', 'Press the simulation first. To try again, press', '请先点击模拟按钮。如需重来，请点击'],
+    ahead: ['Làm xong bước này trước. Để làm lại, bấm', 'Finish this step first. To try again, press', '请先完成这一步。如需重来，请点击'],
     wb: { h: ['Sao kê ngân hàng công ty', 'Company bank statement', '公司银行流水'], sub: ['Lệnh chuyển đi', 'Outgoing transfers', '转出记录'], acc: ['Tài khoản chi USD', 'USD payout account', 'USD 出款账户'],
       col: [['Ngày', 'Date', '日期'], ['Mã tham chiếu', 'Reference', '参考编号'], ['Nội dung', 'Description', '摘要'], ['Người nhận', 'Beneficiary', '收款人'], ['Trạng thái', 'Status', '状态'], ['Ghi nợ (USD)', 'Debit (USD)', '支出（USD）']] },
     steps: ['Các bước', 'Steps', '步骤'],
@@ -1114,7 +1116,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
   const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
   const C = D.cases[cs], N = C.steps.length, SEC = C.sec || 'dep';
-  let done = new Set(), simDone = new Set(), early = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
+  let done = new Set(), simDone = new Set(), early = new Set(), ahead = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
   // withdrawal flows: only the step being done takes events; a later step's event that comes early is ignored (nothing ticks along the way)
   const STRICT = SEC === 'wd';
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
@@ -1269,7 +1271,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const b = '<button type="button" class="pb-copy" data-copy="' + esc(c) + '">' + t('copy') + '</button>', e = esc(c);
     let k = h.indexOf(e); if (k < 0) return h + b;
     k += e.length; k += h.slice(k).match(/^(?:<\/b>|&quot;|[”」])*/)[0].length;
-    return h.slice(0, k) + b + h.slice(k);
+    const p = h.slice(k).match(/^[.。,，;；:：)）]*/)[0];   // the stop after it stays with the button, never alone on a line
+    return h.slice(0, k) + '<span class="pb-nw">' + b + p + '</span>' + h.slice(k + p.length);
   }
   const noteBox = (n, ol) => '<div class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(n[L()]) + (ol ? '<ol>' + ol[L()].map(x => '<li>' + md(x) + '</li>').join('') + '</ol>' : '') + '</div>';
   function block(s, i) {
@@ -1279,7 +1282,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       ro + (s.h ? '<p class="pb-h">' + md(s.h[L()]) + '</p>' : '') +
       (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(ln => line(s, i, ln)).join('') +
       (s.still ? '<p class="bo-l bo-mute">' + t('still') + '</p>' : '') +
-      (early.has(i) && !done.has(i) ? '<p class="bo-l pb-early" role="status">' + t('early') + (lang === 'zh' ? '' : ' ') + '<button type="button" class="pb-again2" data-again="1">' + t('again') + '</button>' + (lang === 'zh' ? '。' : '.') + '</p>' : '') +
+      ((early.has(i) || ahead.has(i)) && !done.has(i) ? '<p class="bo-l pb-early" role="status">' + t(early.has(i) ? 'early' : 'ahead') + (lang === 'zh' ? '' : ' ') + '<span class="pb-nw"><button type="button" class="pb-again2" data-again="1">' + t('again') + '</button>' + (lang === 'zh' ? '。' : '.') + '</span></p>' : '') +
       (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + ok + '</div>';
   }
   const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
@@ -1354,7 +1357,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     fb();
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); early = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); early = new Set(); ahead = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -1398,7 +1401,16 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       hit(i); return;
     }
     const fits = (s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n));
-    const i = STRICT ? (cur < N && fits(st[cur], cur) ? cur : -1) : st.findIndex((s, k) => fits(s, k) && (!s.simFirst || simDone.has(k))); if (i < 0) return;
+    let i = STRICT ? (cur < N && fits(st[cur], cur) ? cur : -1) : st.findIndex((s, k) => fits(s, k) && (!s.simFirst || simDone.has(k)));
+    if (STRICT && i < 0) {   // withdrawals: a later step's event came early
+      const k = st.findIndex((s, j) => j > cur && fits(s, j)); if (k < 0) return;
+      let c = cur; while (c < k && (st[c].ro || done.has(c))) c++;
+      // only read-only steps (Got it) in between: as if Got it was pressed, and the event goes to that later step
+      if (c === k) { for (let j = cur; j < k; j++) done.add(j); cur = firstOpen(); }
+      if (c !== k || cur !== k) { ahead.add(cur); render(); return; }   // else: say so under the step being done
+      i = k;
+    }
+    if (i < 0) return;
     // withdrawals: the step's CRM action came before its simulation was pressed: it can't tick now; say so under the step
     if (STRICT && st[i].simFirst && !simDone.has(i)) { early.add(i); render(); return; }
     if (st[i].also) {   // a step with two actions ticks only when both have happened (e.g. View, then View full size)
