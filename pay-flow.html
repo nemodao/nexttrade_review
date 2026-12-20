@@ -613,14 +613,6 @@ window.NT_FLOW = {
             '• 收款账户是否仍可使用。',
             '只有从 MT5 扣款成功，订单才会成功。']
         ],
-        how: [
-          ['• Mỗi lớp kiểm không đạt thì app báo ngay và không tạo lệnh. Khách sửa rồi thử lại.',
-            '• Nếu hệ thống gặp lỗi khi trừ tiền MT5, lệnh không thành công, tiền của khách không bị trừ. Khách được báo là có vấn đề hệ thống; back office thấy lý do là lỗi hệ thống.'],
-          ['• If any check fails, the app says so straight away and creates no order. The client fixes it and tries again.',
-            '• If the system hits an error while taking the money from MT5, the order is unsuccessful and the client\'s money is not taken. The client is told there is a system problem; back office sees the reason as a system error.'],
-          ['• 任何一层检查不通过，App 都会立即提示，并且不创建订单。客户修改后再试。',
-            '• 如果系统从 MT5 扣款时出错，订单不成功，客户的钱不会被扣除。客户会被告知系统出现问题；back office 看到的原因是系统错误。']
-        ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI:',
             'Mở Rút tiền, thử 2 trường hợp bị chặn.',
@@ -757,17 +749,6 @@ window.NT_FLOW = {
           ['Khách chỉ rút được về tài khoản nhận tiền đã được back office duyệt. Tài khoản phải đúng tên khách đã KYC.'],
           ['A client can only withdraw to a withdrawal account that back office has approved. The account must be in the name the client used for KYC.'],
           ['客户只能出金到 back office 已审核通过的收款账户。该账户必须与客户 KYC 的姓名一致。']
-        ],
-        how: [
-          ['• Khách thêm tài khoản trên app: tên chủ tài khoản khoá theo KYC, kèm ảnh chứng minh và mã email.',
-            '• Back office xem ảnh, so tên rồi duyệt hoặc từ chối.',
-            '• Bị từ chối thì khách thấy lý do và thêm tài khoản khác.'],
-          ['• The client adds the account in the app: the account holder name is locked to the KYC name, with a proof image and an email code.',
-            '• Back office looks at the image, compares the name, then approves or rejects.',
-            '• If it is rejected, the client sees the reason and adds another account.'],
-          ['• 客户在 App 中添加账户：账户持有人姓名按 KYC 锁定，并附证明图片和邮箱验证码。',
-            '• back office 查看图片、核对姓名，然后通过或拒绝。',
-            '• 被拒绝时，客户会看到原因，并添加其他账户。']
         ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI, chưa có tài khoản nhận nào:',
