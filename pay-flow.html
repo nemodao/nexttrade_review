@@ -25,6 +25,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .fl-arrow { flex: none; display: grid; justify-items: center; gap: 6px; color: #FF8FC7; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
 .fl-arrow svg { width: 44px; height: 24px; }
 /* L3: the red note, always under the phone */
+.fl-redl { width: 100%; max-width: 560px; margin: 0; box-sizing: border-box; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #FF6B70; text-wrap: pretty; }
 .fl-red { width: 100%; max-width: 560px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #2A1215; box-shadow: inset 0 0 0 1px #E5484D; color: #FFD7D9; }
 .fl-red b { display: block; margin-bottom: 6px; font-size: 15px; line-height: 21px; color: #FF6B70; }
 .fl-red ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
@@ -651,6 +652,9 @@ window.NT_FLOW = {
           '请放心：走完所有流程后，你就覆盖了 Withdrawal 中会遇到的 100% 基本情况。',
           '想再试一次这个流程，请重新加载页面。模拟的情况会回到初始状态。']
       ],
+      redL: ['Hiện chưa chốt phương thức rút tiền cụ thể, nên trang này chỉ demo rút tiền qua thẻ ngân hàng nội địa Trung Quốc. Khi có quyết định từ business, sẽ làm thêm flow cho các phương thức rút tiền khác.',
+        'The withdrawal methods aren\'t final yet, so this page only demos withdrawing to a bank card in mainland China. Once the business decides, we\'ll add flows for the other methods.',
+        '提现方式尚未最终确定，本页仅演示提现到中国境内银行卡。业务确定后，我们会补充其他提现方式的流程。'],
       red: null,
       steps: [
         { node: '1', at: 'app', act: 'open_withdraw',
@@ -782,6 +786,9 @@ window.NT_FLOW = {
           '请放心：走完所有流程后，你就覆盖了 Withdrawal 中会遇到的 100% 基本情况。',
           '想再试一次这个流程，请重新加载页面。模拟的情况会回到初始状态。']
       ],
+      redL: ['Hiện chưa chốt phương thức rút tiền cụ thể, nên trang này chỉ demo rút tiền qua thẻ ngân hàng nội địa Trung Quốc. Khi có quyết định từ business, sẽ làm thêm flow cho các phương thức rút tiền khác.',
+        'The withdrawal methods aren\'t final yet, so this page only demos withdrawing to a bank card in mainland China. Once the business decides, we\'ll add flows for the other methods.',
+        '提现方式尚未最终确定，本页仅演示提现到中国境内银行卡。业务确定后，我们会补充其他提现方式的流程。'],
       red: null,
       steps: [
         { node: '1', at: 'app', act: 'wd_blocked',
@@ -938,8 +945,10 @@ window.NT_FLOW = {
     const red = FL.red ? '<div class="fl-red" role="note"><b>' + md(x(FL.red.h)) + '</b><ul>' + x(FL.red.items).map(s => '<li>' + md(s).replace(/<b>/g, '<strong>').replace(/<\/b>/g, '</strong>') + '</li>').join('') + '</ul></div>' : '';
     const kt = allDone() ? '<div class="fl-kt" id="fl-kt" role="status"><h2><i>✓</i>' + esc(t('ktH')) + '</h2>' + x(FL.kt).map(s => '<p>' + md(s) + '</p>').join('') +
       '<div class="fl-kt-acts">' + ((W ? CANVAS_W : CANVAS) ? '<a class="fl-kt-btn" id="fl-canvas" href="' + (W ? CANVAS_W : CANVAS) + '#page-' + lang + '" target="_top">' + esc(t('canvas')) + '</a>' : '') + '<button type="button" class="is-2" id="fl-again">' + esc(x(X.again)) + '</button></div></div>' : '';
-    $('fl-notes').innerHTML = red + kt;
-    $('fl-notes').style.display = red || kt ? 'contents' : 'none';
+    // one red line under the phone (Withdrawal: only one method is shown for now)
+    const redL = FL.redL ? '<p class="fl-redl" role="note">' + md(x(FL.redL)) + '</p>' : '';
+    $('fl-notes').innerHTML = redL + red + kt;
+    $('fl-notes').style.display = redL || red || kt ? 'contents' : 'none';
   }
   // the phones shrink so the phone and the boxes under it fit the window (desktop); narrow screens: rv_fit's zoom
   function fit() {
