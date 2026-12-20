@@ -176,6 +176,28 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-mt5 .pb-tw { background: #FFFFFF; border: 1px solid #E2E8F0; }
 .pb-mt5 th { color: #475569; border-bottom: 1px solid #E2E8F0; }
 .pb-mt5 td { border-top: 1px solid #F1F5F9; }
+/* the withdrawal flows: outgoing transfers on the company bank statement (a returned one in red), and the client's phone ("View as the client") */
+.pb-dr { color: #0F172A; }
+.pb-ok2 { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #DCFCE7; color: #166534; white-space: nowrap; }
+.pb-ret { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #FEE2E2; color: #991B1B; white-space: nowrap; }
+.pb-win .pb-copy { color: #0369A1; background: #E0F2FE; }
+.pb-win .pb-copy:hover { background: #BAE6FD; color: #0C4A6E; }
+.pb-win .pb-copy.is-ok { color: #166534; background: #DCFCE7; }
+.pb-phone { align-items: center; padding: 16px 20px; background: rgba(16, 16, 18, .92); }
+.pb-phw { display: grid; gap: 10px; justify-items: center; }
+.pb-phbar { display: flex; align-items: center; gap: 10px; color: #fff; }
+.pb-phbar b { font-size: 15px; font-weight: 700; }
+.pb-phbar em { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, .14); color: #E2E8F0; }
+.pb-phone .pb-x { margin-left: 8px; background: rgba(255, 255, 255, .14); color: #fff; }
+.pb-phone .pb-x:hover { background: rgba(255, 255, 255, .24); }
+.pb-phbox { position: relative; overflow: hidden; }
+.pb-phbox iframe { position: absolute; left: 0; top: 0; width: 426px; height: 898px; border: 0; background: transparent; transform-origin: 0 0; pointer-events: none; }
+.pb-phone .pb-foot { margin: 0; color: #A1A1AA; }
+.bo-cust { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.bo-cust button { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #A5E8F2; background: #164B55; border: 0; box-shadow: inset 0 0 0 1px #2A7584; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.bo-cust button:hover { background: #1F6170; color: #fff; }
+.bo-cust svg { width: 15px; height: 15px; flex: none; }
+.bo-sim-ok { color: #8FE3B0; font-weight: 600; }
 </style>
 </head><body>
 <header class="bz-top">
@@ -701,18 +723,375 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     }
   };
 })();
+
+// Withdrawal back office guide (pay-bo-guide.html?case=r3 … r7): how Payment staff handle each withdrawal flow in the back office.
+// Same shape as pay_bo_data.js (read its header), plus: sec 'wd' (titles and canvas of the withdrawal flows), order = the panel link
+// of this case's records, intro.how = the "How to handle it" card ([vi, en, zh] lists; an array inside = a sub-list of the item
+// before it; howOl = numbered), and on a step: simFirst = its act only counts once its Simulate button has been pressed;
+// snD = the line shown under the Simulate button once it has been pressed; cust = the "View as the client" phone screen
+// (pay.html?biz=1&… with these parameters), shown by a ['cust', vi, en, zh] line; it ticks nothing.
+// This page's own simulations: wbank (the company bank statement, outgoing transfers), bank_returned (adds the returned transfer
+// to it and opens it), fixed (the product team fixed the fault: a line in the guide column only).
+(() => {
+  const P = window.NT_PBO;
+  const END_H = ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'];
+  const SURE = ['Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Withdrawal.',
+    'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Withdrawal.',
+    '请放心，走完所有流程后，你就覆盖了 Withdrawal 中会遇到的 100% 基本情况。'];
+  const RELOAD = ['Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.',
+    'To try this flow again, reload the page. The simulations go back to the start.',
+    '想重新体验这个流程，请刷新页面。模拟情况会恢复到初始状态。'];
+  const end = (vi, en, zh) => ({ h: END_H, p: [vi.concat(SURE[0], RELOAD[0]), en.concat(SURE[1], RELOAD[1]), zh.concat(SURE[2], RELOAD[2])] });
+  const ST = ['Bạn đóng vai Payment staff:', 'You play Payment staff:', '你扮演 Payment staff：'];
+  const view = (id, who, amt, st) => ['click',
+    '[[View]] ở dòng [[' + id + ']] (' + who + ', [[' + amt + ' USD]], ' + st + ').',
+    '[[View]] on the row [[' + id + ']] (' + who + ', [[' + amt + ' USD]], ' + st + ').',
+    '[[' + id + ']] 这一行（' + who + '，[[' + amt + ' USD]]，' + st + '）的 [[View]]。'];
+  const STAYS = ['Panel ở lại và tải lại.', 'The panel stays and reloads.', '面板保持打开并重新加载。'];
+  const WL = '#/payments/withdrawals?demo=1', WO = '#/payments/withdrawals/{id}?demo=1';
+  const W = n => 'W20261219000' + n;
+  const GO = { wst: '', amt: '', from: '', to: '' };
+  const cust = o => Object.assign({}, GO, o);
+  const CUST_DONE = ['cust', 'màn [[Withdrawal completed]].', 'the [[Withdrawal completed]] screen.', '[[Withdrawal completed]] 页面。'];
+
+  // the company bank statement, outgoing transfers (flow R6): [Date, Reference, Description, Beneficiary, Status, Debit (USD), returned?]
+  // the returned transfer shows only once "the bank returned the transfer" has been simulated
+  P.wbank = [
+    ['19 Dec 2026, 10:42', 'BNK-20261219-8841', 'SWIFT · HSBC ••••5530', 'GUO NA', 'Completed', '800.00'],
+    ['19 Dec 2026, 11:05', 'BNK-20261219-8867', 'SWIFT · Bank of China (Hong Kong) ••••2097', 'TANG JIE', 'Returned · Account closed', '600.00', 1],
+    ['18 Dec 2026, 16:20', 'BNK-20261218-8790', 'SWIFT · Standard Chartered ••••1186', 'LAM KA WAI', 'Completed', '1,200.00']
+  ];
+
+  Object.assign(P.cases, {
+    r3: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, mỗi tài khoản nhận tiền chỉ cần duyệt một lần. Sau đó khách rút về tài khoản đó không phải duyệt lại, trừ khi KYC đổi họ tên.', 'Luồng này giúp bạn biết cách so tên để Approve, Reject, và duyệt lại.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R4, để xem cách xử lý lệnh rút không thành công.'],
+        ['In real life, each withdrawal account only needs to be reviewed once. After that, the client withdraws to it without another review, unless their KYC name changes.', 'This flow shows you how to compare names to Approve, Reject, and review again.', 'Next, go back to the Canvas and carry on with flow R4, to see how to handle an unsuccessful withdrawal.'],
+        ['实际上，每个收款账户只需审核一次。之后客户提现到该账户无需再次审核，除非 KYC 姓名变更。', '这个流程让你了解如何核对姓名来 Approve、Reject 和重新审核。', '接下来，请返回 Canvas，继续流程 R4，看看如何处理不成功的提现订单。']),
+      name: ['Luồng R3 · Duyệt tài khoản nhận tiền', 'Flow R3 · Review withdrawal accounts', '流程 R3 · 审核收款账户'],
+      nodes: ['Node 23 · 24 · 25', 'Node 23 · 24 · 25', 'Node 23 · 24 · 25'],
+      sub: 'WM-3105',
+      list: '#/payments/withdrawal-methods?demo=1&view=pending',
+      order: '#/payments/withdrawal-methods/{id}?demo=1',
+      intro: {
+        sit: [
+          ['Khách thêm tài khoản nhận tiền trên app. Tài khoản đó chưa dùng để rút được cho tới khi back office duyệt.', 'Việc cần kiểm là: tài khoản có đúng là của khách không. Tức là tên trên ảnh chứng minh phải khớp tên KYC.', 'Ngoài ra, khi KYC của khách đổi họ tên, các tài khoản mang tên cũ phải duyệt lại.'],
+          ['The client adds a withdrawal account in the app. It can\'t be used for withdrawals until the back office approves it.', 'What you check: is the account really the client\'s? That is, the name on the proof must match the KYC name.', 'Also, when the client\'s KYC name changes, the accounts in the old name must be reviewed again.'],
+          ['客户在 app 中添加收款账户。在 back office 批准之前，该账户不能用于提现。', '需要核对的是：账户是否确实属于客户本人。也就是说，证明图片上的姓名必须与 KYC 姓名一致。', '此外，当客户的 KYC 姓名变更时，使用旧姓名的账户必须重新审核。']
+        ],
+        how: [
+          ['Bạn mở tài khoản ở [[Withdrawal methods]] › [[Pending]], xem ảnh, so tên KYC.', 'Khớp thì Approve. Không khớp thì Reject kèm lý do; khách nhận email và thêm tài khoản khác.', 'Tài khoản phải duyệt lại nằm ở [[Re-review]]. Trong lúc chờ duyệt lại, khách không rút về tài khoản đó được.'],
+          ['You open the account under [[Withdrawal methods]] › [[Pending]], look at the proof and compare it with the KYC name.', 'If they match, Approve. If not, Reject with a reason; the client gets an email and adds another account.', 'Accounts to review again sit under [[Re-review]]. While they wait, the client can\'t withdraw to them.'],
+          ['你在 [[Withdrawal methods]] › [[Pending]] 中打开账户，查看证明图片，与 KYC 姓名核对。', '一致就 Approve。不一致就 Reject 并填写原因；客户会收到邮件，并添加其他账户。', '需要重新审核的账户在 [[Re-review]] 中。等待重新审核期间，客户不能提现到该账户。']
+        ],
+        do: [
+          ST.slice(0, 1).concat('Approve tài khoản của 赵强 · ZHAO QIANG.', 'Reject tài khoản của 马玲 · MA LING vì tên không khớp.', 'Duyệt lại tài khoản của GAO FANG sau khi KYC đổi tên.'),
+          ST.slice(1, 2).concat('Approve the account of 赵强 · ZHAO QIANG.', 'Reject the account of 马玲 · MA LING because the name doesn\'t match.', 'Review the account of GAO FANG again after the KYC name change.'),
+          ST.slice(2).concat('Approve 赵强 · ZHAO QIANG 的账户。', '因姓名不一致，Reject 马玲 · MA LING 的账户。', 'KYC 改名后，重新审核 GAO FANG 的账户。')
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '23', act: 'account_approve', id: 'WM-3105', l: [
+          ['see', '[[Withdrawal methods]] › [[Pending]].', '[[Withdrawal methods]] › [[Pending]].', '[[Withdrawal methods]] › [[Pending]]。'],
+          ['click', '[[View]] ở dòng [[赵强 · ZHAO QIANG]] (UnionPay · ICBC ****3105).', '[[View]] on the row [[赵强 · ZHAO QIANG]] (UnionPay · ICBC ****3105).', '[[赵强 · ZHAO QIANG]] 这一行（UnionPay · ICBC ****3105）的 [[View]]。'],
+          ['res', 'panel mở, ảnh chứng minh ở trên cùng.', 'the panel opens, with the proof at the top.', '面板打开，证明图片在最上方。'],
+          ['do', 'so tên trên ảnh thẻ ([[ZHAO QIANG]]) với tên KYC ([[赵强 · ZHAO QIANG]]). Khớp.', 'compare the name on the card photo ([[ZHAO QIANG]]) with the KYC name ([[赵强 · ZHAO QIANG]]). They match.', '核对银行卡照片上的姓名（[[ZHAO QIANG]]）与 KYC 姓名（[[赵强 · ZHAO QIANG]]）。一致。'],
+          ['click', '[[Approve]], tick [[I agree to approve this account.]], [[Confirm]].', '[[Approve]], tick [[I agree to approve this account.]], [[Confirm]].', '[[Approve]]，勾选 [[I agree to approve this account.]]，[[Confirm]]。'],
+          ['res', 'tài khoản thành [[Approved]]. Panel ở lại và tải lại. Khách nhận email và từ giờ rút được về tài khoản này.', 'the account becomes [[Approved]]. The panel stays and reloads. The client gets an email and can now withdraw to this account.', '账户变为 [[Approved]]。面板保持打开并重新加载。客户收到邮件，从现在起可以提现到该账户。']] },
+        { at: 'bo', node: '24', act: 'account_reject', id: 'WM-7720', l: [
+          ['click', '[[View]] ở dòng [[马玲 · MA LING]] (Alipay ****7720). Dòng này có cờ [[Name differs from KYC]].', '[[View]] on the row [[马玲 · MA LING]] (Alipay ****7720). This row has the flag [[Name differs from KYC]].', '[[马玲 · MA LING]] 这一行（Alipay ****7720）的 [[View]]。这一行带有 [[Name differs from KYC]] 标记。'],
+          ['do', 'ảnh Alipay ghi [[马林 (MA LIN)]], tên KYC là [[马玲 · MA LING]]. Không khớp.', 'the Alipay screenshot shows [[马林 (MA LIN)]], the KYC name is [[马玲 · MA LING]]. They don\'t match.', 'Alipay 截图上的姓名是 [[马林 (MA LIN)]]，KYC 姓名是 [[马玲 · MA LING]]。不一致。'],
+          ['click', '[[Reject]]. Chọn lý do [[Name doesn\'t match KYC]], ghi chú cho khách: "Please add an account in your own name." Tick, rồi [[Confirm]].', '[[Reject]]. Choose the reason [[Name doesn\'t match KYC]], note to the client: "Please add an account in your own name." Tick the box, then [[Confirm]].', '[[Reject]]。选择原因 [[Name doesn\'t match KYC]]，给客户的备注："Please add an account in your own name."。勾选，然后 [[Confirm]]。', 'Please add an account in your own name.'],
+          ['res', 'tài khoản thành [[Rejected]]. Khách nhận email kèm lý do và thêm tài khoản khác trên app.', 'the account becomes [[Rejected]]. The client gets an email with the reason and adds another account in the app.', '账户变为 [[Rejected]]。客户收到附有原因的邮件，并在 app 中添加其他账户。']] },
+        { at: 'bo', node: '25', sim: { a: 'kyc_name_changed', id: 'WM-4418' }, simKeep: 1, simFirst: 1, act: 'rereview_open', id: 'WM-4418',
+          s: ['KYC đổi họ tên', 'the KYC name changes', 'KYC 姓名变更'],
+          sn: ['Tài khoản CCB ****4418 của GAO FANG chuyển sang Re-review ở back office bên phải.', 'GAO FANG\'s CCB ****4418 account moves to Re-review in the back office on the right.', '右侧 back office 中，GAO FANG 的 CCB ****4418 账户转为 Re-review。'], l: [
+          ['', 'Giả sử khách GAO FANG (100359) vừa được duyệt đổi họ tên trong KYC, từ GAO FANG thành [[高雨芳 · GAO YUFANG]].', 'Suppose the client GAO FANG (100359) has just had a KYC name change approved, from GAO FANG to [[高雨芳 · GAO YUFANG]].', '假设客户 GAO FANG（100359）的 KYC 改名刚刚获批，从 GAO FANG 改为 [[高雨芳 · GAO YUFANG]]。'],
+          ['sim'],
+          ['res', 'tài khoản [[CCB ****4418]] của khách này chuyển sang [[Re-review]], có cờ [[Re-review]]. Khách tạm không rút được về tài khoản này.', 'this client\'s account [[CCB ****4418]] moves to [[Re-review]], with the [[Re-review]] flag. For now the client can\'t withdraw to this account.', '该客户的账户 [[CCB ****4418]] 转为 [[Re-review]]，带有 [[Re-review]] 标记。客户暂时不能提现到该账户。'],
+          ['click', '[[Withdrawal methods]] › [[Re-review]], rồi [[View]] ở dòng [[高雨芳 · GAO YUFANG]] (CCB ****4418). Bảng hiện tên KYC mới.', '[[Withdrawal methods]] › [[Re-review]], then [[View]] on the row [[高雨芳 · GAO YUFANG]] (CCB ****4418). The table shows the new KYC name.', '[[Withdrawal methods]] › [[Re-review]]，然后点击 [[高雨芳 · GAO YUFANG]] 这一行（CCB ****4418）的 [[View]]。表格显示新的 KYC 姓名。'],
+          ['see', 'ảnh cũ ghi GAO FANG, không khớp tên KYC mới. Cần ảnh mới.', 'the old photo shows GAO FANG, which doesn\'t match the new KYC name. A new photo is needed.', '旧照片上是 GAO FANG，与新的 KYC 姓名不一致。需要新照片。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và mở tài khoản ở [[Re-review]].', 'This step ticks only once you\'ve pressed the simulation and opened the account under [[Re-review]].', '只有在你点击了模拟按钮，并在 [[Re-review]] 中打开该账户后，这一步才会勾选。']] },
+        { at: 'bo', node: '25 → 23', sim: { a: 'new_proof_uploaded', id: 'WM-4418' }, simKeep: 1, simFirst: 1, act: 'account_approve', id: 'WM-4418',
+          s: ['khách đã tải ảnh mới', 'the client uploaded a new photo', '客户已上传新照片'],
+          sn: ['Tài khoản CCB ****4418 có ảnh thẻ mới ghi GAO YUFANG, nút Approve và Reject bật.', 'The CCB ****4418 account gets a new card photo showing GAO YUFANG, and the Approve and Reject buttons turn on.', 'CCB ****4418 账户有了写着 GAO YUFANG 的新银行卡照片，Approve 和 Reject 按钮变为可用。'], l: [
+          ['', 'Giả sử khách đã tải ảnh thẻ mới, ghi [[GAO YUFANG]].', 'Suppose the client has uploaded a new card photo showing [[GAO YUFANG]].', '假设客户已上传新的银行卡照片，上面写着 [[GAO YUFANG]]。'],
+          ['sim'],
+          ['res', 'panel hiện ảnh mới.', 'the panel shows the new photo.', '面板显示新照片。'],
+          ['do', 'so tên trên ảnh mới với tên KYC mới. Khớp.', 'compare the name on the new photo with the new KYC name. They match.', '核对新照片上的姓名与新的 KYC 姓名。一致。'],
+          ['click', '[[Approve]], tick, [[Confirm]].', '[[Approve]], tick the box, [[Confirm]].', '[[Approve]]，勾选，[[Confirm]]。'],
+          ['res', 'tài khoản về [[Approved]]. Khách rút được về tài khoản này như cũ.', 'the account goes back to [[Approved]]. The client can withdraw to it as before.', '账户恢复为 [[Approved]]。客户可以像以前一样提现到该账户。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập ảnh mới rồi Approve.', 'This step ticks only once you\'ve simulated the new photo and then approved.', '只有在你模拟了新照片并 Approve 后，这一步才会勾选。']] }
+      ]
+    },
+
+    r4: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, một sự cố MT5 có thể làm nhiều lệnh không thành công cùng lúc. Bạn báo đội sản phẩm một lần cho cả sự cố.', 'Luồng này giúp bạn biết lệnh không thành công không cần hoàn tiền, chỉ cần báo lỗi và báo khách thử lại.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R5, để xem lệnh được duyệt tự động.'],
+        ['In real life, one MT5 fault can make many orders unsuccessful at once. You tell the product team once for the whole fault.', 'This flow shows you that an unsuccessful order needs no refund: you only report the fault and tell the client to try again.', 'Next, go back to the Canvas and carry on with flow R5, to see orders approved automatically.'],
+        ['实际上，一次 MT5 故障可能让多笔订单同时不成功。你只需就整个故障通知产品团队一次。', '这个流程让你了解，不成功的订单无需退款，只需报告故障并通知客户重试。', '接下来，请返回 Canvas，继续流程 R5，看看自动审核的订单。']),
+      name: ['Luồng R4 · Lệnh không thành công do lỗi hệ thống', 'Flow R4 · An unsuccessful order after a system error', '流程 R4 · 因系统错误而不成功的订单'],
+      nodes: ['Node 6 → 7 → 8', 'Node 6 → 7 → 8', 'Node 6 → 7 → 8'],
+      sub: W('101'),
+      list: '#/payments/withdrawals?demo=1&view=unsuccessful',
+      order: WO,
+      intro: {
+        sit: [
+          ['Khách gửi lệnh rút, nhưng hệ thống gặp lỗi khi trừ tiền trong MT5.', 'Tiền của khách [[không bị trừ]], nên không có gì phải hoàn hay chuyển. Lệnh chỉ được ghi lại với trạng thái không thành công, lý do lỗi hệ thống.'],
+          ['The client sends a withdrawal order, but the system hits an error while debiting MT5.', 'The client\'s money [[is not debited]], so there\'s nothing to refund or pay out. The order is only recorded as unsuccessful, with a system error as the reason.'],
+          ['客户提交了提现订单，但系统在 MT5 扣款时出错。', '客户的钱[[没有被扣]]，所以没有需要退还或支付的款项。订单只会被记录为不成功，原因是系统错误。']
+        ],
+        how: [
+          ['Bạn không cần xử lý gì thêm với lệnh này.', 'Việc của bạn là báo đội sản phẩm để sửa lỗi.', 'Sửa xong, bạn đánh dấu lệnh đã xử lý, rồi báo khách thử lại.'],
+          ['You don\'t need to do anything more with this order.', 'Your job is to tell the product team so they fix the fault.', 'Once it\'s fixed, you mark the order as resolved, then tell the client to try again.'],
+          ['你无需对这笔订单做任何额外处理。', '你的工作是通知产品团队修复故障。', '修复后，你将订单标记为已处理，然后通知客户重试。']
+        ],
+        do: [
+          ['Bạn đóng vai Payment staff, với khách mẫu Hui XU:', 'Tìm lệnh không thành công, đọc lý do.', 'Báo đội sản phẩm.', 'Khi đội sản phẩm sửa xong, đánh dấu Resolved và báo khách thử lại.'],
+          ['You play Payment staff, with the sample client Hui XU:', 'Find the unsuccessful order and read the reason.', 'Tell the product team.', 'When the product team has fixed it, mark it Resolved and tell the client to try again.'],
+          ['你扮演 Payment staff，示例客户为 Hui XU：', '找到不成功的订单，阅读原因。', '通知产品团队。', '产品团队修复后，标记为 Resolved，并通知客户重试。']
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '6 → 7', act: 'open_case', id: W('101'), l: [
+          ['', 'Khách Hui XU gửi lệnh rút (node 6), nhưng hệ thống lỗi khi trừ tiền MT5 (node 7).', 'The client Hui XU sends a withdrawal order (node 6), but the system fails while debiting MT5 (node 7).', '客户 Hui XU 提交了提现订单（node 6），但系统在 MT5 扣款时出错（node 7）。'],
+          ['see', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]]。'],
+          view(W('101'), 'Hui XU', '300.00', '[[Unsuccessful]]'),
+          ['res', 'panel mở. Lý do ở trên cùng: "System error: MT5 debit failed. No money was taken." [[Approval]] ghi "—", vì lệnh chưa từng vào bước duyệt.', 'the panel opens. The reason is at the top: "System error: MT5 debit failed. No money was taken." [[Approval]] shows "—", because the order never reached review.', '面板打开。原因在最上方："System error: MT5 debit failed. No money was taken."。[[Approval]] 显示 "—"，因为订单从未进入审核。']] },
+        { at: 'bo', node: '8', ro: 1, l: [
+          ['', 'Trên thực tế, bạn gửi cho đội sản phẩm mã lệnh [[' + W('101') + ']] và câu lỗi, để họ tìm và sửa vấn đề.', 'In real life, you send the product team the order number [[' + W('101') + ']] and the error, so they can find and fix the problem.', '实际上，你会把订单号 [[' + W('101') + ']] 和错误信息发给产品团队，让他们查找并修复问题。', W('101')],
+          ['', 'Khách đã thấy màn [[Withdrawal unsuccessful]] trên app: tiền không bị trừ, khách được mời liên hệ đội hỗ trợ.', 'The client has seen the [[Withdrawal unsuccessful]] screen in the app: no money was debited, and they\'re asked to contact the support team.', '客户已在 app 中看到 [[Withdrawal unsuccessful]] 页面：钱没有被扣，并被邀请联系客服团队。']] },
+        { at: 'bo', node: '8', sim: { a: 'fixed' }, simKeep: 1, simFirst: 1, act: 'resolved', id: W('101'),
+          s: ['đội sản phẩm đã sửa xong', 'the product team has fixed it', '产品团队已修复'],
+          sn: ['Một dòng xác nhận hiện ngay dưới nút này.', 'A confirmation line shows right under this button.', '此按钮下方会显示一行确认信息。'],
+          snD: 'Product team: fixed.', l: [
+          ['', 'Giả sử đội sản phẩm báo đã sửa xong lỗi.', 'Suppose the product team reports that the fault is fixed.', '假设产品团队报告故障已修复。'],
+          ['sim'],
+          ['click', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]]，勾选 [[I agree to mark this withdrawal as resolved.]]，[[Confirm]]。'],
+          ['res', 'lệnh thành [[Resolved]]. Panel ở lại và tải lại, kèm dòng nhắc: "Resolved. Tell this client they can try again."', 'the order becomes [[Resolved]]. The panel stays and reloads, with the reminder: "Resolved. Tell this client they can try again."', '订单变为 [[Resolved]]。面板保持打开并重新加载，并显示提示："Resolved. Tell this client they can try again."。'],
+          ['', 'Trên thực tế, bạn liên hệ Hui XU để báo khách thử rút lại. Hệ thống không tự gửi email.', 'In real life, you contact Hui XU to tell them to try the withdrawal again. The system doesn\'t send an email on its own.', '实际上，你需要联系 Hui XU，告诉客户可以重新提现。系统不会自动发送邮件。']] }
+      ]
+    },
+
+    r5: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, lệnh đi làn tự động và đạt luật thì xong mà không ai phải làm gì. Bạn chỉ phải xử lý khi lệnh rơi vào Incident.', 'Luồng này giúp bạn biết khi nào lệnh đi làn tự động, và xử lý Incident thế nào.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R6, để duyệt tay một lệnh.'],
+        ['In real life, an order in the automatic lane that passes the rules is done without anyone doing anything. You only step in when an order falls into Incident.', 'This flow shows you when an order goes through the automatic lane, and how to handle an Incident.', 'Next, go back to the Canvas and carry on with flow R6, to review an order by hand.'],
+        ['实际上，走自动通道并符合规则的订单，无需任何人操作就会完成。只有订单进入 Incident 时你才需要处理。', '这个流程让你了解订单何时走自动通道，以及如何处理 Incident。', '接下来，请返回 Canvas，继续流程 R6，人工审核一笔订单。']),
+      name: ['Luồng R5 · Duyệt tự động, chi qua PSP', 'Flow R5 · Automatic approval, paid out through the PSP', '流程 R5 · 自动审核，通过 PSP 出款'],
+      nodes: ['Node 9 → 11.1 → 13 → 14 / 18 → 19 → 20, và 11.1 → 10', 'Node 9 → 11.1 → 13 → 14 / 18 → 19 → 20, and 11.1 → 10', 'Node 9 → 11.1 → 13 → 14 / 18 → 19 → 20，以及 11.1 → 10'],
+      sub: W('111'),
+      list: '#/payments/withdrawals?demo=1&view=all',
+      order: WO,
+      intro: {
+        sit: [
+          ['Khi [[Auto-approval]] đang bật VÀ phương thức rút có API chuyển tiền tự động (ví dụ thẻ UnionPay qua Pass to Pay), hệ thống tự kiểm luật duyệt:', ['Đạt luật: hệ thống tự duyệt và gửi lệnh chuyển tiền sang PSP ngay. Không ai phải bấm gì.', 'Không đạt luật: lệnh vào hàng chờ duyệt tay.'], 'Nếu PSP báo chuyển lỗi, hệ thống không tự thử lại. Lệnh chuyển sang [[Incident]] để người xử lý.'],
+          ['When [[Auto-approval]] is on AND the withdrawal method has an automatic payout API (for example a UnionPay card through Pass to Pay), the system checks the approval rules on its own:', ['Passes the rules: the system approves and sends the payout to the PSP straight away. Nobody has to click anything.', 'Fails the rules: the order goes to the manual review queue.'], 'If the PSP reports a failed payout, the system doesn\'t retry on its own. The order moves to [[Incident]] for a person to handle.'],
+          ['当 [[Auto-approval]] 开启，并且提现方式有自动出款 API（例如通过 Pass to Pay 的 UnionPay 银行卡）时，系统会自动检查审核规则：', ['符合规则：系统自动批准，并立即把出款指令发给 PSP。无需任何人点击。', '不符合规则：订单进入人工审核队列。'], '如果 PSP 报告出款失败，系统不会自动重试。订单转为 [[Incident]]，由人来处理。']
+        ],
+        how: [
+          ['Lệnh thành công: bạn chỉ cần xem, không phải làm gì.', 'Lệnh Incident: bạn hỏi PSP hoặc ngân hàng để tìm cách chi.', ['Chi được: ghi kết quả.', 'Không chi được: hoàn tiền về MT5.'], 'Khách không thấy chữ Incident. App vẫn hiện "Withdrawal under review" cho tới khi xong.'],
+          ['A successful order: you only look, there\'s nothing to do.', 'An Incident order: you ask the PSP or the bank to find a way to pay out.', ['Paid out: record the result.', 'Can\'t pay out: refund to MT5.'], 'The client never sees the word Incident. The app keeps showing "Withdrawal under review" until it\'s done.'],
+          ['成功的订单：你只需查看，无需操作。', 'Incident 订单：你询问 PSP 或银行，寻找出款办法。', ['出款成功：记录结果。', '无法出款：退回 MT5。'], '客户看不到 Incident 字样。app 会一直显示 "Withdrawal under review"，直到处理完毕。']
+        ],
+        do: [
+          ST.slice(0, 1).concat('Xem vì sao lệnh đi làn tự động.', 'Xem lệnh của Bo YANG đã chi xong.', 'Xem lệnh của Min HE bị PSP báo lỗi, sang Incident, rồi ghi kết quả sau khi chi lại.', 'Xem lệnh của Tao LUO không đạt luật, phải chờ duyệt tay.'),
+          ST.slice(1, 2).concat('See why an order goes through the automatic lane.', 'See Bo YANG\'s order, already paid out.', 'See Min HE\'s order fail at the PSP, move to Incident, then record the result after paying out again.', 'See Tao LUO\'s order fail the rules and wait for manual review.'),
+          ST.slice(2).concat('了解订单为什么走自动通道。', '查看 Bo YANG 已出款完成的订单。', '查看 Min HE 的订单被 PSP 报告失败、转为 Incident，然后在重新出款后记录结果。', '查看 Tao LUO 的订单不符合规则，需要等待人工审核。')
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '9', ro: 1, l: [
+          ['', 'Khi khách gửi lệnh, hệ thống hỏi 2 câu:', 'When the client sends an order, the system asks 2 questions:', '客户提交订单时，系统会问 2 个问题：'],
+          ['ul', ['[[Auto-approval]] trong Payment settings có đang bật không?', 'Phương thức rút có [[Payout API]] không?'], ['Is [[Auto-approval]] on in Payment settings?', 'Does the withdrawal method have a [[Payout API]]?'], ['Payment settings 中的 [[Auto-approval]] 是否开启？', '提现方式是否有 [[Payout API]]？']],
+          ['', 'Cả 2 đều có thì lệnh đi làn tự động (chấm 11.1). Thiếu một trong 2 thì lệnh vào hàng chờ duyệt tay.', 'If both are yes, the order goes through the automatic lane (point 11.1). If either is missing, the order goes to the manual review queue.', '两者都满足，订单走自动通道（11.1 点）。缺少其中之一，订单进入人工审核队列。'],
+          ['', 'Trong luồng này, Auto-approval đang bật và thẻ UnionPay qua Pass to Pay có Payout API.', 'In this flow, Auto-approval is on and the UnionPay card through Pass to Pay has a Payout API.', '在这个流程中，Auto-approval 已开启，且通过 Pass to Pay 的 UnionPay 银行卡有 Payout API。']] },
+        { at: 'bo', node: '11.1 → 13 → 14', act: 'open_case', id: W('111'), cust: cust({ wst: 'completed', amt: '200', from: 'Real 8800367', to: 'CMB •••• 2240', ord: W('111') }), l: [
+          ['see', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]]。'],
+          view(W('111'), 'Bo YANG', '200.00', '[[Executed]]'),
+          ['see', '[[Auto-approved]]: [[Yes]]. Hệ thống đã kiểm 3 luật duyệt và đạt cả 3:', '[[Auto-approved]]: [[Yes]]. The system checked the 3 approval rules and all 3 passed:', '[[Auto-approved]]：[[Yes]]。系统检查了 3 条审核规则，全部通过：'],
+          ['ol', ['Dưới 10.000 CNY.', 'Không phải nạp rồi rút ngay.', 'Không vướng luật khác.'], ['Under 10,000 CNY.', 'Not a deposit followed straight away by a withdrawal.', 'No other rule hit.'], ['低于 10,000 CNY。', '不是入金后立即提现。', '没有触发其他规则。']],
+          ['ul',
+            ['Hệ thống đã gửi lệnh sang Pass to Pay. Pass to Pay báo chuyển thành công.', '[[Partner transaction ID]]: [[PTP-WD-73001]].'],
+            ['The system sent the payout to Pass to Pay. Pass to Pay reports the transfer succeeded.', '[[Partner transaction ID]]: [[PTP-WD-73001]].'],
+            ['系统已将出款指令发给 Pass to Pay。Pass to Pay 报告转账成功。', '[[Partner transaction ID]]：[[PTP-WD-73001]]。']],
+          ['res', 'Bo YANG đã nhận email báo tiền đã chuyển.', 'Bo YANG has had an email saying the money was sent.', 'Bo YANG 已收到资金已转出的邮件。'],
+          CUST_DONE] },
+        { at: 'bo', node: '13 → 18', sim: { a: 'psp_payout_failed', id: W('112') }, act: 'incident', id: W('112'), simFirst: 1,
+          cust: cust({ wst: 'under_review', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }),
+          s: ['PSP báo chuyển lỗi', 'the PSP reports a failed payout', 'PSP 报告出款失败'],
+          sn: ['Lệnh ' + W('112') + ' của Min HE thành Incident ở back office bên phải.', 'Min HE\'s order ' + W('112') + ' becomes Incident in the back office on the right.', '右侧 back office 中，Min HE 的订单 ' + W('112') + ' 变为 Incident。'], l: [
+          view(W('112'), 'Min HE', '400.00', '[[Processing]]'),
+          ['see', 'hệ thống đã tự duyệt và đã gửi lệnh sang Pass to Pay, đang chờ kết quả. Không có nút nào.', 'the system approved it on its own and sent the payout to Pass to Pay, and is waiting for the result. There are no buttons.', '系统已自动批准，并已将出款指令发给 Pass to Pay，正在等待结果。没有任何按钮。'],
+          ['', 'Giả sử Pass to Pay báo chuyển lỗi.', 'Suppose Pass to Pay reports that the payout failed.', '假设 Pass to Pay 报告出款失败。'],
+          ['sim'],
+          ['res', 'lệnh thành [[Incident]], có cờ đỏ ưu tiên cao. Lý do do hệ thống ghi: "Auto-approved, but the PSP payout failed: insufficient payout balance at PSP." Hệ thống không tự chuyển lại.', 'the order becomes [[Incident]], with a red high-priority flag. The reason the system records: "Auto-approved, but the PSP payout failed: insufficient payout balance at PSP." The system doesn\'t pay out again on its own.', '订单变为 [[Incident]]，带红色高优先级标记。系统记录的原因："Auto-approved, but the PSP payout failed: insufficient payout balance at PSP."。系统不会自动重新出款。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và lệnh đã thành [[Incident]].', 'This step ticks only once you\'ve pressed the simulation and the order has become [[Incident]].', '只有在你点击了模拟按钮且订单已变为 [[Incident]] 后，这一步才会勾选。'],
+          ['cust', 'màn [[Withdrawal under review]]. Min HE không biết lệnh đang Incident.', 'the [[Withdrawal under review]] screen. Min HE doesn\'t know the order is in Incident.', '[[Withdrawal under review]] 页面。Min HE 不知道订单处于 Incident。']] },
+        { at: 'bo', node: '19', ro: 1, l: [
+          ['', 'Lệnh Incident nằm ở [[Withdrawals]] › [[Incident]], trên cùng.', 'Incident orders sit under [[Withdrawals]] › [[Incident]], at the top.', 'Incident 订单在 [[Withdrawals]] › [[Incident]] 中，排在最上方。'],
+          ['', 'Trên thực tế, bạn liên hệ Pass to Pay để hỏi vì sao lỗi, rồi tìm cách chi lại: chuyển lại trên hệ thống của Pass to Pay, hoặc chuyển qua ngân hàng.', 'In real life, you contact Pass to Pay to ask why it failed, then find a way to pay out again: send it again on Pass to Pay\'s system, or send it through the bank.', '实际上，你会联系 Pass to Pay 询问失败原因，然后寻找重新出款的办法：在 Pass to Pay 的系统上重新转账，或通过银行转账。'],
+          ['', 'Nếu không chi được, bạn bấm [[Refund to MT5]] để hoàn tiền cho khách. Cách làm có ở luồng duyệt tay trên canvas.', 'If it can\'t be paid out, you click [[Refund to MT5]] to give the client their money back. How to do it is in the manual review flow on the canvas.', '如果无法出款，你点击 [[Refund to MT5]] 为客户退款。具体做法见 canvas 上的人工审核流程。']] },
+        { at: 'bo', node: '20', act: 'mark_executed', id: W('112'), cust: cust({ wst: 'completed', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }), l: [
+          ['', 'Giả sử bạn đã tự chuyển lại cho Min HE trên hệ thống của Pass to Pay và nhận mã giao dịch [[PTP-WD-73015]].', 'Suppose you\'ve paid Min HE again yourself on Pass to Pay\'s system and got the transaction ID [[PTP-WD-73015]].', '假设你已在 Pass to Pay 的系统上亲自给 Min HE 重新转账，并拿到交易编号 [[PTP-WD-73015]]。', 'PTP-WD-73015'],
+          ['click', '[[Mark as executed]]. Dán [[PTP-WD-73015]] vào ô [[Partner transaction ID]] (không bắt buộc, nhưng nên ghi). Tick [[I agree to mark this withdrawal as executed.]], [[Confirm]].', '[[Mark as executed]]. Paste [[PTP-WD-73015]] into [[Partner transaction ID]] (optional, but worth filling in). Tick [[I agree to mark this withdrawal as executed.]], [[Confirm]].', '[[Mark as executed]]。把 [[PTP-WD-73015]] 粘贴到 [[Partner transaction ID]]（可不填，但建议填写）。勾选 [[I agree to mark this withdrawal as executed.]]，[[Confirm]]。'],
+          ['res', 'lệnh thành [[Executed]]. Panel ở lại và tải lại. Min HE nhận email báo tiền đã chuyển.', 'the order becomes [[Executed]]. The panel stays and reloads. Min HE gets an email saying the money was sent.', '订单变为 [[Executed]]。面板保持打开并重新加载。Min HE 收到资金已转出的邮件。'],
+          CUST_DONE] },
+        { at: 'bo', node: '11.1 → 10', act: 'open_case', id: W('113'), l: [
+          ['click', '[[Withdrawals]] › [[Needs action]], rồi [[View]] ở dòng [[' + W('113') + ']] (Tao LUO, [[1,500.00 USD]], [[Pending]]).', '[[Withdrawals]] › [[Needs action]], then [[View]] on the row [[' + W('113') + ']] (Tao LUO, [[1,500.00 USD]], [[Pending]]).', '[[Withdrawals]] › [[Needs action]]，然后点击 [[' + W('113') + ']] 这一行（Tao LUO，[[1,500.00 USD]]，[[Pending]]）的 [[View]]。'],
+          ['see', 'lệnh đi làn tự động nhưng không đạt luật 1: [[Review reason]] [[10,000 CNY or more]] (1,500.00 USD khoảng 10,650 CNY). Hệ thống không tự duyệt, lệnh chờ người duyệt.', 'the order went through the automatic lane but failed rule 1: [[Review reason]] [[10,000 CNY or more]] (1,500.00 USD is about 10,650 CNY). The system doesn\'t approve it on its own; the order waits for a reviewer.', '订单走了自动通道，但不符合规则 1：[[Review reason]] [[10,000 CNY or more]]（1,500.00 USD 约合 10,650 CNY）。系统不会自动批准，订单等待人工审核。'],
+          ['do', 'chỉ xem, chưa bấm gì. Cách duyệt tay có ở luồng R6 và luồng R7.', 'just look, don\'t click anything yet. How to review by hand is in flows R6 and R7.', '只查看，先不要点击。人工审核的做法见流程 R6 和流程 R7。']] }
+      ]
+    },
+
+    r6: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, ở làn tay bạn duyệt, tự chuyển, rồi ghi kết quả trên CRM.', 'Luồng này giúp bạn biết đã duyệt là phải chuyển, và chuyển không được thì xử lý qua Incident.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R7, để xem khi nào phải Reject.'],
+        ['In real life, in the manual lane you approve, pay out yourself, then record the result in the CRM.', 'This flow shows you that once approved, an order must be paid out, and that if it can\'t be, you handle it through Incident.', 'Next, go back to the Canvas and carry on with flow R7, to see when you have to Reject.'],
+        ['实际上，在人工通道中，你审核、亲自转账，然后在 CRM 中记录结果。', '这个流程让你了解，批准后就必须出款；如果无法出款，就通过 Incident 处理。', '接下来，请返回 Canvas，继续流程 R7，看看什么时候必须 Reject。']),
+      name: ['Luồng R6 · Duyệt tay: Approve', 'Flow R6 · Manual review: Approve', '流程 R6 · 人工审核：Approve'],
+      nodes: ['Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21', 'Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21', 'Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21'],
+      sub: W('121'),
+      list: '#/payments/withdrawals?demo=1&view=needs',
+      order: WO,
+      intro: {
+        sit: [
+          ['Một số lệnh rút phải có người duyệt:', ['[[Auto-approval]] đang tắt.', 'Hoặc phương thức rút không có API chuyển tiền (ví dụ International bank transfer · SWIFT).', 'Hoặc lệnh đi làn tự động nhưng không đạt luật.'], 'Duyệt xong, bạn [[bắt buộc phải chuyển tiền]]: không có nút huỷ.'],
+          ['Some withdrawal orders need a person to review them:', ['[[Auto-approval]] is off.', 'Or the withdrawal method has no payout API (for example International bank transfer · SWIFT).', 'Or the order went through the automatic lane but failed the rules.'], 'Once you approve, you [[must pay out]]: there\'s no cancel button.'],
+          ['有些提现订单必须由人工审核：', ['[[Auto-approval]] 已关闭。', '或者提现方式没有出款 API（例如 International bank transfer · SWIFT）。', '或者订单走了自动通道，但不符合规则。'], '一旦批准，你[[必须出款]]：没有取消按钮。']
+        ],
+        howOl: 1,
+        how: [
+          ['Bạn đọc Review reason, đối chiếu luật, rồi Approve.', 'Bạn tự chuyển tiền ở ngân hàng hoặc trên hệ thống của PSP.', 'Bạn vào CRM ghi kết quả:', ['Chuyển được: Execute.', 'Chuyển không được: chuyển lệnh sang Incident, follow up, rồi hoàn tiền về MT5 nếu vẫn không chi được.']],
+          ['You read the Review reason, check it against the rules, then Approve.', 'You pay out yourself at the bank or on the PSP\'s system.', 'You record the result in the CRM:', ['Paid out: Execute.', 'Couldn\'t pay out: move the order to Incident, follow up, then refund to MT5 if it still can\'t be paid out.']],
+          ['你阅读 Review reason，对照规则，然后 Approve。', '你亲自在银行或 PSP 的系统上转账。', '你在 CRM 中记录结果：', ['转账成功：Execute。', '转账失败：把订单转为 Incident，跟进处理；如果仍无法出款，就退回 MT5。']]
+        ],
+        do: [
+          ST.slice(0, 1).concat('Approve lệnh của Na GUO, chuyển tiền, rồi Execute.', 'Lệnh của Jie TANG bị ngân hàng trả lại: chuyển sang Incident, rồi hoàn tiền về MT5.'),
+          ST.slice(1, 2).concat('Approve Na GUO\'s order, pay out, then Execute.', 'Jie TANG\'s transfer is returned by the bank: move it to Incident, then refund to MT5.'),
+          ST.slice(2).concat('Approve Na GUO 的订单，转账，然后 Execute。', 'Jie TANG 的转账被银行退回：转为 Incident，然后退回 MT5。')
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '9 → 10', ro: 1, l: [
+          ['', 'Lệnh của Na GUO rút bằng International bank transfer (SWIFT · USD). Phương thức này không có [[Payout API]], nên lệnh vào thẳng hàng chờ duyệt tay, kể cả khi Auto-approval đang bật.', 'Na GUO withdraws by International bank transfer (SWIFT · USD). This method has no [[Payout API]], so the order goes straight to the manual review queue, even when Auto-approval is on.', 'Na GUO 通过 International bank transfer（SWIFT · USD）提现。该方式没有 [[Payout API]]，所以即使 Auto-approval 已开启，订单也会直接进入人工审核队列。'],
+          ['', 'Trên CRM, cột Method ghi gọn là [[SWIFT]].', 'In the CRM, the Method column just says [[SWIFT]].', '在 CRM 中，Method 列简写为 [[SWIFT]]。'],
+          ['', 'Hệ thống ghi [[Review reason]] [[Manual payout method]]. Nếu Auto-approval đang tắt, Review reason sẽ là [[Auto-approval off]].', 'The system records the [[Review reason]] [[Manual payout method]]. If Auto-approval is off, the Review reason is [[Auto-approval off]].', '系统记录的 [[Review reason]] 是 [[Manual payout method]]。如果 Auto-approval 已关闭，Review reason 会是 [[Auto-approval off]]。']] },
+        { at: 'bo', node: '11.2', act: 'approve', id: W('121'), l: [
+          ['see', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]]。'],
+          view(W('121'), 'Na GUO', '800.00', '[[Pending]]'),
+          ['do', 'đối chiếu 3 luật duyệt để tham khảo:', 'check the 3 approval rules for reference:', '对照 3 条审核规则作参考：'],
+          ['ol',
+            ['Dưới 10.000 CNY: [[800.00 USD]] khoảng 5,680 CNY. Đạt.', 'Không phải nạp rồi rút ngay: lần nạp gần nhất cách đây 12 ngày. Đạt.', 'Không vướng luật khác. Đạt.'],
+            ['Under 10,000 CNY: [[800.00 USD]] is about 5,680 CNY. Pass.', 'Not a deposit followed straight away by a withdrawal: the last deposit was 12 days ago. Pass.', 'No other rule hit. Pass.'],
+            ['低于 10,000 CNY：[[800.00 USD]] 约合 5,680 CNY。通过。', '不是入金后立即提现：最近一次入金在 12 天前。通过。', '没有触发其他规则。通过。']],
+          ['do', 'xem khối [[Beneficiary]]: tài khoản nhận [[HSBC ****5530]] đã duyệt, đúng tên KYC.', 'look at the [[Beneficiary]] block: the receiving account [[HSBC ****5530]] is approved and in the KYC name.', '查看 [[Beneficiary]] 区块：收款账户 [[HSBC ****5530]] 已审核通过，与 KYC 姓名一致。'],
+          ['click', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]]，勾选 [[I agree to approve this withdrawal.]]，[[Confirm]]。'],
+          ['res', 'lệnh thành [[Approved]] · [[To execute]]. Panel ở lại và tải lại, hiện nút [[Execute]] và [[Move to Incident]]. Lệnh cũng nằm trong [[Withdrawals]] › [[To execute]].', 'the order becomes [[Approved]] · [[To execute]]. The panel stays and reloads, showing the [[Execute]] and [[Move to Incident]] buttons. The order is also under [[Withdrawals]] › [[To execute]].', '订单变为 [[Approved]] · [[To execute]]。面板保持打开并重新加载，显示 [[Execute]] 和 [[Move to Incident]] 按钮。该订单也出现在 [[Withdrawals]] › [[To execute]] 中。']] },
+        { at: 'out', ax: 'bank', node: '15', sim: { a: 'wbank', row: 'BNK-20261219-8841' }, closeTick: 1, still: 1,
+          s: ['xem sao kê ngân hàng (mô phỏng)', 'view the bank statement (simulated)', '查看银行流水（模拟）'],
+          sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng chuyển cho Na GUO được tô nổi.', 'Opens a simulated company bank statement (sample data) on the right, with the transfer to Na GUO highlighted.', '在右侧打开模拟的公司银行流水（示例数据），转给 Na GUO 的那一行会高亮显示。'], l: [
+          ['', 'Từ đây bạn làm ở ngân hàng của công ty, không phải trên CRM.', 'From here you work at the company\'s bank, not in the CRM.', '从这里开始，你在公司的银行操作，而不是在 CRM 中。'],
+          ['doOut', 'chuyển [[800.00 USD]] cho Na GUO tới [[HSBC ****5530]].', 'send [[800.00 USD]] to Na GUO at [[HSBC ****5530]].', '向 Na GUO 的 [[HSBC ****5530]] 转账 [[800.00 USD]]。'],
+          ['sim'],
+          ['see', 'dòng chuyển thành công, mã [[BNK-20261219-8841]].', 'the transfer went through, reference [[BNK-20261219-8841]].', '转账成功，编号 [[BNK-20261219-8841]]。', 'BNK-20261219-8841'],
+          ['mute', 'Bước này tick khi bạn đóng lớp phủ sao kê.', 'This step ticks when you close the statement.', '关闭银行流水后，这一步就会勾选。']] },
+        { at: 'bo', node: '16 → 17', act: 'execute', id: W('121'), cust: cust({ wst: 'completed', amt: '800', from: 'Real 8800379', to: 'HSBC •••• 5530', intl: '1', ord: W('121') }), l: [
+          ['', 'Việc tiếp theo thuộc về bạn trên back office.', 'The next task is yours, in the back office.', '接下来由你在 back office 中操作。'],
+          ['click', '[[Execute]]. Dán [[BNK-20261219-8841]] vào ô [[Partner transaction ID]] (không bắt buộc). Tick [[I agree to execute this withdrawal.]], [[Confirm]].', '[[Execute]]. Paste [[BNK-20261219-8841]] into [[Partner transaction ID]] (optional). Tick [[I agree to execute this withdrawal.]], [[Confirm]].', '[[Execute]]。把 [[BNK-20261219-8841]] 粘贴到 [[Partner transaction ID]]（可不填）。勾选 [[I agree to execute this withdrawal.]]，[[Confirm]]。', 'BNK-20261219-8841'],
+          ['res', 'lệnh thành [[Executed]]. Na GUO nhận email báo tiền đã chuyển.', 'the order becomes [[Executed]]. Na GUO gets an email saying the money was sent.', '订单变为 [[Executed]]。Na GUO 收到资金已转出的邮件。'],
+          CUST_DONE] },
+        { at: 'bo', node: '15 → 16 → 18', sim: { a: 'bank_returned', row: 'ret' }, simKeep: 1, simFirst: 1, act: 'incident', id: W('122'),
+          cust: cust({ wst: 'under_review', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }),
+          s: ['ngân hàng trả lại lệnh chuyển', 'the bank returns the transfer', '银行退回转账'],
+          sn: ['Sao kê ngân hàng mô phỏng mở ra bên phải, có thêm dòng chuyển cho Jie TANG bị trả lại. CRM không đổi.', 'The simulated bank statement opens on the right, with a new row: the transfer to Jie TANG, returned. The CRM doesn\'t change.', '右侧打开模拟银行流水，新增一行：转给 Jie TANG 的款项被退回。CRM 不变。'], l: [
+          ['click', '[[Withdrawals]] › [[To execute]], rồi [[View]] ở dòng [[' + W('122') + ']] (Jie TANG, [[600.00 USD]], [[Approved]] · [[To execute]]).', '[[Withdrawals]] › [[To execute]], then [[View]] on the row [[' + W('122') + ']] (Jie TANG, [[600.00 USD]], [[Approved]] · [[To execute]]).', '[[Withdrawals]] › [[To execute]]，然后点击 [[' + W('122') + ']] 这一行（Jie TANG，[[600.00 USD]]，[[Approved]] · [[To execute]]）的 [[View]]。'],
+          ['', 'Giả sử bạn đã chuyển tiền ở ngân hàng, nhưng ngân hàng trả lại lệnh.', 'Suppose you sent the money at the bank, but the bank returned the transfer.', '假设你已在银行转账，但银行退回了这笔转账。'],
+          ['sim'],
+          ['res', 'sao kê mô phỏng hiện dòng bị trả lại, lý do [[Account closed]].', 'the simulated statement shows the returned row, reason [[Account closed]].', '模拟流水显示被退回的一行，原因 [[Account closed]]。'],
+          ['click', '[[Move to Incident]]. Ghi lý do: "Bank returned the transfer: account closed." Tick, [[Confirm]].', '[[Move to Incident]]. Reason: "Bank returned the transfer: account closed." Tick the box, [[Confirm]].', '[[Move to Incident]]。填写原因："Bank returned the transfer: account closed."。勾选，[[Confirm]]。', 'Bank returned the transfer: account closed.'],
+          ['res', 'lệnh thành [[Incident]], nằm ở [[Withdrawals]] › [[Incident]].', 'the order becomes [[Incident]], under [[Withdrawals]] › [[Incident]].', '订单变为 [[Incident]]，位于 [[Withdrawals]] › [[Incident]]。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và Move to Incident xong.', 'This step ticks only once you\'ve pressed the simulation and finished Move to Incident.', '只有在你点击了模拟按钮并完成 Move to Incident 后，这一步才会勾选。'],
+          ['cust', 'màn [[Withdrawal under review]].', 'the [[Withdrawal under review]] screen.', '[[Withdrawal under review]] 页面。']] },
+        { at: 'bo', node: '19', ro: 1, l: [
+          ['', 'Trên thực tế, bạn liên hệ khách hoặc ngân hàng để tìm cách chi.', 'In real life, you contact the client or the bank to find a way to pay out.', '实际上，你会联系客户或银行，寻找出款办法。'],
+          ['', 'Chi được bằng cách khác thì bấm [[Mark as executed]]. Cách làm có ở luồng duyệt tự động trên canvas.', 'If it can be paid out another way, click [[Mark as executed]]. How to do it is in the automatic approval flow on the canvas.', '如果能通过其他方式出款，就点击 [[Mark as executed]]。具体做法见 canvas 上的自动审核流程。'],
+          ['', 'Trong luồng này, giả sử tài khoản của khách đã đóng và không có cách chi nào khác.', 'In this flow, suppose the client\'s account is closed and there\'s no other way to pay out.', '在这个流程中，假设客户的账户已关闭，且没有其他出款办法。']] },
+        { at: 'bo', node: '21', act: 'refund_mt5', id: W('122'), cust: cust({ wst: 'refunded', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }), l: [
+          ['click', '[[Refund to MT5]]. Ghi lý do nội bộ: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]. Internal reason: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]。填写内部原因："Receiving account closed, no other way to pay."。勾选 [[I agree to refund this withdrawal to MT5.]]，[[Confirm]]。', 'Receiving account closed, no other way to pay.'],
+          ['res', 'lệnh thành [[Refunded]]. [[600.00 USD]] về lại MT5 [[8800383]]. Jie TANG nhận email chung, không có lý do nội bộ.', 'the order becomes [[Refunded]]. [[600.00 USD]] goes back to MT5 [[8800383]]. Jie TANG gets a general email, without the internal reason.', '订单变为 [[Refunded]]。[[600.00 USD]] 退回 MT5 [[8800383]]。Jie TANG 收到一封通用邮件，不含内部原因。'],
+          ['cust', 'màn [[Withdrawal unsuccessful]]: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', 'the [[Withdrawal unsuccessful]] screen: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', '[[Withdrawal unsuccessful]] 页面："Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."。']] }
+      ]
+    },
+
+    r7: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, Reject chỉ dùng khi chưa chuyển tiền. Đã Approve thì không Reject được nữa, mà phải chuyển.', 'Luồng này giúp bạn biết Reject làm gì: hoàn tiền về MT5 ngay và báo khách lý do.', 'Bạn đã đi hết 7 luồng của Withdrawal. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
+        ['In real life, Reject is only for orders not yet paid out. Once approved, an order can\'t be rejected any more: it must be paid out.', 'This flow shows you what Reject does: it refunds to MT5 straight away and tells the client the reason.', 'You\'ve been through all 7 Withdrawal flows. Go back to the Canvas if you\'d like to try any flow again.'],
+        ['实际上，Reject 只用于尚未出款的订单。一旦 Approve，就不能再 Reject，而必须出款。', '这个流程让你了解 Reject 的作用：立即退回 MT5，并告知客户原因。', '你已走完 Withdrawal 的全部 7 个流程。如果想重新体验任意流程，请返回 Canvas。']),
+      name: ['Luồng R7 · Duyệt tay: Reject', 'Flow R7 · Manual review: Reject', '流程 R7 · 人工审核：Reject'],
+      nodes: ['Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12'],
+      sub: W('131'),
+      list: '#/payments/withdrawals?demo=1&view=needs',
+      order: WO,
+      intro: {
+        sit: [
+          ['Có lệnh rút bị giữ lại vì vướng luật duyệt, và người duyệt thấy không nên chi.', 'Ví dụ: khách nạp tiền rồi rút ngay mà không giao dịch gì. Đây là dấu hiệu cần cẩn trọng.'],
+          ['Some withdrawal orders are held because they hit an approval rule, and the reviewer decides not to pay out.', 'For example: the client deposits, then withdraws straight away without trading. This is a sign to be careful.'],
+          ['有些提现订单因触发审核规则而被拦下，审核员认为不应出款。', '例如：客户入金后没有任何交易就立即提现。这是需要谨慎对待的信号。']
+        ],
+        how: [
+          ['Bạn Reject kèm lý do và ghi chú cho khách.', 'Tiền được hoàn ngay về MT5 của khách. Khách nhận email kèm lý do.'],
+          ['You Reject with a reason and a note to the client.', 'The money goes straight back to the client\'s MT5. The client gets an email with the reason.'],
+          ['你 Reject 并填写原因和给客户的备注。', '资金立即退回客户的 MT5。客户收到附有原因的邮件。']
+        ],
+        do: [
+          ['Bạn đóng vai Payment staff, với khách mẫu Rui FENG:', 'Mở lệnh chờ duyệt, đọc Review reason.', 'Reject.', 'Xem khách thấy gì.'],
+          ['You play Payment staff, with the sample client Rui FENG:', 'Open the order waiting for review and read the Review reason.', 'Reject.', 'See what the client sees.'],
+          ['你扮演 Payment staff，示例客户为 Rui FENG：', '打开待审核的订单，阅读 Review reason。', 'Reject。', '查看客户看到的内容。']
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '10', act: 'open_case', id: W('131'), l: [
+          ['see', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]]。'],
+          view(W('131'), 'Rui FENG', '1,000.00', '[[Pending]]'),
+          ['see', '[[Review reason]] [[Deposit then quick withdrawal]].', '[[Review reason]] [[Deposit then quick withdrawal]].', '[[Review reason]] [[Deposit then quick withdrawal]]。']] },
+        { at: 'bo', node: '11.2', ro: 1, l: [
+          ['', 'Đối chiếu 3 luật duyệt:', 'Check the 3 approval rules:', '对照 3 条审核规则：'],
+          ['ol',
+            ['Dưới 10.000 CNY: [[1,000.00 USD]] khoảng 7,100 CNY. Đạt.', 'Không phải nạp rồi rút ngay: Rui FENG nạp [[1,000.00 USD]] lúc 09:12 hôm nay, chưa có giao dịch nào, rồi rút toàn bộ. Không đạt.', 'Không vướng luật khác.'],
+            ['Under 10,000 CNY: [[1,000.00 USD]] is about 7,100 CNY. Pass.', 'Not a deposit followed straight away by a withdrawal: Rui FENG deposited [[1,000.00 USD]] at 09:12 today, made no trades, then withdrew it all. Fail.', 'No other rule hit.'],
+            ['低于 10,000 CNY：[[1,000.00 USD]] 约合 7,100 CNY。通过。', '不是入金后立即提现：Rui FENG 今天 09:12 入金 [[1,000.00 USD]]，没有任何交易，然后全部提现。不通过。', '没有触发其他规则。']],
+          ['', 'Trong luồng này, giả sử người duyệt quyết định không chi.', 'In this flow, suppose the reviewer decides not to pay out.', '在这个流程中，假设审核员决定不出款。']] },
+        { at: 'bo', node: '12', act: 'reject', id: W('131'),
+          cust: cust({ wst: 'rejected', amt: '1000', from: 'Real 8800387', to: 'CCB •••• 7812', ord: W('131'), reason: 'Doesn\'t meet withdrawal rules', note: 'Please contact support for details.' }), l: [
+          ['click', '[[Reject]]. Chọn lý do [[Doesn\'t meet withdrawal rules]]. Ghi chú cho khách: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]. Choose the reason [[Doesn\'t meet withdrawal rules]]. Note to the client: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]。选择原因 [[Doesn\'t meet withdrawal rules]]。给客户的备注："Please contact support for details."。勾选 [[I agree to reject this withdrawal.]]，[[Confirm]]。', 'Please contact support for details.'],
+          ['res', 'lệnh thành [[Rejected]]. [[1,000.00 USD]] về lại MT5 [[8800387]]. Rui FENG nhận email kèm lý do.', 'the order becomes [[Rejected]]. [[1,000.00 USD]] goes back to MT5 [[8800387]]. Rui FENG gets an email with the reason.', '订单变为 [[Rejected]]。[[1,000.00 USD]] 退回 MT5 [[8800387]]。Rui FENG 收到附有原因的邮件。'],
+          ['cust', 'màn [[Withdrawal rejected]], có lý do, ghi tiền đã về Real 8800387.', 'the [[Withdrawal rejected]] screen, with the reason, saying the money is back in Real 8800387.', '[[Withdrawal rejected]] 页面，附有原因，并说明资金已退回 Real 8800387。']] }
+      ]
+    }
+  });
+})();
 </script>
 <script>
 (() => {
   // Nothing is kept between loads (no storage): reloading the page starts the walkthrough, the simulations and the CRM demo over.
   const D = window.NT_PBO, LANGS = ['vi', 'en', 'zh'];
   const T = {
-    title: ['Hướng dẫn back office · Nạp tiền', 'Back office guide · Deposits', 'Back office 指南 · 入金'],
+    title: { dep: ['Hướng dẫn back office · Nạp tiền', 'Back office guide · Deposits', 'Back office 指南 · 入金'],
+      wd: ['Hướng dẫn back office · Rút tiền', 'Back office guide · Withdrawals', 'Back office 指南 · 出金'] },
     sub: ['Back office (CRM) · bản trải nghiệm', 'Back office (CRM) · walkthrough', 'Back office (CRM) · 体验版'],
     narrow: ['Nên xem trên máy tính: back office là trang cho màn hình lớn.', 'Best viewed on a computer: the back office is a desktop page.', '建议在电脑上查看：back office 是桌面端页面。'],
-    now: ['Bạn đang xem: back office (CRM), phần Nạp tiền', 'You\'re viewing: the back office (CRM), Deposits', '你正在查看：back office（CRM）的入金部分'],
+    now: { dep: ['Bạn đang xem: back office (CRM), phần Nạp tiền', 'You\'re viewing: the back office (CRM), Deposits', '你正在查看：back office（CRM）的入金部分'],
+      wd: ['Bạn đang xem: back office (CRM), phần Rút tiền', 'You\'re viewing: the back office (CRM), Withdrawals', '你正在查看：back office（CRM）的出金部分'] },
     appN: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
     sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
+    how: ['Cách xử lý', 'How to handle it', '处理方式'],
     do: ['Bạn sẽ làm gì bên dưới', 'What you\'ll do below', '你将在下方完成的操作'],
     sim: ['Giả lập: ', 'Simulate: ', '模拟：'],
     simD: ['Đã giả lập: ', 'Done: ', '已模拟：'],
@@ -739,7 +1118,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     reset: ['Làm lại từ đầu', 'Start over', '重新开始'],
     tip: ['Làm theo trên back office bên phải. Bước tự tick khi bạn làm xong; nếu không, bấm "Bước tiếp", hoặc bấm vào một bước để tick tay. Bạn đang đăng nhập với vai trò Admin, nên có đủ quyền cho mọi bước.', 'Follow along in the back office on the right. A step ticks itself once you\'ve done it; if not, press "Next step", or click a step to tick it by hand. You\'re signed in as Admin, so you have the rights for every step.', '在右侧的 back office 中跟着操作。完成一步后会自动勾选；如果没有，点击“下一步”，或点击某一步手动勾选。你当前以 Admin 身份登录，拥有所有步骤所需的权限。'],
     phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
-    phT: ['Bản demo CRM (trang Deposits) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái và mở thử trang Pass to Pay hay sao kê ngân hàng mô phỏng.', 'The CRM demo (the Deposits page) will show here. Meanwhile you can read the steps on the left and open the simulated Pass to Pay portal or bank statement.', 'CRM 演示（Deposits 页面）将显示在这里。在此之前，你可以阅读左侧的步骤，并打开模拟的 Pass to Pay 后台或银行流水。'],
+    phT: { dep: ['Bản demo CRM (trang Deposits) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái và mở thử trang Pass to Pay hay sao kê ngân hàng mô phỏng.', 'The CRM demo (the Deposits page) will show here. Meanwhile you can read the steps on the left and open the simulated Pass to Pay portal or bank statement.', 'CRM 演示（Deposits 页面）将显示在这里。在此之前，你可以阅读左侧的步骤，并打开模拟的 Pass to Pay 后台或银行流水。'],
+      wd: ['Bản demo CRM (trang Withdrawals) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo (the Withdrawals page) will show here. Meanwhile you can read the steps on the left.', 'CRM 演示（Withdrawals 页面）将显示在这里。在此之前，你可以阅读左侧的步骤。'] },
+    cust: ['Xem như khách', 'View as the client', '以客户视角查看'],
+    custS: ['App · màn khách đang thấy', 'App · the screen the client sees', 'App · 客户看到的页面'],
     close: ['Đóng', 'Close', '关闭'],
     back: ['Quay lại canvas', 'Back to the canvas', '返回 canvas'],
     backNo: ['Hãy đóng tab này để quay lại canvas.', 'Close this tab to go back to the canvas.', '请关闭此标签页以返回 canvas。'],
@@ -752,7 +1134,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search);
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
   const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
-  const C = D.cases[cs], N = C.steps.length;
+  const C = D.cases[cs], N = C.steps.length, SEC = C.sec || 'dep';
   let done = new Set(), simDone = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
   // would be by then (preset), then opens the order that step is about (none yet → the Deposits list)
@@ -764,8 +1146,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Back to the canvas: opens the Deposit canvas in this window when the build gives its link (build_pay_bo.py --canvas);
   // (#page-<lang> opens the canvas tab of the language shown now); without one it closes this tab (the canvas tab is still open behind it), and says so if the browser keeps the tab open
-  const CANVAS = 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
-  const L = () => LANGS.indexOf(lang), t = k => T[k][L()];
+  // the withdrawal flows (sec 'wd') have their own canvas
+  const CANVAS = SEC === 'wd' ? 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9' : 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
+  const L = () => LANGS.indexOf(lang), t = k => (Array.isArray(T[k]) ? T[k] : T[k][SEC])[L()];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
   const $ = id => document.getElementById(id);
@@ -773,10 +1156,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   // ---- the CRM demo: on the page once crm-demo/ has the Deposits pages (CRM_READY, then checked once); else a placeholder
   let live = false, frT = 0;
   const frBase = () => D.crm.base + '?t=' + frT;   // each new frame gets its own address, so the demo starts from its own data again
-  const orderLink = id => D.crm.order.replace('{id}', id);
+  const orderLink = id => (C.order || D.crm.order).replace('{id}', id);
   function view() {
     frT = Date.now();
-    $('bo-fr-box').innerHTML = live ? '<iframe id="bo-fr" title="Back office (CRM)" src="' + esc(frBase() + (C.list || D.crm.list)) + '"></iframe>'
+    $('bo-fr-box').innerHTML = live ? '<iframe id="bo-fr" title="Back office (CRM)" allow="clipboard-write" src="' + esc(frBase() + (C.list || D.crm.list)) + '"></iframe>'
       : '<div class="bo-ph"><div><b>' + t('phH') + '</b>' + t('phT') + '</div></div>';
   }
   const openIn = link => { const fr = $('bo-fr'); if (fr) fr.src = frBase() + link; };
@@ -801,6 +1184,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   // ---- the simulated partner screens (Pass to Pay admin portal, company bank statement, MT5 account history), over the back office pane
   // Pass to Pay refunds (this page only): Refund on a row → a confirm box → the row reads Refunded · PTP-R-xxxx
   let refunded = new Set(PRE_RF), rfAsk = null, got = {};   // got: actions seen so far by steps that need two
+  // withdrawal flow R6: the bank returned the transfer to Jie TANG (this page's own simulation); already so when &step=n starts after it
+  const PRE_RET = preset ? C.steps.slice(0, st0 - 1).some(s => s.sim && s.sim.a === 'bank_returned') : false;
+  let returned = PRE_RET;
+  const PHI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
+  const phScale = () => { const v = $('bo-view'); return Math.min(1, Math.max(.4, ((v ? v.clientHeight : 800) - 110) / 898)); };
   const rfId = row => 'PTP-R-' + row.slice(-4);
   function refundBox() {
     if (!rfAsk) return '';
@@ -822,6 +1210,21 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           (refunded.has(r[0]) ? '<span class="pb-rfd">Refunded · ' + esc(rfId(r[0])) + '</span>' : '<span class="pb-paid">' + esc(r[3]) + '</span>') + '</td><td>' + esc(r[4]) + '</td><td>' + esc(r[5]) + '</td><td class="w">' + esc(r[6]).replace(', ', ',<br>') + '</td>' +
           '<td>' + (refunded.has(r[0]) ? '' : '<button type="button" class="pb-rf" data-rf="' + esc(r[0]) + '">Refund</button>') + '</td></tr>').join('') +
         '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div>' + refundBox() + '</div></div>';
+    } else if (ov.kind === 'phone') {
+      const k = phScale();
+      box.innerHTML = '<div class="pb-ov pb-phone" role="dialog" aria-label="' + esc(t('cust')) + '"><div class="pb-phw">' +
+        '<div class="pb-phbar"><b>' + esc(t('cust')) + '</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-phbox" style="width:' + Math.round(426 * k) + 'px;height:' + Math.round(898 * k) + 'px"><iframe title="' + esc(t('custS')) + '" tabindex="-1" src="' + esc(ov.src) + '" style="transform:scale(' + k.toFixed(3) + ')"></iframe></div>' +
+        '<p class="pb-foot">' + t('simFoot') + '</p></div></div>';
+    } else if (ov.kind === 'wbank') {
+      box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="Company bank statement (Simulated)"><div class="pb-win">' +
+        '<div class="pb-bar"><b>Company bank statement</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-body"><div class="pb-sub"><h3>Outgoing transfers</h3><span>NextTrade · USD payout account · 19 Dec 2026</span></div>' +
+        '<div class="pb-tw"><table><thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Beneficiary</th><th>Status</th><th class="r">Debit (USD)</th></tr></thead><tbody>' +
+        D.wbank.filter(r => !r[6] || returned).map(r => '<tr' + ((ov.row === 'ret' ? r[6] : r[1] === ov.row) ? ' class="is-hl"' : '') + '><td class="w">' + esc(r[0]).replace(', ', ',<br>') + '</td><td>' + esc(r[1]) +
+          '<button type="button" class="pb-copy" data-copy="' + esc(r[1]) + '">' + t('copy') + '</button></td><td class="w">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td>' +
+          '<span class="' + (r[6] ? 'pb-ret' : 'pb-ok2') + '">' + esc(r[4]) + '</span></td><td class="r pb-dr">−' + esc(r[5]) + '</td></tr>').join('') +
+        '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div></div></div>';
     } else if (ov.kind === 'mt5') {
       const m = D.mt5;
       box.innerHTML = '<div class="pb-ov pb-mt5" role="dialog" aria-label="MT5 · Account ' + esc(m.acc) + ' history (Simulated)"><div class="pb-win">' +
@@ -840,6 +1243,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     }
   }
   $('pb-ov').addEventListener('click', e => {
+    const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const rf = e.target.closest('[data-rf]'); if (rf) { rfAsk = rf.dataset.rf; overlay(); return; }
     if (e.target.closest('[data-rfno]')) { rfAsk = null; overlay(); return; }
     const ok = e.target.closest('[data-rfok]');
@@ -860,16 +1264,18 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   }
 
   // ---- the guide column
-  const OWN = { ptp: 1, bank: 1, mt5: 1 };   // simulations this page plays itself (no CRM needed)
+  // simulations this page plays itself (no CRM needed): the overlay each one opens; '-' = none (a line in the guide column only)
+  const OWN = { ptp: 'ptp', bank: 'bank', mt5: 'mt5', wbank: 'wbank', bank_returned: 'wbank', fixed: '-' };
   function simB(s, i) {
-    const own = OWN[s.sim.a], isDone = simDone.has(i), off = !own && !live;
+    const own = OWN[s.sim.a] && OWN[s.sim.a] !== '-', isDone = simDone.has(i), off = !OWN[s.sim.a] && !live;
     const lab = isDone ? (own ? t('simO') + ': ' : t('simD')) : t('sim');
     return '<div><button type="button" class="bo-sim' + (isDone ? ' is-done' : '') + '" data-sim="' + i + '"' + (off || (isDone && !own) ? ' disabled' : '') + '>' + SIMI + '<span>' + lab + esc(s.s[L()]) + (isDone && !own ? ' ✓' : '') + '</span></button>' +
-      '<small class="bo-sim-n">' + (off ? t('simW') : simErr === i && !isDone ? '<span class="bo-sim-e">' + t('simE') + '</span>' : esc(s.sn[L()])) + '</small></div>';
+      '<small class="bo-sim-n">' + (off ? t('simW') : simErr === i && !isDone ? '<span class="bo-sim-e">' + t('simE') + '</span>' : isDone && s.snD ? '<span class="bo-sim-ok">' + esc(s.snD) + '</span>' : esc(s.sn[L()])) + '</small></div>';
   }
   const list = (tag, items) => '<' + tag + ' class="pb-list">' + items.map(x => '<li>' + md(x) + '</li>').join('') + '</' + tag + '>';
   function line(s, i, ln) {
     if (ln[0] === 'sim') return s.sim ? simB(s, i) : '';
+    if (ln[0] === 'cust') return '<div class="bo-l bo-cust"><button type="button" data-cust="' + i + '">' + PHI + t('cust') + '</button><span>' + md(ln[1 + L()]) + '</span></div>';
     if (ln[0] === 'ol' || ln[0] === 'ul') return list(ln[0], ln[1 + L()]);
     if (ln[0] === 'why') { const x = ln[1 + L()], k = x.search(/[:：]/); return '<p class="bo-l pb-why"><b class="pb-why-k">' + esc(x.slice(0, k + 1)) + '</b>' + md(x.slice(k + 1)) + '</p>'; }
     if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
@@ -887,9 +1293,16 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + ok + '</div>';
   }
   const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
+  // the "How to handle it" card (withdrawal flows): a list; an array inside is a sub-list of the item before it
+  function hows(a, ol) {
+    let o = '';
+    a.forEach(x => { o = Array.isArray(x) ? o.replace(/<\/li>$/, '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul></li>') : o + '<li>' + md(x) + '</li>'; });
+    return ol ? '<ol>' + o + '</ol>' : '<ul>' + o + '</ul>';
+  }
   function intro(c) {
     const d = c.do[L()];
     return '<div class="bo-card"><h2>' + t('sit') + '</h2>' + paras(c.sit[L()]) + '</div>' +
+      (c.how ? '<div class="bo-card"><h2>' + t('how') + '</h2>' + hows(c.how[L()], c.howOl) + '</div>' : '') +
       '<div class="bo-card"><h2>' + t('do') + '</h2><p>' + md(d[0]) + '</p><ol>' + d.slice(1).map(x => '<li>' + md(x) + '</li>').join('') + '</ol></div>';
   }
   function steps(allDone) {
@@ -947,7 +1360,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -956,13 +1369,17 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       const i = +sb.dataset.sim, s = C.steps[i];
       simErr = -1;
       if (OWN[s.sim.a]) {   // this page's own partner screen: open it; the step is done
-        ov = { kind: s.sim.a, row: s.sim.row }; simDone.add(i);
+        if (s.sim.a === 'bank_returned') returned = true;
+        if (OWN[s.sim.a] !== '-') ov = { kind: OWN[s.sim.a], row: s.sim.row };
+        simDone.add(i);
         if (!s.simKeep && !s.refund && !s.closeTick && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
         return;
       }
       toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
       return;
     }
+    // View as the client: the client's phone, on the status screen they see at this step (it ticks nothing)
+    const cb = e.target.closest('[data-cust]'); if (cb) { const c = C.steps[+cb.dataset.cust].cust; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(c).toString() }; overlay(); return; }
     // Got it on a read-only step: tick it and open the next one
     const okb = e.target.closest('[data-ok]'); if (okb) { const i = +okb.dataset.ok; upTo(i); tick(i); toCur(); return; }
     const li = e.target.closest('li.pb-st');
@@ -986,7 +1403,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (st[i].simKeep || done.has(i)) { render(); return; }
       upTo(i); tick(i); toCur(); return;
     }
-    const i = st.findIndex((s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n))); if (i < 0) return;
+    const i = st.findIndex((s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (!s.simFirst || simDone.has(k)) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n))); if (i < 0) return;
     if (st[i].also) {   // a step with two actions ticks only when both have happened (e.g. View, then View full size)
       (got[i] = got[i] || new Set()).add(m.action);
       if (!(got[i].has(st[i].act) && got[i].has(st[i].also))) return;
@@ -994,6 +1411,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (st[i].sim && !OWN[st[i].sim.a] && !st[i].simKeep) simDone.add(i);
     upTo(i); tick(i); toCur();
   });
+  addEventListener('resize', () => { if (ov && ov.kind === 'phone') overlay(); });
   view(); render();
   if (st0 > 1 && st0 <= N) requestAnimationFrame(() => { const el = document.querySelector('li.pb-st.is-on'); if (el) el.scrollIntoView({ block: 'center' }); });
 })();
