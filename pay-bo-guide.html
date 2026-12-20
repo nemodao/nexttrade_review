@@ -198,6 +198,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-cust button:hover { background: #1F6170; color: #fff; }
 .bo-cust svg { width: 15px; height: 15px; flex: none; }
 .bo-sim-ok { color: #8FE3B0; font-weight: 600; }
+.pb-early { color: #F0B95E; }
+.pb-again2 { font: inherit; font-weight: 700; color: #F0B95E; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 </style>
 </head><body>
 <header class="bz-top">
@@ -726,9 +728,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
 // Withdrawal back office guide (pay-bo-guide.html?case=r3 … r7): how Payment staff handle each withdrawal flow in the back office.
 // Same shape as pay_bo_data.js (read its header), plus: sec 'wd' (titles and canvas of the withdrawal flows), order = the panel link
-// of this case's records, intro.how = the "How to handle it" card ([vi, en, zh] lists; an array inside = a sub-list of the item
-// before it; howOl = numbered), and on a step: simFirst = its act only counts once its Simulate button has been pressed;
-// snD = the line shown under the Simulate button once it has been pressed; cust = the "View as the client" phone screen
+// of this case's records (intro.how, a "How to handle it" card, is still supported by the shell but no flow uses it), and on a step: simFirst = its act only counts once its Simulate button has been pressed;
+// snD = the line shown under the Simulate button once it has been pressed ([vi, en, zh]); cust = the "View as the client" phone screen
 // (pay.html?biz=1&… with these parameters), shown by a ['cust', vi, en, zh] line; it ticks nothing.
 // This page's own simulations: wbank (the company bank statement, outgoing transfers), bank_returned (adds the returned transfer
 // to it and opens it), fixed (the product team fixed the fault: a line in the guide column only).
@@ -779,11 +780,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['Khách thêm tài khoản nhận tiền trên app. Tài khoản đó chưa dùng để rút được cho tới khi back office duyệt.', 'Việc cần kiểm là: tài khoản có đúng là của khách không. Tức là tên trên ảnh chứng minh phải khớp tên KYC.', 'Ngoài ra, khi KYC của khách đổi họ tên, các tài khoản mang tên cũ phải duyệt lại.'],
           ['The client adds a withdrawal account in the app. It can\'t be used for withdrawals until the back office approves it.', 'What you check: is the account really the client\'s? That is, the name on the proof must match the KYC name.', 'Also, when the client\'s KYC name changes, the accounts in the old name must be reviewed again.'],
           ['客户在 app 中添加收款账户。在 back office 批准之前，该账户不能用于提现。', '需要核对的是：账户是否确实属于客户本人。也就是说，证明图片上的姓名必须与 KYC 姓名一致。', '此外，当客户的 KYC 姓名变更时，使用旧姓名的账户必须重新审核。']
-        ],
-        how: [
-          ['Bạn mở tài khoản ở [[Withdrawal methods]] › [[Pending]], xem ảnh, so tên KYC.', 'Khớp thì Approve. Không khớp thì Reject kèm lý do; khách nhận email và thêm tài khoản khác.', 'Tài khoản phải duyệt lại nằm ở [[Re-review]]. Trong lúc chờ duyệt lại, khách không rút về tài khoản đó được.'],
-          ['You open the account under [[Withdrawal methods]] › [[Pending]], look at the proof and compare it with the KYC name.', 'If they match, Approve. If not, Reject with a reason; the client gets an email and adds another account.', 'Accounts to review again sit under [[Re-review]]. While they wait, the client can\'t withdraw to them.'],
-          ['你在 [[Withdrawal methods]] › [[Pending]] 中打开账户，查看证明图片，与 KYC 姓名核对。', '一致就 Approve。不一致就 Reject 并填写原因；客户会收到邮件，并添加其他账户。', '需要重新审核的账户在 [[Re-review]] 中。等待重新审核期间，客户不能提现到该账户。']
         ],
         do: [
           ST.slice(0, 1).concat('Approve tài khoản của 赵强 · ZHAO QIANG.', 'Reject tài khoản của 马玲 · MA LING vì tên không khớp.', 'Duyệt lại tài khoản của GAO FANG sau khi KYC đổi tên.'),
@@ -843,11 +839,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['The client sends a withdrawal order, but the system hits an error while debiting MT5.', 'The client\'s money [[is not debited]], so there\'s nothing to refund or pay out. The order is only recorded as unsuccessful, with a system error as the reason.'],
           ['客户提交了提现订单，但系统在 MT5 扣款时出错。', '客户的钱[[没有被扣]]，所以没有需要退还或支付的款项。订单只会被记录为不成功，原因是系统错误。']
         ],
-        how: [
-          ['Bạn không cần xử lý gì thêm với lệnh này.', 'Việc của bạn là báo đội sản phẩm để sửa lỗi.', 'Sửa xong, bạn đánh dấu lệnh đã xử lý, rồi báo khách thử lại.'],
-          ['You don\'t need to do anything more with this order.', 'Your job is to tell the product team so they fix the fault.', 'Once it\'s fixed, you mark the order as resolved, then tell the client to try again.'],
-          ['你无需对这笔订单做任何额外处理。', '你的工作是通知产品团队修复故障。', '修复后，你将订单标记为已处理，然后通知客户重试。']
-        ],
         do: [
           ['Bạn đóng vai Payment staff, với khách mẫu Hui XU:', 'Tìm lệnh không thành công, đọc lý do.', 'Báo đội sản phẩm.', 'Khi đội sản phẩm sửa xong, đánh dấu Resolved và báo khách thử lại.'],
           ['You play Payment staff, with the sample client Hui XU:', 'Find the unsuccessful order and read the reason.', 'Tell the product team.', 'When the product team has fixed it, mark it Resolved and tell the client to try again.'],
@@ -866,7 +857,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         { at: 'bo', node: '8', sim: { a: 'fixed' }, simKeep: 1, simFirst: 1, act: 'resolved', id: W('101'),
           s: ['đội sản phẩm đã sửa xong', 'the product team has fixed it', '产品团队已修复'],
           sn: ['Một dòng xác nhận hiện ngay dưới nút này.', 'A confirmation line shows right under this button.', '此按钮下方会显示一行确认信息。'],
-          snD: 'Product team: fixed.', l: [
+          snD: ['Đội sản phẩm: đã sửa xong.', 'Product team: fixed.', '产品团队：已修复。'], l: [
           ['', 'Giả sử đội sản phẩm báo đã sửa xong lỗi.', 'Suppose the product team reports that the fault is fixed.', '假设产品团队报告故障已修复。'],
           ['sim'],
           ['click', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]]，勾选 [[I agree to mark this withdrawal as resolved.]]，[[Confirm]]。'],
@@ -891,11 +882,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['Khi [[Auto-approval]] đang bật VÀ phương thức rút có API chuyển tiền tự động (ví dụ thẻ UnionPay qua Pass to Pay), hệ thống tự kiểm luật duyệt:', ['Đạt luật: hệ thống tự duyệt và gửi lệnh chuyển tiền sang PSP ngay. Không ai phải bấm gì.', 'Không đạt luật: lệnh vào hàng chờ duyệt tay.'], 'Nếu PSP báo chuyển lỗi, hệ thống không tự thử lại. Lệnh chuyển sang [[Incident]] để người xử lý.'],
           ['When [[Auto-approval]] is on AND the withdrawal method has an automatic payout API (for example a UnionPay card through Pass to Pay), the system checks the approval rules on its own:', ['Passes the rules: the system approves and sends the payout to the PSP straight away. Nobody has to click anything.', 'Fails the rules: the order goes to the manual review queue.'], 'If the PSP reports a failed payout, the system doesn\'t retry on its own. The order moves to [[Incident]] for a person to handle.'],
           ['当 [[Auto-approval]] 开启，并且提现方式有自动出款 API（例如通过 Pass to Pay 的 UnionPay 银行卡）时，系统会自动检查审核规则：', ['符合规则：系统自动批准，并立即把出款指令发给 PSP。无需任何人点击。', '不符合规则：订单进入人工审核队列。'], '如果 PSP 报告出款失败，系统不会自动重试。订单转为 [[Incident]]，由人来处理。']
-        ],
-        how: [
-          ['Lệnh thành công: bạn chỉ cần xem, không phải làm gì.', 'Lệnh Incident: bạn hỏi PSP hoặc ngân hàng để tìm cách chi.', ['Chi được: ghi kết quả.', 'Không chi được: hoàn tiền về MT5.'], 'Khách không thấy chữ Incident. App vẫn hiện "Withdrawal under review" cho tới khi xong.'],
-          ['A successful order: you only look, there\'s nothing to do.', 'An Incident order: you ask the PSP or the bank to find a way to pay out.', ['Paid out: record the result.', 'Can\'t pay out: refund to MT5.'], 'The client never sees the word Incident. The app keeps showing "Withdrawal under review" until it\'s done.'],
-          ['成功的订单：你只需查看，无需操作。', 'Incident 订单：你询问 PSP 或银行，寻找出款办法。', ['出款成功：记录结果。', '无法出款：退回 MT5。'], '客户看不到 Incident 字样。app 会一直显示 "Withdrawal under review"，直到处理完毕。']
         ],
         do: [
           ST.slice(0, 1).concat('Xem vì sao lệnh đi làn tự động.', 'Xem lệnh của Bo YANG đã chi xong.', 'Xem lệnh của Min HE bị PSP báo lỗi, sang Incident, rồi ghi kết quả sau khi chi lại.', 'Xem lệnh của Tao LUO không đạt luật, phải chờ duyệt tay.'),
@@ -964,12 +950,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['Some withdrawal orders need a person to review them:', ['[[Auto-approval]] is off.', 'Or the withdrawal method has no payout API (for example International bank transfer · SWIFT).', 'Or the order went through the automatic lane but failed the rules.'], 'Once you approve, you [[must pay out]]: there\'s no cancel button.'],
           ['有些提现订单必须由人工审核：', ['[[Auto-approval]] 已关闭。', '或者提现方式没有出款 API（例如 International bank transfer · SWIFT）。', '或者订单走了自动通道，但不符合规则。'], '一旦批准，你[[必须出款]]：没有取消按钮。']
         ],
-        howOl: 1,
-        how: [
-          ['Bạn đọc Review reason, đối chiếu luật, rồi Approve.', 'Bạn tự chuyển tiền ở ngân hàng hoặc trên hệ thống của PSP.', 'Bạn vào CRM ghi kết quả:', ['Chuyển được: Execute.', 'Chuyển không được: chuyển lệnh sang Incident, follow up, rồi hoàn tiền về MT5 nếu vẫn không chi được.']],
-          ['You read the Review reason, check it against the rules, then Approve.', 'You pay out yourself at the bank or on the PSP\'s system.', 'You record the result in the CRM:', ['Paid out: Execute.', 'Couldn\'t pay out: move the order to Incident, follow up, then refund to MT5 if it still can\'t be paid out.']],
-          ['你阅读 Review reason，对照规则，然后 Approve。', '你亲自在银行或 PSP 的系统上转账。', '你在 CRM 中记录结果：', ['转账成功：Execute。', '转账失败：把订单转为 Incident，跟进处理；如果仍无法出款，就退回 MT5。']]
-        ],
         do: [
           ST.slice(0, 1).concat('Approve lệnh của Na GUO, chuyển tiền, rồi Execute.', 'Lệnh của Jie TANG bị ngân hàng trả lại: chuyển sang Incident, rồi hoàn tiền về MT5.'),
           ST.slice(1, 2).concat('Approve Na GUO\'s order, pay out, then Execute.', 'Jie TANG\'s transfer is returned by the bank: move it to Incident, then refund to MT5.'),
@@ -992,13 +972,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['do', 'xem khối [[Beneficiary]]: tài khoản nhận [[HSBC ****5530]] đã duyệt, đúng tên KYC.', 'look at the [[Beneficiary]] block: the receiving account [[HSBC ****5530]] is approved and in the KYC name.', '查看 [[Beneficiary]] 区块：收款账户 [[HSBC ****5530]] 已审核通过，与 KYC 姓名一致。'],
           ['click', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]]，勾选 [[I agree to approve this withdrawal.]]，[[Confirm]]。'],
           ['res', 'lệnh thành [[Approved]] · [[To execute]]. Panel ở lại và tải lại, hiện nút [[Execute]] và [[Move to Incident]]. Lệnh cũng nằm trong [[Withdrawals]] › [[To execute]].', 'the order becomes [[Approved]] · [[To execute]]. The panel stays and reloads, showing the [[Execute]] and [[Move to Incident]] buttons. The order is also under [[Withdrawals]] › [[To execute]].', '订单变为 [[Approved]] · [[To execute]]。面板保持打开并重新加载，显示 [[Execute]] 和 [[Move to Incident]] 按钮。该订单也出现在 [[Withdrawals]] › [[To execute]] 中。']] },
-        { at: 'out', ax: 'bank', node: '15', sim: { a: 'wbank', row: 'BNK-20261219-8841' }, closeTick: 1, still: 1,
+        { at: 'out', ax: 'bank', node: '15', sim: { a: 'wbank', row: 'BNK-20261219-8841' }, closeTick: 1,
           s: ['xem sao kê ngân hàng (mô phỏng)', 'view the bank statement (simulated)', '查看银行流水（模拟）'],
           sn: ['Mở sao kê ngân hàng công ty mô phỏng (dữ liệu giả) bên phải, dòng chuyển cho Na GUO được tô nổi.', 'Opens a simulated company bank statement (sample data) on the right, with the transfer to Na GUO highlighted.', '在右侧打开模拟的公司银行流水（示例数据），转给 Na GUO 的那一行会高亮显示。'], l: [
           ['', 'Từ đây bạn làm ở ngân hàng của công ty, không phải trên CRM.', 'From here you work at the company\'s bank, not in the CRM.', '从这里开始，你在公司的银行操作，而不是在 CRM 中。'],
           ['doOut', 'chuyển [[800.00 USD]] cho Na GUO tới [[HSBC ****5530]].', 'send [[800.00 USD]] to Na GUO at [[HSBC ****5530]].', '向 Na GUO 的 [[HSBC ****5530]] 转账 [[800.00 USD]]。'],
           ['sim'],
           ['see', 'dòng chuyển thành công, mã [[BNK-20261219-8841]].', 'the transfer went through, reference [[BNK-20261219-8841]].', '转账成功，编号 [[BNK-20261219-8841]]。', 'BNK-20261219-8841'],
+          ['mute', 'Màn CRM không đổi.', 'The CRM screen doesn\'t change.', 'CRM 页面不变。'],
           ['mute', 'Bước này tick khi bạn đóng lớp phủ sao kê.', 'This step ticks when you close the statement.', '关闭银行流水后，这一步就会勾选。']] },
         { at: 'bo', node: '16 → 17', act: 'execute', id: W('121'), cust: cust({ wst: 'completed', amt: '800', from: 'Real 8800379', to: 'HSBC •••• 5530', intl: '1', ord: W('121') }), l: [
           ['', 'Việc tiếp theo thuộc về bạn trên back office.', 'The next task is yours, in the back office.', '接下来由你在 back office 中操作。'],
@@ -1044,11 +1025,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['Có lệnh rút bị giữ lại vì vướng luật duyệt, và người duyệt thấy không nên chi.', 'Ví dụ: khách nạp tiền rồi rút ngay mà không giao dịch gì. Đây là dấu hiệu cần cẩn trọng.'],
           ['Some withdrawal orders are held because they hit an approval rule, and the reviewer decides not to pay out.', 'For example: the client deposits, then withdraws straight away without trading. This is a sign to be careful.'],
           ['有些提现订单因触发审核规则而被拦下，审核员认为不应出款。', '例如：客户入金后没有任何交易就立即提现。这是需要谨慎对待的信号。']
-        ],
-        how: [
-          ['Bạn Reject kèm lý do và ghi chú cho khách.', 'Tiền được hoàn ngay về MT5 của khách. Khách nhận email kèm lý do.'],
-          ['You Reject with a reason and a note to the client.', 'The money goes straight back to the client\'s MT5. The client gets an email with the reason.'],
-          ['你 Reject 并填写原因和给客户的备注。', '资金立即退回客户的 MT5。客户收到附有原因的邮件。']
         ],
         do: [
           ['Bạn đóng vai Payment staff, với khách mẫu Rui FENG:', 'Mở lệnh chờ duyệt, đọc Review reason.', 'Reject.', 'Xem khách thấy gì.'],
@@ -1110,6 +1086,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     note: ['Lưu ý', 'Note', '注意'],
     copy: ['Chép', 'Copy', '复制'],
     copied: ['Đã chép', 'Copied', '已复制'],
+    early: ['Bấm giả lập trước. Để làm lại, bấm', 'Press the simulation first. To try again, press', '请先点击模拟按钮。如需重来，请点击'],
+    wb: { h: ['Sao kê ngân hàng công ty', 'Company bank statement', '公司银行流水'], sub: ['Lệnh chuyển đi', 'Outgoing transfers', '转出记录'], acc: ['Tài khoản chi USD', 'USD payout account', 'USD 出款账户'],
+      col: [['Ngày', 'Date', '日期'], ['Mã tham chiếu', 'Reference', '参考编号'], ['Nội dung', 'Description', '摘要'], ['Người nhận', 'Beneficiary', '收款人'], ['Trạng thái', 'Status', '状态'], ['Ghi nợ (USD)', 'Debit (USD)', '支出（USD）']] },
     steps: ['Các bước', 'Steps', '步骤'],
     of: ['Bước {a} / {b}', 'Step {a} of {b}', '第 {a} / {b} 步'],
     all: ['Đã xong mọi bước', 'All steps done', '所有步骤已完成'],
@@ -1135,7 +1114,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   let lang = LANGS.includes(h.get('l')) ? h.get('l') : LANGS.includes(q.get('l')) ? q.get('l') : 'en';
   const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
   const C = D.cases[cs], N = C.steps.length, SEC = C.sec || 'dep';
-  let done = new Set(), simDone = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
+  let done = new Set(), simDone = new Set(), early = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
+  // withdrawal flows: only the step being done takes events; a later step's event that comes early is ignored (nothing ticks along the way)
+  const STRICT = SEC === 'wd';
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
   // would be by then (preset), then opens the order that step is about (none yet → the Deposits list)
   const st0 = parseInt(q.get('step') || h.get('step'), 10);
@@ -1216,12 +1197,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         '<div class="pb-phbar"><b>' + esc(t('cust')) + '</b><em>Simulated</em>' + close + '</div>' +
         '<div class="pb-phbox" style="width:' + Math.round(426 * k) + 'px;height:' + Math.round(898 * k) + 'px"><iframe title="' + esc(t('custS')) + '" tabindex="-1" src="' + esc(ov.src) + '" style="transform:scale(' + k.toFixed(3) + ')"></iframe></div>' +
         '<p class="pb-foot">' + t('simFoot') + '</p></div></div>';
-    } else if (ov.kind === 'wbank') {
-      box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="Company bank statement (Simulated)"><div class="pb-win">' +
-        '<div class="pb-bar"><b>Company bank statement</b><em>Simulated</em>' + close + '</div>' +
-        '<div class="pb-body"><div class="pb-sub"><h3>Outgoing transfers</h3><span>NextTrade · USD payout account · 19 Dec 2026</span></div>' +
-        '<div class="pb-tw"><table><thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Beneficiary</th><th>Status</th><th class="r">Debit (USD)</th></tr></thead><tbody>' +
-        D.wbank.filter(r => !r[6] || returned).map(r => '<tr' + ((ov.row === 'ret' ? r[6] : r[1] === ov.row) ? ' class="is-hl"' : '') + '><td class="w">' + esc(r[0]).replace(', ', ',<br>') + '</td><td>' + esc(r[1]) +
+    } else if (ov.kind === 'wbank') {   // the frame (title, columns, buttons) in the page language; the rows stay as the bank writes them
+      const W = T.wb, c = W.col.map(x => x[L()]);
+      box.innerHTML = '<div class="pb-ov pb-bank" role="dialog" aria-label="' + esc(W.h[L()]) + ' (Simulated)"><div class="pb-win">' +
+        '<div class="pb-bar"><b>' + esc(W.h[L()]) + '</b><em>Simulated</em>' + close + '</div>' +
+        '<div class="pb-body"><div class="pb-sub"><h3>' + esc(W.sub[L()]) + '</h3><span>NextTrade · ' + esc(W.acc[L()]) + ' · 19 Dec 2026</span></div>' +
+        '<div class="pb-tw"><table><thead><tr><th>' + c[0] + '</th><th>' + c[1] + '</th><th>' + c[2] + '</th><th>' + c[3] + '</th><th>' + c[4] + '</th><th class="r">' + c[5] + '</th></tr></thead><tbody>' +
+        D.wbank.filter(r => !r[6] || returned).map(r => '<tr' + ((ov.row === 'ret' ? r[6] : r[1] === ov.row) ? ' class="is-hl"' : '') + '><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) +
           '<button type="button" class="pb-copy" data-copy="' + esc(r[1]) + '">' + t('copy') + '</button></td><td class="w">' + esc(r[2]) + '</td><td>' + esc(r[3]) + '</td><td>' +
           '<span class="' + (r[6] ? 'pb-ret' : 'pb-ok2') + '">' + esc(r[4]) + '</span></td><td class="r pb-dr">−' + esc(r[5]) + '</td></tr>').join('') +
         '</tbody></table></div><p class="pb-foot">' + t('simFoot') + '</p></div></div></div>';
@@ -1250,7 +1232,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (ok) {   // refunded: the step waiting for this refund ticks
       const row = ok.dataset.rfok; refunded.add(row); rfAsk = null;
       const i = C.steps.findIndex((s, k) => s.refund === row && !done.has(k));
-      if (i >= 0) { upTo(i); tick(i); toCur(); } else overlay();
+      if (i >= 0) hit(i); else overlay();
       return;
     }
     if (e.target.closest('[data-close]') || e.target.classList.contains('pb-ov')) closeOv();
@@ -1260,7 +1242,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   function closeOv() {
     const kind = ov && ov.kind; ov = null; rfAsk = null;
     const i = C.steps.findIndex((s, k) => s.closeTick && s.sim && s.sim.a === kind && !done.has(k));
-    if (i >= 0 && simDone.has(i)) { upTo(i); tick(i); toCur(); } else overlay();
+    if (i >= 0 && simDone.has(i)) hit(i); else overlay();
   }
 
   // ---- the guide column
@@ -1270,7 +1252,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const own = OWN[s.sim.a] && OWN[s.sim.a] !== '-', isDone = simDone.has(i), off = !OWN[s.sim.a] && !live;
     const lab = isDone ? (own ? t('simO') + ': ' : t('simD')) : t('sim');
     return '<div><button type="button" class="bo-sim' + (isDone ? ' is-done' : '') + '" data-sim="' + i + '"' + (off || (isDone && !own) ? ' disabled' : '') + '>' + SIMI + '<span>' + lab + esc(s.s[L()]) + (isDone && !own ? ' ✓' : '') + '</span></button>' +
-      '<small class="bo-sim-n">' + (off ? t('simW') : simErr === i && !isDone ? '<span class="bo-sim-e">' + t('simE') + '</span>' : isDone && s.snD ? '<span class="bo-sim-ok">' + esc(s.snD) + '</span>' : esc(s.sn[L()])) + '</small></div>';
+      '<small class="bo-sim-n">' + (off ? t('simW') : simErr === i && !isDone ? '<span class="bo-sim-e">' + t('simE') + '</span>' : isDone && s.snD ? '<span class="bo-sim-ok">' + esc(Array.isArray(s.snD) ? s.snD[L()] : s.snD) + '</span>' : esc(s.sn[L()])) + '</small></div>';
   }
   const list = (tag, items) => '<' + tag + ' class="pb-list">' + items.map(x => '<li>' + md(x) + '</li>').join('') + '</' + tag + '>';
   function line(s, i, ln) {
@@ -1279,8 +1261,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (ln[0] === 'ol' || ln[0] === 'ul') return list(ln[0], ln[1 + L()]);
     if (ln[0] === 'why') { const x = ln[1 + L()], k = x.search(/[:：]/); return '<p class="bo-l pb-why"><b class="pb-why-k">' + esc(x.slice(0, k + 1)) + '</b>' + md(x.slice(k + 1)) + '</p>'; }
     if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
-    return '<p class="bo-l">' + (ln[0] ? '<span class="bo-k">' + T.k[ln[0]][L()] + ':</span> ' : '') + md(ln[1 + L()]) +
-      (ln[4] ? '<button type="button" class="pb-copy" data-copy="' + esc(ln[4]) + '">' + t('copy') + '</button>' : '') + '</p>';
+    const x = md(ln[1 + L()]);
+    return '<p class="bo-l">' + (ln[0] ? '<span class="bo-k">' + T.k[ln[0]][L()] + ':</span> ' : '') + (ln[4] ? withCopy(x, ln[4]) : x) + '</p>';
+  }
+  // the Copy button goes right after the text it copies (past its closing bold or quote mark); not found in the line → at its end
+  function withCopy(h, c) {
+    const b = '<button type="button" class="pb-copy" data-copy="' + esc(c) + '">' + t('copy') + '</button>', e = esc(c);
+    let k = h.indexOf(e); if (k < 0) return h + b;
+    k += e.length; k += h.slice(k).match(/^(?:<\/b>|&quot;|[”」])*/)[0].length;
+    return h.slice(0, k) + b + h.slice(k);
   }
   const noteBox = (n, ol) => '<div class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(n[L()]) + (ol ? '<ol>' + ol[L()].map(x => '<li>' + md(x) + '</li>').join('') + '</ol>' : '') + '</div>';
   function block(s, i) {
@@ -1290,6 +1279,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       ro + (s.h ? '<p class="pb-h">' + md(s.h[L()]) + '</p>' : '') +
       (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(ln => line(s, i, ln)).join('') +
       (s.still ? '<p class="bo-l bo-mute">' + t('still') + '</p>' : '') +
+      (early.has(i) && !done.has(i) ? '<p class="bo-l pb-early" role="status">' + t('early') + (lang === 'zh' ? '' : ' ') + '<button type="button" class="pb-again2" data-again="1">' + t('again') + '</button>' + (lang === 'zh' ? '。' : '.') + '</p>' : '') +
       (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + ok + '</div>';
   }
   const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
@@ -1354,13 +1344,17 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   }
   const toCur = () => { const el = document.querySelector('li.pb-st.is-on'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); else endIn(); };
   const upTo = i => { for (let k = 0; k < i; k++) done.add(k); };   // the steps before it were done along the way
+  // a step's own event ticks it; deposits: the steps before it too; withdrawals (STRICT): only when it is the step being done, else nothing ticks
+  const hit = i => { if (STRICT) { if (i !== cur) { render(); return; } } else upTo(i); tick(i); toCur(); };
   function copy(btn) {
     const txt = btn.dataset.copy, ok = () => { btn.textContent = t('copied'); btn.classList.add('is-ok'); setTimeout(() => { btn.textContent = t('copy'); btn.classList.remove('is-ok'); }, 1400); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, () => {});
-    else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+    // the clipboard API first; blocked or refused → the old textarea copy; either way the button says Copied
+    const fb = () => { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); ok(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(ok, fb); return; } } catch (e) {}
+    fb();
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); early = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -1372,7 +1366,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         if (s.sim.a === 'bank_returned') returned = true;
         if (OWN[s.sim.a] !== '-') ov = { kind: OWN[s.sim.a], row: s.sim.row };
         simDone.add(i);
-        if (!s.simKeep && !s.refund && !s.closeTick && !done.has(i)) { upTo(i); tick(i); toCur(); } else render();
+        if (!s.simKeep && !s.refund && !s.closeTick && !done.has(i)) hit(i); else render();
         return;
       }
       toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
@@ -1381,11 +1375,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     // View as the client: the client's phone, on the status screen they see at this step (it ticks nothing)
     const cb = e.target.closest('[data-cust]'); if (cb) { const c = C.steps[+cb.dataset.cust].cust; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(c).toString() }; overlay(); return; }
     // Got it on a read-only step: tick it and open the next one
-    const okb = e.target.closest('[data-ok]'); if (okb) { const i = +okb.dataset.ok; upTo(i); tick(i); toCur(); return; }
+    const okb = e.target.closest('[data-ok]'); if (okb) { hit(+okb.dataset.ok); return; }
+    if (e.target.closest('#pb-again, [data-again]')) { reset(); return; }   // before the step click: the hint's button sits inside a step
     const li = e.target.closest('li.pb-st');
     if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
     if (!CANVAS && e.target.closest('#pb-back')) { try { window.close(); } catch (err) {} setTimeout(() => { if (window.closed) return; closeNo = true; render(); endIn($('pb-closed')); }, 300); return; }
-    if (e.target.closest('#pb-again')) { reset(); return; }
     if (e.target.closest('#bo-next')) { tick(cur); return; }
     if (e.target.closest('#bo-reset')) reset();
   });
@@ -1401,15 +1395,18 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (m.ok === false) { simErr = i; render(); return; }   // the demo couldn't play it yet: say so, don't tick
       simDone.add(i);
       if (st[i].simKeep || done.has(i)) { render(); return; }
-      upTo(i); tick(i); toCur(); return;
+      hit(i); return;
     }
-    const i = st.findIndex((s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (!s.simFirst || simDone.has(k)) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n))); if (i < 0) return;
+    const fits = (s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n));
+    const i = STRICT ? (cur < N && fits(st[cur], cur) ? cur : -1) : st.findIndex((s, k) => fits(s, k) && (!s.simFirst || simDone.has(k))); if (i < 0) return;
+    // withdrawals: the step's CRM action came before its simulation was pressed: it can't tick now; say so under the step
+    if (STRICT && st[i].simFirst && !simDone.has(i)) { early.add(i); render(); return; }
     if (st[i].also) {   // a step with two actions ticks only when both have happened (e.g. View, then View full size)
       (got[i] = got[i] || new Set()).add(m.action);
       if (!(got[i].has(st[i].act) && got[i].has(st[i].also))) return;
     }
     if (st[i].sim && !OWN[st[i].sim.a] && !st[i].simKeep) simDone.add(i);
-    upTo(i); tick(i); toCur();
+    hit(i);
   });
   addEventListener('resize', () => { if (ov && ov.kind === 'phone') overlay(); });
   view(); render();
