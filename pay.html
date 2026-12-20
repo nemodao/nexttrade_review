@@ -7935,12 +7935,29 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 
   // ---------- Position: the approved page is the way in (its Transaction History / Deposit / Withdrawal tiles) ----------
   const posScreen = () => '<div class="py-pos"><iframe title="Position" src="position.html?bare=1&hint=off&mode=' + S.mode + '"></iframe>' + (BIZ ? '<div class="py-fake">This is just a fake page of the app.</div>' : '') + '</div>';
+  // the Profile tab (the app's own Profile page, shown as is): only "Your Bank Accounts" and the Position tab respond
+  const profScreen = () => '<div class="py-pos"><iframe title="Profile" src="profile.html?bare=1&sb=1&mode=' + S.mode + '"></iframe>' + (BIZ ? '<div class="py-fake">This is just a fake page of the app.</div>' : '') + '</div>';
+  function profHook() {
+    const f = root.querySelector('.py-pos iframe'); if (!f) return;
+    f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
+      // experience pages: the sample client (CHEN JIAHUI, client 100412) instead of the Profile page's own sample
+      if (FLOW) { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/Rina Pratama/g, 'CHEN JIAHUI').replace(/95012345/g, '100412'); }
+      d.addEventListener('click', e => {
+        const tab = e.target.closest('.r-tb-item'), tl = tab && tab.querySelector('.r-tb-label');
+        let go = tl && tl.textContent.trim() === 'Position' ? 'back' : '';
+        if (!go) for (let el = e.target; el && el !== d.body; el = el.parentElement) { const t = el.textContent; if (t.length > 160) break; if (t.indexOf('Your Bank Accounts') >= 0) { go = 'prof-bank'; break; } }
+        if (!go) return; e.preventDefault(); e.stopPropagation(); act(go); render(); }, true); });
+  }
+  // the list of withdrawal accounts opened: where from (gate / manage / profile / done) — its Back goes there
+  const listOpen = from => { S.accFrom = from; if (WF) flowEv('accounts_list_open', { from }); };
   function posHook() {
     const f = root.querySelector('.py-pos iframe'); if (!f) return;
     f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
       // experience pages: the Position page shows the sample client's account (Real 8800123)
       if (FLOW) { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.indexOf('7100231') >= 0) n.nodeValue = n.nodeValue.replace(/7100231/g, '8800123'); }
-      d.addEventListener('click', e => { const c = e.target.closest('.n-qa-cell'), l = c && c.querySelector('.n-qa-label'); if (!l) return;
+      d.addEventListener('click', e => { const tab = e.target.closest('.r-tb-item'), tl = tab && tab.querySelector('.r-tb-label');
+        if (tl && tl.textContent.trim() === 'Profile') { e.preventDefault(); e.stopPropagation(); act('go-prof'); render(); return; }
+        const c = e.target.closest('.n-qa-cell'), l = c && c.querySelector('.n-qa-label'); if (!l) return;
         const go = { 'Deposit': 'go-dep', 'Withdrawal': 'go-wd', 'Transaction History': 'go-hist' }[l.textContent.trim()]; if (!go) return;
         e.preventDefault(); e.stopPropagation(); act(go); render(); }, true); });
   }
@@ -8051,7 +8068,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (n === 2) S.view = 'wtype';
     else if (n >= 3) {
       const card = Object.assign(wfAcct('cnBank', WF_FORM.cnBank), { status: n === 3 ? 'review' : 'approved' }); B.accts = [card]; S.view = 'wacc'; S.b1 = B.accts.length ? 'AccountsList' : 'AccountsEmpty';
-      if (n === 5) { const al = Object.assign(wfAcct('alipay', WF_FORM.alipay), { status: 'rejected', reason: WF_REJ }); B.accts.push(al); S.view = 'wdet'; S.bacc = al.id; S.b5 = null; }
+      // step 4: the Withdraw screen with ICBC ****7345 in To account (Manage beside it); step 5: Position, the Alipay account already rejected
+      if (n >= 4) { B.gate = 'ready'; S.wpay = card.id; bizWd(); }
+      if (n === 5) { const al = Object.assign(wfAcct('alipay', WF_FORM.alipay), { status: 'rejected', reason: WF_REJ }); B.accts.push(al); S.view = 'pos'; }
     }
   }
   // the amount field's own check (below the minimum / above the maximum) counts as the limits error of node 9
@@ -8229,8 +8248,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (BIZ) S.intl = B.named ? B.nat !== 'CN' : false;
     // replacing the screen removes the focused field: Chrome then fires focusout, which is not the viewer leaving it
     redraw = true;
-    root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'usblock' ? usScreen() : S.view === 'pos' ? posScreen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : S.view === 'bt' ? btScreen() : d1Screen();
-    scr.classList.toggle('is-ptp', S.view === 'ptp'); scr.classList.toggle('is-pos', S.view === 'pos'); if (S.view === 'pos') posHook();
+    root.innerHTML = S.view === 'dep0' ? d0Screen() : S.view === 'usblock' ? usScreen() : S.view === 'pos' ? posScreen() : S.view === 'prof' ? profScreen() : S.view === 'ptp' ? ppScreen() : S.view === 'dep3' ? d3Screen() : S.view === 'hist' ? h1Screen() : S.view === 'wacc' ? b1Screen() : S.view === 'wtype' ? b2Screen() : S.view === 'wform' ? b3Screen() : S.view === 'wotp' || S.view === 'wotpw' ? b4Screen() : S.view === 'wd' ? c1Screen() : S.view === 'wconf' ? c2Screen() : S.view === 'wst' ? c4Screen() : S.view === 'wdet' ? b5Screen() : S.view === 'bt' ? btScreen() : d1Screen();
+    scr.classList.toggle('is-ptp', S.view === 'ptp'); scr.classList.toggle('is-pos', S.view === 'pos' || S.view === 'prof'); if (S.view === 'pos') posHook(); if (S.view === 'prof') profHook();
     scr.dataset.step = S.view;
     if (lastView === S.view) { const s2 = root.querySelector('.ky-scroll'); if (s2) s2.scrollTop = top; }
     lastView = S.view;
@@ -8386,7 +8405,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
         S.view = 'wdet'; S.b5 = S.rr ? 'AccountDetailReReviewSent' : 'AccountSubmitted'; S.rr = false; break;
       case 'b5rmask': S.rmPop = true; break;
       case 'b5rmno': S.rmPop = false; if (S.b5 === 'AccountDetailRemoveConfirm') S.b5 = 'AccountDetail'; break;
-      case 'b5back': case 'b5done': case 'b5remove': S.rmPop = false; if (BIZ) { if (a === 'b5remove') { B.accts = B.accts.filter(x => x.id !== S.bacc); if (B.gate === 'ready' && !approved()) B.gate = 'noAccount'; } bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'b5back': case 'b5done': case 'b5remove': S.rmPop = false; if (BIZ) { if (a === 'b5remove') { B.accts = B.accts.filter(x => x.id !== S.bacc); if (B.gate === 'ready' && !approved()) B.gate = 'noAccount'; } bizAccs(); if (a === 'b5done') listOpen('done'); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       // withdraw
       case 'wacc': S.wacc = dv; S.wsheet = ''; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break;
       case 'wfrom': S.wsheet = 'from'; S.c1 = null; break;
@@ -8394,7 +8413,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'wpayee': S.wsheet = ''; S.c1 = null; if (BIZ && dv !== 'p') S.wpay = dv; if (S.wchk === 'account') S.wchk = ''; break;
       case 'wsclose': S.wsheet = ''; S.c1 = null; break;
       case 'wmax': { const c = wvals().cur; S.wamt = Math.min(c.max, W_MAX).toFixed(2); S.wtouched = true; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break; }
-      case 'manage': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'manage': if (BIZ) { const from = S.view === 'wd' && S.wk !== 'filled' ? 'gate' : 'manage'; bizAccs(); listOpen(from); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
       case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; flowEv('wd_confirm_open'); break;
       case 'c2back': S.view = 'wd'; break;
@@ -8408,7 +8427,9 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       }
       case 'wclose': case 'wdone': if (BIZ) { if (S.wst === 'submitted') flowEv('wd_status_close'); S.view = 'pos'; break; } { const i = (WREC[S.wrec] || {}).intl; S.view = 'wd'; resetC1(i ? 'WithdrawIntl' : 'Withdraw'); break; }
       // Position (the way in) and the ways back to it
-      case 'back': case 'funds': S.view = 'pos'; break;
+      case 'back': case 'funds': S.view = S.view === 'wacc' && S.accFrom === 'profile' ? 'prof' : 'pos'; if (S.view === 'pos') S.accFrom = ''; break;
+      case 'go-prof': S.view = 'prof'; break;
+      case 'prof-bank': if (BIZ) { bizAccs(); listOpen('profile'); break; } S.view = 'wacc'; setB1('AccountsList'); break;
       case 'go-dep': if (BIZ) { flowEv('open_deposit'); if (B.named && B.nat === 'US') { S.view = 'usblock'; flowEv('us_blocked'); } else if (B.named) { S.view = 'dep1'; bizD1(); } else { S.view = 'dep0'; S.natSheet = false; } break; } S.view = 'dep1'; resetD1('Main'); break;
       case 'go-wd': if (BIZ) { bizWd(); if (WF) flowEv(S.wk === 'filled' ? 'open_withdraw' : 'wd_blocked', { reason: { kycPending: 'kyc', volume: 'volume', noAccount: 'no_account', kycRequired: 'kyc' }[S.wk] }); break; } S.view = 'wd'; resetC1('Withdraw'); break;
       case 'go-wacc': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1('AccountsList'); break;

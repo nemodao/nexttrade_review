@@ -753,13 +753,16 @@ window.NT_FLOW = {
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI, chưa có tài khoản nhận nào:',
             'Thêm một thẻ ngân hàng, được duyệt, dùng nó ở màn Rút.',
-            'Thêm một tài khoản Alipay, bị từ chối, xem lý do và thêm tài khoản khác.'],
+            'Thêm một tài khoản Alipay qua nút Manage ở màn Rút, bị từ chối.',
+            'Vào lại từ trang Profile, xem lý do và thêm tài khoản khác.'],
           ['You play the client CHEN JIAHUI, who has no withdrawal account yet:',
             'Add a bank card, get it approved, and use it on the Withdraw screen.',
-            'Add an Alipay account, get it rejected, see the reason and add another account.'],
+            'Add an Alipay account with the Manage button on the Withdraw screen, and get it rejected.',
+            'Come back in from the Profile page, see the reason and add another account.'],
           ['你扮演客户 CHEN JIAHUI，目前还没有任何收款账户：',
             '添加一张银行卡，审核通过后在出金页面使用它。',
-            '添加一个 Alipay 账户，被拒绝后查看原因，并添加其他账户。']
+            '通过出金页面的 Manage 按钮添加一个 Alipay 账户，被拒绝。',
+            '从 Profile 页面重新进入，查看原因并添加其他账户。']
         ]
       },
       kt: [
@@ -810,9 +813,10 @@ window.NT_FLOW = {
             ['tap', '[[Back]] về màn Position, rồi [[Withdrawal]].', '[[Back]] to the Position screen, then [[Withdrawal]].', '[[Back]] 回到 Position 页面，然后点击 [[Withdrawal]]。'],
             ['res', 'màn Rút mở. Ô [[To account]] có [[ICBC ****7345]]. Từ đây bạn rút được như luồng R1.', 'the Withdraw screen opens. The [[To account]] field has [[ICBC ****7345]]. From here you can withdraw as in flow R1.', '出金页面打开。[[To account]] 栏显示 [[ICBC ****7345]]。从这里起，你可以像流程 R1 那样出金。']
           ] },
-        { node: '24', at: 'app', act: 'account_rejected_view',
+        { node: '24', at: 'app', act: 'accounts_list_open',
           l: [
-            ['tap', '[[Manage]] ở ô [[To account]] để vào danh sách tài khoản nhận tiền.', '[[Manage]] by the [[To account]] field to open the list of withdrawal accounts.', '[[To account]] 栏旁的 [[Manage]]，进入收款账户列表。'],
+            ['see', 'màn Rút, ô [[To account]] có [[ICBC ****7345]].', 'the Withdraw screen, with [[ICBC ****7345]] in [[To account]].', '出金页面，[[To account]] 栏显示 [[ICBC ****7345]]。'],
+            ['tap', '[[Manage]] ở bên phải chữ [[To account]] để vào danh sách tài khoản nhận tiền.', '[[Manage]], to the right of [[To account]], to open the list of withdrawal accounts.', '[[To account]] 右侧的 [[Manage]]，进入收款账户列表。'],
             ['tap', '[[Add account]], chọn [[Alipay 支付宝]].', '[[Add account]], choose [[Alipay 支付宝]].', '[[Add account]]，选择 [[Alipay 支付宝]]。'],
             ['', 'Bấm [[Điền giúp]] để điền tài khoản [[jiahui.chen@example.com]], rồi [[Dùng ảnh mẫu]].', 'Click [[Fill in]] to fill in the account [[jiahui.chen@example.com]], then [[Use the sample image]].', '点击 [[帮我填写]] 填入账户 [[jiahui.chen@example.com]]，然后点击 [[使用示例图片]]。'],
             ['fill', 'fill_account_form', ['Điền giúp: form', 'Fill in: the form', '帮我填写：表单']],
@@ -824,15 +828,21 @@ window.NT_FLOW = {
             ['sim', 'bo_account_rejected',
               ['back office từ chối', 'back office rejects it', 'back office 拒绝'],
               ['', '', '']],
-            ['tap', '[[Done]], rồi mở dòng Alipay trong danh sách.', '[[Done]], then open the Alipay row in the list.', '[[Done]]，然后打开列表中的 Alipay 一行。'],
-            ['res', 'tài khoản Alipay [[Rejected]], có lý do: "The proof doesn\'t show the account holder\'s name." Bạn cũng nhận email.', 'the Alipay account is [[Rejected]], with the reason: "The proof doesn\'t show the account holder\'s name." You also get an email.', 'Alipay 账户显示 [[Rejected]]，并附原因："The proof doesn\'t show the account holder\'s name."。你也会收到邮件。'],
-            ['', 'Bước này chỉ tick khi bạn đã nộp tài khoản Alipay, bấm giả lập, và mở chi tiết tài khoản bị từ chối.', 'This step ticks only once you have submitted the Alipay account, clicked the simulation, and opened the rejected account\'s details.', '只有提交了 Alipay 账户、点击了模拟按钮，并打开被拒绝账户的详情后，这一步才会打勾。']
+            ['tap', '[[Done]].', '[[Done]].', '[[Done]]。'],
+            ['res', 'danh sách tài khoản nhận tiền, dòng Alipay hiện [[Rejected]]. Bạn cũng nhận email.', 'the list of withdrawal accounts, where the Alipay row shows [[Rejected]]. You also get an email.', '收款账户列表，Alipay 一行显示 [[Rejected]]。你也会收到邮件。'],
+            ['', 'Bước này chỉ tick khi bạn đã nộp tài khoản Alipay, bấm giả lập, và về lại danh sách.', 'This step ticks only once you have submitted the Alipay account, clicked the simulation, and come back to the list.', '只有提交了 Alipay 账户、点击了模拟按钮，并回到列表后，这一步才会打勾。']
           ] },
-        { node: '24 → 22', at: 'app', act: 'add_new_from_rejected',
+        { node: '22 → 24 → 22', at: 'app', act: 'add_new_from_rejected',
           l: [
-            ['see', 'chi tiết tài khoản bị từ chối, có nút [[Add a new account]].', 'the rejected account\'s details, with an [[Add a new account]] button.', '被拒绝账户的详情，带有 [[Add a new account]] 按钮。'],
+            ['', 'Giả sử hôm sau khách mở app và vào từ trang Profile.', 'Suppose the next day the client opens the app and comes in from the Profile page.', '假设第二天客户打开 App，从 Profile 页面进入。'],
+            ['tap', '[[Back]] về màn Position, rồi mở trang Profile.', '[[Back]] to the Position screen, then open the Profile page.', '[[Back]] 回到 Position 页面，然后打开 Profile 页面。'],
+            ['tap', '[[Your Bank Accounts]] trong nhóm Client Center.', '[[Your Bank Accounts]] in the Client Center group.', 'Client Center 组中的 [[Your Bank Accounts]]。'],
+            ['res', 'cùng danh sách tài khoản nhận tiền như khi bấm [[Manage]].', 'the same list of withdrawal accounts as with [[Manage]].', '与点击 [[Manage]] 时相同的收款账户列表。'],
+            ['tap', 'dòng Alipay.', 'the Alipay row.', 'Alipay 一行。'],
+            ['res', 'chi tiết tài khoản [[Rejected]], có lý do: "The proof doesn\'t show the account holder\'s name.", và nút [[Add a new account]].', 'the account details, [[Rejected]], with the reason: "The proof doesn\'t show the account holder\'s name.", and an [[Add a new account]] button.', '账户详情显示 [[Rejected]]，附原因："The proof doesn\'t show the account holder\'s name."，并带有 [[Add a new account]] 按钮。'],
             ['tap', '[[Add a new account]].', '[[Add a new account]].', '[[Add a new account]]。'],
-            ['res', 'form thêm tài khoản mở lại từ đầu. Tài khoản bị từ chối không dùng được và không hiện ở màn Rút.', 'the add-account form opens again from the start. The rejected account can\'t be used and doesn\'t show on the Withdraw screen.', '添加账户的表单从头重新打开。被拒绝的账户不能使用，也不会出现在出金页面。']
+            ['res', 'form thêm tài khoản mở lại từ đầu. Tài khoản bị từ chối không dùng được và không hiện ở màn Rút.', 'the add-account form opens again from the start. The rejected account can\'t be used and doesn\'t show on the Withdraw screen.', '添加账户的表单从头重新打开。被拒绝的账户不能使用，也不会出现在出金页面。'],
+            ['', 'Bước này chỉ tick khi bạn vào danh sách từ Profile và bấm [[Add a new account]].', 'This step ticks only once you have opened the list from Profile and tapped [[Add a new account]].', '只有从 Profile 进入列表并点击 [[Add a new account]] 后，这一步才会打勾。']
           ] }
       ]
     }
@@ -868,9 +878,9 @@ window.NT_FLOW = {
     1: [['open_deposit'], [], ['name_saved'], ['open_deposit'], ['open_deposit'], [], ['method_set'], ['check_ok'], [], ['check_ok']],
     2: [['method_set'], ['ptp_open'], ['ptp_exit'], [], [], ['continue_payment'], ['ptp_paid'], ['ptp_return']],
     3: [['method_set'], ['check_ok'], ['copy_reference'], [], ['proof_ok'], ['submitted']],
-    // Withdrawal: an event with a reason or kind is matched as 'action:reason'
+    // Withdrawal: an event with a reason, kind or from is matched as 'action:reason'
     r1: [['open_withdraw'], ['open_withdraw'], ['wd_confirm_open'], ['wd_otp_open'], ['wd_submitted'], ['wd_status_close'], ['wd_unsuccessful']],
-    r2: [['wd_blocked:no_account'], ['account_submitted:bank'], ['to_account_listed'], ['account_rejected_view'], ['add_new_from_rejected']]
+    r2: [['wd_blocked:no_account'], ['account_submitted:bank'], ['to_account_listed'], ['accounts_list_open:done'], ['add_new_from_rejected']]
   }[F];
   const NEED = { 1: { 3: ['returning_client'], 4: ['staff_set_us'] }, r1: { 4: ['account_deactivated'], 6: ['mt5_debit_error'] }, r2: { 2: ['bo_account_approved'] } }[F] || {};
   // errors the phone must have shown before a step's event counts (L3 step 5: a failed upload, then a good one)
@@ -880,7 +890,7 @@ window.NT_FLOW = {
   // an item that is a list = all of them, in any order
   const SEQ = { 1: { 2: ['us_blocked'], 4: ['us_blocked', 'sim:staff_reset_vn'] },
     r1: { 1: [['wd_blocked:kyc', 'wd_blocked:volume'], 'sim:reset_normal'], 2: [['wd_field_error:min', 'wd_field_error:max', 'wd_field_error:available']], 4: ['wd_check_failed:account'] },
-    r2: { 3: [['account_submitted:alipay', 'sim:bo_account_rejected']] } }[F] || {};
+    r2: { 3: [['account_submitted:alipay', 'sim:bo_account_rejected']], 4: ['accounts_list_open:profile'] } }[F] || {};
   // a step whose Simulate buttons wait for an earlier step's tick (R1 step 7: only after step 6, so a resend in step 5 can't fail early)
   const LOCK = { r1: { 6: 5 } }[F] || {};
   const locked = i => LOCK[i] != null && !done.has(LOCK[i]);
@@ -1056,7 +1066,7 @@ window.NT_FLOW = {
   addEventListener('message', e => {
     const m = e.data, f = fr();
     if (!f || e.source !== f.contentWindow || (/^https?:/.test(location.origin) && e.origin !== location.origin) || !m || m.type !== 'nt-pay' || typeof m.action !== 'string') return;
-    const a = m.action, tok = typeof m.reason === 'string' || typeof m.kind === 'string' ? a + ':' + (m.reason || m.kind) : a;
+    const why = [m.reason, m.kind, m.from].find(v => typeof v === 'string'), a = m.action, tok = why ? a + ':' + why : a;
     if (a === 'us_blocked') errs.add('us');
     if (a === 'check_failed') { if (m.reason === 'limit') errs.add(m.which === 'max' ? 'max' : 'min'); else if (m.reason === 'method' || m.reason === 'account') errs.add(m.reason); }
     if (F === 2 && a === 'ptp_paid') pair = { ord: m.ord, amt: m.amount };
