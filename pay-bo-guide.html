@@ -193,6 +193,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-phbox { position: relative; overflow: hidden; }
 .pb-phbox iframe { position: absolute; left: 0; top: 0; width: 426px; height: 898px; border: 0; background: transparent; transform-origin: 0 0; pointer-events: none; }
 .pb-phone .pb-foot { margin: 0; color: #A1A1AA; }
+.pb-phn { box-sizing: border-box; width: 100%; max-width: 440px; margin: 0; padding: 10px 14px; border-radius: 10px; background: #27272A; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); color: #F1F5F9; font: 500 13px/19px 'Plus Jakarta Sans', sans-serif; text-align: left; }
 .bo-cust { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
 .bo-cust button { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #A5E8F2; background: #164B55; border: 0; box-shadow: inset 0 0 0 1px #2A7584; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
 .bo-cust button:hover { background: #1F6170; color: #fff; }
@@ -754,6 +755,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const W = n => 'W20261219000' + n;
   const GO = { wst: '', amt: '', from: '', to: '' };
   const cust = o => Object.assign({}, GO, o);
+  // custN = the line above the phone in "View as the client": which order the client sees, then where it stands ([vi, en, zh])
+  const say = (who, ord, amt, from, to, st) => [
+    who + ' đang thấy lệnh ' + ord + ': rút ' + amt + ' USD từ ' + from + ' về ' + to + '. ' + st[0],
+    who + ' sees order ' + ord + ': a ' + amt + ' USD withdrawal from ' + from + ' to ' + to + '. ' + st[1],
+    who + ' 正在查看订单 ' + ord + '：从 ' + from + ' 提现 ' + amt + ' USD 到 ' + to + '。' + st[2]];
+  const PAID = ['Lệnh đã chi xong.', 'The order has been paid out.', '订单已出款完成。'];
+  const R4N = say('Hui XU', W('101'), '300.00', 'Real 8800363', 'UnionPay · ABC ••••6681', ['Lệnh không thành công do lỗi hệ thống, tiền không bị trừ.', 'The order was unsuccessful after a system error; no money was debited.', '订单因系统错误而不成功，钱没有被扣。']);
   const CUST_DONE = ['cust', 'màn [[Withdrawal completed]].', 'the [[Withdrawal completed]] screen.', '[[Withdrawal completed]] 页面。'];
 
   // the company bank statement, outgoing transfers (flow R6): [Date, Reference, Description, Beneficiary, Status, Debit (USD), returned?]
@@ -852,9 +860,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['see', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]]。'],
           view(W('101'), 'Hui XU', '300.00', '[[Unsuccessful]]'),
           ['res', 'panel mở. Lý do ở trên cùng: "System error: MT5 debit failed. No money was taken." [[Approval]] ghi "—", vì lệnh chưa từng vào bước duyệt.', 'the panel opens. The reason is at the top: "System error: MT5 debit failed. No money was taken." [[Approval]] shows "—", because the order never reached review.', '面板打开。原因在最上方："System error: MT5 debit failed. No money was taken."。[[Approval]] 显示 "—"，因为订单从未进入审核。']] },
-        { at: 'bo', node: '8', ro: 1, l: [
+        { at: 'bo', node: '8', ro: 1,
+          custN: R4N,
+          cust: cust({ wst: 'unsuccessful', amt: '300', from: 'Real 8800363', to: 'ABC •••• 6681', ord: W('101') }), l: [
           ['', 'Trên thực tế, bạn gửi cho đội sản phẩm mã lệnh [[' + W('101') + ']] và câu lỗi, để họ tìm và sửa vấn đề.', 'In real life, you send the product team the order number [[' + W('101') + ']] and the error, so they can find and fix the problem.', '实际上，你会把订单号 [[' + W('101') + ']] 和错误信息发给产品团队，让他们查找并修复问题。', W('101')],
-          ['', 'Khách đã thấy màn [[Withdrawal unsuccessful]] trên app: tiền không bị trừ, khách được mời liên hệ đội hỗ trợ.', 'The client has seen the [[Withdrawal unsuccessful]] screen in the app: no money was debited, and they\'re asked to contact the support team.', '客户已在 app 中看到 [[Withdrawal unsuccessful]] 页面：钱没有被扣，并被邀请联系客服团队。']] },
+          ['', 'Khách đã thấy màn [[Withdrawal unsuccessful]] trên app: tiền không bị trừ, khách được mời liên hệ đội hỗ trợ.', 'The client has seen the [[Withdrawal unsuccessful]] screen in the app: no money was debited, and they\'re asked to contact the support team.', '客户已在 app 中看到 [[Withdrawal unsuccessful]] 页面：钱没有被扣，并被邀请联系客服团队。'],
+          ['cust', 'để xem màn khách đang thấy.', 'to see the screen the client sees.', '查看客户看到的页面。'],
+          ['res', 'khung điện thoại mở. Dòng trên khung ghi: "' + R4N[0] + '" Màn app ghi: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', 'the phone frame opens. The line above it reads: "' + R4N[1] + '" The app screen says: "Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."', '手机框打开。框上方的一行写着："' + R4N[2] + '" app 页面显示："Something went wrong on our side. Your balance wasn\'t changed. Please contact our support team for help."。']] },
         { at: 'bo', node: '8', sim: { a: 'fixed' }, simKeep: 1, simFirst: 1, act: 'resolved', id: W('101'),
           s: ['đội sản phẩm đã sửa xong', 'the product team has fixed it', '产品团队已修复'],
           sn: ['Một dòng xác nhận hiện ngay dưới nút này.', 'A confirmation line shows right under this button.', '此按钮下方会显示一行确认信息。'],
@@ -896,7 +908,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['ul', ['[[Auto-approval]] trong Payment settings có đang bật không?', 'Phương thức rút có [[Payout API]] không?'], ['Is [[Auto-approval]] on in Payment settings?', 'Does the withdrawal method have a [[Payout API]]?'], ['Payment settings 中的 [[Auto-approval]] 是否开启？', '提现方式是否有 [[Payout API]]？']],
           ['', 'Cả 2 đều có thì lệnh đi làn tự động (chấm 11.1). Thiếu một trong 2 thì lệnh vào hàng chờ duyệt tay.', 'If both are yes, the order goes through the automatic lane (point 11.1). If either is missing, the order goes to the manual review queue.', '两者都满足，订单走自动通道（11.1 点）。缺少其中之一，订单进入人工审核队列。'],
           ['', 'Trong luồng này, Auto-approval đang bật và thẻ UnionPay qua Pass to Pay có Payout API.', 'In this flow, Auto-approval is on and the UnionPay card through Pass to Pay has a Payout API.', '在这个流程中，Auto-approval 已开启，且通过 Pass to Pay 的 UnionPay 银行卡有 Payout API。']] },
-        { at: 'bo', node: '11.1 → 13 → 14', act: 'open_case', id: W('111'), cust: cust({ wst: 'completed', amt: '200', from: 'Real 8800367', to: 'CMB •••• 2240', ord: W('111') }), l: [
+        { at: 'bo', node: '11.1 → 13 → 14', act: 'open_case', id: W('111'), custN: say('Bo YANG', W('111'), '200.00', 'Real 8800367', 'CMB ••••2240', PAID),
+          cust: cust({ wst: 'completed', amt: '200', from: 'Real 8800367', to: 'CMB •••• 2240', ord: W('111') }), l: [
           ['see', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]]。'],
           view(W('111'), 'Bo YANG', '200.00', '[[Executed]]'),
           ['see', '[[Auto-approved]]: [[Yes]]. Hệ thống đã kiểm 3 luật duyệt và đạt cả 3:', '[[Auto-approved]]: [[Yes]]. The system checked the 3 approval rules and all 3 passed:', '[[Auto-approved]]：[[Yes]]。系统检查了 3 条审核规则，全部通过：'],
@@ -908,6 +921,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['res', 'Bo YANG đã nhận email báo tiền đã chuyển.', 'Bo YANG has had an email saying the money was sent.', 'Bo YANG 已收到资金已转出的邮件。'],
           CUST_DONE] },
         { at: 'bo', node: '13 → 18', sim: { a: 'psp_payout_failed', id: W('112') }, act: 'incident', id: W('112'), simFirst: 1,
+          custN: say('Min HE', W('112'), '400.00', 'Real 8800371', 'BOC ••••9087', ['App vẫn hiện Under review, khách chưa biết có sự cố khi chi.', 'The app still shows Under review; the client doesn\'t know the payout ran into a problem.', 'app 仍显示 Under review，客户还不知道出款出了问题。']),
           cust: cust({ wst: 'under_review', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }),
           s: ['PSP báo chuyển lỗi', 'the PSP reports a failed payout', 'PSP 报告出款失败'],
           sn: ['Lệnh ' + W('112') + ' của Min HE thành Incident ở back office bên phải.', 'Min HE\'s order ' + W('112') + ' becomes Incident in the back office on the right.', '右侧 back office 中，Min HE 的订单 ' + W('112') + ' 变为 Incident。'], l: [
@@ -922,7 +936,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['', 'Lệnh Incident nằm ở [[Withdrawals]] › [[Incident]], trên cùng.', 'Incident orders sit under [[Withdrawals]] › [[Incident]], at the top.', 'Incident 订单在 [[Withdrawals]] › [[Incident]] 中，排在最上方。'],
           ['', 'Trên thực tế, bạn liên hệ Pass to Pay để hỏi vì sao lỗi, rồi tìm cách chi lại: chuyển lại trên hệ thống của Pass to Pay, hoặc chuyển qua ngân hàng.', 'In real life, you contact Pass to Pay to ask why it failed, then find a way to pay out again: send it again on Pass to Pay\'s system, or send it through the bank.', '实际上，你会联系 Pass to Pay 询问失败原因，然后寻找重新出款的办法：在 Pass to Pay 的系统上重新转账，或通过银行转账。'],
           ['', 'Nếu không chi được, bạn bấm [[Refund to MT5]] để hoàn tiền cho khách. Cách làm có ở luồng duyệt tay trên canvas.', 'If it can\'t be paid out, you click [[Refund to MT5]] to give the client their money back. How to do it is in the manual review flow on the canvas.', '如果无法出款，你点击 [[Refund to MT5]] 为客户退款。具体做法见 canvas 上的人工审核流程。']] },
-        { at: 'bo', node: '20', act: 'mark_executed', id: W('112'), cust: cust({ wst: 'completed', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }), l: [
+        { at: 'bo', node: '20', act: 'mark_executed', id: W('112'), custN: say('Min HE', W('112'), '400.00', 'Real 8800371', 'BOC ••••9087', PAID),
+          cust: cust({ wst: 'completed', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }), l: [
           ['', 'Giả sử bạn đã tự chuyển lại cho Min HE trên hệ thống của Pass to Pay và nhận mã giao dịch [[PTP-WD-73015]].', 'Suppose you\'ve paid Min HE again yourself on Pass to Pay\'s system and got the transaction ID [[PTP-WD-73015]].', '假设你已在 Pass to Pay 的系统上亲自给 Min HE 重新转账，并拿到交易编号 [[PTP-WD-73015]]。', 'PTP-WD-73015'],
           ['click', '[[Mark as executed]]. Dán [[PTP-WD-73015]] vào ô [[Partner transaction ID]] (không bắt buộc, nhưng nên ghi). Tick [[I agree to mark this withdrawal as executed.]], [[Confirm]].', '[[Mark as executed]]. Paste [[PTP-WD-73015]] into [[Partner transaction ID]] (optional, but worth filling in). Tick [[I agree to mark this withdrawal as executed.]], [[Confirm]].', '[[Mark as executed]]。把 [[PTP-WD-73015]] 粘贴到 [[Partner transaction ID]]（可不填，但建议填写）。勾选 [[I agree to mark this withdrawal as executed.]]，[[Confirm]]。'],
           ['res', 'lệnh thành [[Executed]]. Panel ở lại và tải lại. Min HE nhận email báo tiền đã chuyển.', 'the order becomes [[Executed]]. The panel stays and reloads. Min HE gets an email saying the money was sent.', '订单变为 [[Executed]]。面板保持打开并重新加载。Min HE 收到资金已转出的邮件。'],
@@ -982,12 +997,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['see', 'dòng chuyển thành công, mã [[BNK-20261219-8841]].', 'the transfer went through, reference [[BNK-20261219-8841]].', '转账成功，编号 [[BNK-20261219-8841]]。', 'BNK-20261219-8841'],
           ['mute', 'Màn CRM không đổi.', 'The CRM screen doesn\'t change.', 'CRM 页面不变。'],
           ['mute', 'Bước này tick khi bạn đóng lớp phủ sao kê.', 'This step ticks when you close the statement.', '关闭银行流水后，这一步就会勾选。']] },
-        { at: 'bo', node: '16 → 17', act: 'execute', id: W('121'), cust: cust({ wst: 'completed', amt: '800', from: 'Real 8800379', to: 'HSBC •••• 5530', intl: '1', ord: W('121') }), l: [
+        { at: 'bo', node: '16 → 17', act: 'execute', id: W('121'), custN: say('Na GUO', W('121'), '800.00', 'Real 8800379', 'HSBC ••••5530', PAID),
+          cust: cust({ wst: 'completed', amt: '800', from: 'Real 8800379', to: 'HSBC •••• 5530', intl: '1', ord: W('121') }), l: [
           ['', 'Việc tiếp theo thuộc về bạn trên back office.', 'The next task is yours, in the back office.', '接下来由你在 back office 中操作。'],
           ['click', '[[Execute]]. Dán [[BNK-20261219-8841]] vào ô [[Partner transaction ID]] (không bắt buộc). Tick [[I agree to execute this withdrawal.]], [[Confirm]].', '[[Execute]]. Paste [[BNK-20261219-8841]] into [[Partner transaction ID]] (optional). Tick [[I agree to execute this withdrawal.]], [[Confirm]].', '[[Execute]]。把 [[BNK-20261219-8841]] 粘贴到 [[Partner transaction ID]]（可不填）。勾选 [[I agree to execute this withdrawal.]]，[[Confirm]]。', 'BNK-20261219-8841'],
           ['res', 'lệnh thành [[Executed]]. Na GUO nhận email báo tiền đã chuyển.', 'the order becomes [[Executed]]. Na GUO gets an email saying the money was sent.', '订单变为 [[Executed]]。Na GUO 收到资金已转出的邮件。'],
           CUST_DONE] },
         { at: 'bo', node: '15 → 16 → 18', sim: { a: 'bank_returned', row: 'ret' }, simKeep: 1, simFirst: 1, act: 'incident', id: W('122'),
+          custN: say('Jie TANG', W('122'), '600.00', 'Real 8800383', 'Bank of China (Hong Kong) ••••2097', ['App vẫn hiện Under review, khách chưa biết ngân hàng trả lại tiền.', 'The app still shows Under review; the client doesn\'t know the bank sent the money back.', 'app 仍显示 Under review，客户还不知道银行退回了款项。']),
           cust: cust({ wst: 'under_review', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }),
           s: ['ngân hàng trả lại lệnh chuyển', 'the bank returns the transfer', '银行退回转账'],
           sn: ['Sao kê ngân hàng mô phỏng mở ra bên phải, có thêm dòng chuyển cho Jie TANG bị trả lại. CRM không đổi.', 'The simulated bank statement opens on the right, with a new row: the transfer to Jie TANG, returned. The CRM doesn\'t change.', '右侧打开模拟银行流水，新增一行：转给 Jie TANG 的款项被退回。CRM 不变。'], l: [
@@ -1003,7 +1020,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['', 'Trên thực tế, bạn liên hệ khách hoặc ngân hàng để tìm cách chi.', 'In real life, you contact the client or the bank to find a way to pay out.', '实际上，你会联系客户或银行，寻找出款办法。'],
           ['', 'Chi được bằng cách khác thì bấm [[Mark as executed]]. Cách làm có ở luồng duyệt tự động trên canvas.', 'If it can be paid out another way, click [[Mark as executed]]. How to do it is in the automatic approval flow on the canvas.', '如果能通过其他方式出款，就点击 [[Mark as executed]]。具体做法见 canvas 上的自动审核流程。'],
           ['', 'Trong luồng này, giả sử tài khoản của khách đã đóng và không có cách chi nào khác.', 'In this flow, suppose the client\'s account is closed and there\'s no other way to pay out.', '在这个流程中，假设客户的账户已关闭，且没有其他出款办法。']] },
-        { at: 'bo', node: '21', act: 'refund_mt5', id: W('122'), cust: cust({ wst: 'refunded', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }), l: [
+        { at: 'bo', node: '21', act: 'refund_mt5', id: W('122'), custN: say('Jie TANG', W('122'), '600.00', 'Real 8800383', 'Bank of China (Hong Kong) ••••2097', ['Lệnh không thành công, tiền đã hoàn về Real 8800383.', 'The order was unsuccessful; the money has been refunded to Real 8800383.', '订单不成功，资金已退回 Real 8800383。']),
+          cust: cust({ wst: 'refunded', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }), l: [
           ['click', '[[Refund to MT5]]. Ghi lý do nội bộ: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]. Internal reason: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]。填写内部原因："Receiving account closed, no other way to pay."。勾选 [[I agree to refund this withdrawal to MT5.]]，[[Confirm]]。', 'Receiving account closed, no other way to pay.'],
           ['res', 'lệnh thành [[Refunded]]. [[600.00 USD]] về lại MT5 [[8800383]]. Jie TANG nhận email chung, không có lý do nội bộ.', 'the order becomes [[Refunded]]. [[600.00 USD]] goes back to MT5 [[8800383]]. Jie TANG gets a general email, without the internal reason.', '订单变为 [[Refunded]]。[[600.00 USD]] 退回 MT5 [[8800383]]。Jie TANG 收到一封通用邮件，不含内部原因。'],
           ['cust', 'màn [[Withdrawal unsuccessful]]: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', 'the [[Withdrawal unsuccessful]] screen: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', '[[Withdrawal unsuccessful]] 页面："Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."。']] }
@@ -1046,6 +1064,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['低于 10,000 CNY：[[1,000.00 USD]] 约合 7,100 CNY。通过。', '不是入金后立即提现：Rui FENG 今天 09:12 入金 [[1,000.00 USD]]，没有任何交易，然后全部提现。不通过。', '没有触发其他规则。']],
           ['', 'Trong luồng này, giả sử người duyệt quyết định không chi.', 'In this flow, suppose the reviewer decides not to pay out.', '在这个流程中，假设审核员决定不出款。']] },
         { at: 'bo', node: '12', act: 'reject', id: W('131'),
+          custN: say('Rui FENG', W('131'), '1,000.00', 'Real 8800387', 'CCB ••••7812', ['Lệnh bị từ chối, tiền đã trả về Real 8800387, kèm lý do và ghi chú.', 'The order was rejected; the money is back in Real 8800387, with the reason and a note.', '订单被拒绝，资金已退回 Real 8800387，并附有原因和备注。']),
           cust: cust({ wst: 'rejected', amt: '1000', from: 'Real 8800387', to: 'CCB •••• 7812', ord: W('131'), reason: 'Doesn\'t meet withdrawal rules', note: 'Please contact support for details.' }), l: [
           ['click', '[[Reject]]. Chọn lý do [[Doesn\'t meet withdrawal rules]]. Ghi chú cho khách: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]. Choose the reason [[Doesn\'t meet withdrawal rules]]. Note to the client: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]。选择原因 [[Doesn\'t meet withdrawal rules]]。给客户的备注："Please contact support for details."。勾选 [[I agree to reject this withdrawal.]]，[[Confirm]]。', 'Please contact support for details.'],
           ['res', 'lệnh thành [[Rejected]]. [[1,000.00 USD]] về lại MT5 [[8800387]]. Rui FENG nhận email kèm lý do.', 'the order becomes [[Rejected]]. [[1,000.00 USD]] goes back to MT5 [[8800387]]. Rui FENG gets an email with the reason.', '订单变为 [[Rejected]]。[[1,000.00 USD]] 退回 MT5 [[8800387]]。Rui FENG 收到附有原因的邮件。'],
@@ -1171,7 +1190,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const PRE_RET = preset ? C.steps.slice(0, st0 - 1).some(s => s.sim && s.sim.a === 'bank_returned') : false;
   let returned = PRE_RET;
   const PHI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
-  const phScale = () => { const v = $('bo-view'); return Math.min(1, Math.max(.4, ((v ? v.clientHeight : 800) - 110) / 898)); };
+  const phScale = () => { const v = $('bo-view'); return Math.min(1, Math.max(.4, ((v ? v.clientHeight : 800) - (ov && ov.n ? 190 : 110)) / 898)); };
   const rfId = row => 'PTP-R-' + row.slice(-4);
   function refundBox() {
     if (!rfAsk) return '';
@@ -1197,6 +1216,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       const k = phScale();
       box.innerHTML = '<div class="pb-ov pb-phone" role="dialog" aria-label="' + esc(t('cust')) + '"><div class="pb-phw">' +
         '<div class="pb-phbar"><b>' + esc(t('cust')) + '</b><em>Simulated</em>' + close + '</div>' +
+        (ov.n ? '<p class="pb-phn">' + esc(ov.n[L()]) + '</p>' : '') +
         '<div class="pb-phbox" style="width:' + Math.round(426 * k) + 'px;height:' + Math.round(898 * k) + 'px"><iframe title="' + esc(t('custS')) + '" tabindex="-1" src="' + esc(ov.src) + '" style="transform:scale(' + k.toFixed(3) + ')"></iframe></div>' +
         '<p class="pb-foot">' + t('simFoot') + '</p></div></div>';
     } else if (ov.kind === 'wbank') {   // the frame (title, columns, buttons) in the page language; the rows stay as the bank writes them
@@ -1376,7 +1396,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       return;
     }
     // View as the client: the client's phone, on the status screen they see at this step (it ticks nothing)
-    const cb = e.target.closest('[data-cust]'); if (cb) { const c = C.steps[+cb.dataset.cust].cust; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(c).toString() }; overlay(); return; }
+    const cb = e.target.closest('[data-cust]'); if (cb) { const st = C.steps[+cb.dataset.cust]; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(st.cust).toString(), n: st.custN }; overlay(); return; }
     // Got it on a read-only step: tick it and open the next one
     const okb = e.target.closest('[data-ok]'); if (okb) { hit(+okb.dataset.ok); return; }
     if (e.target.closest('#pb-again, [data-again]')) { reset(); return; }   // before the step click: the hint's button sits inside a step
