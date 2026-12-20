@@ -63,7 +63,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-steps li.is-done { color: #8E8E93; }
 .bo-steps li.is-done > i { background: #1F4D33; color: #8FE3B0; }
 .bo-steps li.is-done b, .bo-steps li.is-done .bo-k, .bo-steps li.is-done .bo-tr, .bo-steps li.is-done .bo-note, .bo-steps li.is-done .pb-h { color: #8E8E93; }
-.bo-steps li.is-done .bo-pill, .bo-steps li.is-done .pb-node { opacity: .55; }
+.pb-bulk { font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .03em; padding: 3px 8px; border-radius: 6px; background: #164B55; color: #A5E8F2; box-shadow: inset 0 0 0 1px #2A7584; white-space: nowrap; }
+.bo-steps li.is-done .bo-pill, .bo-steps li.is-done .pb-node, .bo-steps li.is-done .pb-bulk { opacity: .55; }
 .pb-copy { margin-left: 6px; vertical-align: 1px; font: 600 11px/1 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: #12333A; border: 0; border-radius: 6px; padding: 4px 7px; cursor: pointer; }
 .pb-copy:hover { background: #24474F; color: #fff; }
 .pb-copy.is-ok { color: #8FE3B0; background: #15281E; }
@@ -73,7 +74,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .pb-br-h h3 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 700; color: #fff; }
 .pb-br-h span { font-size: 11px; line-height: 16px; font-weight: 700; color: #A6A6AB; white-space: nowrap; }
 .pb-br-tag { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; background: #2C2C30; color: #fff; font-size: 12px; vertical-align: 1px; }
-.bo-acts { display: flex; gap: 8px; align-items: center; }
+/* the action bar stays at the bottom of the guide column, so the main button (Got it / Next step) is always in view */
+.bo-acts { display: flex; gap: 8px; align-items: center; position: sticky; bottom: -32px; z-index: 2; margin: 0 -20px; padding: 12px 20px 44px; background: linear-gradient(to bottom, rgba(16, 16, 18, 0), #101012 14px); }
 .bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
 .bo-next:hover { background: #3CC6DE; }
 .bo-next[disabled] { background: #2C2C30; color: #8E8E93; cursor: default; }
@@ -200,6 +202,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-cust svg { width: 15px; height: 15px; flex: none; }
 .bo-sim-ok { color: #8FE3B0; font-weight: 600; }
 .pb-early { color: #F0B95E; }
+.pb-fig { margin: 2px 0 8px; padding: 8px 12px; border-radius: 8px; background: #101012; box-shadow: inset 0 0 0 1px #2C2C30; font-size: 13px; line-height: 19px; color: #A6A6AB; }
+.pb-fig p { margin: 0; }
 .pb-nw { white-space: nowrap; }
 .pb-again2 { font: inherit; font-weight: 700; color: #F0B95E; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 </style>
@@ -610,9 +614,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 
       l8: {
         end: end(
-          ['Trên thực tế, có 2 kiểu lệnh không duyệt được, và cách xử lý rất khác nhau: lệnh rác thì reject ngay, còn lệnh chưa đạt tiêu chí thì phải điều tra trước.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 9, để xem cách tạo lệnh nạp thủ công cho khách.', END_SURE[0]],
-          ['In real life, there are 2 kinds of orders that can\'t be approved, and they\'re handled very differently: a junk order is rejected right away, while an order that doesn\'t meet the criteria has to be investigated first.', 'Next, go back to the Canvas and carry on with flow 9, to see how to create a deposit order by hand for a client.', END_SURE[1]],
-          ['实际上，有 2 类订单无法批准，处理方式截然不同：垃圾订单直接拒绝，而未达标准的订单需要先调查。', '接下来，请返回 Canvas，继续流程 9，看看如何为客户手动创建入金订单。', END_SURE[2]]),
+          ['Trên thực tế, có 2 kiểu lệnh không duyệt được, và cách xử lý rất khác nhau: lệnh rác thì reject ngay (nhiều lệnh thì reject hàng loạt), còn lệnh chưa đạt tiêu chí thì phải điều tra trước.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 9, để xem cách tạo lệnh nạp thủ công cho khách.', END_SURE[0]],
+          ['In real life, there are 2 kinds of orders that can\'t be approved, and they\'re handled very differently: a junk order is rejected right away (many at once with bulk reject), while an order that doesn\'t meet the criteria has to be investigated first.', 'Next, go back to the Canvas and carry on with flow 9, to see how to create a deposit order by hand for a client.', END_SURE[1]],
+          ['实际上，有 2 类订单无法批准，处理方式截然不同：垃圾订单直接拒绝（多笔时批量拒绝），而未达标准的订单需要先调查。', '接下来，请返回 Canvas，继续流程 9，看看如何为客户手动创建入金订单。', END_SURE[2]]),
         name: ['Luồng 8 · Duyệt tay: Reject', 'Flow 8 · Manual review: Reject', '流程 8 · 人工审核：Reject'],
         nodes: ['Node 26 · 29 · 32, rồi 33 hoặc 38', 'Node 26 · 29 · 32, then 33 or 38', 'Node 26 · 29 · 32，之后 33 或 38'],
         sub: 'D20261218000080',
@@ -627,9 +631,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['有 2 类订单无法批准，处理方式[[完全不同]]。', '[[原因 1，垃圾订单。]]', ['订单并不是一次真实付款。例如：客户发起支付后放弃，或上传了空白回单。', '这种情况很常见，而且完全正常。直接拒绝清理即可。'], '[[原因 2，未达标准，需要调查。]]', ['客户确实转了钱，但有地方对不上。', '[[不要马上拒绝。]]你必须先调查，弄清楚哪一项未达标。']]
           ],
           do: [
-            ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject.', '[[Nhánh B · cần điều tra:]] mở lệnh của Jun LIN, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
-            ['You play the reviewer and go through 2 separate branches:', '[[Branch A · junk order:]] open Wei ZHANG\'s order, see the empty receipt, and reject it.', '[[Branch B · needs investigating:]] open Jun LIN\'s order, see that the amount differs, check the bank statement, then create an order for the right amount.'],
-            ['你扮演审核员，分别走 2 条分支：', '[[分支 A · 垃圾订单：]]打开 Wei ZHANG 的订单，看到空白回单，拒绝。', '[[分支 B · 需要调查：]]打开 Jun LIN 的订单，看到金额不一致，核对银行流水，然后按正确金额创建订单。']
+            ['Bạn đóng vai người duyệt, đi 2 nhánh riêng:', '[[Nhánh A · lệnh rác:]] mở lệnh của Wei ZHANG, thấy biên lai rỗng, reject. Rồi reject hàng loạt 2 lệnh rác khác.', '[[Nhánh B · cần điều tra:]] mở lệnh của Jun LIN, thấy số tiền lệch, đối chiếu sao kê, rồi tạo lệnh đúng số.'],
+            ['You play the reviewer and go through 2 separate branches:', '[[Branch A · junk order:]] open Wei ZHANG\'s order, see the empty receipt, and reject it. Then reject 2 more junk orders in bulk.', '[[Branch B · needs investigating:]] open Jun LIN\'s order, see that the amount differs, check the bank statement, then create an order for the right amount.'],
+            ['你扮演审核员，分别走 2 条分支：', '[[分支 A · 垃圾订单：]]打开 Wei ZHANG 的订单，看到空白回单，拒绝。然后批量拒绝另外 2 笔垃圾订单。', '[[分支 B · 需要调查：]]打开 Jun LIN 的订单，看到金额不一致，核对银行流水，然后按正确金额创建订单。']
           ]
         },
         steps: [
@@ -646,12 +650,23 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['see', 'biên lai là một ảnh trắng, có chú thích "Blank image: no transfer details". Không có thông tin chuyển khoản nào, nên không đạt tiêu chí 2.', 'the receipt is a blank image with the caption "Blank image: no transfer details". There are no transfer details at all, so it fails criterion 2.', '回单是一张空白图片，附有说明 "Blank image: no transfer details"。没有任何转账信息，因此不符合标准 2。']] },
           { at: 'rev', node: '32 → 33', n: 'A2', act: 'reject', id: 'D20261218000080', l: [
             ['click', '[[Reject]], chọn nhóm [[Junk order]]. Ghi chú không bắt buộc. Tick rồi [[Confirm reject]].', '[[Reject]], choose the group [[Junk order]]. A note is optional. Tick the box, then [[Confirm reject]].', '[[Reject]]，选择分组 [[Junk order]]。备注可不填。勾选后点击 [[Confirm reject]]。'],
-            ['res', 'lệnh thành [[Rejected]] và đóng lại, không xử lý tiếp. Phía khách, app chỉ hiện "Deposit unsuccessful", không có lý do nội bộ.', 'the order becomes [[Rejected]] and is closed; nothing more to do. On the client\'s side, the app only shows "Deposit unsuccessful", with no internal reason.', '订单变为 [[Rejected]] 并关闭，无需继续处理。客户这边，App 只显示 "Deposit unsuccessful"，不显示内部原因。']],
-            note: ['Muốn dọn nhiều lệnh rác một lúc:', 'To clean up many junk orders at once:', '要一次清理多笔垃圾订单：'],
-            noteOl: [
-              ['Tick các dòng trong bảng.', 'Bấm [[Reject]] trên thanh bulk, chọn một lý do chung.', 'Ở bảng tổng kết, sửa lý do từng dòng nếu cần, rồi tick và [[Confirm]].'],
-              ['Tick the rows in the table.', 'Click [[Reject]] on the bulk bar and pick one shared reason.', 'In the summary table, change the reason for each row if needed, then tick the box and [[Confirm]].'],
-              ['在表格中勾选各行。', '点击批量栏上的 [[Reject]]，选择一个共同理由。', '在汇总表中按需逐行修改理由，然后勾选并点击 [[Confirm]]。']] },
+            ['res', 'lệnh thành [[Rejected]] và đóng lại, không xử lý tiếp. Phía khách, app chỉ hiện "Deposit unsuccessful", không có lý do nội bộ.', 'the order becomes [[Rejected]] and is closed; nothing more to do. On the client\'s side, the app only shows "Deposit unsuccessful", with no internal reason.', '订单变为 [[Rejected]] 并关闭，无需继续处理。客户这边，App 只显示 "Deposit unsuccessful"，不显示内部原因。']] },
+          { at: 'rev', node: '32 → 33', n: 'A3', tag: ['Làm hàng loạt', 'Bulk', '批量操作'], bulk: { acts: ['bulk_reject', 'reject'], ids: ['D20261218000082', 'D20261218000083'] }, l: [
+            ['', 'Trên thực tế, lệnh rác thường đến nhiều. Bạn dọn một lúc bằng thanh bulk.', 'In real life, junk orders often come in numbers. You clear them in one go with the bulk bar.', '实际上，垃圾订单往往一次来很多。你可以用批量操作栏一次清理。'],
+            ['', 'Ở Deposits chỉ có Reject hàng loạt, không có Approve hàng loạt: mỗi lệnh nạp phải duyệt từng cái.', 'Deposits only has bulk Reject, not bulk Approve: each deposit order has to be approved one by one.', 'Deposits 只有批量 Reject，没有批量 Approve：每笔入金订单都必须逐笔审核。'],
+            ['see', '[[Deposits]] › [[Needs action]]. Còn 2 lệnh rác, biên lai chỉ là ảnh chụp màn hình app, không có thông tin chuyển khoản:', '[[Deposits]] › [[Needs action]]. There are 2 more junk orders; each receipt is only a screenshot of the app, with no transfer details:', '[[Deposits]] › [[Needs action]]。还有 2 笔垃圾订单，回单只是 app 截图，没有任何转账信息：'],
+            ['ul',
+              ['[[D20261218000082]] (Fang XIE, [[100.00 USD]]).', '[[D20261218000083]] (Tian HAN, [[300.00 USD]]).'],
+              ['[[D20261218000082]] (Fang XIE, [[100.00 USD]]).', '[[D20261218000083]] (Tian HAN, [[300.00 USD]]).'],
+              ['[[D20261218000082]]（Fang XIE，[[100.00 USD]]）。', '[[D20261218000083]]（Tian HAN，[[300.00 USD]]）。']],
+            ['do', 'tick ô đầu dòng [[D20261218000082]] và [[D20261218000083]].', 'tick the box at the start of the rows [[D20261218000082]] and [[D20261218000083]].', '勾选 [[D20261218000082]]、[[D20261218000083]] 行首的复选框。'],
+            ['res', 'thanh bulk hiện "2 selected · 400.00 USD".', 'the bulk bar shows "2 selected · 400.00 USD".', '批量操作栏显示 "2 selected · 400.00 USD"。'],
+            ['click', '[[Reject]] trên thanh bulk.', '[[Reject]] on the bulk bar.', '批量操作栏上的 [[Reject]]。'],
+            ['see', 'popup [[Reject deposits]], nhóm [[Can reject · 2]].', 'the [[Reject deposits]] popup, group [[Can reject · 2]].', '[[Reject deposits]] 弹窗，[[Can reject · 2]] 分组。'],
+            ['', 'Lệnh nào không làm được sẽ nằm ở nhóm [[Can\'t reject]], lý do ở cột Why. Ở bước này cả 2 lệnh đều làm được.', 'Any order that can\'t be done goes in the group [[Can\'t reject]], with the reason in the Why column. In this step both orders can be done.', '无法处理的订单会放在 [[Can\'t reject]] 分组，原因见 Why 列。在这一步，2 笔订单都可以处理。'],
+            ['do', 'ở ô [[Reason for all (required)]], chọn [[Junk order]]. Không cần sửa lý do từng dòng.', 'in [[Reason for all (required)]], choose [[Junk order]]. No need to change the reason row by row.', '在 [[Reason for all (required)]] 中选择 [[Junk order]]。无需逐行修改原因。'],
+            ['click', '[[Reject 2]], tick [[I agree to reject 2 deposits · 400.00 USD.]], [[Confirm reject]].', '[[Reject 2]], tick [[I agree to reject 2 deposits · 400.00 USD.]], [[Confirm reject]].', '[[Reject 2]]，勾选 [[I agree to reject 2 deposits · 400.00 USD.]]，[[Confirm reject]]。'],
+            ['res', '2 lệnh thành [[Rejected]] và đóng lại. Phía khách, app chỉ hiện "Deposit unsuccessful".', '2 orders become [[Rejected]] and are closed. On the client\'s side, the app only shows "Deposit unsuccessful".', '2 笔订单变为 [[Rejected]] 并关闭。客户那边，app 只显示 "Deposit unsuccessful"。']] },
           { at: 'rev', node: '32', n: 'B1', br: 'B', act: 'open_case', also: 'proof_view', id: 'D20261218000081', l: [
             ['', 'Giả sử Jun chuyển tiền thật, nhưng biên lai ghi số tiền khác lệnh.', 'Suppose Jun really sent money, but the receipt shows a different amount from the order.', '假设 Jun 确实转了钱，但回单上的金额与订单不同。'],
             view('D20261218000081', 'Jun LIN', '200.00', '[[Pending review]]'),
@@ -762,6 +777,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     who + ' 正在查看订单 ' + ord + '：从 ' + from + ' 提现 ' + amt + ' USD 到 ' + to + '。' + st[2]];
   const PAID = ['Lệnh đã chi xong.', 'The order has been paid out.', '订单已出款完成。'];
   const R4N = say('Hui XU', W('101'), '300.00', 'Real 8800363', 'UnionPay · ABC ••••6681', ['Lệnh không thành công do lỗi hệ thống, tiền không bị trừ.', 'The order was unsuccessful after a system error; no money was debited.', '订单因系统错误而不成功，钱没有被扣。']);
+  // a bulk step: tag = the label after its Node; bulk.acts = the bulk event and the single-order event that count
+  // for it, bulk.ids = the orders it needs (added up across events), bulk.bad = orders that, done before its simulation, make a redo
+  const BK = ['Làm hàng loạt', 'Bulk', '批量操作'];
+  const bk = x => x ? [BK[0] + ': ' + x, BK[1] + ': ' + x, BK[2] + '：' + x] : BK;
+  const onBar = (vi, en, zh) => ['click', vi + ' trên thanh bulk.', en + ' on the bulk bar.', '批量操作栏上的 ' + zh + '。'];
+  const tickRows = ids => ['do', 'tick ô đầu dòng ' + ids.map(x => '[[' + x + ']]').join(ids.length > 2 ? ', ' : ' và ') + '.',
+    'tick the box at the start of the rows ' + ids.map(x => '[[' + x + ']]').join(ids.length > 2 ? ', ' : ' and ') + '.',
+    '勾选 ' + ids.map(x => '[[' + x + ']]').join('、') + ' 行首的复选框。'];
+  const selected = (n, amt) => ['res', 'thanh bulk hiện "' + n + ' selected · ' + amt + ' USD".', 'the bulk bar shows "' + n + ' selected · ' + amt + ' USD".', '批量操作栏显示 "' + n + ' selected · ' + amt + ' USD"。'];
   const CUST_DONE = ['cust', 'màn [[Withdrawal completed]].', 'the [[Withdrawal completed]] screen.', '[[Withdrawal completed]] 页面。'];
 
   // the company bank statement, outgoing transfers (flow R6): [Date, Reference, Description, Beneficiary, Status, Debit (USD), returned?]
@@ -834,9 +858,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     r4: {
       sec: 'wd',
       end: end(
-        ['Trên thực tế, một sự cố MT5 có thể làm nhiều lệnh không thành công cùng lúc. Bạn báo đội sản phẩm một lần cho cả sự cố.', 'Luồng này giúp bạn biết lệnh không thành công không cần hoàn tiền, chỉ cần báo lỗi và báo khách thử lại.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R5, để xem lệnh được duyệt tự động.'],
-        ['In real life, one MT5 fault can make many orders unsuccessful at once. You tell the product team once for the whole fault.', 'This flow shows you that an unsuccessful order needs no refund: you only report the fault and tell the client to try again.', 'Next, go back to the Canvas and carry on with flow R5, to see orders approved automatically.'],
-        ['实际上，一次 MT5 故障可能让多笔订单同时不成功。你只需就整个故障通知产品团队一次。', '这个流程让你了解，不成功的订单无需退款，只需报告故障并通知客户重试。', '接下来，请返回 Canvas，继续流程 R5，看看自动审核的订单。']),
+        ['Trên thực tế, một sự cố MT5 có thể làm nhiều lệnh không thành công cùng lúc. Bạn báo đội sản phẩm một lần cho cả sự cố, rồi đánh dấu Resolved hàng loạt.', 'Luồng này giúp bạn biết lệnh không thành công không cần hoàn tiền, chỉ cần báo lỗi và báo khách thử lại.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R5, để xem lệnh được duyệt tự động.'],
+        ['In real life, one MT5 fault can make many orders unsuccessful at once. You tell the product team once for the whole fault, then mark the orders Resolved in bulk.', 'This flow shows you that an unsuccessful order needs no refund: you only report the fault and tell the client to try again.', 'Next, go back to the Canvas and carry on with flow R5, to see orders approved automatically.'],
+        ['实际上，一次 MT5 故障可能让多笔订单同时不成功。你只需就整个故障通知产品团队一次，然后批量标记为 Resolved。', '这个流程让你了解，不成功的订单无需退款，只需报告故障并通知客户重试。', '接下来，请返回 Canvas，继续流程 R5，看看自动审核的订单。']),
       name: ['Luồng R4 · Lệnh không thành công do lỗi hệ thống', 'Flow R4 · An unsuccessful order after a system error', '流程 R4 · 因系统错误而不成功的订单'],
       nodes: ['Node 6 → 7 → 8', 'Node 6 → 7 → 8', 'Node 6 → 7 → 8'],
       sub: W('101'),
@@ -849,9 +873,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['客户提交了提现订单，但系统在 MT5 扣款时出错。', '客户的钱[[没有被扣]]，所以没有需要退还或支付的款项。订单只会被记录为不成功，原因是系统错误。']
         ],
         do: [
-          ['Bạn đóng vai Payment staff, với khách mẫu Hui XU:', 'Tìm lệnh không thành công, đọc lý do.', 'Báo đội sản phẩm.', 'Khi đội sản phẩm sửa xong, đánh dấu Resolved và báo khách thử lại.'],
-          ['You play Payment staff, with the sample client Hui XU:', 'Find the unsuccessful order and read the reason.', 'Tell the product team.', 'When the product team has fixed it, mark it Resolved and tell the client to try again.'],
-          ['你扮演 Payment staff，示例客户为 Hui XU：', '找到不成功的订单，阅读原因。', '通知产品团队。', '产品团队修复后，标记为 Resolved，并通知客户重试。']
+          ['Bạn đóng vai Payment staff, với khách mẫu Hui XU, rồi 2 khách khác bị cùng sự cố:', 'Tìm lệnh không thành công, đọc lý do.', 'Báo đội sản phẩm.', 'Khi đội sản phẩm sửa xong, đánh dấu Resolved và báo khách thử lại.', 'Đánh dấu Resolved hàng loạt cho các lệnh khác bị cùng sự cố.'],
+          ['You play Payment staff, with the sample client Hui XU, then 2 more clients hit by the same fault:', 'Find the unsuccessful order and read the reason.', 'Tell the product team.', 'When the product team has fixed it, mark it Resolved and tell the client to try again.', 'Mark the other orders hit by the same fault as Resolved in bulk.'],
+          ['你扮演 Payment staff，示例客户为 Hui XU，之后还有 2 位遇到同一故障的客户：', '找到不成功的订单，阅读原因。', '通知产品团队。', '产品团队修复后，标记为 Resolved，并通知客户重试。', '把遇到同一故障的其他订单批量标记为 Resolved。']
         ]
       },
       steps: [
@@ -877,7 +901,19 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['res', 'lệnh thành [[Resolved]]. Hiện popup "Resolved": "Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."', 'the order becomes [[Resolved]]. A "Resolved" popup shows: "Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."', '订单变为 [[Resolved]]。弹出 "Resolved" 弹窗："Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."。'],
           ['click', '[[Got it]].', '[[Got it]].', '[[Got it]]。'],
           ['res', 'popup đóng, panel ở lại và tải lại.', 'the popup closes; the panel stays and reloads.', '弹窗关闭，面板保持打开并重新加载。'],
-          ['', 'Trên thực tế, bạn liên hệ Hui XU để báo khách thử rút lại. Hệ thống không tự gửi email.', 'In real life, you contact Hui XU to tell them to try the withdrawal again. The system doesn\'t send an email on its own.', '实际上，你需要联系 Hui XU，告诉客户可以重新提现。系统不会自动发送邮件。']] }
+          ['', 'Trên thực tế, bạn liên hệ Hui XU để báo khách thử rút lại. Hệ thống không tự gửi email.', 'In real life, you contact Hui XU to tell them to try the withdrawal again. The system doesn\'t send an email on its own.', '实际上，你需要联系 Hui XU，告诉客户可以重新提现。系统不会自动发送邮件。']] },
+        { at: 'bo', node: '8', tag: bk(), bulk: { acts: ['bulk_resolved', 'resolved'], ids: [W('102'), W('103')] }, l: [
+          ['', 'Cùng sự cố MT5 đó còn 2 lệnh khác không thành công. Đội sản phẩm đã sửa xong cho cả sự cố.', 'The same MT5 fault left 2 more orders unsuccessful. The product team has fixed the whole fault.', '同一个 MT5 故障还导致另外 2 笔订单不成功。产品团队已修复整个故障。'],
+          ['see', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]]。'],
+          ['do', 'tick ô đầu dòng [[' + W('102') + ']] (Lan WU, [[150.00 USD]]) và [[' + W('103') + ']] (Kai ZHOU, [[500.00 USD]]).', 'tick the box at the start of the rows [[' + W('102') + ']] (Lan WU, [[150.00 USD]]) and [[' + W('103') + ']] (Kai ZHOU, [[500.00 USD]]).', '勾选 [[' + W('102') + ']]（Lan WU，[[150.00 USD]]）和 [[' + W('103') + ']]（Kai ZHOU，[[500.00 USD]]）行首的复选框。'],
+          selected(2, '650.00'),
+          onBar('[[Mark as resolved]]', '[[Mark as resolved]]', '[[Mark as resolved]]'),
+          ['see', 'popup nhóm [[Can mark as resolved · 2]], tổng [[650.00 USD]].', 'the popup group [[Can mark as resolved · 2]], total [[650.00 USD]].', '弹窗中的 [[Can mark as resolved · 2]] 分组，合计 [[650.00 USD]]。'],
+          ['', 'Lệnh nào không làm được sẽ nằm ở nhóm [[Can\'t mark as resolved]], lý do ở cột Why. Ở bước này cả 2 lệnh đều làm được.', 'Any order that can\'t be done goes in the group [[Can\'t mark as resolved]], with the reason in the Why column. In this step both orders can be done.', '无法处理的订单会放在 [[Can\'t mark as resolved]] 分组，原因见 Why 列。在这一步，2 笔订单都可以处理。'],
+          ['click', '[[Mark 2 as resolved]], tick [[I agree to mark these 2 withdrawals as resolved.]], [[Confirm]].', '[[Mark 2 as resolved]], tick [[I agree to mark these 2 withdrawals as resolved.]], [[Confirm]].', '[[Mark 2 as resolved]]，勾选 [[I agree to mark these 2 withdrawals as resolved.]]，[[Confirm]]。'],
+          ['res', '2 lệnh thành [[Resolved]]. Bảng kết quả ghi không có email tự gửi, nhắc bạn báo 2 khách thử lại, và có nút [[Copy client list]] để chép danh sách khách.', '2 orders become [[Resolved]]. The result table says no email is sent automatically, reminds you to tell the 2 clients to try again, and has a [[Copy client list]] button to copy the list of clients.', '2 笔订单变为 [[Resolved]]。结果表说明不会自动发送邮件，提醒你通知这 2 位客户重试，并提供 [[Copy client list]] 按钮用于复制客户名单。'],
+          ['click', '[[Got it]]. Bước này tick khi bảng kết quả đóng.', '[[Got it]]. This step ticks when the result table closes.', '[[Got it]]。结果表关闭时，这一步会勾选。'],
+          ['', 'Trên thực tế, bạn liên hệ từng khách trong danh sách để báo thử rút lại.', 'In real life, you contact each client on the list to tell them to try the withdrawal again.', '实际上，你需要逐一联系名单上的客户，告诉他们可以重新提现。']] }
       ]
     },
 
@@ -915,7 +951,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['see', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]].', '[[Withdrawals]] › [[All]]。'],
           view(W('111'), 'Bo YANG', '200.00', '[[Executed]]'),
           ['see', '[[Auto-approved]]: [[Yes]]. Hệ thống đã kiểm 3 luật duyệt và đạt cả 3:', '[[Auto-approved]]: [[Yes]]. The system checked the 3 approval rules and all 3 passed:', '[[Auto-approved]]：[[Yes]]。系统检查了 3 条审核规则，全部通过：'],
-          ['ol', ['Dưới 10.000 CNY.', 'Không phải nạp rồi rút ngay.', 'Không vướng luật khác.'], ['Under 10,000 CNY.', 'Not a deposit followed straight away by a withdrawal.', 'No other rule hit.'], ['低于 10,000 CNY。', '不是入金后立即提现。', '没有触发其他规则。']],
+          ['ol', ['Dưới 1,500 USD.', 'Không phải nạp rồi rút ngay.', 'Không vướng luật khác.'], ['Under 1,500 USD.', 'Not a deposit followed straight away by a withdrawal.', 'No other rule hit.'], ['低于 1,500 USD。', '不是入金后立即提现。', '没有触发其他规则。']],
+          // why rule 1 is in USD: a small box right under the 3 rules
+          ['box', ['Tính bằng USD vì F8Link chỉ giao dịch USD với đối tác thanh toán.', 'Đối tác tự đổi sang RMB cho khách.', '1,500 USD ≈ 10.000 RMB (tỷ giá tham khảo).'],
+            ['In USD because F8Link only trades in USD with the payment partner.', 'The partner converts it to RMB for the client.', '1,500 USD ≈ 10,000 RMB (reference rate).'],
+            ['按 USD 计算：F8Link 与支付合作方只以 USD 交易。', '由合作方为客户兑换成 RMB。', '1,500 USD ≈ 10,000 RMB（参考汇率）。']],
           ['ul',
             ['Hệ thống đã gửi lệnh sang Pass to Pay. Pass to Pay báo chuyển thành công.', '[[Partner transaction ID]]: [[PTP-WD-73001]].'],
             ['The system sent the payout to Pass to Pay. Pass to Pay reports the transfer succeeded.', '[[Partner transaction ID]]: [[PTP-WD-73001]].'],
@@ -937,7 +977,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         { at: 'bo', node: '19', ro: 1, l: [
           ['', 'Lệnh Incident nằm ở [[Withdrawals]] › [[Incident]], trên cùng.', 'Incident orders sit under [[Withdrawals]] › [[Incident]], at the top.', 'Incident 订单在 [[Withdrawals]] › [[Incident]] 中，排在最上方。'],
           ['', 'Trên thực tế, bạn liên hệ Pass to Pay để hỏi vì sao lỗi, rồi tìm cách chi lại: chuyển lại trên hệ thống của Pass to Pay, hoặc chuyển qua ngân hàng.', 'In real life, you contact Pass to Pay to ask why it failed, then find a way to pay out again: send it again on Pass to Pay\'s system, or send it through the bank.', '实际上，你会联系 Pass to Pay 询问失败原因，然后寻找重新出款的办法：在 Pass to Pay 的系统上重新转账，或通过银行转账。'],
-          ['', 'Nếu không chi được, bạn bấm [[Refund to MT5]] để hoàn tiền cho khách. Cách làm có ở luồng duyệt tay trên canvas.', 'If it can\'t be paid out, you click [[Refund to MT5]] to give the client their money back. How to do it is in the manual review flow on the canvas.', '如果无法出款，你点击 [[Refund to MT5]] 为客户退款。具体做法见 canvas 上的人工审核流程。']] },
+          ['', 'Nếu không chi được, bạn bấm [[Refund to Trading Account]] để hoàn tiền cho khách. Cách làm có ở luồng duyệt tay trên canvas.', 'If it can\'t be paid out, you click [[Refund to Trading Account]] to give the client their money back. How to do it is in the manual review flow on the canvas.', '如果无法出款，你点击 [[Refund to Trading Account]] 为客户退款。具体做法见 canvas 上的人工审核流程。']] },
         { at: 'bo', node: '20', act: 'mark_executed', id: W('112'), custN: say('Min HE', W('112'), '400.00', 'Real 8800371', 'BOC ••••9087', PAID),
           cust: cust({ wst: 'completed', amt: '400', from: 'Real 8800371', to: 'BOC •••• 9087', ord: W('112') }), l: [
           ['', 'Giả sử bạn đã tự chuyển lại cho Min HE trên hệ thống của Pass to Pay và nhận mã giao dịch [[PTP-WD-73015]].', 'Suppose you\'ve paid Min HE again yourself on Pass to Pay\'s system and got the transaction ID [[PTP-WD-73015]].', '假设你已在 Pass to Pay 的系统上亲自给 Min HE 重新转账，并拿到交易编号 [[PTP-WD-73015]]。', 'PTP-WD-73015'],
@@ -946,7 +986,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           CUST_DONE] },
         { at: 'bo', node: '11.1 → 10', act: 'open_case', id: W('113'), l: [
           ['click', '[[Withdrawals]] › [[Needs action]], rồi [[View]] ở dòng [[' + W('113') + ']] (Tao LUO, [[1,500.00 USD]], [[Pending]]).', '[[Withdrawals]] › [[Needs action]], then [[View]] on the row [[' + W('113') + ']] (Tao LUO, [[1,500.00 USD]], [[Pending]]).', '[[Withdrawals]] › [[Needs action]]，然后点击 [[' + W('113') + ']] 这一行（Tao LUO，[[1,500.00 USD]]，[[Pending]]）的 [[View]]。'],
-          ['see', 'lệnh đi làn tự động nhưng không đạt luật 1: [[Review reason]] [[10,000 CNY or more]] (1,500.00 USD khoảng 10,650 CNY). Hệ thống không tự duyệt, lệnh chờ người duyệt.', 'the order went through the automatic lane but failed rule 1: [[Review reason]] [[10,000 CNY or more]] (1,500.00 USD is about 10,650 CNY). The system doesn\'t approve it on its own; the order waits for a reviewer.', '订单走了自动通道，但不符合规则 1：[[Review reason]] [[10,000 CNY or more]]（1,500.00 USD 约合 10,650 CNY）。系统不会自动批准，订单等待人工审核。'],
+          ['see', 'lệnh đi làn tự động nhưng không đạt luật 1: [[Review reason]] [[1,500 USD or more]] (lệnh 1,500.00 USD). Hệ thống không tự duyệt, lệnh chờ người duyệt.', 'the order went through the automatic lane but failed rule 1: [[Review reason]] [[1,500 USD or more]] (the order is 1,500.00 USD). The system doesn\'t approve it on its own; the order waits for a reviewer.', '订单走了自动通道，但不符合规则 1：[[Review reason]] [[1,500 USD or more]]（订单金额 1,500.00 USD）。系统不会自动批准，订单等待人工审核。'],
           ['do', 'chỉ xem, chưa bấm gì. Cách duyệt tay có ở luồng R6 và luồng R7.', 'just look, don\'t click anything yet. How to review by hand is in flows R6 and R7.', '只查看，先不要点击。人工审核的做法见流程 R6 和流程 R7。']] }
       ]
     },
@@ -954,9 +994,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     r6: {
       sec: 'wd',
       end: end(
-        ['Trên thực tế, ở làn tay bạn duyệt, tự chuyển, rồi ghi kết quả trên CRM.', 'Luồng này giúp bạn biết đã duyệt là phải chuyển, và chuyển không được thì xử lý qua Incident.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R7, để xem khi nào phải Reject.'],
-        ['In real life, in the manual lane you approve, pay out yourself, then record the result in the CRM.', 'This flow shows you that once approved, an order must be paid out, and that if it can\'t be, you handle it through Incident.', 'Next, go back to the Canvas and carry on with flow R7, to see when you have to Reject.'],
-        ['实际上，在人工通道中，你审核、亲自转账，然后在 CRM 中记录结果。', '这个流程让你了解，批准后就必须出款；如果无法出款，就通过 Incident 处理。', '接下来，请返回 Canvas，继续流程 R7，看看什么时候必须 Reject。']),
+        ['Trên thực tế, ở làn tay bạn duyệt, tự chuyển, rồi ghi kết quả trên CRM.', 'Luồng này giúp bạn biết đã duyệt là phải chuyển, chuyển không được thì xử lý qua Incident, và nhiều lệnh thì làm hàng loạt.', 'Nhiều người cùng duyệt thì hệ thống tự tách lệnh đã có người xử lý sang nhóm Can\'t, không duyệt trùng.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R7, để xem khi nào phải Reject.'],
+        ['In real life, in the manual lane you approve, pay out yourself, then record the result in the CRM.', 'This flow shows you that once approved, an order must be paid out, that if it can\'t be, you handle it through Incident, and that many orders can be done in bulk.', 'When several people review at once, the system moves orders someone has already handled into the Can\'t group, so nothing is approved twice.', 'Next, go back to the Canvas and carry on with flow R7, to see when you have to Reject.'],
+        ['实际上，在人工通道中，你审核、亲自转账，然后在 CRM 中记录结果。', '这个流程让你了解，批准后就必须出款；如果无法出款，就通过 Incident 处理；订单多时可以批量操作。', '多人同时审核时，系统会自动把已有人处理的订单分到 Can\'t 组，不会重复审批。', '接下来，请返回 Canvas，继续流程 R7，看看什么时候必须 Reject。']),
       name: ['Luồng R6 · Duyệt tay: Approve', 'Flow R6 · Manual review: Approve', '流程 R6 · 人工审核：Approve'],
       nodes: ['Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21', 'Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21', 'Node 9 → 10 → 11.2 → 15 → 16 → 17 / 18 → 19 → 21'],
       sub: W('121'),
@@ -969,9 +1009,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['有些提现订单必须由人工审核：', ['[[Auto-approval]] 已关闭。', '或者提现方式没有出款 API（例如 International bank transfer · SWIFT）。', '或者订单走了自动通道，但不符合规则。'], '一旦批准，你[[必须出款]]：没有取消按钮。']
         ],
         do: [
-          ST.slice(0, 1).concat('Approve lệnh của Na GUO, chuyển tiền, rồi Execute.', 'Lệnh của Jie TANG bị ngân hàng trả lại: chuyển sang Incident, rồi hoàn tiền về MT5.'),
-          ST.slice(1, 2).concat('Approve Na GUO\'s order, pay out, then Execute.', 'Jie TANG\'s transfer is returned by the bank: move it to Incident, then refund to MT5.'),
-          ST.slice(2).concat('Approve Na GUO 的订单，转账，然后 Execute。', 'Jie TANG 的转账被银行退回：转为 Incident，然后退回 MT5。')
+          ST.slice(0, 1).concat('Approve lệnh của Na GUO, chuyển tiền, rồi Execute.', 'Lệnh của Jie TANG bị ngân hàng trả lại: chuyển sang Incident, rồi hoàn tiền về MT5.', 'Approve hàng loạt các lệnh SWIFT còn chờ (có 1 lệnh đồng nghiệp vừa duyệt trước), rồi Execute hàng loạt.'),
+          ST.slice(1, 2).concat('Approve Na GUO\'s order, pay out, then Execute.', 'Jie TANG\'s transfer is returned by the bank: move it to Incident, then refund to MT5.', 'Approve the remaining SWIFT orders in bulk (a colleague has just approved one of them first), then Execute them in bulk.'),
+          ST.slice(2).concat('Approve Na GUO 的订单，转账，然后 Execute。', 'Jie TANG 的转账被银行退回：转为 Incident，然后退回 MT5。', '批量 Approve 剩余待审的 SWIFT 订单（其中 1 笔同事刚刚先批准了），然后批量 Execute。')
         ]
       },
       steps: [
@@ -984,9 +1024,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           view(W('121'), 'Na GUO', '800.00', '[[Pending]]'),
           ['do', 'đối chiếu 3 luật duyệt để tham khảo:', 'check the 3 approval rules for reference:', '对照 3 条审核规则作参考：'],
           ['ol',
-            ['Dưới 10.000 CNY: [[800.00 USD]] khoảng 5,680 CNY. Đạt.', 'Không phải nạp rồi rút ngay: lần nạp gần nhất cách đây 12 ngày. Đạt.', 'Không vướng luật khác. Đạt.'],
-            ['Under 10,000 CNY: [[800.00 USD]] is about 5,680 CNY. Pass.', 'Not a deposit followed straight away by a withdrawal: the last deposit was 12 days ago. Pass.', 'No other rule hit. Pass.'],
-            ['低于 10,000 CNY：[[800.00 USD]] 约合 5,680 CNY。通过。', '不是入金后立即提现：最近一次入金在 12 天前。通过。', '没有触发其他规则。通过。']],
+            ['Dưới 1,500 USD: [[800.00 USD]]. Đạt.', 'Không phải nạp rồi rút ngay: lần nạp gần nhất cách đây 12 ngày. Đạt.', 'Không vướng luật khác. Đạt.'],
+            ['Under 1,500 USD: [[800.00 USD]]. Pass.', 'Not a deposit followed straight away by a withdrawal: the last deposit was 12 days ago. Pass.', 'No other rule hit. Pass.'],
+            ['低于 1,500 USD：[[800.00 USD]]。通过。', '不是入金后立即提现：最近一次入金在 12 天前。通过。', '没有触发其他规则。通过。']],
           ['do', 'xem khối [[Beneficiary]]: tài khoản nhận [[HSBC ****5530]] đã duyệt, đúng tên KYC.', 'look at the [[Beneficiary]] block: the receiving account [[HSBC ****5530]] is approved and in the KYC name.', '查看 [[Beneficiary]] 区块：收款账户 [[HSBC ****5530]] 已审核通过，与 KYC 姓名一致。'],
           ['click', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]], tick [[I agree to approve this withdrawal.]], [[Confirm]].', '[[Approve]]，勾选 [[I agree to approve this withdrawal.]]，[[Confirm]]。'],
           ['res', 'lệnh thành [[Approved]] · [[To execute]]. Panel ở lại và tải lại, hiện nút [[Execute]] và [[Move to Incident]]. Lệnh cũng nằm trong [[Withdrawals]] › [[To execute]].', 'the order becomes [[Approved]] · [[To execute]]. The panel stays and reloads, showing the [[Execute]] and [[Move to Incident]] buttons. The order is also under [[Withdrawals]] › [[To execute]].', '订单变为 [[Approved]] · [[To execute]]。面板保持打开并重新加载，显示 [[Execute]] 和 [[Move to Incident]] 按钮。该订单也出现在 [[Withdrawals]] › [[To execute]] 中。']] },
@@ -1024,18 +1064,56 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['', 'Trong luồng này, giả sử tài khoản của khách đã đóng và không có cách chi nào khác.', 'In this flow, suppose the client\'s account is closed and there\'s no other way to pay out.', '在这个流程中，假设客户的账户已关闭，且没有其他出款办法。']] },
         { at: 'bo', node: '21', act: 'refund_mt5', id: W('122'), custN: say('Jie TANG', W('122'), '600.00', 'Real 8800383', 'Bank of China (Hong Kong) ••••2097', ['Lệnh không thành công, tiền đã hoàn về Real 8800383.', 'The order was unsuccessful; the money has been refunded to Real 8800383.', '订单不成功，资金已退回 Real 8800383。']),
           cust: cust({ wst: 'refunded', amt: '600', from: 'Real 8800383', to: 'Bank of China (Hong Kong) •••• 2097', intl: '1', ord: W('122') }), l: [
-          ['click', '[[Refund to MT5]]. Ghi lý do nội bộ: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]. Internal reason: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to MT5.]], [[Confirm]].', '[[Refund to MT5]]。填写内部原因："Receiving account closed, no other way to pay."。勾选 [[I agree to refund this withdrawal to MT5.]]，[[Confirm]]。', 'Receiving account closed, no other way to pay.'],
+          ['click', '[[Refund to Trading Account]]. Ghi lý do nội bộ: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to the trading account.]], [[Confirm]].', '[[Refund to Trading Account]]. Internal reason: "Receiving account closed, no other way to pay." Tick [[I agree to refund this withdrawal to the trading account.]], [[Confirm]].', '[[Refund to Trading Account]]。填写内部原因："Receiving account closed, no other way to pay."。勾选 [[I agree to refund this withdrawal to the trading account.]]，[[Confirm]]。', 'Receiving account closed, no other way to pay.'],
           ['res', 'lệnh thành [[Refunded]]. [[600.00 USD]] về lại MT5 [[8800383]]. Jie TANG nhận email chung, không có lý do nội bộ.', 'the order becomes [[Refunded]]. [[600.00 USD]] goes back to MT5 [[8800383]]. Jie TANG gets a general email, without the internal reason.', '订单变为 [[Refunded]]。[[600.00 USD]] 退回 MT5 [[8800383]]。Jie TANG 收到一封通用邮件，不含内部原因。'],
-          ['cust', 'màn [[Withdrawal unsuccessful]]: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', 'the [[Withdrawal unsuccessful]] screen: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', '[[Withdrawal unsuccessful]] 页面："Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."。']] }
+          ['cust', 'màn [[Withdrawal unsuccessful]]: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', 'the [[Withdrawal unsuccessful]] screen: "Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."', '[[Withdrawal unsuccessful]] 页面："Your withdrawal request for 600.00 USD couldn\'t be processed. We\'ve refunded it to your trading account Real 8800383."。']] },
+        { at: 'bo', node: '11.2', tag: bk('Approve'), sim: { a: 'colleague_approved', id: W('125') }, simKeep: 1, simFirst: 1,
+          bulk: { acts: ['bulk_approve', 'approve'], ids: [W('123'), W('124')], bad: [W('125')] },
+          s: ['đồng nghiệp vừa Approve ' + W('125'), 'a colleague just approved ' + W('125'), '同事刚刚批准了 ' + W('125')],
+          sn: ['Một dòng xác nhận hiện ngay dưới nút này. Bảng CRM bên phải chưa đổi.', 'A confirmation line shows right under this button. The CRM table on the right doesn\'t change yet.', '此按钮下方会显示一行确认信息。右侧 CRM 表格暂不变化。'],
+          snD: ['Đồng nghiệp ops.sample3: đã Approve ' + W('125') + '.', 'Colleague ops.sample3: approved ' + W('125') + '.', '同事 ops.sample3：已批准 ' + W('125') + '。'], l: [
+          ['', 'Trên thực tế, bạn vẫn kiểm từng lệnh như bước 2 (3 luật, Beneficiary). Làm hàng loạt chỉ để bấm một lần cho nhiều lệnh.', 'In real life, you still check each order as in step 2 (the 3 rules, Beneficiary). Bulk is only so you click once for many orders.', '实际上，你仍要像第 2 步那样逐笔检查（3 条规则、Beneficiary）。批量操作只是让你一次点击处理多笔订单。'],
+          ['click', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]]。'],
+          ['see', 'còn 3 lệnh SWIFT chờ duyệt, cùng Review reason [[Manual payout method]]. Giả sử cả 3 đều đạt:', 'there are 3 SWIFT orders left waiting for review, all with the Review reason [[Manual payout method]]. Suppose all 3 pass:', '还有 3 笔 SWIFT 订单等待审核，Review reason 都是 [[Manual payout method]]。假设 3 笔都通过：'],
+          ['ul',
+            ['[[' + W('123') + ']] (Yan SU, [[500.00 USD]]).', '[[' + W('124') + ']] (Lei MA, [[700.00 USD]]).', '[[' + W('125') + ']] (Qi DONG, [[450.00 USD]]).'],
+            ['[[' + W('123') + ']] (Yan SU, [[500.00 USD]]).', '[[' + W('124') + ']] (Lei MA, [[700.00 USD]]).', '[[' + W('125') + ']] (Qi DONG, [[450.00 USD]]).'],
+            ['[[' + W('123') + ']]（Yan SU，[[500.00 USD]]）。', '[[' + W('124') + ']]（Lei MA，[[700.00 USD]]）。', '[[' + W('125') + ']]（Qi DONG，[[450.00 USD]]）。']],
+          tickRows([W('123'), W('124'), W('125')]),
+          selected(3, '1,650.00'),
+          ['', 'Giả sử đúng lúc này, một đồng nghiệp vừa Approve lệnh của Qi DONG. Bảng của bạn chưa tải lại, nên dòng đó vẫn ghi Pending.', 'Suppose that right now a colleague has just approved Qi DONG\'s order. Your table hasn\'t reloaded, so that row still says Pending.', '假设就在此时，一位同事刚刚批准了 Qi DONG 的订单。你的表格还没有刷新，所以那一行仍显示 Pending。'],
+          ['sim'],
+          ['res', 'cột hướng dẫn hiện dòng "Đồng nghiệp ops.sample3: đã Approve ' + W('125') + '." Bảng CRM chưa đổi.', 'the guide column shows the line "Colleague ops.sample3: approved ' + W('125') + '." The CRM table hasn\'t changed.', '指南栏显示一行 "同事 ops.sample3：已批准 ' + W('125') + '。"。CRM 表格没有变化。'],
+          onBar('[[Approve]]', '[[Approve]]', '[[Approve]]'),
+          ['see', 'popup chia 2 nhóm:', 'the popup, in 2 groups:', '弹窗分为 2 组：'],
+          ['ul',
+            ['[[Can approve · 2]]: W…123 và W…124, tổng [[1,200.00 USD]].', '[[Can\'t approve · 1]]: W…125, cột Why ghi [[Already approved]].'],
+            ['[[Can approve · 2]]: W…123 and W…124, total [[1,200.00 USD]].', '[[Can\'t approve · 1]]: W…125, the Why column says [[Already approved]].'],
+            ['[[Can approve · 2]]：W…123 和 W…124，合计 [[1,200.00 USD]]。', '[[Can\'t approve · 1]]：W…125，Why 列显示 [[Already approved]]。']],
+          ['', 'Hệ thống chỉ Approve nhóm trên, nên không duyệt trùng.', 'The system only approves the group above, so nothing is approved twice.', '系统只批准上面一组，因此不会重复审批。'],
+          ['click', '[[Remove this one]] để bỏ W…125 khỏi popup. Không bấm cũng được.', '[[Remove this one]] to take W…125 out of the popup. You can also skip this.', '[[Remove this one]]，把 W…125 从弹窗中移除。不点也可以。'],
+          ['click', '[[Approve 2]], tick [[I agree to approve these 2 withdrawals · 1,200.00 USD.]], [[Confirm]].', '[[Approve 2]], tick [[I agree to approve these 2 withdrawals · 1,200.00 USD.]], [[Confirm]].', '[[Approve 2]]，勾选 [[I agree to approve these 2 withdrawals · 1,200.00 USD.]]，[[Confirm]]。'],
+          ['res', 'W…123 và W…124 thành [[Approved]] · [[To execute]].', 'W…123 and W…124 become [[Approved]] · [[To execute]].', 'W…123 和 W…124 变为 [[Approved]] · [[To execute]]。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và Approve xong.', 'This step ticks only once you\'ve pressed the simulation and finished approving.', '只有在你点击了模拟按钮并完成 Approve 后，这一步才会勾选。']] },
+        { at: 'bo', node: '15 → 16 → 17', tag: bk('Execute'), bulk: { acts: ['bulk_execute', 'execute'], ids: [W('123'), W('124'), W('125')] }, l: [
+          ['', 'W…125 do đồng nghiệp duyệt cũng đã nằm ở To execute. Giả sử bạn đã chuyển xong cả 3 lệnh ở ngân hàng công ty.', 'W…125, approved by your colleague, is also in To execute now. Suppose you\'ve already paid out all 3 orders at the company bank.', '同事批准的 W…125 也已在 To execute 中。假设你已在公司银行完成全部 3 笔转账。'],
+          ['click', '[[Withdrawals]] › [[To execute]].', '[[Withdrawals]] › [[To execute]].', '[[Withdrawals]] › [[To execute]]。'],
+          ['see', '3 dòng [[Approved]] · [[To execute]]: W…123, W…124, W…125.', '3 rows at [[Approved]] · [[To execute]]: W…123, W…124, W…125.', '3 行 [[Approved]] · [[To execute]]：W…123、W…124、W…125。'],
+          tickRows([W('123'), W('124'), W('125')]),
+          onBar('[[Execute]]', '[[Execute]]', '[[Execute]]'),
+          ['see', 'popup nhóm [[Can execute · 3]], tổng [[1,650.00 USD]].', 'the popup group [[Can execute · 3]], total [[1,650.00 USD]].', '弹窗中的 [[Can execute · 3]] 分组，合计 [[1,650.00 USD]]。'],
+          ['', 'Execute hàng loạt không có ô [[Partner transaction ID]]. Cần ghi mã giao dịch cho lệnh nào thì Execute lệnh đó riêng.', 'Bulk Execute has no [[Partner transaction ID]] box. If you need to record a transaction ID for an order, execute that order on its own.', '批量 Execute 没有 [[Partner transaction ID]] 输入框。需要为某笔订单记录交易编号时，请单独 Execute 该订单。'],
+          ['click', '[[Execute 3]], tick [[I agree to execute these 3 withdrawals · 1,650.00 USD.]], [[Confirm]].', '[[Execute 3]], tick [[I agree to execute these 3 withdrawals · 1,650.00 USD.]], [[Confirm]].', '[[Execute 3]]，勾选 [[I agree to execute these 3 withdrawals · 1,650.00 USD.]]，[[Confirm]]。'],
+          ['res', '3 lệnh thành [[Executed]]. Mỗi khách nhận email báo tiền đã chuyển.', '3 orders become [[Executed]]. Each client gets an email saying the money was sent.', '3 笔订单变为 [[Executed]]。每位客户都会收到资金已转出的邮件。']] }
       ]
     },
 
     r7: {
       sec: 'wd',
       end: end(
-        ['Trên thực tế, Reject chỉ dùng khi chưa chuyển tiền. Đã Approve thì không Reject được nữa, mà phải chuyển.', 'Luồng này giúp bạn biết Reject làm gì: hoàn tiền về MT5 ngay và báo khách lý do.', 'Bạn đã đi hết 7 luồng của Withdrawal. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
-        ['In real life, Reject is only for orders not yet paid out. Once approved, an order can\'t be rejected any more: it must be paid out.', 'This flow shows you what Reject does: it refunds to MT5 straight away and tells the client the reason.', 'You\'ve been through all 7 Withdrawal flows. Go back to the Canvas if you\'d like to try any flow again.'],
-        ['实际上，Reject 只用于尚未出款的订单。一旦 Approve，就不能再 Reject，而必须出款。', '这个流程让你了解 Reject 的作用：立即退回 MT5，并告知客户原因。', '你已走完 Withdrawal 的全部 7 个流程。如果想重新体验任意流程，请返回 Canvas。']),
+        ['Trên thực tế, Reject chỉ dùng khi chưa chuyển tiền. Đã Approve thì không Reject được nữa, mà phải chuyển.', 'Luồng này giúp bạn biết Reject làm gì: hoàn tiền về MT5 ngay và báo khách lý do. Reject hàng loạt dùng chung một lý do; lệnh nào khác lý do thì Reject riêng.', 'Bạn đã đi hết 7 luồng của Withdrawal. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
+        ['In real life, Reject is only for orders not yet paid out. Once approved, an order can\'t be rejected any more: it must be paid out.', 'This flow shows you what Reject does: it refunds to MT5 straight away and tells the client the reason. Bulk Reject uses one shared reason; an order with a different reason is rejected on its own.', 'You\'ve been through all 7 Withdrawal flows. Go back to the Canvas if you\'d like to try any flow again.'],
+        ['实际上，Reject 只用于尚未出款的订单。一旦 Approve，就不能再 Reject，而必须出款。', '这个流程让你了解 Reject 的作用：立即退回 MT5，并告知客户原因。批量 Reject 使用同一个原因；原因不同的订单需单独 Reject。', '你已走完 Withdrawal 的全部 7 个流程。如果想重新体验任意流程，请返回 Canvas。']),
       name: ['Luồng R7 · Duyệt tay: Reject', 'Flow R7 · Manual review: Reject', '流程 R7 · 人工审核：Reject'],
       nodes: ['Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12'],
       sub: W('131'),
@@ -1048,9 +1126,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['有些提现订单因触发审核规则而被拦下，审核员认为不应出款。', '例如：客户入金后没有任何交易就立即提现。这是需要谨慎对待的信号。']
         ],
         do: [
-          ['Bạn đóng vai Payment staff, với khách mẫu Rui FENG:', 'Mở lệnh chờ duyệt, đọc Review reason.', 'Reject.', 'Xem khách thấy gì.'],
-          ['You play Payment staff, with the sample client Rui FENG:', 'Open the order waiting for review and read the Review reason.', 'Reject.', 'See what the client sees.'],
-          ['你扮演 Payment staff，示例客户为 Rui FENG：', '打开待审核的订单，阅读 Review reason。', 'Reject。', '查看客户看到的内容。']
+          ['Bạn đóng vai Payment staff, với khách mẫu Rui FENG, rồi 2 khách khác cùng dấu hiệu:', 'Mở lệnh chờ duyệt, đọc Review reason.', 'Reject.', 'Xem khách thấy gì.', 'Reject hàng loạt 2 lệnh cùng dấu hiệu.'],
+          ['You play Payment staff, with the sample client Rui FENG, then 2 more clients with the same sign:', 'Open the order waiting for review and read the Review reason.', 'Reject.', 'See what the client sees.', 'Reject 2 orders with the same sign in bulk.'],
+          ['你扮演 Payment staff，示例客户为 Rui FENG，之后还有 2 位有同样迹象的客户：', '打开待审核的订单，阅读 Review reason。', 'Reject。', '查看客户看到的内容。', '批量 Reject 2 笔有同样迹象的订单。']
         ]
       },
       steps: [
@@ -1061,16 +1139,35 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
         { at: 'bo', node: '11.2', ro: 1, l: [
           ['', 'Đối chiếu 3 luật duyệt:', 'Check the 3 approval rules:', '对照 3 条审核规则：'],
           ['ol',
-            ['Dưới 10.000 CNY: [[1,000.00 USD]] khoảng 7,100 CNY. Đạt.', 'Không phải nạp rồi rút ngay: Rui FENG nạp [[1,000.00 USD]] lúc 09:12 hôm nay, chưa có giao dịch nào, rồi rút toàn bộ. Không đạt.', 'Không vướng luật khác.'],
-            ['Under 10,000 CNY: [[1,000.00 USD]] is about 7,100 CNY. Pass.', 'Not a deposit followed straight away by a withdrawal: Rui FENG deposited [[1,000.00 USD]] at 09:12 today, made no trades, then withdrew it all. Fail.', 'No other rule hit.'],
-            ['低于 10,000 CNY：[[1,000.00 USD]] 约合 7,100 CNY。通过。', '不是入金后立即提现：Rui FENG 今天 09:12 入金 [[1,000.00 USD]]，没有任何交易，然后全部提现。不通过。', '没有触发其他规则。']],
+            ['Dưới 1,500 USD: [[1,000.00 USD]]. Đạt.', 'Không phải nạp rồi rút ngay: Rui FENG nạp [[1,000.00 USD]] lúc 09:12 hôm nay, chưa có giao dịch nào, rồi rút toàn bộ. Không đạt.', 'Không vướng luật khác.'],
+            ['Under 1,500 USD: [[1,000.00 USD]]. Pass.', 'Not a deposit followed straight away by a withdrawal: Rui FENG deposited [[1,000.00 USD]] at 09:12 today, made no trades, then withdrew it all. Fail.', 'No other rule hit.'],
+            ['低于 1,500 USD：[[1,000.00 USD]]。通过。', '不是入金后立即提现：Rui FENG 今天 09:12 入金 [[1,000.00 USD]]，没有任何交易，然后全部提现。不通过。', '没有触发其他规则。']],
           ['', 'Trong luồng này, giả sử người duyệt quyết định không chi.', 'In this flow, suppose the reviewer decides not to pay out.', '在这个流程中，假设审核员决定不出款。']] },
         { at: 'bo', node: '12', act: 'reject', id: W('131'),
           custN: say('Rui FENG', W('131'), '1,000.00', 'Real 8800387', 'CCB ••••7812', ['Lệnh bị từ chối, tiền đã trả về Real 8800387, kèm lý do và ghi chú.', 'The order was rejected; the money is back in Real 8800387, with the reason and a note.', '订单被拒绝，资金已退回 Real 8800387，并附有原因和备注。']),
-          cust: cust({ wst: 'rejected', amt: '1000', from: 'Real 8800387', to: 'CCB •••• 7812', ord: W('131'), reason: 'Doesn\'t meet withdrawal rules', note: 'Please contact support for details.' }), l: [
-          ['click', '[[Reject]]. Chọn lý do [[Doesn\'t meet withdrawal rules]]. Ghi chú cho khách: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]. Choose the reason [[Doesn\'t meet withdrawal rules]]. Note to the client: "Please contact support for details." Tick [[I agree to reject this withdrawal.]], [[Confirm]].', '[[Reject]]。选择原因 [[Doesn\'t meet withdrawal rules]]。给客户的备注："Please contact support for details."。勾选 [[I agree to reject this withdrawal.]]，[[Confirm]]。', 'Please contact support for details.'],
-          ['res', 'lệnh thành [[Rejected]]. [[1,000.00 USD]] về lại MT5 [[8800387]]. Rui FENG nhận email kèm lý do.', 'the order becomes [[Rejected]]. [[1,000.00 USD]] goes back to MT5 [[8800387]]. Rui FENG gets an email with the reason.', '订单变为 [[Rejected]]。[[1,000.00 USD]] 退回 MT5 [[8800387]]。Rui FENG 收到附有原因的邮件。'],
-          ['cust', 'màn [[Withdrawal rejected]], có lý do, ghi tiền đã về Real 8800387.', 'the [[Withdrawal rejected]] screen, with the reason, saying the money is back in Real 8800387.', '[[Withdrawal rejected]] 页面，附有原因，并说明资金已退回 Real 8800387。']] }
+          cust: cust({ wst: 'rejected', amt: '1000', from: 'Real 8800387', to: 'CCB •••• 7812', ord: W('131'), reason: 'Doesn\'t meet withdrawal rules', note: '如需了解详情，请联系客服。' }), l: [
+          ['click', '[[Reject]]. Chọn lý do [[Doesn\'t meet withdrawal rules]].', '[[Reject]]. Choose the reason [[Doesn\'t meet withdrawal rules]].', '[[Reject]]。选择原因 [[Doesn\'t meet withdrawal rules]]。'],
+          // the note to the client is in the client's language: Chinese here, with a Copy button
+          ['', 'Ghi chú cho khách luôn viết bằng [[ngôn ngữ của khách]]. Rui FENG là khách Trung Quốc, nên ghi tiếng Trung.', 'The note to the client is always written in [[the client\'s language]]. Rui FENG is a client from China, so write it in Chinese.', '给客户的备注始终使用[[客户的语言]]。Rui FENG 是中国客户，所以用中文填写。'],
+          ['do', 'dán vào ô [[Note to client]]: "如需了解详情，请联系客服。" (nghĩa: "Vui lòng liên hệ bộ phận hỗ trợ để biết chi tiết.").', 'paste into [[Note to client]]: "如需了解详情，请联系客服。" (meaning: "Please contact support for details.").', '粘贴到 [[Note to client]]："如需了解详情，请联系客服。"。', '如需了解详情，请联系客服。'],
+          ['click', 'tick [[I agree to reject this withdrawal.]], [[Confirm reject]].', 'tick [[I agree to reject this withdrawal.]], [[Confirm reject]].', '勾选 [[I agree to reject this withdrawal.]]，[[Confirm reject]]。'],
+          ['res', 'lệnh thành [[Rejected]]. [[1,000.00 USD]] về lại MT5 [[8800387]]. Rui FENG nhận email kèm lý do và ghi chú tiếng Trung.', 'the order becomes [[Rejected]]. [[1,000.00 USD]] goes back to MT5 [[8800387]]. Rui FENG gets an email with the reason and the note in Chinese.', '订单变为 [[Rejected]]。[[1,000.00 USD]] 退回 MT5 [[8800387]]。Rui FENG 收到附有原因和中文备注的邮件。'],
+          ['cust', 'màn [[Withdrawal rejected]], có lý do, ghi tiền đã về Real 8800387.', 'the [[Withdrawal rejected]] screen, with the reason, saying the money is back in Real 8800387.', '[[Withdrawal rejected]] 页面，附有原因，并说明资金已退回 Real 8800387。']] },
+        { at: 'bo', node: '12', tag: bk('Reject'), bulk: { acts: ['bulk_reject', 'reject'], ids: [W('132'), W('133')] }, l: [
+          ['click', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]].', '[[Withdrawals]] › [[Needs action]]。'],
+          ['', 'Còn 2 lệnh cùng dấu hiệu nạp rồi rút ngay. Giả sử bạn đã mở xem từng lệnh, và người duyệt cũng quyết định không chi:', 'There are 2 more orders with the same sign: a deposit followed straight away by a withdrawal. Suppose you\'ve opened each one, and the reviewer has also decided not to pay out:', '还有 2 笔订单有同样的入金后立即提现迹象。假设你已逐笔打开查看，审核员也决定不出款：'],
+          ['ul',
+            ['[[' + W('132') + ']] (Hao JIANG, [[600.00 USD]]).', '[[' + W('133') + ']] (Ying QIN, [[600.00 USD]]).'],
+            ['[[' + W('132') + ']] (Hao JIANG, [[600.00 USD]]).', '[[' + W('133') + ']] (Ying QIN, [[600.00 USD]]).'],
+            ['[[' + W('132') + ']]（Hao JIANG，[[600.00 USD]]）。', '[[' + W('133') + ']]（Ying QIN，[[600.00 USD]]）。']],
+          tickRows([W('132'), W('133')]),
+          selected(2, '1,200.00'),
+          onBar('[[Reject]]', '[[Reject]]', '[[Reject]]'),
+          ['see', 'popup nhóm [[Can reject · 2]]. Cả 2 lệnh dùng chung một lý do và một ghi chú cho khách.', 'the popup group [[Can reject · 2]]. Both orders share one reason and one note to the client.', '弹窗中的 [[Can reject · 2]] 分组。2 笔订单共用一个原因和一条给客户的备注。'],
+          ['do', 'chọn lý do [[Doesn\'t meet withdrawal rules]].', 'choose the reason [[Doesn\'t meet withdrawal rules]].', '选择原因 [[Doesn\'t meet withdrawal rules]]。'],
+          ['do', 'dán ghi chú bằng ngôn ngữ của khách (2 khách đều là khách Trung Quốc) vào ô [[Note to client]]: "如需了解详情，请联系客服。"', 'paste the note in the clients\' language (both are clients from China) into [[Note to client]]: "如需了解详情，请联系客服。"', '把使用客户语言的备注（2 位都是中国客户）粘贴到 [[Note to client]]："如需了解详情，请联系客服。"', '如需了解详情，请联系客服。'],
+          ['click', '[[Reject 2]], tick [[I agree to reject these 2 withdrawals · 1,200.00 USD.]], [[Confirm reject]].', '[[Reject 2]], tick [[I agree to reject these 2 withdrawals · 1,200.00 USD.]], [[Confirm reject]].', '[[Reject 2]]，勾选 [[I agree to reject these 2 withdrawals · 1,200.00 USD.]]，[[Confirm reject]]。'],
+          ['res', '2 lệnh thành [[Rejected]]. Tiền của từng lệnh về lại MT5 của khách đó. Mỗi khách nhận email kèm lý do và ghi chú tiếng Trung.', '2 orders become [[Rejected]]. Each order\'s money goes back to that client\'s MT5. Each client gets an email with the reason and the note in Chinese.', '2 笔订单变为 [[Rejected]]。每笔订单的资金退回该客户的 MT5。每位客户都会收到附有原因和中文备注的邮件。']] }
       ]
     }
   });
@@ -1110,6 +1207,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     copied: ['Đã chép', 'Copied', '已复制'],
     early: ['Bấm giả lập trước. Để làm lại, bấm', 'Press the simulation first. To try again, press', '请先点击模拟按钮。如需重来，请点击'],
     ahead: ['Làm xong bước này trước. Để làm lại, bấm', 'Finish this step first. To try again, press', '请先完成这一步。如需重来，请点击'],
+    // bulk steps: the orders still missing ({ids}), the simulation not pressed yet, and no way left to finish (redo this step)
+    bMiss1: ['Còn lệnh {ids} chưa làm. Tick lệnh đó và làm tiếp trên thanh bulk.', '{ids} isn\'t done yet. Tick it and continue from the bulk bar.', '{ids} 尚未处理。请勾选后在批量操作栏继续。'],
+    bMissN: ['Còn các lệnh {ids} chưa làm. Tick các lệnh đó và làm tiếp trên thanh bulk.', '{ids} aren\'t done yet. Tick them and continue from the bulk bar.', '{ids} 尚未处理。请勾选后在批量操作栏继续。'],
+    bEarly: ['Bấm giả lập trước.', 'Press the simulation first.', '请先点击模拟按钮。'],
+    redoN: ['Bước này cần làm lại.', 'This step needs a redo.', '此步骤需要重做。'],
+    redo: ['Làm lại bước này', 'Redo this step', '重做此步骤'],
     wb: { h: ['Sao kê ngân hàng công ty', 'Company bank statement', '公司银行流水'], sub: ['Lệnh chuyển đi', 'Outgoing transfers', '转出记录'], acc: ['Tài khoản chi USD', 'USD payout account', 'USD 出款账户'],
       col: [['Ngày', 'Date', '日期'], ['Mã tham chiếu', 'Reference', '参考编号'], ['Nội dung', 'Description', '摘要'], ['Người nhận', 'Beneficiary', '收款人'], ['Trạng thái', 'Status', '状态'], ['Ghi nợ (USD)', 'Debit (USD)', '支出（USD）']] },
     steps: ['Các bước', 'Steps', '步骤'],
@@ -1138,6 +1241,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const cs = D.cases[q.get('case')] ? q.get('case') : D.cases[h.get('case')] ? h.get('case') : 'l4';
   const C = D.cases[cs], N = C.steps.length, SEC = C.sec || 'dep';
   let done = new Set(), simDone = new Set(), early = new Set(), ahead = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
+  // bulk steps: the orders done so far (step → Set), steps whose simulation is still to press, steps that can't be finished any more
+  let bGot = {}, bEarly = new Set(), redo = new Set();
   // withdrawal flows: only the step being done takes events; a later step's event that comes early is ignored (nothing ticks along the way)
   const STRICT = SEC === 'wd';
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
@@ -1178,7 +1283,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       const n = preset; preset = 0;
       // the order the step works on: its own, else the last one opened before it; a step that opens the order itself (View) keeps the list
       // after a step that created a record, the demo's preset has already opened the new one: open nothing more
-      presetId = null; if (C.steps[n - 1].act !== 'open_case') for (let k = n - 1; k >= 0; k--) { const s = C.steps[k]; if (k < n - 1 && s.act === 'create_record') break; const id = s.id || (s.sim && s.sim.id); if (id) { presetId = id; break; } }
+      presetId = null; if (C.steps[n - 1].act !== 'open_case' && !C.steps[n - 1].bulk) for (let k = n - 1; k >= 0; k--) { const s = C.steps[k]; if (k < n - 1 && s.act === 'create_record') break; const id = s.id || (s.sim && s.sim.id); if (id) { presetId = id; break; } }
       toFr({ type: 'nt-crm-sim', action: 'preset', id: C.sub, flow: cs, step: n });
       presetGo = setTimeout(presetOpen, PRESET_WAIT);   // fallback if the demo doesn't confirm the preset
     });
@@ -1283,6 +1388,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (ln[0] === 'sim') return s.sim ? simB(s, i) : '';
     if (ln[0] === 'cust') return '<div class="bo-l bo-cust"><button type="button" data-cust="' + i + '">' + PHI + t('cust') + '</button><span>' + md(ln[1 + L()]) + '</span></div>';
     if (ln[0] === 'ol' || ln[0] === 'ul') return list(ln[0], ln[1 + L()]);
+    if (ln[0] === 'box') return '<div class="bo-l pb-fig">' + ln[1 + L()].map(x => '<p>' + md(x) + '</p>').join('') + '</div>';   // a short side note, one idea per line
     if (ln[0] === 'why') { const x = ln[1 + L()], k = x.search(/[:：]/); return '<p class="bo-l pb-why"><b class="pb-why-k">' + esc(x.slice(0, k + 1)) + '</b>' + md(x.slice(k + 1)) + '</p>'; }
     if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
     const x = md(ln[1 + L()]);
@@ -1296,15 +1402,24 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const p = h.slice(k).match(/^[.。,，;；:：)）]*/)[0];   // the stop after it stays with the button, never alone on a line
     return h.slice(0, k) + '<span class="pb-nw">' + b + p + '</span>' + h.slice(k + p.length);
   }
+  // under a bulk step: redo (no way left to finish it), else press the simulation first, else the orders still missing
+  function bHint(s, i) {
+    if (redo.has(i)) return '<p class="bo-l pb-early" role="status">' + t('redoN') + ' <button type="button" class="pb-again2" data-redo="' + i + '">' + t('redo') + '</button></p>';
+    if (bEarly.has(i) && !simDone.has(i)) return '<p class="bo-l pb-early" role="status">' + t('bEarly') + '</p>';
+    const g = bGot[i]; if (!g || !g.size) return '';
+    const miss = s.bulk.ids.filter(x => !g.has(x)); if (!miss.length) return '';
+    return '<p class="bo-l pb-early" role="status">' + esc(t(miss.length > 1 ? 'bMissN' : 'bMiss1').replace('{ids}', miss.join(lang === 'zh' ? '、' : ', '))) + '</p>';
+  }
   const noteBox = (n, ol) => '<div class="bo-note"><span class="bo-k">' + t('note') + ':</span> ' + md(n[L()]) + (ol ? '<ol>' + ol[L()].map(x => '<li>' + md(x) + '</li>').join('') + '</ol>' : '') + '</div>';
   function block(s, i) {
     const pill = T.at[s.at][L()] + (s.ax ? ' · ' + T.ax[s.ax][L()] : '');
     const ro = s.ro ? '<p class="pb-ro">' + esc(t('roN')) + '</p>' : '', ok = s.ro && i === cur && !done.has(i) ? '<button type="button" class="pb-ok" data-ok="' + i + '">' + t('ok') + '</button>' : '';
-    return '<div class="bo-blk"><div class="pb-where"><span class="bo-pill p-' + (s.at === 'rev' ? 'bo' : s.at) + '">' + pill + '</span><span class="pb-node">Node ' + esc(Array.isArray(s.node) ? s.node[L()] : s.node) + '</span></div>' +
+    return '<div class="bo-blk"><div class="pb-where"><span class="bo-pill p-' + (s.at === 'rev' ? 'bo' : s.at) + '">' + pill + '</span><span class="pb-node">Node ' + esc(Array.isArray(s.node) ? s.node[L()] : s.node) + '</span>' + (s.tag ? '<span class="pb-bulk">' + esc(s.tag[L()]) + '</span>' : '') + '</div>' +
       ro + (s.h ? '<p class="pb-h">' + md(s.h[L()]) + '</p>' : '') +
       (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(ln => line(s, i, ln)).join('') +
       (s.still ? '<p class="bo-l bo-mute">' + t('still') + '</p>' : '') +
       ((early.has(i) || ahead.has(i)) && !done.has(i) ? '<p class="bo-l pb-early" role="status">' + t(early.has(i) ? 'early' : 'ahead') + (lang === 'zh' ? '' : ' ') + '<span class="pb-nw"><button type="button" class="pb-again2" data-again="1">' + t('again') + '</button>' + (lang === 'zh' ? '。' : '.') + '</span></p>' : '') +
+      (s.bulk && !done.has(i) ? bHint(s, i) : '') +
       (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + ok + '</div>';
   }
   const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
@@ -1347,7 +1462,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       (allDone ? '<div class="pb-end" id="pb-end" role="status"><h2><i>✓</i>' + esc(C.end.h[L()]) + '</h2>' + C.end.p[L()].map(x => '<p>' + md(x) + '</p>').join('') +
         '<div class="pb-end-acts">' + (CANVAS ? '<a class="pb-btn" id="pb-back" href="' + esc(CANVAS + '#page-' + lang) + '" target="_top">' + t('back') + '</a>' : '<button type="button" id="pb-back">' + t('back') + '</button>') +
         '<button type="button" class="is-2" id="pb-again">' + t('again') + '</button></div>' + (closeNo ? '<p class="pb-closed" id="pb-closed">' + t('backNo') + '</p>' : '') + '</div>' : '') +
-      '<div class="bo-acts"><button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : !allDone && C.steps[cur] && C.steps[cur].ro ? ' hidden' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button><button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
+      '<div class="bo-acts">' + (!allDone && C.steps[cur] && C.steps[cur].ro
+        ? '<button class="bo-next" data-ok="' + cur + '">' + t('ok') + '</button>'   // a read-only step: Got it here too (same as the one in the step)
+        : '<button class="bo-next" id="bo-next"' + (allDone ? ' disabled' : '') + '>' + (allDone ? t('fin') : t('next')) + '</button>') + '<button class="bo-reset" id="bo-reset">' + t('reset') + '</button></div>' +
       '<p class="bo-tip">' + t('tip') + '</p>';
     overlay();
   }
@@ -1367,7 +1484,14 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       if (d > 0) col.scrollBy({ top: d, behavior: sm });
     });
   }
-  const toCur = () => { const el = document.querySelector('li.pb-st.is-on'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); else endIn(); };
+  // the new step's head in view: scroll only when its top is above the column or too low to read (the action bar covers the bottom)
+  const toCur = (sm) => {
+    const el = document.querySelector('li.pb-st.is-on'), col = $('bo-col'); if (!el) { endIn(); return; }
+    const r = el.getBoundingClientRect(), c = col.getBoundingClientRect();
+    if (r.top < c.top + 8 || r.top > c.bottom - 220) col.scrollBy({ top: r.top - c.top - 12, behavior: sm || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') });
+  };
+  // a bulk step ticks once its simulation (if any) is done and every order it needs is in
+  const bCheck = i => { const s = C.steps[i], g = bGot[i] || new Set(); if (!redo.has(i) && s.bulk.ids.every(x => g.has(x)) && (!s.simFirst || simDone.has(i))) hit(i); else render(); };
   const upTo = i => { for (let k = 0; k < i; k++) done.add(k); };   // the steps before it were done along the way
   // a step's own event ticks it; deposits: the steps before it too; withdrawals (STRICT): only when it is the step being done, else nothing ticks
   const hit = i => { if (STRICT) { if (i !== cur) { render(); return; } } else upTo(i); tick(i); toCur(); };
@@ -1379,7 +1503,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     fb();
   }
   // start the flow again: every step, simulation and the CRM demo's data back to the start
-  function reset() { done = new Set(); simDone = new Set(); early = new Set(); ahead = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
+  function reset() { done = new Set(); simDone = new Set(); early = new Set(); ahead = new Set(); bGot = {}; bEarly = new Set(); redo = new Set(); simErr = -1; cur = 0; ov = null; preset = 0; closeNo = false; refunded = new Set(); rfAsk = null; got = {}; returned = false; if (live) { view(); hook(); } render(); $('bo-col').scrollTop = 0; }
   $('bo-col').addEventListener('click', e => {
     const cp = e.target.closest('[data-copy]'); if (cp) { copy(cp); return; }
     const sb = e.target.closest('[data-sim]');
@@ -1401,6 +1525,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const cb = e.target.closest('[data-cust]'); if (cb) { const st = C.steps[+cb.dataset.cust]; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(st.cust).toString(), n: st.custN }; overlay(); return; }
     // Got it on a read-only step: tick it and open the next one
     const okb = e.target.closest('[data-ok]'); if (okb) { hit(+okb.dataset.ok); return; }
+    const rd = e.target.closest('[data-redo]');
+    if (rd) { const u = new URL(location.href); u.searchParams.set('step', +rd.dataset.redo + 1); if (u.href === location.href) location.reload(); else location.href = u.href; return; }
     if (e.target.closest('#pb-again, [data-again]')) { reset(); return; }   // before the step click: the hint's button sits inside a step
     const li = e.target.closest('li.pb-st');
     if (li) { const i = +li.dataset.i; if (done.has(i)) { done.delete(i); cur = firstOpen(); render(); } else tick(i); return; }
@@ -1417,10 +1543,26 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (m.action === 'sim_done') {
       const i = st.findIndex((s, k) => s.sim && s.sim.a === m.sim && !simDone.has(k) && (m.id == null || !s.sim.id || String(m.id) === s.sim.id));
       if (i < 0) return;
+      if (st[i].bulk) { if (m.ok === false) redo.add(i); else { simDone.add(i); bEarly.delete(i); } bCheck(i); return; }
       if (m.ok === false) { simErr = i; render(); return; }   // the demo couldn't play it yet: say so, don't tick
       simDone.add(i);
       if (st[i].simKeep || done.has(i)) { render(); return; }
       hit(i); return;
+    }
+    const bIds = Array.isArray(m.ids) ? m.ids.map(String) : m.id != null ? String(m.id).split(',').map(x => x.trim()).filter(Boolean) : [];
+    const b = st.findIndex((s, k) => !done.has(k) && s.bulk && s.bulk.acts.includes(m.action) && bIds.some(x => s.bulk.ids.includes(x) || (s.bulk.bad || []).includes(x)));
+    if (b >= 0) {
+      if (STRICT && b !== cur) {   // withdrawals: only the step being done takes it (read-only steps in between count as Got it)
+        let c = cur; while (c < b && (st[c].ro || done.has(c))) c++;
+        if (c === b) { for (let j = cur; j < b; j++) done.add(j); cur = firstOpen(); }
+        if (c !== b || cur !== b) { ahead.add(cur); render(); return; }
+      }
+      const s = st[b], g = bGot[b] = bGot[b] || new Set();
+      // an order that only someone else was meant to act on, done before the simulation: this step can't be finished as written
+      if (s.simFirst && !simDone.has(b) && (s.bulk.bad || []).some(x => bIds.includes(x))) { redo.add(b); render(); return; }
+      bIds.forEach(x => { if (s.bulk.ids.includes(x)) g.add(x); });
+      if (s.simFirst && !simDone.has(b)) bEarly.add(b);
+      bCheck(b); return;
     }
     const fits = (s, k) => !done.has(k) && (s.act === m.action || s.also === m.action) && idOk(s, m.id) && (s.ok == null || m.ok === s.ok) && (!s.srch || (String(m.q || '').includes(s.srch.q) && m.n === s.srch.n));
     let i = STRICT ? (cur < N && fits(st[cur], cur) ? cur : -1) : st.findIndex((s, k) => fits(s, k) && (!s.simFirst || simDone.has(k)));
@@ -1444,7 +1586,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   });
   addEventListener('resize', () => { if (ov && ov.kind === 'phone') overlay(); });
   view(); render();
-  if (st0 > 1 && st0 <= N) requestAnimationFrame(() => { const el = document.querySelector('li.pb-st.is-on'); if (el) el.scrollIntoView({ block: 'center' }); });
+  if (st0 > 1 && st0 <= N) requestAnimationFrame(() => toCur('auto'));
 })();
 </script>
 </body></html>
