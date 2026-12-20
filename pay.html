@@ -7940,17 +7940,18 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 
   // ---------- Position: the approved page is the way in (its Transaction History / Deposit / Withdrawal tiles) ----------
   const posScreen = () => '<div class="py-pos"><iframe title="Position" src="position.html?bare=1&hint=off&mode=' + S.mode + '"></iframe>' + (BIZ ? '<div class="py-fake">This is just a fake page of the app.</div>' : '') + '</div>';
-  // the Profile tab (the app's own Profile page, shown as is): only "Your Bank Accounts" and the Position tab respond
+  // the Profile tab (the app's own Profile page, shown as is): only "Withdrawal accounts" and the Position tab respond
   const profScreen = () => '<div class="py-pos"><iframe title="Profile" src="profile.html?bare=1&sb=1&mode=' + S.mode + '"></iframe>' + (BIZ ? '<div class="py-fake">This is just a fake page of the app.</div>' : '') + '</div>';
   function profHook() {
     const f = root.querySelector('.py-pos iframe'); if (!f) return;
     f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
       // experience pages: the sample client (CHEN JIAHUI, client 100412) instead of the Profile page's own sample
-      if (FLOW) { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) n.nodeValue = n.nodeValue.replace(/Rina Pratama/g, 'CHEN JIAHUI').replace(/95012345/g, '100412'); }
+      // the Client Center row is named after the list it opens: "Withdrawal accounts" (was "Your Bank Accounts", 20 Dec)
+      { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { let v = n.nodeValue.replace(/Your Bank Accounts/g, 'Withdrawal accounts'); if (FLOW) v = v.replace(/Rina Pratama/g, 'CHEN JIAHUI').replace(/95012345/g, '100412'); if (v !== n.nodeValue) n.nodeValue = v; } }
       d.addEventListener('click', e => {
         const tab = e.target.closest('.r-tb-item'), tl = tab && tab.querySelector('.r-tb-label');
         let go = tl && tl.textContent.trim() === 'Position' ? 'back' : '';
-        if (!go) for (let el = e.target; el && el !== d.body; el = el.parentElement) { const t = el.textContent; if (t.length > 160) break; if (t.indexOf('Your Bank Accounts') >= 0) { go = 'prof-bank'; break; } }
+        if (!go) for (let el = e.target; el && el !== d.body; el = el.parentElement) { const t = el.textContent; if (t.length > 160) break; if (t.indexOf('Withdrawal accounts') >= 0) { go = 'prof-bank'; break; } }
         if (!go) return; e.preventDefault(); e.stopPropagation(); act(go); render(); }, true); });
   }
   // the list of withdrawal accounts opened: where from (gate / manage / profile / done) — its Back goes there
