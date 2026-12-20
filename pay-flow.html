@@ -753,15 +753,15 @@ window.NT_FLOW = {
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI, chưa có tài khoản nhận nào:',
             'Thêm một thẻ ngân hàng, được duyệt, dùng nó ở màn Rút.',
-            'Thêm một tài khoản Alipay qua nút Manage ở màn Rút, bị từ chối.',
+            'Thêm một tài khoản Alipay qua nút Manage ở bảng chọn tài khoản nhận, bị từ chối.',
             'Vào lại từ trang Profile, xem lý do và thêm tài khoản khác.'],
           ['You play the client CHEN JIAHUI, who has no withdrawal account yet:',
             'Add a bank card, get it approved, and use it on the Withdraw screen.',
-            'Add an Alipay account with the Manage button on the Withdraw screen, and get it rejected.',
+            'Add an Alipay account with the Manage button in the To account picker, and get it rejected.',
             'Come back in from the Profile page, see the reason and add another account.'],
           ['你扮演客户 CHEN JIAHUI，目前还没有任何收款账户：',
             '添加一张银行卡，审核通过后在出金页面使用它。',
-            '通过出金页面的 Manage 按钮添加一个 Alipay 账户，被拒绝。',
+            '通过收款账户选择面板中的 Manage 按钮添加一个 Alipay 账户，被拒绝。',
             '从 Profile 页面重新进入，查看原因并添加其他账户。']
         ]
       },
@@ -816,7 +816,9 @@ window.NT_FLOW = {
         { node: '24', at: 'app', act: 'accounts_list_open',
           l: [
             ['see', 'màn Rút, ô [[To account]] có [[ICBC ****7345]].', 'the Withdraw screen, with [[ICBC ****7345]] in [[To account]].', '出金页面，[[To account]] 栏显示 [[ICBC ****7345]]。'],
-            ['tap', '[[Manage]] ở bên phải chữ [[To account]] để vào danh sách tài khoản nhận tiền.', '[[Manage]], to the right of [[To account]], to open the list of withdrawal accounts.', '[[To account]] 右侧的 [[Manage]]，进入收款账户列表。'],
+            ['tap', 'ô [[To account]].', 'the [[To account]] field.', '[[To account]] 栏。'],
+            ['res', 'bảng chọn tài khoản nhận mở từ dưới lên, nút [[Manage]] ghim ở đáy bảng.', 'the To account picker slides up from the bottom, with a [[Manage]] button pinned at its bottom.', '收款账户选择面板从底部弹出，[[Manage]] 按钮固定在面板底部。'],
+            ['tap', '[[Manage]] để vào danh sách tài khoản nhận tiền.', '[[Manage]] to open the list of withdrawal accounts.', '[[Manage]]，进入收款账户列表。'],
             ['tap', '[[Add account]], chọn [[Alipay 支付宝]].', '[[Add account]], choose [[Alipay 支付宝]].', '[[Add account]]，选择 [[Alipay 支付宝]]。'],
             ['', 'Bấm [[Điền giúp]] để điền tài khoản [[jiahui.chen@example.com]], rồi [[Dùng ảnh mẫu]].', 'Click [[Fill in]] to fill in the account [[jiahui.chen@example.com]], then [[Use the sample image]].', '点击 [[帮我填写]] 填入账户 [[jiahui.chen@example.com]]，然后点击 [[使用示例图片]]。'],
             ['fill', 'fill_account_form', ['Điền giúp: form', 'Fill in: the form', '帮我填写：表单']],

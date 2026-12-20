@@ -6383,6 +6383,10 @@ html[data-biz] .dev { margin: 0; }
 
 /* M4: the line under a switched-off button (why it is off) */
 .py-foot-n { margin: 0; text-align: center; font: var(--type-small); letter-spacing: var(--type-small-ls); color: var(--c-t2); text-wrap: balance; }
+
+/* a button pinned under a sheet's list (To account › Manage): the list scrolls above it */
+.ky-ps .ps-act { flex: none; padding: 8px var(--space-gutter) 0; }
+.ky-ps .ps-act .b-btn { cursor: pointer; }
 .rv-partner { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; padding: 4px 10px; border-radius: 999px; background: #3A2412; color: #F5A65B; }
 .rv-partner[hidden] { display: none; }
 </style>
@@ -7350,10 +7354,11 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // the picker sheet (approved country-code sheet, as KYC): grip, icon + title, optional search, radio rows
   const optRow = (on, act, v, inner) => '<div class="o-opt k-bubble k-press-neutral' + (on ? ' is-on' : ' k-rim') + '" role="radio" aria-checked="' + on + '" data-act="' + act + '" data-v="' + esc(v) + '">' +
     inner + '<span class="o-radio' + (on ? ' is-on">' + tick : '">') + '</span></div>';
-  const pickSheet = (icon, title, close, search, rows, tall) => '<div class="ky-ov ky-ps"><div class="o-scrim" data-act="' + close + '"></div>' +
+  // act: a button pinned under the list (the list scrolls above it)
+  const pickSheet = (icon, title, close, search, rows, tall, act) => '<div class="ky-ov ky-ps"><div class="o-scrim" data-act="' + close + '"></div>' +
     '<div class="o-sheet' + (tall ? ' is-tall' : '') + '" data-ground="box" role="dialog" aria-labelledby="psT"><div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
     '<div class="ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic(icon) + '</div><div class="o-title" id="psT">' + title + '</div></div>' + (search || '') + '</div>' +
-    '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div><div class="ps-foot"></div></div></div>';
+    '<div class="ps-list" role="radiogroup" aria-labelledby="psT">' + rows + '</div>' + (act ? '<div class="ps-act">' + act + '</div>' : '') + '<div class="ps-foot"></div></div></div>';
   // official payment-method logos (LG, from build_pay.py); bank = a neutral bank icon
   const logo = (k, cls) => k === 'bank' ? '<span class="py-lg py-lg-bank' + (cls ? ' ' + cls : '') + '">' + ic('landmark') + '</span>' : '<img class="py-lg' + (cls ? ' ' + cls : '') + '" src="' + LG[k] + '" alt="">';
 
@@ -7883,11 +7888,11 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     }
     const v = wvals(), p = payee();
     const from = accField('wfrom', 'From account', accTx(v.cur.label, 'Available ' + v.cur.avail), 'wfrom');
-    const to = accField('wto', 'To account', logo(p.lg) + accTx(p.name, p.number), 'wto',
-      '<div class="py-lrow"><span class="ky-grp-l" id="wtoL">To account</span><span class="b-link k-bubble k-press-brand py-44" role="button" data-act="manage"><span>Manage</span></span></div>', S.wchk === 'account');
+    // Manage (the list of withdrawal accounts) sits in the To account sheet, pinned under the accounts
+    const to = accField('wto', 'To account', logo(p.lg) + accTx(p.name, p.number), 'wto', '', S.wchk === 'account');
     const ban = S.wchk ? '<div class="ky-ban py-ban1" role="alert">' + ic('circle-alert') + '<div><span>' + WCHK[S.wchk] + '</span></div></div>' : '';
     const sheet = S.wsheet === 'from' ? pickSheet('wallet', 'From account', 'wsclose', '', WACCS.map(a => optRow(a.id === S.wacc, 'wacc', a.id, accTx(a.label, 'Available ' + a.avail))).join(''))
-      : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', payees().map(a => optRow(a === p, 'wpayee', a.id || 'p', logo(a.lg) + accTx(a.name, a.number))).join('')) : '';
+      : S.wsheet === 'to' ? pickSheet('landmark', 'To account', 'wsclose', '', payees().map(a => optRow(a === p, 'wpayee', a.id || 'p', logo(a.lg) + accTx(a.name, a.number))).join(''), false, btn('Manage', 'manage', 'glass')) : '';
     const foot = v.valid ? btn('Continue', 'wnext') : btn('Continue', null, 'off') + why(v.raw === '' ? 'Still needed: amount.' : '');
     return '<div class="ky">' + hd + '<div class="ky-scroll"><div class="ky-in">' + ban + from + to +
       '<div class="f-col ky-grp"><label class="ky-grp-l" for="wamt">Amount</label>' +
@@ -8413,7 +8418,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'wpayee': S.wsheet = ''; S.c1 = null; if (BIZ && dv !== 'p') S.wpay = dv; if (S.wchk === 'account') S.wchk = ''; break;
       case 'wsclose': S.wsheet = ''; S.c1 = null; break;
       case 'wmax': { const c = wvals().cur; S.wamt = Math.min(c.max, W_MAX).toFixed(2); S.wtouched = true; S.c1 = null; if (S.wchk === 'balance') S.wchk = ''; break; }
-      case 'manage': if (BIZ) { const from = S.view === 'wd' && S.wk !== 'filled' ? 'gate' : 'manage'; bizAccs(); listOpen(from); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
+      case 'manage': S.wsheet = ''; if (BIZ) { const from = S.view === 'wd' && S.wk !== 'filled' ? 'gate' : 'manage'; bizAccs(); listOpen(from); break; } S.view = 'wacc'; setB1(S.intl ? 'AccountsListIntl' : 'AccountsList'); break;
       case 'whist': S.view = 'hist'; resetH1('HistoryFromWithdraw'); break;
       case 'wnext': if (!wvals().valid) return false; S.view = 'wconf'; flowEv('wd_confirm_open'); break;
       case 'c2back': S.view = 'wd'; break;
