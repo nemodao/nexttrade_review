@@ -743,9 +743,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   };
 })();
 
-// Withdrawal back office guide (pay-bo-guide.html?case=r3 … r7): how Payment staff handle each withdrawal flow in the back office.
+// Withdrawal back office guide (pay-bo-guide.html?case=r3 … r8): how Payment staff handle each withdrawal flow in the back office.
 // Same shape as pay_bo_data.js (read its header), plus: sec 'wd' (titles and canvas of the withdrawal flows), order = the panel link
 // of this case's records (intro.how, a "How to handle it" card, is still supported by the shell but no flow uses it), and on a step: simFirst = its act only counts once its Simulate button has been pressed;
+// skip = a view-only step that ticks too when the next step's event comes first; atList = &step=n opens the list, not a record;
 // snD = the line shown under the Simulate button once it has been pressed ([vi, en, zh]); cust = the "View as the client" phone screen
 // (pay.html?biz=1&… with these parameters), shown by a ['cust', vi, en, zh] line; it ticks nothing.
 // This page's own simulations: wbank (the company bank statement, outgoing transfers), bank_returned (adds the returned transfer
@@ -786,7 +787,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     'tick the box at the start of the rows ' + ids.map(x => '[[' + x + ']]').join(ids.length > 2 ? ', ' : ' and ') + '.',
     '勾选 ' + ids.map(x => '[[' + x + ']]').join('、') + ' 行首的复选框。'];
   const selected = (n, amt) => ['res', 'thanh bulk hiện "' + n + ' selected · ' + amt + ' USD".', 'the bulk bar shows "' + n + ' selected · ' + amt + ' USD".', '批量操作栏显示 "' + n + ' selected · ' + amt + ' USD"。'];
-  const CUST_DONE = ['cust', 'màn [[Withdrawal completed]].', 'the [[Withdrawal completed]] screen.', '[[Withdrawal completed]] 页面。'];
+  // the "Resolved" popup (one order) and result table (bulk), as the back office shows them
+  const RES1 = 'The issue is resolved. If needed, send this client an email or contact them another way to let them know they can withdraw again.';
+  const RESN = 'The issue is resolved. If needed, send these clients an email or contact them another way to let them know they can withdraw again.';
+  const CUST_DONE =['cust', 'màn [[Withdrawal completed]].', 'the [[Withdrawal completed]] screen.', '[[Withdrawal completed]] 页面。'];
 
   // the company bank statement, outgoing transfers (flow R6): [Date, Reference, Description, Beneficiary, Status, Debit (USD), returned?]
   // the returned transfer shows only once "the bank returned the transfer" has been simulated
@@ -898,10 +902,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['', 'Giả sử đội sản phẩm báo đã sửa xong lỗi.', 'Suppose the product team reports that the fault is fixed.', '假设产品团队报告故障已修复。'],
           ['sim'],
           ['click', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]], tick [[I agree to mark this withdrawal as resolved.]], [[Confirm]].', '[[Mark as resolved]]，勾选 [[I agree to mark this withdrawal as resolved.]]，[[Confirm]]。'],
-          ['res', 'lệnh thành [[Resolved]]. Hiện popup "Resolved": "Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."', 'the order becomes [[Resolved]]. A "Resolved" popup shows: "Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."', '订单变为 [[Resolved]]。弹出 "Resolved" 弹窗："Tell this client they can try again: 100363 · Hui XU · Real 8800363. No email is sent."。'],
+          ['res', 'lệnh thành [[Resolved]]. Hiện popup "Resolved": "' + RES1 + '"', 'the order becomes [[Resolved]]. A "Resolved" popup shows: "' + RES1 + '"', '订单变为 [[Resolved]]。弹出 "Resolved" 弹窗："' + RES1 + '"。'],
+          ['see', 'bảng 3 dòng, mỗi dòng có nút [[Copy]]:', 'a table of 3 rows, each with a [[Copy]] button:', '一个 3 行的表格，每行都有 [[Copy]] 按钮：'],
+          ['ul',
+            ['Customer ID: [[100363]].', 'Customer Name: [[Hui XU]].', 'Login ID: [[8800363]].'],
+            ['Customer ID: [[100363]].', 'Customer Name: [[Hui XU]].', 'Login ID: [[8800363]].'],
+            ['Customer ID：[[100363]]。', 'Customer Name：[[Hui XU]]。', 'Login ID：[[8800363]]。']],
           ['click', '[[Got it]].', '[[Got it]].', '[[Got it]]。'],
           ['res', 'popup đóng, panel ở lại và tải lại.', 'the popup closes; the panel stays and reloads.', '弹窗关闭，面板保持打开并重新加载。'],
-          ['', 'Trên thực tế, bạn liên hệ Hui XU để báo khách thử rút lại. Hệ thống không tự gửi email.', 'In real life, you contact Hui XU to tell them to try the withdrawal again. The system doesn\'t send an email on its own.', '实际上，你需要联系 Hui XU，告诉客户可以重新提现。系统不会自动发送邮件。']] },
+          ['', 'Trên thực tế, nếu cần, bạn gửi email hoặc liên hệ Hui XU để báo khách rút tiền lại được rồi.', 'In real life, if needed, you email or contact Hui XU to let them know they can withdraw again.', '实际上，如有需要，你可以给 Hui XU 发邮件或联系客户，告知客户可以重新提现了。']] },
         { at: 'bo', node: '8', tag: bk(), bulk: { acts: ['bulk_resolved', 'resolved'], ids: [W('102'), W('103')] }, l: [
           ['', 'Cùng sự cố MT5 đó còn 2 lệnh khác không thành công. Đội sản phẩm đã sửa xong cho cả sự cố.', 'The same MT5 fault left 2 more orders unsuccessful. The product team has fixed the whole fault.', '同一个 MT5 故障还导致另外 2 笔订单不成功。产品团队已修复整个故障。'],
           ['see', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]].', '[[Withdrawals]] › [[Unsuccessful]]。'],
@@ -911,9 +920,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['see', 'popup nhóm [[Can mark as resolved · 2]], tổng [[650.00 USD]].', 'the popup group [[Can mark as resolved · 2]], total [[650.00 USD]].', '弹窗中的 [[Can mark as resolved · 2]] 分组，合计 [[650.00 USD]]。'],
           ['', 'Lệnh nào không làm được sẽ nằm ở nhóm [[Can\'t mark as resolved]], lý do ở cột Why. Ở bước này cả 2 lệnh đều làm được.', 'Any order that can\'t be done goes in the group [[Can\'t mark as resolved]], with the reason in the Why column. In this step both orders can be done.', '无法处理的订单会放在 [[Can\'t mark as resolved]] 分组，原因见 Why 列。在这一步，2 笔订单都可以处理。'],
           ['click', '[[Mark 2 as resolved]], tick [[I agree to mark these 2 withdrawals as resolved.]], [[Confirm]].', '[[Mark 2 as resolved]], tick [[I agree to mark these 2 withdrawals as resolved.]], [[Confirm]].', '[[Mark 2 as resolved]]，勾选 [[I agree to mark these 2 withdrawals as resolved.]]，[[Confirm]]。'],
-          ['res', '2 lệnh thành [[Resolved]]. Bảng kết quả ghi không có email tự gửi, nhắc bạn báo 2 khách thử lại, và có nút [[Copy client list]] để chép danh sách khách.', '2 orders become [[Resolved]]. The result table says no email is sent automatically, reminds you to tell the 2 clients to try again, and has a [[Copy client list]] button to copy the list of clients.', '2 笔订单变为 [[Resolved]]。结果表说明不会自动发送邮件，提醒你通知这 2 位客户重试，并提供 [[Copy client list]] 按钮用于复制客户名单。'],
+          ['res', '2 lệnh thành [[Resolved]]. Bảng kết quả ghi "' + RESN + '"', '2 orders become [[Resolved]]. The result table says: "' + RESN + '"', '2 笔订单变为 [[Resolved]]。结果表写着："' + RESN + '"。'],
+          ['see', 'bảng 3 cột Customer ID, Customer Name, Login ID cho 2 khách, mỗi ô có nút [[Copy]]; nút [[Copy client list]] chép cả danh sách.', 'a table with 3 columns, Customer ID, Customer Name and Login ID, for the 2 clients, with a [[Copy]] button in each cell; the [[Copy client list]] button copies the whole list.', '一个包含 Customer ID、Customer Name、Login ID 三列的表格，列出 2 位客户，每个单元格都有 [[Copy]] 按钮；[[Copy client list]] 按钮可复制整个名单。'],
           ['click', '[[Got it]]. Bước này tick khi bảng kết quả đóng.', '[[Got it]]. This step ticks when the result table closes.', '[[Got it]]。结果表关闭时，这一步会勾选。'],
-          ['', 'Trên thực tế, bạn liên hệ từng khách trong danh sách để báo thử rút lại.', 'In real life, you contact each client on the list to tell them to try the withdrawal again.', '实际上，你需要逐一联系名单上的客户，告诉他们可以重新提现。']] }
+          ['', 'Trên thực tế, nếu cần, bạn gửi email hoặc liên hệ từng khách trong danh sách để báo khách rút tiền lại được rồi.', 'In real life, if needed, you email or contact each client on the list to let them know they can withdraw again.', '实际上，如有需要，你可以给名单上的每位客户发邮件或逐一联系，告知客户可以重新提现了。']] }
       ]
     },
 
@@ -1111,9 +1121,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     r7: {
       sec: 'wd',
       end: end(
-        ['Trên thực tế, Reject chỉ dùng khi chưa chuyển tiền. Đã Approve thì không Reject được nữa, mà phải chuyển.', 'Luồng này giúp bạn biết Reject làm gì: hoàn tiền về MT5 ngay và báo khách lý do. Reject hàng loạt dùng chung một lý do; lệnh nào khác lý do thì Reject riêng.', 'Bạn đã đi hết 7 luồng của Withdrawal. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
-        ['In real life, Reject is only for orders not yet paid out. Once approved, an order can\'t be rejected any more: it must be paid out.', 'This flow shows you what Reject does: it refunds to MT5 straight away and tells the client the reason. Bulk Reject uses one shared reason; an order with a different reason is rejected on its own.', 'You\'ve been through all 7 Withdrawal flows. Go back to the Canvas if you\'d like to try any flow again.'],
-        ['实际上，Reject 只用于尚未出款的订单。一旦 Approve，就不能再 Reject，而必须出款。', '这个流程让你了解 Reject 的作用：立即退回 MT5，并告知客户原因。批量 Reject 使用同一个原因；原因不同的订单需单独 Reject。', '你已走完 Withdrawal 的全部 7 个流程。如果想重新体验任意流程，请返回 Canvas。']),
+        ['Trên thực tế, Reject chỉ dùng khi chưa chuyển tiền. Đã Approve thì không Reject được nữa, mà phải chuyển.', 'Luồng này giúp bạn biết Reject làm gì: hoàn tiền về MT5 ngay và báo khách lý do. Reject hàng loạt dùng chung một lý do; lệnh nào khác lý do thì Reject riêng.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng R8, để xem khi nào Deactivate tài khoản nhận tiền.'],
+        ['In real life, Reject is only for orders not yet paid out. Once approved, an order can\'t be rejected any more: it must be paid out.', 'This flow shows you what Reject does: it refunds to MT5 straight away and tells the client the reason. Bulk Reject uses one shared reason; an order with a different reason is rejected on its own.', 'Next, go back to the Canvas and carry on with flow R8, to see when to deactivate a withdrawal account.'],
+        ['实际上，Reject 只用于尚未出款的订单。一旦 Approve，就不能再 Reject，而必须出款。', '这个流程让你了解 Reject 的作用：立即退回 MT5，并告知客户原因。批量 Reject 使用同一个原因；原因不同的订单需单独 Reject。', '接下来，请返回 Canvas，继续流程 R8，看看何时 Deactivate 收款账户。']),
       name: ['Luồng R7 · Duyệt tay: Reject', 'Flow R7 · Manual review: Reject', '流程 R7 · 人工审核：Reject'],
       nodes: ['Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12', 'Node 10 → 11.2 → 12'],
       sub: W('131'),
@@ -1168,6 +1178,56 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['do', 'dán ghi chú bằng ngôn ngữ của khách (2 khách đều là khách Trung Quốc) vào ô [[Note to client]]: "如需了解详情，请联系客服。"', 'paste the note in the clients\' language (both are clients from China) into [[Note to client]]: "如需了解详情，请联系客服。"', '把使用客户语言的备注（2 位都是中国客户）粘贴到 [[Note to client]]："如需了解详情，请联系客服。"', '如需了解详情，请联系客服。'],
           ['click', '[[Reject 2]], tick [[I agree to reject these 2 withdrawals · 1,200.00 USD.]], [[Confirm reject]].', '[[Reject 2]], tick [[I agree to reject these 2 withdrawals · 1,200.00 USD.]], [[Confirm reject]].', '[[Reject 2]]，勾选 [[I agree to reject these 2 withdrawals · 1,200.00 USD.]]，[[Confirm reject]]。'],
           ['res', '2 lệnh thành [[Rejected]]. Tiền của từng lệnh về lại MT5 của khách đó. Mỗi khách nhận email kèm lý do và ghi chú tiếng Trung.', '2 orders become [[Rejected]]. Each order\'s money goes back to that client\'s MT5. Each client gets an email with the reason and the note in Chinese.', '2 笔订单变为 [[Rejected]]。每笔订单的资金退回该客户的 MT5。每位客户都会收到附有原因和中文备注的邮件。']] }
+      ]
+    },
+
+    r8: {
+      sec: 'wd',
+      end: end(
+        ['Trên thực tế, bạn Deactivate khi tài khoản nhận tiền không nên dùng nữa, theo yêu cầu của khách hoặc khi ngân hàng báo tài khoản không nhận được tiền.', 'Luồng này giúp bạn biết: tài khoản còn lệnh rút mở thì phải xử lý lệnh đó trước; Deactivate xong thì khách không rút về tài khoản đó được nữa.', 'Bạn đã đi hết 8 luồng của Withdrawal. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
+        ['In real life, you deactivate a withdrawal account when it shouldn\'t be used any more: because the client asks, or because the bank reports that the account can\'t receive money.', 'This flow shows you that an account with an open withdrawal needs that order handled first, and that once deactivated, the client can\'t withdraw to that account any more.', 'You\'ve been through all 8 Withdrawal flows. Go back to the Canvas if you\'d like to try any flow again.'],
+        ['实际上，当收款账户不应再使用时，你会 Deactivate 它：可能是客户要求，也可能是银行报告该账户无法收款。', '这个流程让你了解：账户还有未完成的提现订单时，必须先处理该订单；Deactivate 之后，客户就不能再提现到该账户。', '你已走完 Withdrawal 的全部 8 个流程。如果想重新体验任意流程，请返回 Canvas。']),
+      name: ['Luồng R8 · Deactivate tài khoản nhận tiền', 'Flow R8 · Deactivate a withdrawal account', '流程 R8 · Deactivate 收款账户'],
+      nodes: ['Node 23 → 26 → 27 → 22', 'Node 23 → 26 → 27 → 22', 'Node 23 → 26 → 27 → 22'],
+      sub: 'WM-5530',
+      list: '#/payments/withdrawal-methods?demo=1&view=all',
+      order: '#/payments/withdrawal-methods/{id}?demo=1',
+      intro: {
+        sit: [
+          ['Đôi khi một tài khoản nhận tiền đã duyệt không nên dùng nữa. Ví dụ: khách báo thẻ đã huỷ, hoặc ngân hàng báo tài khoản không nhận được tiền.', 'Khi đó back office Deactivate tài khoản.', 'Khách không rút về tài khoản đó được nữa.', 'Khách thêm tài khoản khác nếu cần.', 'Tài khoản còn lệnh rút đang mở thì chưa Deactivate được. Phải xử lý lệnh đó trước.'],
+          ['Sometimes an approved withdrawal account shouldn\'t be used any more. For example: the client reports the card was cancelled, or the bank reports that the account can\'t receive money.', 'Then the back office deactivates the account.', 'The client can\'t withdraw to that account any more.', 'The client adds another account if needed.', 'An account with an open withdrawal can\'t be deactivated yet. That order must be handled first.'],
+          ['有时，一个已批准的收款账户不应再使用。例如：客户报告银行卡已注销，或银行报告该账户无法收款。', '这时 back office 会 Deactivate 该账户。', '客户不能再提现到该账户。', '如有需要，客户可以添加其他账户。', '账户还有未完成的提现订单时，暂时不能 Deactivate，必须先处理该订单。']
+        ],
+        do: [
+          ST.slice(0, 1).concat('Thử Deactivate tài khoản của Na GUO, đang còn một lệnh rút mở.', 'Deactivate tài khoản của Bo YANG, không còn lệnh rút mở.'),
+          ST.slice(1, 2).concat('Try to deactivate Na GUO\'s account, which still has an open withdrawal.', 'Deactivate Bo YANG\'s account, which has no open withdrawal.'),
+          ST.slice(2).concat('尝试 Deactivate Na GUO 的账户，该账户还有一笔未完成的提现订单。', 'Deactivate Bo YANG 的账户，该账户没有未完成的提现订单。')
+        ]
+      },
+      steps: [
+        // only needs viewing: if the next step's account_deactivate comes first, this step ticks too (skip)
+        { at: 'bo', node: '26', act: 'open_case', id: 'WM-5530', skip: 1, l: [
+          ['', 'Giả sử khách Na GUO (100379) báo tài khoản HSBC ****5530 sắp đóng, nhờ ngừng rút về tài khoản này.', 'Suppose the client Na GUO (100379) reports that the HSBC ****5530 account is about to close, and asks to stop withdrawals to it.', '假设客户 Na GUO（100379）报告 HSBC ****5530 账户即将关闭，请求停止提现到该账户。'],
+          ['click', '[[Withdrawal methods]] › [[All]], rồi [[View]] ở dòng [[100379 · GUO NA]] (SWIFT · HSBC ****5530).', '[[Withdrawal methods]] › [[All]], then [[View]] on the row [[100379 · GUO NA]] (SWIFT · HSBC ****5530).', '[[Withdrawal methods]] › [[All]]，然后点击 [[100379 · GUO NA]] 这一行（SWIFT · HSBC ****5530）的 [[View]]。'],
+          ['see', 'nút [[Deactivate]] tắt. Panel ghi "Can\'t deactivate: 1 open withdrawal to this account, ' + W('121') + ' · Pending. Handle it first."', 'the [[Deactivate]] button is off. The panel says "Can\'t deactivate: 1 open withdrawal to this account, ' + W('121') + ' · Pending. Handle it first."', '[[Deactivate]] 按钮不可用。面板写着 "Can\'t deactivate: 1 open withdrawal to this account, ' + W('121') + ' · Pending. Handle it first."。'],
+          ['', 'Mã lệnh có link sang [[Withdrawals]].', 'The order number links to [[Withdrawals]].', '订单号带有跳转到 [[Withdrawals]] 的链接。'],
+          ['', 'Trên thực tế, bạn xử lý lệnh ' + W('121') + ' trước: Reject lệnh đó, hoặc chuyển xong rồi Execute. Sau đó mới Deactivate.', 'In real life, you handle order ' + W('121') + ' first: reject it, or pay it out and then execute it. Only then deactivate.', '实际上，你需要先处理订单 ' + W('121') + '：Reject 该订单，或者转账完成后 Execute。之后才能 Deactivate。'],
+          ['mute', 'Bước này tick khi bạn mở panel tài khoản HSBC ****5530.', 'This step ticks when you open the panel of the HSBC ****5530 account.', '打开 HSBC ****5530 账户的面板时，这一步会勾选。']] },
+        // &step=2 opens the All list, not an account (atList)
+        { at: 'bo', node: '26 → 27', act: 'account_deactivate', id: 'WM-2240', atList: 1, l: [
+          ['', 'Giả sử khách Bo YANG (100367) báo thẻ CMB ****2240 đã huỷ, nhờ gỡ tài khoản này.', 'Suppose the client Bo YANG (100367) reports that the CMB ****2240 card was cancelled, and asks to remove this account.', '假设客户 Bo YANG（100367）报告 CMB ****2240 银行卡已注销，请求移除该账户。'],
+          ['', 'Tài khoản này không còn lệnh rút nào đang mở.', 'This account has no open withdrawal.', '该账户没有未完成的提现订单。'],
+          ['click', '[[Withdrawal methods]] › [[All]].', '[[Withdrawal methods]] › [[All]].', '[[Withdrawal methods]] › [[All]]。'],
+          ['click', '[[View]] ở dòng [[100367 · 杨波 · YANG BO]] (UnionPay · CMB ****2240).', '[[View]] on the row [[100367 · 杨波 · YANG BO]] (UnionPay · CMB ****2240).', '[[100367 · 杨波 · YANG BO]] 这一行（UnionPay · CMB ****2240）的 [[View]]。'],
+          ['click', '[[Deactivate]].', '[[Deactivate]].', '[[Deactivate]]。'],
+          ['see', 'dòng "Withdrawals already sent to this account stay as they are."', 'the line "Withdrawals already sent to this account stay as they are."', '一行提示 "Withdrawals already sent to this account stay as they are."。'],
+          ['do', 'ở ô [[Reason (required)]], chọn [[Client asked to remove this account]].', 'in [[Reason (required)]], choose [[Client asked to remove this account]].', '在 [[Reason (required)]] 中选择 [[Client asked to remove this account]]。'],
+          ['click', 'tick [[I agree to deactivate this account.]], [[Confirm]].', 'tick [[I agree to deactivate this account.]], [[Confirm]].', '勾选 [[I agree to deactivate this account.]]，[[Confirm]]。'],
+          ['res', 'tài khoản thành [[Deactivated]]. Panel ở lại, ghi "Nothing to do: this account is deactivated."', 'the account becomes [[Deactivated]]. The panel stays and says "Nothing to do: this account is deactivated."', '账户变为 [[Deactivated]]。面板保持打开，并显示 "Nothing to do: this account is deactivated."。'],
+          ['', 'Khách nhận email.', 'The client gets an email.', '客户会收到邮件。'],
+          ['', 'Trên app, tài khoản này không còn trong danh sách chọn tài khoản nhận.', 'In the app, this account is no longer in the list of accounts to withdraw to.', '在 app 中，该账户不再出现在可选择的收款账户列表里。'],
+          ['', 'Muốn rút, khách thêm tài khoản khác.', 'To withdraw, the client adds another account.', '如需提现，客户需添加其他账户。'],
+          ['mute', 'Bước này tick khi Deactivate xong.', 'This step ticks once the account is deactivated.', 'Deactivate 完成后，这一步会勾选。']] }
       ]
     }
   });
@@ -1283,7 +1343,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       const n = preset; preset = 0;
       // the order the step works on: its own, else the last one opened before it; a step that opens the order itself (View) keeps the list
       // after a step that created a record, the demo's preset has already opened the new one: open nothing more
-      presetId = null; if (C.steps[n - 1].act !== 'open_case' && !C.steps[n - 1].bulk) for (let k = n - 1; k >= 0; k--) { const s = C.steps[k]; if (k < n - 1 && s.act === 'create_record') break; const id = s.id || (s.sim && s.sim.id); if (id) { presetId = id; break; } }
+      presetId = null; if (C.steps[n - 1].act !== 'open_case' && !C.steps[n - 1].bulk && !C.steps[n - 1].atList) for (let k = n - 1; k >= 0; k--) { const s = C.steps[k]; if (k < n - 1 && s.act === 'create_record') break; const id = s.id || (s.sim && s.sim.id); if (id) { presetId = id; break; } }
       toFr({ type: 'nt-crm-sim', action: 'preset', id: C.sub, flow: cs, step: n });
       presetGo = setTimeout(presetOpen, PRESET_WAIT);   // fallback if the demo doesn't confirm the preset
     });
@@ -1553,7 +1613,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     const b = st.findIndex((s, k) => !done.has(k) && s.bulk && s.bulk.acts.includes(m.action) && bIds.some(x => s.bulk.ids.includes(x) || (s.bulk.bad || []).includes(x)));
     if (b >= 0) {
       if (STRICT && b !== cur) {   // withdrawals: only the step being done takes it (read-only steps in between count as Got it)
-        let c = cur; while (c < b && (st[c].ro || done.has(c))) c++;
+        let c = cur; while (c < b && (st[c].ro || st[c].skip || done.has(c))) c++;
         if (c === b) { for (let j = cur; j < b; j++) done.add(j); cur = firstOpen(); }
         if (c !== b || cur !== b) { ahead.add(cur); render(); return; }
       }
@@ -1568,8 +1628,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     let i = STRICT ? (cur < N && fits(st[cur], cur) ? cur : -1) : st.findIndex((s, k) => fits(s, k) && (!s.simFirst || simDone.has(k)));
     if (STRICT && i < 0) {   // withdrawals: a later step's event came early
       const k = st.findIndex((s, j) => j > cur && fits(s, j)); if (k < 0) return;
-      let c = cur; while (c < k && (st[c].ro || done.has(c))) c++;
-      // only read-only steps (Got it) in between: as if Got it was pressed, and the event goes to that later step
+      let c = cur; while (c < k && (st[c].ro || st[c].skip || done.has(c))) c++;
+      // only read-only steps (Got it) or view-only steps (skip) in between: as if done, and the event goes to that later step
       if (c === k) { for (let j = cur; j < k; j++) done.add(j); cur = firstOpen(); }
       if (c !== k || cur !== k) { ahead.add(cur); render(); return; }   // else: say so under the step being done
       i = k;
