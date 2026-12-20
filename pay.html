@@ -7330,7 +7330,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const WF = FLOW === 'r1' || FLOW === 'r2';
   // "View as the client" (back-office pages R5–R7): pay.html?biz=1&wst=under_review|completed|rejected|refunded&amt&from&to&intl=1&reason&note[&ord]
   // one withdrawal status screen built from the address; nothing on it does anything
-  const GVS = { under_review: 'review', completed: 'completed', rejected: 'rejected', refunded: 'failed' };
+  const GVS = { under_review: 'review', completed: 'completed', rejected: 'rejected', refunded: 'failed', unsuccessful: 'systemError' };   // unsuccessful = the MT5 debit failed (node 7/8)
   const GV = BIZ && !FLOW && Object.prototype.hasOwnProperty.call(GVS, q.get('wst')) ? GVS[q.get('wst')] : '';
   // wGone: the To account back office just deactivated; wOff: it is deactivated at the next code Submit; mt5: the next MT5 debit fails;
   // okBank / rejAli: back office approves the bank card / rejects the Alipay account as soon as it is submitted (Simulate pressed early)
