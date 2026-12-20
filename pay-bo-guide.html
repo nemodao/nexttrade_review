@@ -200,6 +200,11 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .bo-cust button { display: inline-flex; align-items: center; gap: 6px; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #A5E8F2; background: #164B55; border: 0; box-shadow: inset 0 0 0 1px #2A7584; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
 .bo-cust button:hover { background: #1F6170; color: #fff; }
 .bo-cust svg { width: 15px; height: 15px; flex: none; }
+/* a helper button inside a line (Fill in for me, Use the sample file): sends one command to the CRM demo, ticks nothing */
+.pb-util { display: inline-flex; align-items: center; gap: 6px; margin: 2px 2px; vertical-align: middle; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #A5E8F2; background: #164B55; border: 0; box-shadow: inset 0 0 0 1px #2A7584; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.pb-util:hover { background: #1F6170; color: #fff; }
+.pb-util:disabled { opacity: .5; cursor: default; }
+.pb-util svg { width: 14px; height: 14px; flex: none; }
 .bo-sim-ok { color: #8FE3B0; font-weight: 600; }
 .pb-early { color: #F0B95E; }
 .pb-fig { margin: 2px 0 8px; padding: 8px 12px; border-radius: 8px; background: #101012; box-shadow: inset 0 0 0 1px #2C2C30; font-size: 13px; line-height: 19px; color: #A6A6AB; }
@@ -1232,6 +1237,324 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     }
   });
 })();
+
+// Adjustments back office guide (pay-bo-guide.html?case=a1 … a4): creating and approving balance adjustments in the back office.
+// Same shape as pay_bo_data_wd.js (read its header), plus: sec 'adj' (titles and canvas of the adjustment flows; no app, no "View as the client");
+// a ['util', command, key, [before], [label], [after]] line = a helper button that sends the command to the CRM demo and ticks nothing;
+// on a step: need = the reasons its action must come with, all of them, before it ticks (adj_form_error: client and amount);
+// lines = { has, not }: the step counts only if the event's excludedLines has every line in has and none in not, else it needs a redo.
+(() => {
+  const P = window.NT_PBO;
+  const END_H = ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'];
+  const SURE = ['Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Adjustments.',
+    'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Adjustments.',
+    '请放心，走完所有流程后，你就覆盖了 Adjustments 中会遇到的 100% 基本情况。'];
+  const RELOAD = ['Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.',
+    'To try this flow again, reload the page. The simulations go back to the start.',
+    '想重新体验这个流程，请刷新页面。模拟情况会恢复到初始状态。'];
+  const end = (vi, en, zh) => ({ h: END_H, p: [vi.concat(SURE[0], RELOAD[0]), en.concat(SURE[1], RELOAD[1]), zh.concat(SURE[2], RELOAD[2])] });
+  const ST = ['Bạn đóng vai Payment staff:', 'You play Payment staff:', '你扮演 Payment staff：'];
+  const A = n => 'A20261220000' + n;
+  const LIST = '#/payments/adjustments?demo=1&view=needs', ORD = '#/payments/adjustments/{id}?demo=1';
+  const NEEDS = ['see', '[[Adjustments]] › [[Needs action]].', '[[Adjustments]] › [[Needs action]].', '[[Adjustments]] › [[Needs action]]。'];
+  const FILL = ['Điền giúp', 'Fill in for me', '帮我填写'];
+  const FILE = ['Dùng file mẫu', 'Use the sample file', '使用示例文件'];
+  const NONE = ['', '', ''];
+  const BK = ['Làm hàng loạt', 'Bulk', '批量操作'];
+  const bk = x => [BK[0] + ': ' + x, BK[1] + ': ' + x, BK[2] + '：' + x];
+  const DUP = 'An adjustment with the same client, login, type, amount and reason was created in the last 24 hours. Check it so you don\'t credit or debit twice.';
+  const DUPS = 'These 2 rows match an adjustment created in the last 24 hours or an earlier line in this file. Check them so you don\'t credit or debit twice.';
+  const SAFE = ['Đây là cơ chế cảnh báo an toàn, giúp tránh cộng / trừ 2 lần do thao tác tay.', 'This is a safety warning, to avoid crediting or debiting twice by hand.', '这是一个安全提醒机制，用于避免因手动操作而重复加款或扣款。'];
+  const APPROVE1 = ['click', '[[Approve adjustment]], tick [[I agree to approve this adjustment.]], [[Confirm]].', '[[Approve adjustment]], tick [[I agree to approve this adjustment.]], [[Confirm]].', '[[Approve adjustment]]，勾选 [[I agree to approve this adjustment.]]，[[Confirm]]。'];
+
+  Object.assign(P.cases, {
+    a1: {
+      sec: 'adj',
+      end: end(
+        ['Trên thực tế, bạn tạo adjustment khi cần bồi thường, sửa phí hay thưởng cho khách. Lệnh chỉ cộng / trừ tiền khi được Approve.', 'Luồng này giúp bạn biết: hệ thống kiểm form trước khi tạo; tạo trùng trong 24 giờ thì có cảnh báo; Approve xong mới thấy số dư trước và sau.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 2, để tạo nhiều lệnh bằng file Excel.'],
+        ['In real life, you create an adjustment to compensate a client, correct a fee or pay a bonus. The money only moves once the adjustment is approved.', 'This flow shows you that the system checks the form before creating; creating the same adjustment within 24 hours brings a warning; the balance before and after only shows once it\'s approved.', 'Next, go back to the Canvas and carry on with flow 2, to create many adjustments from an Excel file.'],
+        ['实际上，当需要补偿客户、更正费用或发放奖励时，你会创建 adjustment。只有在 Approve 之后才会加款或扣款。', '这个流程让你了解：系统在创建前会检查表单；24 小时内重复创建会有提醒；Approve 之后才会显示前后余额。', '接下来，请返回 Canvas，继续流程 2，用 Excel 文件一次创建多笔 adjustment。']),
+      name: ['Luồng A1 · Tạo lẻ rồi Approve', 'Flow A1 · Create one, then approve it', '流程 A1 · 单笔创建后 Approve'],
+      nodes: ['Node 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9', 'Node 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9', 'Node 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9'],
+      sub: A('201'),
+      list: LIST,
+      order: ORD,
+      intro: {
+        sit: [
+          ['Adjustment là lệnh cộng hoặc trừ tiền vào balance MT5 của khách, do nhân viên tạo tay. Ví dụ: bồi thường khi khách bị trượt giá do sự cố, sửa phí tính nhầm, thưởng khuyến mãi.', 'Adjustment cộng / trừ vào balance, không phải credit.', 'Lệnh tạo ra ở trạng thái Pending. Tiền chỉ được cộng / trừ trên MT5 khi người có quyền bấm Approve.', 'Duyệt 1 cấp. Quyền tạo và quyền duyệt cấu hình theo role. Người tạo cũng duyệt được lệnh của mình nếu role có quyền duyệt.'],
+          ['An adjustment adds money to or takes money from a client\'s MT5 balance, created by hand by staff. For example: compensation when a client hit slippage during an outage, a fee charged by mistake, a promotion bonus.', 'An adjustment changes the balance, not the credit.', 'It\'s created as Pending. The money only moves on MT5 once someone with the right clicks Approve.', 'One approval level. Creating and approving are rights set by role. The creator can approve their own adjustment if their role can approve.'],
+          ['Adjustment 是由员工手动创建、对客户 MT5 余额进行加款或扣款的指令。例如：客户因故障遭遇滑点时的补偿、更正误收的费用、促销奖励。', 'Adjustment 加减的是余额（balance），不是信用额（credit）。', '创建后的状态为 Pending。只有拥有权限的人点击 Approve 后，才会在 MT5 上加款或扣款。', '一级审核。创建权限和审核权限按 role 配置。如果 role 有审核权限，创建人也可以审核自己创建的指令。']
+        ],
+        do: [
+          ['Bạn đóng vai Payment staff, bồi thường cho khách Xiao LIN:', 'Thử nhập sai để thấy hệ thống kiểm form.', 'Tạo lệnh cộng 50.00 USD.', 'Thử tạo lại đúng lệnh đó để thấy cảnh báo trùng.', 'Approve lệnh, tiền được cộng vào MT5.'],
+          ['You play Payment staff, compensating the client Xiao LIN:', 'Enter wrong values to see the system check the form.', 'Create a 50.00 USD credit adjustment.', 'Try to create the same adjustment again to see the duplicate warning.', 'Approve it: the money is added on MT5.'],
+          ['你扮演 Payment staff，为客户 Xiao LIN 进行补偿：', '故意输错，看看系统如何检查表单。', '创建一笔 50.00 USD 的加款指令。', '尝试再创建一笔完全相同的指令，看看重复提醒。', 'Approve 该指令，资金会加到 MT5。']
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '1 → 2 → 3', act: 'adj_form_error', need: ['client', 'amount'], l: [
+          ['', 'Giả sử khách Xiao LIN (100441) bị trượt giá ở lệnh 5531209 trong sự cố ngày 19 Dec. Bạn cần bồi thường 50.00 USD vào tài khoản Real 8800441.', 'Suppose the client Xiao LIN (100441) hit slippage on order 5531209 during the 19 Dec outage. You need to compensate 50.00 USD into the account Real 8800441.', '假设客户 Xiao LIN（100441）在 19 Dec 的故障中，订单 5531209 遭遇了滑点。你需要向 Real 8800441 账户补偿 50.00 USD。'],
+          NEEDS,
+          ['click', '[[+ Positive adjustment]].', '[[+ Positive adjustment]].', '[[+ Positive adjustment]]。'],
+          ['see', 'form [[Positive adjustment]].', 'the [[Positive adjustment]] form.', '[[Positive adjustment]] 表单。'],
+          ['do', 'ở ô [[Client ID]], nhập [[100999]], bấm [[Verify]].', 'in [[Client ID]], enter [[100999]] and click [[Verify]].', '在 [[Client ID]] 中输入 [[100999]]，点击 [[Verify]]。'],
+          ['res', 'dưới ô hiện lỗi "Client not found."', 'the error "Client not found." shows under the box.', '输入框下方显示错误 "Client not found."。'],
+          ['do', 'ở ô [[Amount (USD)]], nhập [[12.345]].', 'in [[Amount (USD)]], enter [[12.345]].', '在 [[Amount (USD)]] 中输入 [[12.345]]。'],
+          ['res', 'dưới ô hiện lỗi "Enter an amount above 0, up to 2 decimals."', 'the error "Enter an amount above 0, up to 2 decimals." shows under the box.', '输入框下方显示错误 "Enter an amount above 0, up to 2 decimals."。'],
+          ['', 'Có lỗi thì chưa tạo được lệnh.', 'While there\'s an error, the adjustment can\'t be created.', '有错误时无法创建指令。'],
+          ['mute', 'Bước này tick khi bạn đã thấy cả 2 lỗi.', 'This step ticks once you\'ve seen both errors.', '看到两个错误后，这一步会勾选。']] },
+        { at: 'bo', node: '2 → 3 → 4 → 5 → 6', act: 'adj_created', id: A('201'), atList: 1, l: [
+          ['util', 'adj_fill_form', 'click', NONE, FILL, ['để điền đúng dữ liệu, hoặc tự nhập:', 'to fill in the right data, or enter it yourself:', '自动填入正确数据，或自行输入：']],
+          ['ul',
+            ['[[Client ID]]: [[100441]], bấm [[Verify]].', 'Kết quả: "✓ Xiao LIN · KYC approved · China".', '[[Login]]: [[Real 8800441]].', '[[Amount (USD)]]: [[50.00]]. Số luôn dương; dấu + hay − theo nút bạn đã bấm.', '[[Reason]]: [[Compensation]].', '[[Remark]]: "Slippage on order 5531209, 19 Dec outage".', '[[Attachment (optional)]]: không bắt buộc, để trống.'],
+            ['[[Client ID]]: [[100441]], then click [[Verify]].', 'Result: "✓ Xiao LIN · KYC approved · China".', '[[Login]]: [[Real 8800441]].', '[[Amount (USD)]]: [[50.00]]. The number is always positive; + or − comes from the button you clicked.', '[[Reason]]: [[Compensation]].', '[[Remark]]: "Slippage on order 5531209, 19 Dec outage".', '[[Attachment (optional)]]: not required, leave it empty.'],
+            ['[[Client ID]]：[[100441]]，点击 [[Verify]]。', '结果："✓ Xiao LIN · KYC approved · China"。', '[[Login]]：[[Real 8800441]]。', '[[Amount (USD)]]：[[50.00]]。金额始终为正数；加或减取决于你点击的按钮。', '[[Reason]]：[[Compensation]]。', '[[Remark]]："Slippage on order 5531209, 19 Dec outage"。', '[[Attachment (optional)]]：非必填，留空。']],
+          ['click', '[[Create]].', '[[Create]].', '[[Create]]。'],
+          ['see', 'ô tick [[I agree to create this adjustment.]], nút [[Back]] và [[Confirm]]. Confirm tắt tới khi tick.', 'the box [[I agree to create this adjustment.]], with [[Back]] and [[Confirm]]. Confirm stays off until you tick the box.', '勾选框 [[I agree to create this adjustment.]]，以及 [[Back]] 和 [[Confirm]] 按钮。勾选之前 Confirm 不可用。'],
+          ['click', 'tick [[I agree to create this adjustment.]], [[Confirm]].', 'tick [[I agree to create this adjustment.]], [[Confirm]].', '勾选 [[I agree to create this adjustment.]]，[[Confirm]]。'],
+          ['res', 'lệnh [[' + A('201') + ']] được tạo, trạng thái [[Pending]], [[Source]] [[CRM]]. Lệnh nằm ở [[Adjustments]] › [[Needs action]].', 'the adjustment [[' + A('201') + ']] is created, status [[Pending]], [[Source]] [[CRM]]. It sits under [[Adjustments]] › [[Needs action]].', '指令 [[' + A('201') + ']] 已创建，状态为 [[Pending]]，[[Source]] 为 [[CRM]]。它位于 [[Adjustments]] › [[Needs action]]。'],
+          ['', 'Tiền chưa được cộng. Panel chưa hiện số dư.', 'No money has been added yet. The panel shows no balance yet.', '资金尚未加入。面板中还不显示余额。'],
+          ['mute', 'Bước này tick khi lệnh được tạo.', 'This step ticks once the adjustment is created.', '指令创建后，这一步会勾选。']] },
+        { at: 'bo', node: '4', tag: ['Cảnh báo trùng', 'Duplicate warning', '重复提醒'], act: 'adj_dup_warned', atList: 1, l: [
+          ['', 'Giả sử bạn quên là mình đã tạo lệnh, và định tạo lại.', 'Suppose you forgot you\'d already created it, and go to create it again.', '假设你忘了自己已经创建过这笔指令，准备再创建一次。'],
+          ['util', 'adj_fill_form', 'click', ['[[+ Positive adjustment]], rồi', '[[+ Positive adjustment]], then', '[[+ Positive adjustment]]，然后'], FILL, ['(đúng dữ liệu như bước 2), rồi [[Create]].', '(the same data as step 2), then [[Create]].', '（与第 2 步相同的数据），然后点击 [[Create]]。']],
+          ['see', 'trên ô tick có khung cảnh báo [[Possible duplicate]]: "' + DUP + '"', 'above the tick box, a [[Possible duplicate]] warning: "' + DUP + '"', '勾选框上方出现 [[Possible duplicate]] 提醒框："' + DUP + '"。'],
+          ['', 'Dưới khung là lệnh trùng: [[' + A('201') + ']] · tạo bởi [[Alex T.]] · giờ tạo.', 'Under it is the matching adjustment: [[' + A('201') + ']] · created by [[Alex T.]] · the time it was created.', '提醒框下方是重复的指令：[[' + A('201') + ']] · 由 [[Alex T.]] 创建 · 创建时间。'],
+          ['', SAFE[0], SAFE[1], SAFE[2]],
+          ['', '"Giống hệt" là cùng Client, Login, Type, Amount và Reason. Remark không tính.', '"The same" means the same Client, Login, Type, Amount and Reason. The Remark doesn\'t count.', '"完全相同" 是指 Client、Login、Type、Amount 和 Reason 都相同。Remark 不计入比较。'],
+          ['', 'Hệ thống chỉ cảnh báo, không chặn. Nếu đúng là cần thêm một lệnh nữa (ví dụ bồi thường cho một lệnh khác), bạn vẫn tick và Confirm được.', 'The system only warns, it doesn\'t block. If you really do need one more (for example compensation for a different order), you can still tick the box and Confirm.', '系统只提醒，不阻止。如果确实需要再建一笔（例如为另一笔订单补偿），你仍然可以勾选并 Confirm。'],
+          ['click', '[[Back]] để không tạo lệnh trùng, rồi đóng form bằng [[✕]].', '[[Back]] so as not to create a duplicate, then close the form with [[✕]].', '[[Back]]，不创建重复指令，然后点击 [[✕]] 关闭表单。'],
+          ['', 'Nếu lỡ bấm Confirm, bạn có thêm một lệnh trùng. Bước sau vẫn làm bình thường.', 'If you click Confirm by mistake, you get one more, duplicate adjustment. The next step works as normal.', '如果误点了 Confirm，你会多出一笔重复指令。下一步照常进行。'],
+          ['mute', 'Bước này tick khi khung cảnh báo hiện ra.', 'This step ticks once the warning shows.', '提醒框出现后，这一步会勾选。']] },
+        { at: 'bo', node: '6 → 7 → 8 → 9', act: 'adj_approve', id: A('201'), atList: 1, l: [
+          ['', 'Trên thực tế, thường một người khác duyệt. Bạn đang có role Admin (có quyền duyệt), nên tự duyệt được lệnh mình tạo.', 'In real life, someone else usually approves. You have the Admin role (which can approve), so you can approve your own adjustment.', '实际上，通常由另一个人审核。你当前是 Admin role（有审核权限），所以可以审核自己创建的指令。'],
+          ['click', '[[Adjustments]] › [[Needs action]], rồi [[View]] ở dòng [[' + A('201') + ']] (Xiao LIN, [[+50.00 USD]], [[Pending]]).', '[[Adjustments]] › [[Needs action]], then [[View]] on the row [[' + A('201') + ']] (Xiao LIN, [[+50.00 USD]], [[Pending]]).', '[[Adjustments]] › [[Needs action]]，然后点击 [[' + A('201') + ']] 这一行（Xiao LIN，[[+50.00 USD]]，[[Pending]]）的 [[View]]。'],
+          ['do', 'đọc lại Client, Login, Amount, Reason, Remark trong panel.', 'read Client, Login, Amount, Reason and Remark again in the panel.', '在面板中再次核对 Client、Login、Amount、Reason、Remark。'],
+          APPROVE1,
+          ['res', 'hệ thống cộng tiền trên MT5. Lệnh thành [[Approved]]. Panel ở lại và tải lại, hiện [[Balance before → after]]: [[1,250.00 → 1,300.00 USD]].', 'the system adds the money on MT5. The adjustment becomes [[Approved]]. The panel stays and reloads, showing [[Balance before → after]]: [[1,250.00 → 1,300.00 USD]].', '系统在 MT5 上加款。指令变为 [[Approved]]。面板保持打开并重新加载，显示 [[Balance before → after]]：[[1,250.00 → 1,300.00 USD]]。'],
+          ['', 'Số dư chỉ hiện sau khi đã cộng / trừ, vì trước đó số dư MT5 thay đổi liên tục.', 'The balance only shows after the money has moved, because before that the MT5 balance keeps changing.', '只有在加款或扣款之后才显示余额，因为在此之前 MT5 余额一直在变化。'],
+          ['', 'Khách không nhận thông báo về adjustment trên app.', 'The client gets no notice about the adjustment in the app.', '客户不会在 app 中收到关于 adjustment 的通知。'],
+          ['mute', 'Bước này tick khi Approve xong.', 'This step ticks once it\'s approved.', 'Approve 完成后，这一步会勾选。']] }
+      ]
+    },
+
+    a2: {
+      sec: 'adj',
+      end: end(
+        ['Trên thực tế, bạn dùng bulk upload khi cần tạo nhiều adjustment một lúc. Dòng sai không được tạo; dòng có thể trùng vẫn được tạo nhưng bạn phải kiểm ở bảng Possible duplicates.', 'Luồng này giúp bạn biết cách đọc 2 nhóm, cách phân biệt trùng thật với 2 lệnh giống nhau nhưng khác việc, và cách duyệt hàng loạt khi có lệnh đã được người khác duyệt.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 3, để xem khi MT5 từ chối lệnh.'],
+        ['In real life, you use bulk upload to create many adjustments at once. Wrong rows aren\'t created; rows that may be duplicates are still created, but you must check them in the Possible duplicates table.', 'This flow shows you how to read the 2 groups, how to tell a real duplicate from 2 look-alike adjustments for different things, and how to approve in bulk when someone else has already approved one.', 'Next, go back to the Canvas and carry on with flow 3, to see MT5 reject an adjustment.'],
+        ['实际上，当需要一次创建多笔 adjustment 时，你会使用 bulk upload。错误的行不会被创建；可能重复的行仍会被创建，但你必须在 Possible duplicates 表中核对。', '这个流程让你了解如何阅读两个分组，如何区分真正的重复与看似相同但用途不同的两笔指令，以及当有指令已被他人审核时如何批量审核。', '接下来，请返回 Canvas，继续流程 3，看看 MT5 拒绝指令的情况。']),
+      name: ['Luồng A2 · Bulk upload, duyệt nhiều lệnh', 'Flow A2 · Bulk upload, approve many', '流程 A2 · Bulk upload，批量审核'],
+      nodes: ['Node 12 → 13 → 14 → 15 → 5 → 6 → 7 → 8 → 9', 'Node 12 → 13 → 14 → 15 → 5 → 6 → 7 → 8 → 9', 'Node 12 → 13 → 14 → 15 → 5 → 6 → 7 → 8 → 9'],
+      sub: A('201'),
+      list: LIST,
+      order: ORD,
+      intro: {
+        sit: [
+          ['Khi cần tạo nhiều adjustment một lúc (ví dụ bồi thường cho nhiều khách sau một sự cố), bạn tải một file Excel thay vì tạo từng lệnh.', 'Hệ thống kiểm từng dòng như form tạo lẻ, rồi chia 2 nhóm: dòng sẽ tạo và dòng không tạo (kèm lý do).', 'Dòng giống hệt lệnh đã tạo trong 24 giờ, hoặc giống một dòng trước trong cùng file, vẫn được tạo. Lúc xác nhận, các dòng này nằm ở một bảng riêng để bạn kiểm lại.', 'Các lệnh tạo ra đều Pending. Người có quyền duyệt từng lệnh, hoặc duyệt nhiều lệnh cùng lúc.'],
+          ['When you need to create many adjustments at once (for example compensating many clients after an outage), you upload an Excel file instead of creating them one by one.', 'The system checks each row like the single form, then splits them into 2 groups: rows that will be created and rows that won\'t (with the reason).', 'A row that matches an adjustment created in the last 24 hours, or an earlier row in the same file, is still created. When you confirm, these rows sit in a table of their own for you to check.', 'Every adjustment created is Pending. Someone with the right approves them one by one, or many at once.'],
+          ['当需要一次创建多笔 adjustment 时（例如故障后为多位客户补偿），你可以上传一个 Excel 文件，而不是逐笔创建。', '系统像单笔表单一样逐行检查，然后分为两组：将创建的行和不会创建的行（附原因）。', '与 24 小时内已创建的指令完全相同的行，或与同一文件中前面某行相同的行，仍会被创建。确认时，这些行会单独列在一张表中，供你再次核对。', '创建出的指令都是 Pending。有权限的人可以逐笔审核，也可以一次审核多笔。']
+        ],
+        do: [
+          ST.slice(0, 1).concat('Tải file mẫu 7 dòng lên.', 'Xem 2 nhóm: dòng sẽ tạo, dòng không tạo.', 'Kiểm bảng Possible duplicates, bỏ dòng trùng thật, rồi tạo lệnh.', 'Approve hàng loạt các lệnh vừa tạo (có 1 lệnh đồng nghiệp vừa duyệt trước).'),
+          ST.slice(1, 2).concat('Upload the 7-row sample file.', 'Look at the 2 groups: rows that will be created, rows that won\'t.', 'Check the Possible duplicates table, remove the real duplicate, then create the adjustments.', 'Approve the new adjustments in bulk (a colleague has just approved one of them).'),
+          ST.slice(2).concat('上传 7 行的示例文件。', '查看两个分组：将创建的行、不会创建的行。', '核对 Possible duplicates 表，移除真正重复的行，然后创建指令。', '批量 Approve 刚创建的指令（其中 1 笔刚被同事审核）。')
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '12 → 13', act: 'adj_upload_checked', l: [
+          NEEDS,
+          ['click', '[[Bulk upload]].', '[[Bulk upload]].', '[[Bulk upload]]。'],
+          ['see', 'popup [[Bulk upload adjustments]], có nút [[↓ Download template (.xlsx)]]. File mẫu có các cột Client ID, Login, Type, Amount (USD), Reason, Remark.', 'the [[Bulk upload adjustments]] popup, with a [[↓ Download template (.xlsx)]] button. The template has the columns Client ID, Login, Type, Amount (USD), Reason, Remark.', '[[Bulk upload adjustments]] 弹窗，带有 [[↓ Download template (.xlsx)]] 按钮。模板包含 Client ID、Login、Type、Amount (USD)、Reason、Remark 列。'],
+          ['', 'Trên thực tế, bạn tải file mẫu, điền rồi tải lên.', 'In real life, you download the template, fill it in, then upload it.', '实际上，你会下载模板，填写后再上传。'],
+          ['util', 'adj_sample_file', 'click', NONE, FILE, ['để tải lên file [[adjust_1220.xlsx]] (7 dòng) đã điền sẵn.', 'to upload the ready-filled file [[adjust_1220.xlsx]] (7 rows).', '上传已填好的文件 [[adjust_1220.xlsx]]（7 行）。']],
+          ['res', 'hệ thống kiểm từng dòng, như form tạo lẻ.', 'the system checks each row, like the single form.', '系统像单笔表单一样逐行检查。'],
+          ['mute', 'Bước này tick khi kiểm xong.', 'This step ticks once the check is done.', '检查完成后，这一步会勾选。']] },
+        { at: 'bo', node: '14', act: 'adj_upload_confirm_open', l: [
+          ['see', '2 nhóm.', '2 groups.', '两个分组。'],
+          ['', '[[Will be created · 5 rows]]: dòng 1 đến 5, có cả cột Remark. Dòng 3 và dòng 5 có cờ [[Possible duplicate]].', '[[Will be created · 5 rows]]: rows 1 to 5, with the Remark column too. Rows 3 and 5 carry the [[Possible duplicate]] flag.', '[[Will be created · 5 rows]]：第 1 至 5 行，也包含 Remark 列。第 3 行和第 5 行带有 [[Possible duplicate]] 标记。'],
+          ['', '[[Won\'t be created · 2 rows]], cột [[Why]]:', '[[Won\'t be created · 2 rows]], with the [[Why]] column:', '[[Won\'t be created · 2 rows]]，[[Why]] 列：'],
+          ['ul',
+            ['Dòng 6: "Client not found".', 'Dòng 7: "Login doesn\'t belong to the client".'],
+            ['Row 6: "Client not found".', 'Row 7: "Login doesn\'t belong to the client".'],
+            ['第 6 行："Client not found"。', '第 7 行："Login doesn\'t belong to the client"。']],
+          ['', 'Dòng không tạo thì sửa file rồi tải lên lại, sau. Ở bước này bạn tạo các dòng đúng trước.', 'Rows not created are fixed in the file and uploaded again, later. In this step you create the right rows first.', '不会创建的行，之后在文件中修改后再上传。这一步你先创建正确的行。'],
+          ['click', '[[Create 5 adjustments]].', '[[Create 5 adjustments]].', '[[Create 5 adjustments]]。'],
+          ['mute', 'Bước này tick khi popup xác nhận mở.', 'This step ticks once the confirmation popup opens.', '确认弹窗打开后，这一步会勾选。']] },
+        { at: 'bo', node: '15 → 5', act: 'adj_bulk_created', lines: { has: [3], not: [5] }, l: [
+          ['see', 'popup xác nhận: tổng số lệnh, tổng ± USD, từng khách và số tiền.', 'the confirmation popup: the number of adjustments, the ± USD total, each client and amount.', '确认弹窗：指令总数、± USD 合计、每位客户及金额。'],
+          ['see', 'bảng riêng [[Possible duplicates]] có 2 dòng, kèm cảnh báo: "' + DUPS + '"', 'a separate [[Possible duplicates]] table with 2 rows, and the warning: "' + DUPS + '"', '单独的 [[Possible duplicates]] 表，有 2 行，并附提醒："' + DUPS + '"。'],
+          ['', 'Mỗi dòng ghi Remark của dòng trong file, và ở cột [[Matches]] là thứ nó trùng:', 'Each row shows the Remark of the file row, and the [[Matches]] column shows what it matches:', '每行显示文件中该行的 Remark，[[Matches]] 列显示它与什么重复：'],
+          ['ul',
+            ['Dòng 3 · Xin WANG · −20.00 · Fee correction · Remark "Swap refund paid twice on 18 Dec". Matches: [[' + A('188') + ']] · [[ops.sample2]] · [[10:05]] hôm nay · Remark "Swap refund paid twice on 18 Dec".', 'Dòng 5 · Jun LI · +25.00 · Compensation · Remark "Slippage on order 5531477". Matches: "Same as line 4" · Remark "Slippage on order 5531410".'],
+            ['Row 3 · Xin WANG · −20.00 · Fee correction · Remark "Swap refund paid twice on 18 Dec". Matches: [[' + A('188') + ']] · [[ops.sample2]] · [[10:05]] today · Remark "Swap refund paid twice on 18 Dec".', 'Row 5 · Jun LI · +25.00 · Compensation · Remark "Slippage on order 5531477". Matches: "Same as line 4" · Remark "Slippage on order 5531410".'],
+            ['第 3 行 · Xin WANG · −20.00 · Fee correction · Remark "Swap refund paid twice on 18 Dec"。Matches：[[' + A('188') + ']] · [[ops.sample2]] · 今天 [[10:05]] · Remark "Swap refund paid twice on 18 Dec"。', '第 5 行 · Jun LI · +25.00 · Compensation · Remark "Slippage on order 5531477"。Matches："Same as line 4" · Remark "Slippage on order 5531410"。']],
+          ['', SAFE[0] + ' Hệ thống không tự bỏ dòng nào; bạn quyết định.', SAFE[1] + ' The system doesn\'t remove any row on its own; you decide.', SAFE[2] + '系统不会自动移除任何行，由你决定。'],
+          ['do', 'so Remark ở 2 bên:', 'compare the Remark on both sides:', '对比两边的 Remark：'],
+          ['ul',
+            ['Dòng 3: cùng việc "Swap refund paid twice on 18 Dec" mà đồng nghiệp đã tạo. Đây là trùng thật.', 'Dòng 5: Remark là lệnh 5531477, khác lệnh 5531410 ở dòng 4. Đây là 2 lần bồi thường khác nhau, giữ lại.'],
+            ['Row 3: the same thing, "Swap refund paid twice on 18 Dec", that a colleague already created. This is a real duplicate.', 'Row 5: the Remark is order 5531477, not order 5531410 as in row 4. These are 2 different compensations: keep it.'],
+            ['第 3 行：与同事已创建的是同一件事 "Swap refund paid twice on 18 Dec"。这是真正的重复。', '第 5 行：Remark 是订单 5531477，与第 4 行的订单 5531410 不同。这是两次不同的补偿，保留。']],
+          ['click', '[[✕]] ở dòng 3 để bỏ.', '[[✕]] on row 3 to remove it.', '点击第 3 行的 [[✕]] 移除该行。'],
+          ['res', 'còn 4 lệnh, tổng [[+180.00 USD]].', '4 adjustments left, total [[+180.00 USD]].', '剩下 4 笔指令，合计 [[+180.00 USD]]。'],
+          ['click', 'tick [[I agree to create these 4 adjustments.]], [[Confirm]].', 'tick [[I agree to create these 4 adjustments.]], [[Confirm]].', '勾选 [[I agree to create these 4 adjustments.]]，[[Confirm]]。'],
+          ['res', 'popup [[Upload result]]: "4 created · Pending approval", "2 not created" (dòng 6, 7, kèm lý do), nút [[↓ Download rows not created]]. Các lệnh mới có [[Source]] [[Bulk upload]].', 'the [[Upload result]] popup: "4 created · Pending approval", "2 not created" (rows 6 and 7, with the reasons), and a [[↓ Download rows not created]] button. The new adjustments have [[Source]] [[Bulk upload]].', '[[Upload result]] 弹窗："4 created · Pending approval"、"2 not created"（第 6、7 行，附原因），以及 [[↓ Download rows not created]] 按钮。新指令的 [[Source]] 为 [[Bulk upload]]。'],
+          ['', 'Mỗi lần tải file chỉ tạo lệnh được 1 lần.', 'Each upload can create adjustments only once.', '每次上传的文件只能创建一次指令。'],
+          ['', 'Kết quả kiểm hết hạn sau khoảng 30 phút.', 'The check result expires after about 30 minutes.', '检查结果约 30 分钟后失效。'],
+          ['', 'Quá hạn thì tải file lên lại.', 'Once it has expired, upload the file again.', '失效后请重新上传文件。'],
+          ['click', '[[Done]].', '[[Done]].', '[[Done]]。'],
+          ['mute', 'Bước này tick khi đã tạo lệnh mà không có dòng 3.', 'This step ticks once the adjustments are created without row 3.', '在不含第 3 行的情况下创建指令后，这一步会勾选。']] },
+        { at: 'bo', node: '6 → 7 → 8 → 9', tag: bk('Approve'), sim: { a: 'colleague_approved', id: A('202') }, simKeep: 1, simFirst: 1,
+          bulk: { acts: ['bulk_approve', 'adj_approve'], ids: [A('201'), A('203'), A('204')], bad: [A('202')] },
+          s: ['đồng nghiệp vừa Approve ' + A('202'), 'a colleague just approved ' + A('202'), '同事刚刚批准了 ' + A('202')],
+          sn: ['Một dòng xác nhận hiện ngay dưới nút này. Bảng CRM bên phải chưa đổi.', 'A confirmation line shows right under this button. The CRM table on the right doesn\'t change yet.', '此按钮下方会显示一行确认信息。右侧 CRM 表格暂不变化。'],
+          snD: ['Đồng nghiệp ops.sample3: đã Approve ' + A('202') + '.', 'Colleague ops.sample3: approved ' + A('202') + '.', '同事 ops.sample3：已批准 ' + A('202') + '。'], l: [
+          ['', 'Trên thực tế, bạn vẫn đọc từng lệnh trước khi duyệt. Làm hàng loạt chỉ để bấm một lần cho nhiều lệnh.', 'In real life, you still read each adjustment before approving. Bulk only saves clicking once per adjustment.', '实际上，审核前你仍需逐笔阅读。批量操作只是让你一次点击处理多笔。'],
+          ['see', '[[Adjustments]] › [[Needs action]] có 4 lệnh vừa tạo:', '[[Adjustments]] › [[Needs action]] with the 4 new adjustments:', '[[Adjustments]] › [[Needs action]] 中有刚创建的 4 笔指令：'],
+          ['ul',
+            ['[[' + A('201') + ']] (Ming ZHAO, [[+30.00]]).', '[[' + A('202') + ']] (Lu CHEN, [[+100.00]]).', '[[' + A('203') + ']] (Jun LI, [[+25.00]]).', '[[' + A('204') + ']] (Jun LI, [[+25.00]]).'],
+            ['[[' + A('201') + ']] (Ming ZHAO, [[+30.00]]).', '[[' + A('202') + ']] (Lu CHEN, [[+100.00]]).', '[[' + A('203') + ']] (Jun LI, [[+25.00]]).', '[[' + A('204') + ']] (Jun LI, [[+25.00]]).'],
+            ['[[' + A('201') + ']]（Ming ZHAO，[[+30.00]]）。', '[[' + A('202') + ']]（Lu CHEN，[[+100.00]]）。', '[[' + A('203') + ']]（Jun LI，[[+25.00]]）。', '[[' + A('204') + ']]（Jun LI，[[+25.00]]）。']],
+          ['', 'Giả sử trong lúc bạn xem, đồng nghiệp ops.sample3 vừa Approve lệnh của Lu CHEN.', 'Suppose that while you\'re looking, your colleague ops.sample3 approves Lu CHEN\'s adjustment.', '假设在你查看时，同事 ops.sample3 刚刚 Approve 了 Lu CHEN 的指令。'],
+          ['sim'],
+          ['res', 'cột hướng dẫn hiện dòng xác nhận.', 'a confirmation line shows in the guide column.', '指南栏中显示一行确认信息。'],
+          ['', 'Bảng chưa đổi, A…202 vẫn hiện Pending, vì bảng chưa tải lại.', 'The table doesn\'t change: A…202 still shows Pending, because the table hasn\'t reloaded.', '表格没有变化，A…202 仍显示 Pending，因为表格还未重新加载。'],
+          ['do', 'tick ô đầu dòng cả 4 lệnh.', 'tick the box at the start of all 4 rows.', '勾选全部 4 行行首的复选框。'],
+          ['res', 'thanh bulk hiện "4 selected".', 'the bulk bar shows "4 selected".', '批量操作栏显示 "4 selected"。'],
+          ['click', '[[Approve]] trên thanh bulk.', '[[Approve]] on the bulk bar.', '批量操作栏上的 [[Approve]]。'],
+          ['see', 'popup 2 nhóm:', 'the popup with 2 groups:', '弹窗中的两个分组：'],
+          ['ul',
+            ['[[Can approve · 3]]: A…201, A…203, A…204.', '[[Can\'t approve · 1]]: A…202, cột Why "Already approved".'],
+            ['[[Can approve · 3]]: A…201, A…203, A…204.', '[[Can\'t approve · 1]]: A…202, Why column "Already approved".'],
+            ['[[Can approve · 3]]：A…201、A…203、A…204。', '[[Can\'t approve · 1]]：A…202，Why 列为 "Already approved"。']],
+          ['click', '[[Approve 3]], tick [[I agree to approve these 3 adjustments · +80.00 USD.]], [[Confirm]].', '[[Approve 3]], tick [[I agree to approve these 3 adjustments · +80.00 USD.]], [[Confirm]].', '[[Approve 3]]，勾选 [[I agree to approve these 3 adjustments · +80.00 USD.]]，[[Confirm]]。'],
+          ['res', '3 lệnh thành [[Approved]], tiền được cộng trên MT5. Mở từng lệnh, panel hiện Balance before → after:', '3 adjustments become [[Approved]] and the money is added on MT5. Open each one: the panel shows Balance before → after:', '3 笔指令变为 [[Approved]]，资金已在 MT5 上加入。逐笔打开，面板显示 Balance before → after：'],
+          ['ul',
+            ['Ming ZHAO: [[520.00 → 550.00]].', 'Jun LI (A…203): [[300.00 → 325.00]].', 'Jun LI (A…204): [[325.00 → 350.00]]. Lệnh bulk chạy theo thứ tự mã lệnh.'],
+            ['Ming ZHAO: [[520.00 → 550.00]].', 'Jun LI (A…203): [[300.00 → 325.00]].', 'Jun LI (A…204): [[325.00 → 350.00]]. Bulk runs in order of adjustment number.'],
+            ['Ming ZHAO：[[520.00 → 550.00]]。', 'Jun LI（A…203）：[[300.00 → 325.00]]。', 'Jun LI（A…204）：[[325.00 → 350.00]]。批量操作按指令编号顺序执行。']],
+          ['mute', 'Bước này tick khi đã Approve đủ A…201, A…203, A…204.', 'This step ticks once A…201, A…203 and A…204 are all approved.', 'A…201、A…203、A…204 全部 Approve 后，这一步会勾选。']] }
+      ]
+    },
+
+    a3: {
+      sec: 'adj',
+      end: end(
+        ['Trên thực tế, MT5 từ chối khi lệnh trừ lớn hơn số tiền còn trong tài khoản. Không có gì bị trừ, lệnh chờ bạn quyết.', 'Luồng này giúp bạn biết: lệnh vẫn Pending sau khi MT5 từ chối; bạn duyệt lại sau hoặc Reject có lý do; Reject hàng loạt dùng một lý do chung.', 'Tiếp theo, hãy quay lại Canvas và tiếp tục với luồng 4, để xem khi MT5 gặp lỗi hệ thống.'],
+        ['In real life, MT5 rejects a debit larger than what\'s left in the account. Nothing is taken, and the adjustment waits for your decision.', 'This flow shows you that the adjustment stays Pending after MT5 rejects it; you approve it again later or reject it with a reason; bulk Reject uses one shared reason.', 'Next, go back to the Canvas and carry on with flow 4, to see MT5 hit a system error.'],
+        ['实际上，当扣款金额大于账户剩余金额时，MT5 会拒绝。不会扣任何钱，指令等待你决定。', '这个流程让你了解：MT5 拒绝后指令仍为 Pending；你可以稍后重新审核，或附原因 Reject；批量 Reject 使用同一个原因。', '接下来，请返回 Canvas，继续流程 4，看看 MT5 出现系统错误的情况。']),
+      name: ['Luồng A3 · MT5 từ chối, lệnh vẫn Pending', 'Flow A3 · MT5 rejects it, the adjustment stays Pending', '流程 A3 · MT5 拒绝，指令仍为 Pending'],
+      nodes: ['Node 6 → 7 → 8 → 10 → 6 → 11', 'Node 6 → 7 → 8 → 10 → 6 → 11', 'Node 6 → 7 → 8 → 10 → 6 → 11'],
+      sub: A('171'),
+      list: LIST,
+      order: ORD,
+      intro: {
+        sit: [
+          ['Khi tạo Negative adjustment, hệ thống không kiểm số dư của khách, vì số dư MT5 thay đổi liên tục.', 'Đến lúc Approve, nếu tài khoản không đủ tiền thì MT5 từ chối. Không có gì bị trừ. Lệnh vẫn ở Pending.', 'Người duyệt tự quyết: để Pending và duyệt lại sau, hoặc Reject.'],
+          ['When a Negative adjustment is created, the system doesn\'t check the client\'s balance, because the MT5 balance keeps changing.', 'At Approve, if the account doesn\'t have enough money, MT5 rejects it. Nothing is taken. The adjustment stays Pending.', 'The reviewer decides: leave it Pending and approve it again later, or reject it.'],
+          ['创建 Negative adjustment 时，系统不会检查客户余额，因为 MT5 余额一直在变化。', '到 Approve 时，如果账户资金不足，MT5 会拒绝。不会扣任何钱。指令仍为 Pending。', '由审核人决定：保持 Pending 稍后再审，或者 Reject。']
+        ],
+        do: [
+          ST.slice(0, 1).concat('Approve lệnh trừ 300.00 USD của Hong LIU và thấy MT5 từ chối.', 'Reject lệnh đó, có lý do.', 'Reject hàng loạt 2 lệnh tạo nhầm, với một lý do chung.'),
+          ST.slice(1, 2).concat('Approve Hong LIU\'s 300.00 USD debit and see MT5 reject it.', 'Reject it, with a reason.', 'Reject 2 adjustments created by mistake in bulk, with one shared reason.'),
+          ST.slice(2).concat('Approve Hong LIU 的 300.00 USD 扣款指令，看到 MT5 拒绝。', '附原因 Reject 该指令。', '用同一个原因批量 Reject 2 笔误建的指令。')
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '6 → 7 → 8 → 10', act: 'adj_mt5_rejected', id: A('171'), l: [
+          ['', 'Giả sử đồng nghiệp ops.sample2 đã tạo lệnh trừ lại khoản rebate trả 2 lần cho khách Hong LIU.', 'Suppose your colleague ops.sample2 has created a debit to take back a rebate paid twice to the client Hong LIU.', '假设同事 ops.sample2 已创建一笔扣款指令，追回重复支付给客户 Hong LIU 的返佣。'],
+          NEEDS,
+          ['click', '[[View]] ở dòng [[' + A('171') + ']] (Hong LIU, [[−300.00 USD]], Fee correction, [[Pending]]).', '[[View]] on the row [[' + A('171') + ']] (Hong LIU, [[−300.00 USD]], Fee correction, [[Pending]]).', '[[' + A('171') + ']] 这一行（Hong LIU，[[−300.00 USD]]，Fee correction，[[Pending]]）的 [[View]]。'],
+          APPROVE1,
+          ['res', 'panel báo lỗi từ MT5: "MT5 rejected this: not enough balance. Nothing changed. The adjustment is still Pending."', 'the panel shows an error from MT5: "MT5 rejected this: not enough balance. Nothing changed. The adjustment is still Pending."', '面板显示来自 MT5 的错误："MT5 rejected this: not enough balance. Nothing changed. The adjustment is still Pending."。'],
+          ['', 'Lệnh vẫn [[Pending]], không có gì bị trừ.', 'The adjustment stays [[Pending]]; nothing is taken.', '指令仍为 [[Pending]]，没有扣任何钱。'],
+          ['', 'Giả sử tài khoản Real 8800461 chỉ còn 120.00 USD, ít hơn 300.00 USD cần trừ.', 'Suppose the account Real 8800461 has only 120.00 USD left, less than the 300.00 USD to take.', '假设 Real 8800461 账户只剩 120.00 USD，少于需扣的 300.00 USD。'],
+          ['mute', 'Bước này tick khi lỗi MT5 hiện ra.', 'This step ticks once the MT5 error shows.', 'MT5 错误出现后，这一步会勾选。']] },
+        { at: 'bo', node: '10 → 6 → 7 → 11', act: 'adj_reject', id: A('171'), l: [
+          ['', 'Bạn có 2 cách:', 'You have 2 options:', '你有两种做法：'],
+          ['ul',
+            ['Để lệnh Pending, duyệt lại sau. Ví dụ: khách sắp nạp thêm, hoặc đóng lệnh có lãi.', 'Reject. Ví dụ: không trừ lại được nữa.'],
+            ['Leave it Pending and approve it again later. For example: the client is about to deposit, or to close a trade in profit.', 'Reject it. For example: the money can no longer be taken back.'],
+            ['保持 Pending，稍后再审。例如：客户即将入金，或即将平仓获利。', 'Reject。例如：已无法再扣回。']],
+          ['', 'Giả sử bạn hỏi đội nghiệp vụ và được biết khách đã rút khoản tiền đó. Không trừ lại được trên MT5.', 'Suppose you ask the operations team and learn the client has already withdrawn that money. It can\'t be taken back on MT5.', '假设你询问业务团队后得知，客户已提走这笔钱。无法在 MT5 上扣回。'],
+          ['click', '[[Reject…]].', '[[Reject…]].', '[[Reject…]]。'],
+          ['do', 'ở ô [[Reject reason (required)]], chọn [[Not enough balance on MT5]]. Ô [[Comment (optional)]] có thể để trống.', 'in [[Reject reason (required)]], choose [[Not enough balance on MT5]]. [[Comment (optional)]] can stay empty.', '在 [[Reject reason (required)]] 中选择 [[Not enough balance on MT5]]。[[Comment (optional)]] 可以留空。'],
+          ['click', 'tick [[I agree to reject this adjustment.]], [[Confirm reject]].', 'tick [[I agree to reject this adjustment.]], [[Confirm reject]].', '勾选 [[I agree to reject this adjustment.]]，[[Confirm reject]]。'],
+          ['res', 'lệnh thành [[Rejected]]. Số dư MT5 không đổi. Panel ở lại, ghi "Nothing to do: this adjustment is closed."', 'the adjustment becomes [[Rejected]]. The MT5 balance doesn\'t change. The panel stays and says "Nothing to do: this adjustment is closed."', '指令变为 [[Rejected]]。MT5 余额不变。面板保持打开，并显示 "Nothing to do: this adjustment is closed."。'],
+          ['mute', 'Bước này tick khi Reject xong.', 'This step ticks once it\'s rejected.', 'Reject 完成后，这一步会勾选。']] },
+        { at: 'bo', node: '7 → 11', tag: bk('Reject'), bulk: { acts: ['bulk_reject', 'adj_reject'], ids: [A('172'), A('173')] }, l: [
+          ['', 'Giả sử ops.sample2 tạo nhầm thưởng khuyến mãi cho 2 khách không thuộc chương trình.', 'Suppose ops.sample2 created promotion bonuses by mistake for 2 clients who aren\'t in the promotion.', '假设 ops.sample2 误为 2 位不在活动范围内的客户创建了促销奖励。'],
+          NEEDS,
+          ['do', 'tick ô đầu dòng [[' + A('172') + ']] (Fang ZHU, [[+60.00]]) và [[' + A('173') + ']] (Yu SUN, [[+60.00]]).', 'tick the box at the start of the rows [[' + A('172') + ']] (Fang ZHU, [[+60.00]]) and [[' + A('173') + ']] (Yu SUN, [[+60.00]]).', '勾选 [[' + A('172') + ']]（Fang ZHU，[[+60.00]]）和 [[' + A('173') + ']]（Yu SUN，[[+60.00]]）行首的复选框。'],
+          ['res', 'thanh bulk hiện "2 selected".', 'the bulk bar shows "2 selected".', '批量操作栏显示 "2 selected"。'],
+          ['click', '[[Reject…]] trên thanh bulk.', '[[Reject…]] on the bulk bar.', '批量操作栏上的 [[Reject…]]。'],
+          ['see', 'popup nhóm [[Can reject · 2]].', 'the popup group [[Can reject · 2]].', '弹窗中的 [[Can reject · 2]] 分组。'],
+          ['', 'Không có nhóm [[Can\'t reject]]: cả 2 lệnh đều làm được.', 'There\'s no [[Can\'t reject]] group: both adjustments can be done.', '没有 [[Can\'t reject]] 分组：2 笔指令都可以处理。'],
+          ['do', 'ở ô [[Reject reason (required)]], chọn [[Wrong client or amount]]. Lý do này dùng chung cho cả 2 lệnh.', 'in [[Reject reason (required)]], choose [[Wrong client or amount]]. This reason is shared by both adjustments.', '在 [[Reject reason (required)]] 中选择 [[Wrong client or amount]]。该原因适用于这 2 笔指令。'],
+          ['click', '[[Reject 2]].', '[[Reject 2]].', '[[Reject 2]]。'],
+          ['click', 'tick [[I agree to reject these 2 adjustments · +120.00 USD.]], [[Confirm reject]].', 'tick [[I agree to reject these 2 adjustments · +120.00 USD.]], [[Confirm reject]].', '勾选 [[I agree to reject these 2 adjustments · +120.00 USD.]]，[[Confirm reject]]。'],
+          ['res', '2 lệnh thành [[Rejected]]. Không có gì được cộng.', '2 adjustments become [[Rejected]]. Nothing is added.', '2 笔指令变为 [[Rejected]]。没有加任何钱。'],
+          ['mute', 'Bước này tick khi đã Reject đủ 2 lệnh.', 'This step ticks once both adjustments are rejected.', '2 笔指令都 Reject 后，这一步会勾选。']] }
+      ]
+    },
+
+    a4: {
+      sec: 'adj',
+      end: end(
+        ['Trên thực tế, MT5 lỗi hệ thống không xảy ra thường xuyên. Khi gặp, lệnh vẫn Pending, bạn chỉ cần duyệt lại sau.', 'Luồng này giúp bạn biết: không tạo lệnh mới để bù; hệ thống tự kiểm trên MT5 nên duyệt lại không cộng / trừ 2 lần.', 'Bạn đã đi hết 4 luồng của Adjustments. Hãy quay lại Canvas nếu muốn thử lại luồng nào.'],
+        ['In real life, MT5 system errors don\'t happen often. When one does, the adjustment stays Pending and you just approve it again later.', 'This flow shows you not to create a new adjustment to make up for it; the system checks on MT5 itself, so approving again never credits or debits twice.', 'You\'ve been through all 4 Adjustments flows. Go back to the Canvas if you\'d like to try any flow again.'],
+        ['实际上，MT5 系统错误并不常见。遇到时，指令仍为 Pending，你只需稍后重新审核。', '这个流程让你了解：不要新建指令来弥补；系统会自行在 MT5 上核查，因此重新审核不会重复加款或扣款。', '你已走完 Adjustments 的全部 4 个流程。如果想重新体验任意流程，请返回 Canvas。']),
+      name: ['Luồng A4 · MT5 lỗi hệ thống, lệnh vẫn Pending', 'Flow A4 · MT5 system error, the adjustment stays Pending', '流程 A4 · MT5 系统错误，指令仍为 Pending'],
+      nodes: ['Node 6 → 7 → 8 → 16 → 6 → 7 → 8 → 9', 'Node 6 → 7 → 8 → 16 → 6 → 7 → 8 → 9', 'Node 6 → 7 → 8 → 16 → 6 → 7 → 8 → 9'],
+      sub: A('181'),
+      list: LIST,
+      order: ORD,
+      intro: {
+        sit: [
+          ['Đôi khi MT5 gặp lỗi hệ thống lúc bạn Approve: không phản hồi, mất kết nối.', 'Khác với luồng MT5 từ chối, lần này hệ thống không chắc lệnh đã vào MT5 hay chưa.', 'Lệnh vẫn Pending. CRM chỉ báo lỗi cho người đang duyệt, để duyệt lại sau.', 'Duyệt lại không làm cộng / trừ 2 lần.', 'Trước khi gửi lại, hệ thống tự kiểm trên MT5 xem lệnh đã vào chưa.'],
+          ['Sometimes MT5 hits a system error while you approve: no response, a lost connection.', 'Unlike the flow where MT5 rejects it, this time the system isn\'t sure whether the adjustment reached MT5 or not.', 'The adjustment stays Pending. The CRM shows the error only to the person approving, so they can approve it again later.', 'Approving again never credits or debits twice.', 'Before sending it again, the system checks on MT5 whether it already went through.'],
+          ['有时你在 Approve 时，MT5 会出现系统错误：无响应、连接中断。', '与 MT5 拒绝的流程不同，这次系统不确定指令是否已进入 MT5。', '指令仍为 Pending。CRM 只向正在审核的人显示错误，以便稍后重新审核。', '重新审核不会重复加款或扣款。', '重新发送前，系统会先在 MT5 上核查该指令是否已执行。']
+        ],
+        do: [
+          ['Bạn đóng vai Payment staff, duyệt lệnh bồi thường 80.00 USD của Kai DENG:', 'Approve khi MT5 không phản hồi, và thấy lỗi.', 'Hiểu vì sao chỉ cần duyệt lại, không tạo lệnh mới.', 'Duyệt lại khi MT5 đã hoạt động.'],
+          ['You play Payment staff, approving Kai DENG\'s 80.00 USD compensation:', 'Approve while MT5 isn\'t responding, and see the error.', 'Understand why you only approve again and don\'t create a new adjustment.', 'Approve again once MT5 is back.'],
+          ['你扮演 Payment staff，审核 Kai DENG 的 80.00 USD 补偿指令：', '在 MT5 无响应时 Approve，看到错误。', '理解为什么只需重新审核，而不是新建指令。', 'MT5 恢复后重新审核。']
+        ]
+      },
+      steps: [
+        { at: 'bo', node: '6 → 7 → 8 → 16', sim: { a: 'mt5_no_response' }, simKeep: 1, simFirst: 1, act: 'adj_mt5_error', id: A('181'),
+          s: ['MT5 không phản hồi', 'MT5 is not responding', 'MT5 无响应'],
+          sn: ['Lần Approve tiếp theo sẽ gặp lỗi.', 'The next Approve will hit an error.', '下一次 Approve 会出错。'],
+          snD: ['MT5: không phản hồi.', 'MT5: not responding.', 'MT5：无响应。'], l: [
+          ['', 'Giả sử MT5 đang gặp sự cố và không phản hồi.', 'Suppose MT5 is having trouble and isn\'t responding.', '假设 MT5 出现故障，没有响应。'],
+          ['sim'],
+          NEEDS,
+          ['click', '[[View]] ở dòng [[' + A('181') + ']] (Kai DENG, [[+80.00 USD]], Compensation, [[Pending]]).', '[[View]] on the row [[' + A('181') + ']] (Kai DENG, [[+80.00 USD]], Compensation, [[Pending]]).', '[[' + A('181') + ']] 这一行（Kai DENG，[[+80.00 USD]]，Compensation，[[Pending]]）的 [[View]]。'],
+          APPROVE1,
+          ['res', 'panel báo lỗi: "MT5 didn\'t respond. The adjustment is still Pending. Approve it again later."', 'the panel shows the error: "MT5 didn\'t respond. The adjustment is still Pending. Approve it again later."', '面板显示错误："MT5 didn\'t respond. The adjustment is still Pending. Approve it again later."。'],
+          ['', 'Lệnh vẫn [[Pending]]. Chỉ bạn, người đang duyệt, thấy lỗi này.', 'The adjustment stays [[Pending]]. Only you, the person approving, see this error.', '指令仍为 [[Pending]]。只有你（正在审核的人）能看到这个错误。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và thấy lỗi.', 'This step ticks only once you\'ve pressed the simulation and seen the error.', '只有在你点击了模拟按钮并看到错误后，这一步才会勾选。']] },
+        { at: 'bo', node: '16', ro: 1, l: [
+          ['', 'Khi MT5 không phản hồi, có thể tiền đã được cộng mà hệ thống không nhận được trả lời.', 'When MT5 doesn\'t respond, the money may have been added without the system getting an answer.', '当 MT5 无响应时，资金可能已经加入，只是系统没有收到回复。'],
+          ['', 'Vì vậy, đừng tạo một adjustment mới để "bù". Như thế khách có thể được cộng 2 lần.', 'So don\'t create a new adjustment to "make up for it". The client could then be credited twice.', '因此，不要新建一笔 adjustment 来"补"。那样客户可能会被加两次款。'],
+          ['', 'Bạn chỉ cần duyệt lại chính lệnh đó sau. Mỗi lần gửi MT5, hệ thống gửi kèm mã lệnh. Trước khi gửi lại, hệ thống tìm mã đó trên MT5:', 'You only need to approve that same adjustment again later. Each time it goes to MT5, the system sends its number with it. Before sending it again, the system looks for that number on MT5:', '你只需稍后重新审核同一笔指令。每次发送到 MT5 时，系统都会附上指令编号。重新发送前，系统会在 MT5 上查找该编号：'],
+          ['ul',
+            ['Đã có: chỉ cập nhật lệnh thành Approved, không cộng lần 2.', 'Chưa có: gửi lại và cộng tiền.'],
+            ['Found: it only marks the adjustment Approved, without adding the money a second time.', 'Not found: it sends it again and adds the money.'],
+            ['已存在：只把指令更新为 Approved，不会再加第二次。', '不存在：重新发送并加款。']]] },
+        { at: 'bo', node: '6 → 7 → 8 → 9', sim: { a: 'mt5_back' }, simKeep: 1, simFirst: 1, act: 'adj_approve', id: A('181'),
+          s: ['MT5 hoạt động lại', 'MT5 is back online', 'MT5 已恢复'],
+          sn: ['Lần Approve tiếp theo chạy bình thường.', 'The next Approve works as normal.', '下一次 Approve 会正常执行。'],
+          snD: ['MT5: đã hoạt động lại.', 'MT5: back online.', 'MT5：已恢复。'], l: [
+          ['', 'Giả sử một lúc sau MT5 hoạt động lại.', 'Suppose MT5 is back up a little later.', '假设过了一会儿 MT5 恢复正常。'],
+          ['sim'],
+          ['click', '[[Approve adjustment]] ở lệnh [[' + A('181') + ']], tick [[I agree to approve this adjustment.]], [[Confirm]].', '[[Approve adjustment]] on [[' + A('181') + ']], tick [[I agree to approve this adjustment.]], [[Confirm]].', '在指令 [[' + A('181') + ']] 上点击 [[Approve adjustment]]，勾选 [[I agree to approve this adjustment.]]，[[Confirm]]。'],
+          ['res', 'lệnh thành [[Approved]]. Panel hiện Balance before → after: [[410.00 → 490.00 USD]]. Tiền chỉ được cộng 1 lần.', 'the adjustment becomes [[Approved]]. The panel shows Balance before → after: [[410.00 → 490.00 USD]]. The money is added only once.', '指令变为 [[Approved]]。面板显示 Balance before → after：[[410.00 → 490.00 USD]]。资金只加了一次。'],
+          ['mute', 'Bước này chỉ tick khi bạn đã bấm giả lập và Approve xong.', 'This step ticks only once you\'ve pressed the simulation and approved.', '只有在你点击了模拟按钮并完成 Approve 后，这一步才会勾选。']] }
+      ]
+    }
+  });
+})();
 </script>
 <script>
 (() => {
@@ -1239,11 +1562,13 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   const D = window.NT_PBO, LANGS = ['vi', 'en', 'zh'];
   const T = {
     title: { dep: ['Hướng dẫn back office · Nạp tiền', 'Back office guide · Deposits', 'Back office 指南 · 入金'],
-      wd: ['Hướng dẫn back office · Rút tiền', 'Back office guide · Withdrawals', 'Back office 指南 · 出金'] },
+      wd: ['Hướng dẫn back office · Rút tiền', 'Back office guide · Withdrawals', 'Back office 指南 · 出金'],
+      adj: ['Hướng dẫn back office · Adjustments', 'Back office guide · Adjustments', 'Back office 指南 · Adjustments'] },
     sub: ['Back office (CRM) · bản trải nghiệm', 'Back office (CRM) · walkthrough', 'Back office (CRM) · 体验版'],
     narrow: ['Nên xem trên máy tính: back office là trang cho màn hình lớn.', 'Best viewed on a computer: the back office is a desktop page.', '建议在电脑上查看：back office 是桌面端页面。'],
     now: { dep: ['Bạn đang xem: back office (CRM), phần Nạp tiền', 'You\'re viewing: the back office (CRM), Deposits', '你正在查看：back office（CRM）的入金部分'],
-      wd: ['Bạn đang xem: back office (CRM), phần Rút tiền', 'You\'re viewing: the back office (CRM), Withdrawals', '你正在查看：back office（CRM）的出金部分'] },
+      wd: ['Bạn đang xem: back office (CRM), phần Rút tiền', 'You\'re viewing: the back office (CRM), Withdrawals', '你正在查看：back office（CRM）的出金部分'],
+      adj: ['Bạn đang xem: back office (CRM), phần Adjustments', 'You\'re viewing: the back office (CRM), Adjustments', '你正在查看：back office（CRM）的 Adjustments 部分'] },
     appN: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are separate demos: what you do in one doesn\'t show in the other.', 'App 和 back office 是两个独立的演示：在一边的操作不会显示在另一边。'],
     sit: ['Giới thiệu tình huống', 'The situation', '情况介绍'],
     how: ['Cách xử lý', 'How to handle it', '处理方式'],
@@ -1284,7 +1609,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     tip: ['Làm theo trên back office bên phải. Bước tự tick khi bạn làm xong; nếu không, bấm "Bước tiếp", hoặc bấm vào một bước để tick tay. Bạn đang đăng nhập với vai trò Admin, nên có đủ quyền cho mọi bước.', 'Follow along in the back office on the right. A step ticks itself once you\'ve done it; if not, press "Next step", or click a step to tick it by hand. You\'re signed in as Admin, so you have the rights for every step.', '在右侧的 back office 中跟着操作。完成一步后会自动勾选；如果没有，点击“下一步”，或点击某一步手动勾选。你当前以 Admin 身份登录，拥有所有步骤所需的权限。'],
     phH: ['Bản demo back office sắp có', 'The back office demo is on its way', 'Back office 演示即将上线'],
     phT: { dep: ['Bản demo CRM (trang Deposits) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái và mở thử trang Pass to Pay hay sao kê ngân hàng mô phỏng.', 'The CRM demo (the Deposits page) will show here. Meanwhile you can read the steps on the left and open the simulated Pass to Pay portal or bank statement.', 'CRM 演示（Deposits 页面）将显示在这里。在此之前，你可以阅读左侧的步骤，并打开模拟的 Pass to Pay 后台或银行流水。'],
-      wd: ['Bản demo CRM (trang Withdrawals) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo (the Withdrawals page) will show here. Meanwhile you can read the steps on the left.', 'CRM 演示（Withdrawals 页面）将显示在这里。在此之前，你可以阅读左侧的步骤。'] },
+      wd: ['Bản demo CRM (trang Withdrawals) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo (the Withdrawals page) will show here. Meanwhile you can read the steps on the left.', 'CRM 演示（Withdrawals 页面）将显示在这里。在此之前，你可以阅读左侧的步骤。'],
+      adj: ['Bản demo CRM (trang Adjustments) sẽ hiện ở đây. Trong lúc chờ, bạn vẫn đọc được các bước bên trái.', 'The CRM demo (the Adjustments page) will show here. Meanwhile you can read the steps on the left.', 'CRM 演示（Adjustments 页面）将显示在这里。在此之前，你可以阅读左侧的步骤。'] },
     cust: ['Xem như khách', 'View as the client', '以客户视角查看'],
     custS: ['App · màn khách đang thấy', 'App · the screen the client sees', 'App · 客户看到的页面'],
     close: ['Đóng', 'Close', '关闭'],
@@ -1303,8 +1629,8 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   let done = new Set(), simDone = new Set(), early = new Set(), ahead = new Set(), cur = 0, simErr = -1, ov = null, closeNo = false;
   // bulk steps: the orders done so far (step → Set), steps whose simulation is still to press, steps that can't be finished any more
   let bGot = {}, bEarly = new Set(), redo = new Set();
-  // withdrawal flows: only the step being done takes events; a later step's event that comes early is ignored (nothing ticks along the way)
-  const STRICT = SEC === 'wd';
+  // withdrawal and adjustment flows: only the step being done takes events; a later step's event that comes early is ignored (nothing ticks along the way)
+  const STRICT = SEC === 'wd' || SEC === 'adj';
   // &step=n opens the walkthrough on step n: the steps before it count as done, the CRM demo is asked to set the case up as it
   // would be by then (preset), then opens the order that step is about (none yet → the Deposits list)
   const st0 = parseInt(q.get('step') || h.get('step'), 10);
@@ -1312,11 +1638,12 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
   if (preset) { for (let k = 0; k < st0 - 1; k++) { done.add(k); if (C.steps[k].sim && !C.steps[k].simKeep) simDone.add(k); } cur = st0 - 1; }
   const PRE_RF = preset ? C.steps.slice(0, st0 - 1).filter(s => s.refund).map(s => s.refund) : [];
   const SIMI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>';
+  const UTI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
   const XI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Back to the canvas: opens the Deposit canvas in this window when the build gives its link (build_pay_bo.py --canvas);
   // (#page-<lang> opens the canvas tab of the language shown now); without one it closes this tab (the canvas tab is still open behind it), and says so if the browser keeps the tab open
-  // the withdrawal flows (sec 'wd') have their own canvas
-  const CANVAS = SEC === 'wd' ? 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9' : 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
+  // the withdrawal flows (sec 'wd') and the adjustment flows (sec 'adj') have their own canvas
+  const CANVAS = SEC === 'wd' ? 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9' : SEC === 'adj' ? 'https://claude.ai/artifact/YDzmgYuFzZHH6vroP4azgQ' : 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz';
   const L = () => LANGS.indexOf(lang), t = k => (Array.isArray(T[k]) ? T[k] : T[k][SEC])[L()];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
@@ -1451,6 +1778,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (ln[0] === 'box') return '<div class="bo-l pb-fig">' + ln[1 + L()].map(x => '<p>' + md(x) + '</p>').join('') + '</div>';   // a short side note, one idea per line
     if (ln[0] === 'why') { const x = ln[1 + L()], k = x.search(/[:：]/); return '<p class="bo-l pb-why"><b class="pb-why-k">' + esc(x.slice(0, k + 1)) + '</b>' + md(x.slice(k + 1)) + '</p>'; }
     if (ln[0] === 'mute') return '<p class="bo-l bo-mute">' + md(ln[1 + L()]) + '</p>';
+    // ['util', command, key, [before, ×3], [label ×3], [after ×3]]: a helper button in the line; the CRM demo plays the command
+    if (ln[0] === 'util') return '<p class="bo-l">' + (ln[2] ? '<span class="bo-k">' + T.k[ln[2]][L()] + ':</span> ' : '') + (ln[3][L()] ? md(ln[3][L()]) + ' ' : '') +
+      '<button type="button" class="pb-util" data-util="' + esc(ln[1]) + '"' + (live ? '' : ' disabled') + '>' + UTI + esc(ln[4][L()]) + '</button>' + (ln[5][L()] ? ' ' + md(ln[5][L()]) : '') + '</p>';
     const x = md(ln[1 + L()]);
     return '<p class="bo-l">' + (ln[0] ? '<span class="bo-k">' + T.k[ln[0]][L()] + ':</span> ' : '') + (ln[4] ? withCopy(x, ln[4]) : x) + '</p>';
   }
@@ -1463,8 +1793,9 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     return h.slice(0, k) + '<span class="pb-nw">' + b + p + '</span>' + h.slice(k + p.length);
   }
   // under a bulk step: redo (no way left to finish it), else press the simulation first, else the orders still missing
+  const redoP = i => '<p class="bo-l pb-early" role="status">' + t('redoN') + ' <button type="button" class="pb-again2" data-redo="' + i + '">' + t('redo') + '</button></p>';
   function bHint(s, i) {
-    if (redo.has(i)) return '<p class="bo-l pb-early" role="status">' + t('redoN') + ' <button type="button" class="pb-again2" data-redo="' + i + '">' + t('redo') + '</button></p>';
+    if (redo.has(i)) return redoP(i);
     if (bEarly.has(i) && !simDone.has(i)) return '<p class="bo-l pb-early" role="status">' + t('bEarly') + '</p>';
     const g = bGot[i]; if (!g || !g.size) return '';
     const miss = s.bulk.ids.filter(x => !g.has(x)); if (!miss.length) return '';
@@ -1479,7 +1810,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       (s.tr ? '<p class="bo-tr">' + md(s.tr[L()]) + '</p>' : '') + s.l.map(ln => line(s, i, ln)).join('') +
       (s.still ? '<p class="bo-l bo-mute">' + t('still') + '</p>' : '') +
       ((early.has(i) || ahead.has(i)) && !done.has(i) ? '<p class="bo-l pb-early" role="status">' + t(early.has(i) ? 'early' : 'ahead') + (lang === 'zh' ? '' : ' ') + '<span class="pb-nw"><button type="button" class="pb-again2" data-again="1">' + t('again') + '</button>' + (lang === 'zh' ? '。' : '.') + '</span></p>' : '') +
-      (s.bulk && !done.has(i) ? bHint(s, i) : '') +
+      (!done.has(i) ? (s.bulk ? bHint(s, i) : redo.has(i) ? redoP(i) : '') : '') +   // a step done in a way that can't count (lines): redo it
       (s.note ? noteBox(s.note, s.noteOl) : '') + (s.note2 ? noteBox(s.note2) : '') + ok + '</div>';
   }
   const paras = a => a.map(x => Array.isArray(x) ? '<ul>' + x.map(y => '<li>' + md(y) + '</li>').join('') + '</ul>' : '<p>' + md(x) + '</p>').join('');
@@ -1515,7 +1846,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bo-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
     const allDone = done.size === N;
-    $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(C.name[L()]) + '</h1><p class="pb-nodes">' + esc(C.nodes[L()]) + '</p><p class="bo-sep">' + t('appN') + '</p></div>' +
+    $('bo-col').innerHTML = '<div><div class="bo-now">' + t('now') + '</div><h1>' + esc(C.name[L()]) + '</h1><p class="pb-nodes">' + esc(C.nodes[L()]) + '</p>' + (SEC === 'adj' ? '' : '<p class="bo-sep">' + t('appN') + '</p>') + '</div>' +
       intro(C.intro) +
       '<div class="bo-steps-h"><h2>' + t('steps') + '</h2><span>' + (allDone ? t('all') : t('of').replace('{a}', cur + 1).replace('{b}', N)) + '</span></div>' +
       steps(allDone) +
@@ -1581,6 +1912,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
       toFr({ type: 'nt-crm-sim', action: s.sim.a, id: s.sim.id });   // the CRM demo plays it; the step ticks when it answers
       return;
     }
+    const ub = e.target.closest('[data-util]'); if (ub) { if (!ub.disabled) toFr({ type: 'nt-crm-sim', action: ub.dataset.util }); return; }
     // View as the client: the client's phone, on the status screen they see at this step (it ticks nothing)
     const cb = e.target.closest('[data-cust]'); if (cb) { const st = C.steps[+cb.dataset.cust]; ov = { kind: 'phone', src: 'pay.html?biz=1&' + new URLSearchParams(st.cust).toString(), n: st.custN }; overlay(); return; }
     // Got it on a read-only step: tick it and open the next one
@@ -1637,6 +1969,15 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     if (i < 0) return;
     // withdrawals: the step's CRM action came before its simulation was pressed: it can't tick now; say so under the step
     if (STRICT && st[i].simFirst && !simDone.has(i)) { early.add(i); render(); return; }
+    if (st[i].need) {   // a step that needs the same action for several reasons (both form errors): it ticks once all have come
+      (got[i] = got[i] || new Set()).add(String(m.reason));
+      if (!st[i].need.every(x => got[i].has(x))) return;
+    }
+    if (st[i].lines) {   // a step that counts only if these lines were left out (has) and those kept (not); else it needs a redo
+      const ex = (m.excludedLines || []).map(Number);
+      if (!st[i].lines.has.every(x => ex.includes(x)) || st[i].lines.not.some(x => ex.includes(x))) { redo.add(i); render(); return; }
+      redo.delete(i);
+    }
     if (st[i].also) {   // a step with two actions ticks only when both have happened (e.g. View, then View full size)
       (got[i] = got[i] || new Set()).add(m.action);
       if (!(got[i].has(st[i].act) && got[i].has(st[i].also))) return;
