@@ -1395,7 +1395,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
             ['Dòng 3: cùng việc "Swap refund paid twice on 18 Dec" mà đồng nghiệp đã tạo. Đây là trùng thật.', 'Dòng 5: Remark là lệnh 5531477, khác lệnh 5531410 ở dòng 4. Đây là 2 lần bồi thường khác nhau, giữ lại.'],
             ['Row 3: the same thing, "Swap refund paid twice on 18 Dec", that a colleague already created. This is a real duplicate.', 'Row 5: the Remark is order 5531477, not order 5531410 as in row 4. These are 2 different compensations: keep it.'],
             ['第 3 行：与同事已创建的是同一件事 "Swap refund paid twice on 18 Dec"。这是真正的重复。', '第 5 行：Remark 是订单 5531477，与第 4 行的订单 5531410 不同。这是两次不同的补偿，保留。']],
-          ['click', '[[✕]] ở dòng 3 để bỏ.', '[[✕]] on row 3 to remove it.', '点击第 3 行的 [[✕]] 移除该行。'],
+          ['click', '[[✕]] ở dòng 3 để bỏ.', '[[✕]] on row 3 to remove it.', '第 3 行的 [[✕]]，移除该行。'],
           ['res', 'còn 4 lệnh, tổng [[+180.00 USD]].', '4 adjustments left, total [[+180.00 USD]].', '剩下 4 笔指令，合计 [[+180.00 USD]]。'],
           ['click', 'tick [[I agree to create these 4 adjustments.]], [[Confirm]].', 'tick [[I agree to create these 4 adjustments.]], [[Confirm]].', '勾选 [[I agree to create these 4 adjustments.]]，[[Confirm]]。'],
           ['res', 'popup [[Upload result]]: "4 created · Pending approval", "2 not created" (dòng 6, 7, kèm lý do), nút [[↓ Download rows not created]]. Các lệnh mới có [[Source]] [[Bulk upload]].', 'the [[Upload result]] popup: "4 created · Pending approval", "2 not created" (rows 6 and 7, with the reasons), and a [[↓ Download rows not created]] button. The new adjustments have [[Source]] [[Bulk upload]].', '[[Upload result]] 弹窗："4 created · Pending approval"、"2 not created"（第 6、7 行，附原因），以及 [[↓ Download rows not created]] 按钮。新指令的 [[Source]] 为 [[Bulk upload]]。'],
@@ -1484,7 +1484,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
           ['mute', 'Bước này tick khi Reject xong.', 'This step ticks once it\'s rejected.', 'Reject 完成后，这一步会勾选。']] },
         { at: 'bo', node: '7 → 11', tag: bk('Reject'), bulk: { acts: ['bulk_reject', 'adj_reject'], ids: [A('172'), A('173')] }, l: [
           ['', 'Giả sử ops.sample2 tạo nhầm thưởng khuyến mãi cho 2 khách không thuộc chương trình.', 'Suppose ops.sample2 created promotion bonuses by mistake for 2 clients who aren\'t in the promotion.', '假设 ops.sample2 误为 2 位不在活动范围内的客户创建了促销奖励。'],
-          ['click', 'đóng panel lệnh A…171 bằng [[✕]].', 'close the panel of A…171 with [[✕]].', '点击 [[✕]] 关闭指令 A…171 的面板。'],
+          ['click', 'đóng panel lệnh A…171 bằng [[✕]].', 'close the panel of A…171 with [[✕]].', '用 [[✕]] 关闭指令 A…171 的面板。'],
           NEEDS,
           ['do', 'tick ô đầu dòng [[' + A('172') + ']] (Fang ZHU, [[+60.00]]) và [[' + A('173') + ']] (Yu SUN, [[+60.00]]).', 'tick the box at the start of the rows [[' + A('172') + ']] (Fang ZHU, [[+60.00]]) and [[' + A('173') + ']] (Yu SUN, [[+60.00]]).', '勾选 [[' + A('172') + ']]（Fang ZHU，[[+60.00]]）和 [[' + A('173') + ']]（Yu SUN，[[+60.00]]）行首的复选框。'],
           ['res', 'thanh bulk hiện "2 selected".', 'the bulk bar shows "2 selected".', '批量操作栏显示 "2 selected"。'],
