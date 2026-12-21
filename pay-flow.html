@@ -268,17 +268,17 @@ window.NT_FLOW = {
         ],
         do: [
           ['Bạn đóng vai khách CHEN JIAHUI:',
-            'Tình huống 1: nạp lần đầu, khai quốc tịch và họ tên, thử chọn United States để thấy bị chặn.',
+            'Tình huống 1: nạp lần đầu, khai quốc tịch, họ tên và nước cư trú, thử chọn United States để thấy bị chặn.',
             'Tình huống 2: nạp từ lần thứ 2 khi đã được KYC, thử trường hợp nhân viên đã đổi quốc tịch của bạn thành Mỹ.',
             'Nhập số tiền, chọn tài khoản và phương thức.',
             'Bấm Continue, rồi lần lượt bật các lỗi của bước kiểm.'],
           ['You play the client CHEN JIAHUI:',
-            'Situation 1: make a first deposit, enter your nationality and full name, and try United States to see the block.',
+            'Situation 1: make a first deposit, enter your nationality, full name and country of residence, and try United States to see the block.',
             'Situation 2: deposit from the 2nd time on once KYC is done, and try the case where staff have changed your nationality to US.',
             'Enter the amount, pick the account and the method.',
             'Tap Continue, then turn on the check errors one by one.'],
           ['你扮演客户 CHEN JIAHUI：',
-            '情境 1：首次入金，填写国籍和姓名，并试着选择 United States，看看被拦截的情况。',
+            '情境 1：首次入金，填写国籍、姓名和居住国家，并试着选择 United States，看看被拦截的情况。',
             '情境 2：完成 KYC 后第 2 次及以后入金，试一下员工已把你的国籍改为美国的情况。',
             '输入金额，选择账户和支付方式。',
             '点击 Continue，然后逐一触发检查步骤的各种错误。']
@@ -297,12 +297,13 @@ window.NT_FLOW = {
           l: [
             ['see', 'màn Position.', 'the Position screen.', 'Position 页面。'],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
-            ['res', 'mở màn [[Your name]], vì bạn chưa khai tên.', 'the [[Your name]] screen opens, because you haven\'t given your name yet.', '[[Your name]] 页面打开，因为你还没有填写姓名。']
+            ['res', 'mở màn [[Your name]], vì bạn chưa có hồ sơ KYC.', 'the [[Your name]] screen opens, because you don\'t have a KYC file yet.', '[[Your name]] 页面打开，因为你还没有 KYC 资料。']
           ] },
         { node: '2', at: 'app',
           l: [
             ['see', 'màn [[Your name]], ô [[Nationality]] ở đầu.', 'the [[Your name]] screen, with [[Nationality]] at the top.', '[[Your name]] 页面，[[Nationality]] 在顶部。'],
             ['tap', 'ô [[Nationality]], chọn [[China]]. Màn hiện 2 ô tên. Nhập [[Name in Chinese (中文姓名)]] [[陈佳慧]] và [[Name in English letters (Pinyin)]] [[CHEN JIAHUI]].', '[[Nationality]], choose [[China]]. The screen shows 2 name fields. Enter [[Name in Chinese (中文姓名)]] [[陈佳慧]] and [[Name in English letters (Pinyin)]] [[CHEN JIAHUI]].', '[[Nationality]]，选择 [[China]]。页面显示 2 个姓名栏。输入 [[Name in Chinese (中文姓名)]] [[陈佳慧]] 和 [[Name in English letters (Pinyin)]] [[CHEN JIAHUI]]。'],
+            ['see', 'ô [[Country of residence]] đã điền sẵn [[China]], lấy từ lúc đăng ký. Giữ nguyên.', '[[Country of residence]] is already filled in with [[China]], taken from sign-up. Leave it as it is.', '[[Country of residence]] 已预先填入 [[China]]，来自注册时的资料。保持不变。'],
             ['res', 'nút [[Continue]] sáng lên. Chưa bấm vội.', 'the [[Continue]] button lights up. Don\'t tap it yet.', '[[Continue]] 按钮亮起。先别点击。']
           ] },
         { node: '3', at: 'app', act: 'name_saved',
@@ -311,9 +312,12 @@ window.NT_FLOW = {
             ['tap', 'ô [[Nationality]], chọn [[United States]].', '[[Nationality]], choose [[United States]].', '[[Nationality]]，选择 [[United States]]。'],
             ['res', 'màn "We can\'t verify your account" hiện ra ngay. App không lưu gì, không tạo lệnh.', 'the "We can\'t verify your account" screen appears straight away. The app saves nothing and creates no order.', '立即出现 "We can\'t verify your account" 页面。App 不保存任何内容，也不创建订单。'],
             ['tap', '[[Back]] để về màn tên. Chọn lại [[China]], rồi [[Continue]].', '[[Back]] to return to the name screen. Choose [[China]] again, then [[Continue]].', '[[Back]] 返回姓名页面。重新选择 [[China]]，然后点击 [[Continue]]。'],
-            ['res', 'tên được lưu, màn nhập số tiền mở ra.', 'your name is saved and the amount screen opens.', '姓名已保存，金额输入页面打开。']
+            ['res', 'thông tin được lưu thành hồ sơ KYC nháp, màn nhập số tiền mở ra.', 'the details are saved as a draft KYC file and the amount screen opens.', '信息被保存为 KYC 草稿资料，金额输入页面打开。']
           ],
-          note: ['bạn đổi được quốc tịch vì lúc bị chặn app chưa lưu. Sau khi lưu thành công, khách không tự sửa tên và quốc tịch được nữa.', 'you could change the nationality because the app hadn\'t saved anything when it blocked you. Once saved, the client can no longer change their name and nationality themselves.', '你之所以能修改国籍，是因为被拦截时 App 还没有保存。保存成功后，客户就不能再自行修改姓名和国籍了。'] },
+          notes: [
+            ['chọn [[United States]] ở ô [[Country of residence]] cũng bị chặn như trên.', 'choosing [[United States]] in [[Country of residence]] is blocked the same way.', '在 [[Country of residence]] 中选择 [[United States]] 也会同样被拦截。'],
+            ['sau khi lưu, màn nạp không hỏi lại. Khi làm KYC, khách thấy sẵn thông tin này và sửa được.', 'once saved, the deposit screens don\'t ask again. When doing KYC, the client sees these details already filled in and can change them.', '保存后，入金页面不会再询问。做 KYC 时，客户会看到这些信息已预先填好，并且可以修改。']
+          ] },
         { node: '4', at: 'app', act: 'open_deposit',
           sec: ['Tình huống 2 · Nạp tiền từ lần thứ 2 khi đã được KYC', 'Situation 2 · Depositing from the 2nd time on, once KYC is done', '情境 2 · 完成 KYC 后，第 2 次及以后入金'],
           l: [
@@ -326,9 +330,9 @@ window.NT_FLOW = {
           ] },
         { node: '5', at: 'app', act: 'us_blocked',
           l: [
-            ['', 'Giả sử nhân viên vừa sửa quốc tịch khai của bạn thành Mỹ trên back office, ví dụ khi phát hiện khách khai sai.', 'Suppose staff have just changed your declared nationality to US in the back office, for example after finding the client declared it wrongly.', '假设员工刚在 back office 中把你填写的国籍改为美国，例如发现客户填错时。'],
+            ['', 'Giả sử nhân viên vừa sửa quốc tịch trong hồ sơ KYC của bạn thành Mỹ trên back office, ví dụ khi phát hiện khách khai sai.', 'Suppose staff have just changed the nationality in your KYC file to US in the back office, for example after finding the client declared it wrongly.', '假设员工刚在 back office 中把你 KYC 资料里的国籍改为美国，例如发现客户填错时。'],
             ['sim', 'staff_set_us',
-              ['nhân viên đổi quốc tịch khai thành United States', 'staff change the declared nationality to United States', '员工将填写的国籍改为 United States'],
+              ['nhân viên đổi quốc tịch trong hồ sơ KYC thành United States', 'staff change the nationality in the KYC file to United States', '员工将 KYC 资料中的国籍改为 United States'],
               ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
             ['res', 'màn "We can\'t verify your account" hiện ngay. Từ lúc nhân viên lưu, mỗi lần khách mở Nạp đều bị chặn.', 'the "We can\'t verify your account" screen appears right away. From the moment staff save, every time the client opens Deposit they are blocked.', '立即出现 "We can\'t verify your account" 页面。从员工保存的那一刻起，客户每次打开入金都会被拦截。'],
@@ -999,7 +1003,7 @@ window.NT_FLOW = {
   }
   const tags = (s, out) => '<div class="fl-tags"><span class="bo-pill ' + (out ? 'p-out' : 'p-app') + '">' + esc(D.ui.at[s.at][L()]) + '</span><span class="fl-node">' + esc(t('node')) + ' ' + esc(s.node) + '</span></div>';
   const imp = s => s.imp ? '<div class="fl-imp" role="note"><b>' + esc(x(s.imp.h)) + '</b><p>' + md(x(s.imp.p)) + '</p><ul>' + x(s.imp.items).map(v => '<li>' + md(v) + '</li>').join('') + '</ul></div>' : '';
-  const note = s => s.note ? '<p class="bo-note"><span class="bo-k">' + esc(t('note')) + ':</span> ' + md(x(s.note)) + '</p>' : '';
+  const note = s => (s.note ? [s.note] : s.notes || []).map(n => '<p class="bo-note"><span class="bo-k">' + esc(t('note')) + ':</span> ' + md(x(n)) + '</p>').join('');   // one note or several
   function extra(i) {
     if (F === 1 && i === 2 && noUs && !done.has(2)) return '<p class="fl-left-n" role="status">' + md(t('noUs')) + '</p>';
     if (F === 1 && i === 7 && passed) return '<p class="fl-pass">✓ ' + esc(t('pass')) + '</p>';

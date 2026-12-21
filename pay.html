@@ -7382,12 +7382,13 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
 
   // ---------- D0 · your name (first deposit only, before the amount) ----------
-  // nationality first (sheet with search, as KYC); CN: name in 中文 + Pinyin, others: full name in English
+  // nationality first (sheet with search, as KYC); CN: name in 中文 + Pinyin, others: full name in English; then the country of residence,
+  // filled in from sign-up (same sheet). Shown only before the client has a KYC file; saving makes it a KYC draft. US in either: no deposit
   const NATS = [['CN', 'China', '中国'], ['HK', 'Hong Kong SAR', '中国香港'], ['MY', 'Malaysia', '马来西亚'], ['SG', 'Singapore', '新加坡'], ['TH', 'Thailand', '泰国'], ['US', 'United States', '美国'], ['VN', 'Vietnam', '越南']];
   const SC_D0 = { DepositName: 'empty', DepositNameSheet: 'sheet', DepositNameCn: 'cn', DepositNameFilled: 'row', DepositNameError: 'error' };
   const resetD0 = v => { const k = SC_D0[v] || 'empty'; S.d0 = v;
     const st = { cn: ['CN', '王小明', 'WANG XIAOMING', ''], row: ['VN', '', '', 'NGUYEN VAN AN'], error: ['CN', 'Wang', 'WÁNG XIǍOMÍNG', ''] }[k] || ['', '', '', ''];
-    [S.nat, S.ncn, S.npy, S.nen] = st; S.nT = k === 'error' ? { ncn: true, npy: true } : {}; S.natSheet = k === 'sheet'; S.cq = ''; };
+    [S.nat, S.ncn, S.npy, S.nen] = st; S.res = k === 'row' ? 'VN' : 'CN'; S.nT = k === 'error' ? { ncn: true, npy: true } : {}; S.natSheet = k === 'sheet'; S.resSheet = false; S.cq = ''; };
   const LATIN = /^[A-Za-z][A-Za-z '\-]*$/, HAN = /^[\p{Script=Han}·]+$/u;
   function ncheck(key, v) {
     const t = (v || '').trim(); if (!t) return '';
@@ -7400,34 +7401,37 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       ? [['ncn', 'Name in Chinese (中文姓名)', 'name in Chinese', 'off'], ['npy', 'Name in English letters (Pinyin)', 'name in English letters', 'characters']]
       : [['nen', 'Full name in English', 'full name in English', 'characters']];
     const missing = S.nat ? [] : ['nationality'];
+    if (!S.res) missing.push('country of residence');
     const fields = defs.map(([key, label, need, cap]) => { const v = S[key] || '', e = ncheck(key, v), ok = Array.from(v.trim()).length >= 2 && !e;
-      if (!ok) missing.push(need); return { key, label, cap, v, e, show: !!e && !!S.nT[key] }; });
+      if (!ok) missing.splice(missing.length - (S.res ? 0 : 1), 0, need); return { key, label, cap, v, e, show: !!e && !!S.nT[key] }; });
     return { fields, missing, ok: !missing.length };
   }
   function natSheet() {
-    if (!S.natSheet) return '';
+    if (!S.natSheet && !S.resSheet) return '';
+    const R = S.resSheet, sel = R ? S.res : S.nat;
     const qv = S.cq.trim(), ql = qv.toLowerCase(), rows = NATS.filter(c => !ql || c[1].toLowerCase().indexOf(ql) >= 0 || c[2].indexOf(qv) >= 0);
-    const list = rows.length ? rows.map(c => optRow(c[0] === S.nat, 'pickn', c[0], '<img src="' + FL[c[0].toLowerCase()] + '" alt=""><span class="ky-cn"><b>' + c[1] + '</b><span>' + c[2] + '</span></span>')).join('')
+    const list = rows.length ? rows.map(c => optRow(c[0] === sel, R ? 'pickr' : 'pickn', c[0], '<img src="' + FL[c[0].toLowerCase()] + '" alt=""><span class="ky-cn"><b>' + c[1] + '</b><span>' + c[2] + '</span></span>')).join('')
       : '<div class="m-empty ky-empty"><div class="m-orb k-box k-rim">' + ic('search') + '</div><div class="m-empty-msg">No country matches “' + esc(qv) + '”.</div></div>';
     const search = '<div class="ps-sf">' + ic('search') + '<input class="ky-inp" id="search" data-f="cq" type="search" aria-label="Search countries" placeholder="Search in English or 中文" value="' + esc(S.cq) + '" autocomplete="off"></div>';
-    return pickSheet('globe', 'Nationality', 'nclose', search, list, true);
+    return pickSheet('globe', R ? 'Country of residence' : 'Nationality', 'nclose', search, list, true);
   }
   // a field that opens a sheet (no system menu)
   const ddField = (id, label, inner, act, bad) => '<div class="f-col ky-grp"><span class="ky-grp-l" id="' + id + 'L">' + label + '</span><div class="f-tf k-box k-bubble f-pf ky-tf ky-dd ' + (bad ? 'k-ring f-ring-err' : 'k-rim') +
     '" role="button" aria-haspopup="dialog" aria-labelledby="' + id + 'L" data-act="' + act + '"><span class="f-tf-in">' + inner + '</span><span class="ky-tf-ic ky-chev">' + ic('chevron-down') + '</span></div></div>';
   function d0Screen() {
-    const v = nvals(), cur = NATS.find(c => c[0] === S.nat);
+    const v = nvals(), cur = NATS.find(c => c[0] === S.nat), rc = NATS.find(c => c[0] === S.res);
     const nat = ddField('nat', 'Nationality', '<span class="ky-inp' + (cur ? '' : ' is-empty') + '"><span>' + (cur ? cur[1] : '') + '</span></span>', 'nopen');
     const field = f => '<div class="f-col ky-grp"><label class="ky-grp-l" for="' + f.key + '">' + f.label + '</label>' +
       '<div class="f-tf k-box k-bubble f-pf ky-tf ' + (f.show ? 'k-ring f-ring-err' : 'k-rim') + '"><span class="f-tf-in"><input class="ky-inp" id="' + f.key + '" data-f="' + f.key + '" type="text" value="' + esc(f.v) + '"' +
       ' autocapitalize="' + f.cap + '" autocomplete="off" spellcheck="false" aria-invalid="' + f.show + '"' + (f.show ? ' aria-describedby="' + f.key + '-err"' : '') + '></span></div>' +
       (f.show ? '<div class="ky-err" id="' + f.key + '-err" role="alert"><span>' + f.e + '</span></div>' : '') + '</div>';
+    const res = ddField('res', 'Country of residence', '<span class="ky-inp' + (rc ? '' : ' is-empty') + '"><span>' + (rc ? rc[1] : '') + '</span></span>', 'ropen');
     const foot = v.ok ? btn('Continue', 'd0next') : btn('Continue', null, 'off') + why('Still needed: ' + v.missing.join(', ') + '.');
     return '<div class="ky">' + head(['chevron-left', 'back', 'Back'], 'Deposit') +
-      '<div class="ky-scroll"><div class="ky-in"><div class="ky-h"><h1>Your name</h1></div>' + nat + v.fields.map(field).join('') +
+      '<div class="ky-scroll"><div class="ky-in"><div class="ky-h"><h1>Your name</h1></div>' + nat + v.fields.map(field).join('') + res +
       '</div></div><div class="ky-foot">' + foot + '</div>' + natSheet() + '</div>';
   }
-  // the nationality says US: no deposit
+  // the nationality or the country of residence says US: no deposit
   function usScreen() {
     return '<div class="ky">' + head(['chevron-left', 'usback', 'Back'], 'Deposit') +
       '<div class="ky-scroll py-b1"><div class="ky-msg"><div class="nt-hero is-warn"><div class="nt-disc k-rim is-warn">' + ic('ban') + '</div></div><h1>We can\'t verify your account</h1>' +
@@ -8021,7 +8025,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function flowSim(a) {
     const named = () => { B.named = true; S.nat = 'CN'; S.ncn = FL_CN; S.npy = FL_PY; S.nen = ''; };
     if (a === 'returning_client') { named(); B.nat = 'CN'; B.deposited = true; S.view = 'pos'; }
-    else if (a === 'staff_set_us') { if (!B.named) { named(); B.deposited = true; } B.nat = 'US'; S.view = 'pos'; }
+    else if (a === 'staff_set_us') { if (!B.named) { named(); B.deposited = true; } B.nat = 'US'; S.view = 'pos'; }   // the nationality in the KYC file
     else if (a === 'staff_reset_vn') { if (!B.named) { named(); B.deposited = true; } B.nat = 'CN'; S.view = 'pos'; }
     // the client has picked Bank transfer, then it is switched off for China: Continue shows the banner, the sheet no longer lists it
     else if (a === 'method_unavailable') { SIM.bankOff = true; S.pm = 'bank'; if (S.chk === 'method') S.chk = ''; }
@@ -8029,7 +8033,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     else if (a === 'upload_error') SIM.upErr = true;
     else if (WF && !wfSim(a)) return;
     else if (!WF) return;
-    S.natSheet = S.accSheet = S.pmSheet = false; render();
+    S.natSheet = S.resSheet = S.accSheet = S.pmSheet = false; render();
   }
   // ---------- withdrawal experience pages (flow=r1|r2): CHEN JIAHUI, Real 8800123 (3,000.00) and 8800456 (800.00) ----------
   const wfAcct = (type, fv) => { const a = bizAcct(type, fv, 'approved'); a.holder = FL_CN; return a; };
@@ -8222,7 +8226,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function bizPost() {
     if (!BIZ || FLOW || GV || parent === self) return;
     if (S.view !== bzScreen) { bzScreen = S.view; S.bzField = S.view === 'ptp' ? 'method' : S.view === 'wtype' ? 'accountType' : null; }
-    const field = S.view === 'dep0' && S.natSheet ? 'nationality' : S.view === 'wform' && S.dd ? S.dd : S.bzField || null;
+    const field = S.view === 'dep0' && S.natSheet ? 'nationality' : S.view === 'dep0' && S.resSheet ? 'residence' : S.view === 'wform' && S.dd ? S.dd : S.bzField || null;
     const m = { type: 'nt-pay', view: S.view, area: AREA[S.view] || 'dep', field, nat: S.view === 'dep0' ? S.nat : B.nat, named: B.named, intl: !!S.intl, gate: B.gate, wk: S.view === 'wd' ? S.wk : null,
       ftype: S.view === 'wform' ? S.ftype : null, pp: S.view === 'ptp' ? S.pp : null, st: S.view === 'dep3' ? S.st : S.view === 'wst' ? S.wst : S.view === 'wdet' ? S.b5 : null,
       done: { dep: B.deposited, acc: B.accts.some(a => !a.sample), wd: !!B.wd }, bonus: S.view === 'dep1' && !!S.bonus, network: S.view === 'wform' ? S.fv.network || null : null,
@@ -8329,7 +8333,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'd1next': {
         if (!dvals().valid || S.dBusy) return false;
         S.d1 = null; S.dErr = false;
-        if (BIZ && B.named && B.nat === 'US') { S.view = 'usblock'; flowEv('us_blocked'); break; }
+        if (BIZ && B.named && (B.nat === 'US' || B.res === 'US')) { S.view = 'usblock'; flowEv('us_blocked'); break; }
         if (S.pm === 'bank' && SIM.bankOff) { S.chk = 'method'; flowEv('check_failed', { reason: 'method' }); break; }
         if (!S.noAcc && SIM.accOff && S.acc === SIM.accOff) { S.chk = 'account'; flowEv('check_failed', { reason: 'account' }); break; }
         S.chk = ''; flowEv('check_ok');
@@ -8359,10 +8363,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
           render(); }, 1400);
         return false;
       }
-      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; flowEv('name_saved'); if (BIZ) { B.named = true; B.nat = S.nat; S.natSheet = false; SAMPLE = null; bizFit(); bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
+      case 'd0next': if (!nvals().ok) return false; S.view = 'dep1'; flowEv('name_saved'); if (BIZ) { B.named = true; B.nat = S.nat; B.res = S.res; S.natSheet = S.resSheet = false; SAMPLE = null; bizFit(); bizD1(true); break; } resetD1('DepositEmpty'); S.fromName = true; break;
       case 'd1back': S.view = 'dep0'; break;
       case 'nopen': S.natSheet = true; S.cq = ''; S.d0 = null; break;
-      case 'nclose': S.natSheet = false; break;
+      case 'nclose': S.natSheet = S.resSheet = false; break;
+      case 'ropen': S.resSheet = true; S.cq = ''; S.d0 = null; break;
+      case 'pickr': S.resSheet = false; S.d0 = null; if (dv === 'US') { S.view = 'usblock'; flowEv('us_blocked'); break; } S.res = dv; break;
       case 'pickn': S.natSheet = false; S.d0 = null; if (dv === 'US') { S.view = 'usblock'; flowEv('us_blocked'); break; } if (dv !== S.nat) { S.nat = dv; S.nT = {}; } break;
       case 'usback': S.view = BIZ && B.named ? 'pos' : 'dep0'; break;
       case 'support': return false;
@@ -8436,7 +8442,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
       case 'back': case 'funds': S.view = S.view === 'wacc' && S.accFrom === 'profile' ? 'prof' : 'pos'; if (S.view === 'pos') S.accFrom = ''; break;
       case 'go-prof': S.view = 'prof'; break;
       case 'prof-bank': if (BIZ) { bizAccs(); listOpen('profile'); break; } S.view = 'wacc'; setB1('AccountsList'); break;
-      case 'go-dep': if (BIZ) { flowEv('open_deposit'); if (B.named && B.nat === 'US') { S.view = 'usblock'; flowEv('us_blocked'); } else if (B.named) { S.view = 'dep1'; bizD1(); } else { S.view = 'dep0'; S.natSheet = false; } break; } S.view = 'dep1'; resetD1('Main'); break;
+      case 'go-dep': if (BIZ) { flowEv('open_deposit'); if (B.named && (B.nat === 'US' || B.res === 'US')) { S.view = 'usblock'; flowEv('us_blocked'); } else if (B.named) { S.view = 'dep1'; bizD1(); } else { S.view = 'dep0'; S.natSheet = S.resSheet = false; } break; } S.view = 'dep1'; resetD1('Main'); break;
       case 'go-wd': if (BIZ) { bizWd(); if (WF) flowEv(S.wk === 'filled' ? 'open_withdraw' : 'wd_blocked', { reason: { kycPending: 'kyc', volume: 'volume', noAccount: 'no_account', kycRequired: 'kyc' }[S.wk] }); break; } S.view = 'wd'; resetC1('Withdraw'); break;
       case 'go-wacc': if (BIZ) { bizAccs(); break; } S.view = 'wacc'; setB1('AccountsList'); break;
       case 'go-hist': S.view = 'hist'; resetH1('History'); S.hFromP = true; break;
@@ -8468,11 +8474,12 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 
   const MAP = [
     ['Lối vào: trang Position, nút Deposit / Withdrawal / Transaction History; Back ở các màn Nạp, Rút, danh sách tài khoản và "Trade now" quay về Position', '<code>Position (lối vào)</code>; bấm một trong 3 nút'],
-    ['Họ tên trước lần nạp đầu: ô Nationality mở sheet có ô tìm · DepositName, DepositNameSheet', '<code>Nạp · họ tên</code>, tình huống tương ứng; gõ "sing" hoặc "新" trong ô tìm'],
+    ['Họ tên trước lần nạp đầu (chỉ khi chưa có hồ sơ KYC; lưu thành hồ sơ KYC nháp): ô Nationality mở sheet có ô tìm · DepositName, DepositNameSheet', '<code>Nạp · họ tên</code>, tình huống tương ứng; gõ "sing" hoặc "新" trong ô tìm'],
     ['Trung Quốc: "Name in Chinese (中文姓名)" + "Name in English letters (Pinyin)", cả hai bắt buộc · DepositNameCn', 'Tình huống <code>DepositNameCn</code>; hoặc chọn China'],
     ['Nước khác: "Full name in English" · DepositNameFilled', 'Tình huống <code>DepositNameFilled</code>; hoặc chọn Vietnam'],
     ['Lỗi ô tên khi rời ô · DepositNameError', 'Tình huống <code>DepositNameError</code>; gõ chữ Latin vào ô 中文 hoặc chữ có dấu vào ô Pinyin rồi rời ô'],
-    ['Quốc tịch Mỹ: chặn nạp · DepositUsBlocked', 'Tình huống <code>DepositUsBlocked</code>; hoặc chọn United States trong sheet'],
+    ['Nước cư trú: ô riêng sau ô tên, điền sẵn nước lúc đăng ký, mở cùng sheet có ô tìm · DepositName', 'Bấm ô Country of residence'],
+    ['Quốc tịch hoặc nước cư trú Mỹ: chặn nạp · DepositUsBlocked', 'Tình huống <code>DepositUsBlocked</code>; hoặc chọn United States ở một trong 2 sheet'],
     ['Nhập số USD, chọn sẵn tài khoản Real 8800123 (1 ô mở sheet), chip số nhanh · Main, DepositSheet', '<code>Nạp · số tiền</code>, tình huống tương ứng; bấm ô To account'],
     ['Trống, nút khoá · DepositEmpty', 'Tình huống <code>DepositEmpty</code>'],
     ['Dưới mức tối thiểu / trên mức tối đa · DepositBelowMin, DepositAboveMax', 'Tình huống tương ứng; hoặc gõ 10 / 15000 rồi rời ô'],
