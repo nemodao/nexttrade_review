@@ -679,14 +679,14 @@ window.NT_APP = {
     [['market', 'symbol', 'order', 'position'], { s: '.po-sw' }, 'acc'],
     [['market', 'symbol', 'order', 'position'], { s: '.mk-help, .po-hl, .mk-sh-row' }, 'tip'],
     [['symbol', 'order'], { s: '[aria-label="Full screen"]' }, 'hold:chartfull'],
-    [['symbol', 'order'], { s: '.sd-ib, .sd-tf, .ox-chtf, .ox-chx' }, 'chart'],
+    [['symbol', 'order'], { s: '.sd-ib' }, 'chart'],   // chart type / indicators / price: no handler on the page. Timeframes and close are the page's own
     [['newacc'], { s: '.mo-opt' }, 'radio'],
     [['symbol'], { s: '.sd-nrow' }, 'hold:newsdetail'],
     [['symbol'], { s: '.sd-sinfo' }, 'hold:sigdetail'],
     [['symbol'], { s: '.sd-scard', no: '.sd-sact' }, 'hold:sigdetail'],
     [['position', 'symbol'], { t: ['Symbol A–Z', 'Profit'] }, 'sort'],
     [['position'], { pre: ['Time range', 'Status'] }, 'filt'],
-    [['position', 'symbol'], { s: '.k-box.k-rim', no: 'a, button, [role=button], .b-btn, .po-rb' }, 'detail'],
+    [['position', 'symbol'], { s: '.k-box.k-rim', no: 'a, button, [role=button], .b-btn, .po-rb, .po-chb, .po-cc' }, 'detail'],   // the card's own chart opens / closes in place
     [['profile'], { s: '.pa-card', no: '.pf-uid, .m-tag' }, 'hold:info'],
     [['profile'], { t: ['Invite Friends'] }, 'hold:partner'],   // part of the partner programme
     [['profile'], { pre: ['Your Information'] }, 'hold:info'],
