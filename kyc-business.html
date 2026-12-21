@@ -36,7 +36,10 @@ body { min-height: 100vh; }
 .bz-card code { font: 500 13px/20px ui-monospace, 'SF Mono', Menlo, monospace; color: #7FD7E6; }
 .bz-ex { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #232327; color: #C7C7CC; }
 p.bz-ex { display: block; }
-.bz-pre { margin: -4px 0 16px; }
+.bz-pre { margin: -4px 0 16px; padding: 16px 20px; border-radius: 20px; background: #232327; color: #C7C7CC; display: grid; gap: 6px; }
+.bz-pre h3 { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: #fff; }
+.bz-pre p { margin: 0; font-size: 13px; line-height: 19px; }
+.bz-pre .bz-fill { justify-self: start; margin-top: 4px; }
 .bz-fill { flex: none; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 9px 14px; cursor: pointer; }
 .bz-fill:hover { background: #3CC6DE; }
 .bz-cbox { margin-top: 12px; padding: 12px; border-radius: 12px; background: #17171A; box-shadow: inset 0 0 0 1px #2C2C30; display: grid; gap: 6px; }
@@ -314,7 +317,9 @@ window.NT_KYC_HINTS = {
     front: ['mặt trước', 'front', '正面'], back: ['mặt sau', 'back', '背面'], photo_page: ['trang ảnh', 'photo page', '照片页'],
     expOptional: ['Có ngày, hoặc tick [[{l}]]', 'Date, or tick [[{l}]]', '填写日期，或勾选[[{l}]]'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
     forCountry: ['Với {c}', 'For {c}', '{c}的证件要求'], doc: ['Giấy tờ', 'Document', '证件'], fmt: ['Định dạng số', 'Number format', '号码格式'], sides: ['Ảnh', 'Photos', '照片'],
-    exp: ['Hạn', 'Expiry', '有效期'], note: ['Lưu ý', 'Note', '提示'], example: ['Ví dụ', 'Example', '示例'], fill: ['Điền ví dụ', 'Fill example', '填入示例'], predep: ['Giả định đã khai ở bước nạp', 'Assume given at deposit', '假设已在入金时填写'],
+    exp: ['Hạn', 'Expiry', '有效期'], note: ['Lưu ý', 'Note', '提示'], example: ['Ví dụ', 'Example', '示例'], fill: ['Điền ví dụ', 'Fill example', '填入示例'], predep: ['Điền như đã khai ở bước nạp', 'Fill as given at deposit', '按入金时填写的内容填入'], predepH: ['Khách đã khai ở bước nạp tiền?', 'Already given at deposit?', '入金时已填写？'],
+    predep1: ['Nếu khách đã điền tên, quốc tịch và nước cư trú trước lần nạp đầu, các ô này được điền sẵn ở đây. Khách vẫn sửa được.', 'If the client gave their name, nationality and country of residence before their first deposit, these fields are filled in here. The client can still change them.', '如果客户在首次入金前已填写姓名、国籍和居住国家，这里会自动填入，客户仍可修改。'],
+    predep2: ['Nếu chưa, form để trống và khách điền như thường.', 'If not, the form starts empty and the client fills it in as usual.', '如果没有，表单为空，客户照常填写。'],
     photosEx: ['ảnh mẫu cho mọi mặt cần chụp', 'sample photos for every side needed', '为所有需要的面添加示例照片'],
     fromId: ['Tự điền từ số giấy tờ; không cần nhập.', 'Fills in from the ID number; nothing to type.', '根据证件号码自动填写，无需输入。'],
     required: ['Bắt buộc', 'Required', '必填'], optional: ['Không bắt buộc', 'Optional', '选填'],
@@ -987,7 +992,7 @@ window.NT_KYC_STR = (() => {
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + fx(t('intro1')) + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>') +
       // step 1: the nationality and name the client gave on the form before the first deposit (a KYC draft), filled in on the phone
-      (inForm && st.step === 1 && !st.sub && !st.pair ? '<div class="bz-pre"><button class="bz-fill" id="bz-pre">' + w('predep') + '</button></div>' : '');
+      (inForm && st.step === 1 && !st.sub && !st.pair ? '<div class="bz-pre"><h3>' + w('predepH') + '</h3><p>' + w('predep1') + '</p><p>' + w('predep2') + '</p><button class="bz-fill" id="bz-pre">' + w('predep') + '</button></div>' : '');
     const fb = $('bz-fill'); if (fb) fb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'fill', field: st.field }, '*'));
     const pb = $('bz-pre'); if (pb) pb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'predep' }, '*'));
   }
