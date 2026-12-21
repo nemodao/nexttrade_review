@@ -8329,6 +8329,13 @@ window.NT_KYC_STR = (() => {
       // the panel's phone-language switch: everything re-renders in the new language, the details filled in stay
       if (m.cmd === 'lang' && MLS.includes(m.v) && m.v !== ML) { ML = m.v; setLang(); render(); return; }
       if (m.cmd === 'fill') { const ex = example(m.field); if (ex) { S.bzField = m.field; ex[1](); render(); } }
+      // the panel's "given at deposit": the KYC draft from the form before the first deposit holds the nationality, the name and the country of
+      // residence (sample: the nationality's country); step 1 opens with them filled in, the rest empty; the client can still change them
+      if (m.cmd === 'predep' && ['doc', 'country'].includes(S.view) && !S.dfix) { const sm = SAMPLES[S.nat] || SAMPLES.OTHER;
+        S.d = docState(S.nat, 'empty', S.pass); S.d.fullName = sm.fullName; S.d.nameTouched = true;
+        if (S.nat === 'CN') { S.d.latinName = SAMPLES.CN.latinName; S.d.latinTouched = true; }
+        if (S.aTouchedFlow && S.resName !== S.natName) { S.resName = S.natName; Object.assign(S.a, { province: '', regionText: '' }); }
+        S.view = 'doc'; S.sheet = null; S.pop = null; S.dd = null; S.dp = null; S.bzField = null; render(); return; }
       // the panel's country invitation: open the nationality sheet if needed, then tap that country's row (same path as the viewer's tap)
       if (m.cmd === 'pick' && ['doc', 'country'].includes(S.view) && !S.dfix) { S.view = 'country'; S.cq = ''; S.sheet = null; S.pop = null; S.bzField = 'nationality'; render();
         const row = root.querySelector('[data-act=pickc][data-v="' + m.name + '"]'); if (row) row.click(); } });
