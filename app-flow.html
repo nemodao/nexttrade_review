@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NextTrade · App walkthrough</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+
+/* page chrome: the same fixed dark literals as pay-business / bo-guide (bz-*, bo-*); only the phone shows the design */
+html, body { margin: 0; background: #101012; color: #E4E4E7; font: 400 14px/21px 'Plus Jakarta Sans', sans-serif; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+.bz-top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; border-bottom: 1px solid #222225; }
+.bz-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; }
+.bz-brand > svg { width: 28px; height: 28px; flex: none; display: block; }
+.bz-brand small { display: block; font-weight: 400; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-seg { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: #1C1C1F; }
+.bz-seg button { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+.bz-seg button[aria-pressed=true] { background: #2C2C30; color: #fff; }
+/* two panes, each scrolls on its own: the phone side (phone, red note, end box) and the guide */
+.fl-main { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.fl-left { flex: 1; min-width: 0; height: calc(100vh - 57px); overflow-y: auto; box-sizing: border-box; padding: 20px 24px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.fl-phones { display: flex; align-items: center; gap: 12px; }
+.fl-ph { flex: none; display: grid; gap: 8px; justify-items: center; }
+.fl-ph > span { font-size: 12px; line-height: 16px; font-weight: 600; color: #A6A6AB; text-align: center; max-width: 380px; }
+.fl-dev { width: 426px; height: 898px; }
+.fl-dev iframe { display: block; width: 426px; height: 898px; border: 0; background: transparent; }
+.fl-dev.is-still iframe { pointer-events: none; }
+.fl-arrow { flex: none; display: grid; justify-items: center; gap: 6px; color: #FF8FC7; font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; }
+.fl-arrow svg { width: 44px; height: 24px; }
+/* L3: the red note, always under the phone */
+.fl-redl { width: 100%; max-width: 560px; margin: 0; box-sizing: border-box; text-align: center; font-size: 14px; line-height: 20px; font-weight: 500; color: #FF6B70; text-wrap: pretty; }
+.fl-red { width: 100%; max-width: 560px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #2A1215; box-shadow: inset 0 0 0 1px #E5484D; color: #FFD7D9; }
+.fl-red b { display: block; margin-bottom: 6px; font-size: 15px; line-height: 21px; color: #FF6B70; }
+.fl-red ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.fl-red li::marker { color: #FF6B70; }
+.fl-red strong { color: #fff; font-weight: 600; }
+.fl-imp { margin-top: 4px; padding: 12px 14px; border-radius: 12px; background: #2A2312; box-shadow: inset 0 0 0 1px #E0B35A; color: #F6E3B8; font-size: 13px; line-height: 19px; }
+.bo-steps li.fl-st .fl-imp > b { display: block; font-weight: 700; margin-bottom: 4px; font-size: 14px; line-height: 20px; color: #F5C451; }
+.fl-imp p { margin: 0 0 6px; }
+.fl-imp ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.fl-imp li::marker { color: #F5C451; }
+.bo-steps li.fl-st .fl-imp li b, .bo-steps li.fl-st .fl-imp p b { color: #fff; }
+.bo-steps li.fl-st.is-done .fl-imp { opacity: .75; }
+/* the end box (KT): the flow is done, go back to the canvas */
+.fl-kt { width: 100%; max-width: 560px; box-sizing: border-box; padding: 16px 18px; border-radius: 16px; background: linear-gradient(180deg, #11323A 0%, #15191C 100%); box-shadow: inset 0 0 0 1px #17B6D3, 0 10px 30px rgba(23,182,211,.12); display: grid; gap: 8px; }
+.fl-kt h2 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: #fff; display: flex; gap: 8px; align-items: center; }
+.fl-kt h2 i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #1F4D33; color: #8FE3B0; font: 700 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; }
+.fl-kt p { margin: 0; color: #D6EEF3; }
+.fl-kt p.fl-kt-x { color: #9FC9D2; font-size: 13px; line-height: 19px; }
+.fl-kt b { color: #fff; font-weight: 600; }
+.fl-kt button, .fl-kt a.fl-kt-btn { justify-self: start; font: 600 13px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.fl-kt button:hover, .fl-kt a.fl-kt-btn:hover { background: #3CC6DE; }
+.fl-kt a.fl-kt-btn { display: inline-block; text-decoration: none; }
+.fl-kt-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.fl-kt button.is-2 { color: #D6EEF3; background: transparent; box-shadow: inset 0 0 0 1px #2E5A63; }
+.fl-kt button.is-2:hover { background: #1A3A41; }
+/* the guide column */
+.bo-col { width: 470px; flex: none; box-sizing: border-box; padding: 20px 20px 40px; border-left: 1px solid #222225; overflow-y: auto; height: calc(100vh - 57px); display: grid; align-content: start; gap: 14px; }
+.bo-now { font-size: 12px; line-height: 16px; color: #8E8E93; text-transform: uppercase; letter-spacing: .04em; }
+.bo-col h1 { margin: 2px 0 0; font-size: 20px; line-height: 27px; font-weight: 700; color: #fff; }
+.fl-nodes { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #A6A6AB; }
+.bo-sep { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+.bo-card { padding: 14px 16px; border-radius: 16px; background: #1C1C1F; }
+.bo-card h2 { margin: 0 0 4px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
+.bo-card p { margin: 0; color: #E4E4E7; }
+.bo-card p + p { margin-top: 10px; }
+.bo-card p.is-li { margin-top: 4px; padding-left: 14px; text-indent: -14px; }
+.bo-card b { font-weight: 600; color: #fff; }
+.bo-do { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 6px; color: #E4E4E7; }
+.bo-do li::marker { color: #8E8E93; font-weight: 600; }
+.bo-steps-h { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; }
+.bo-steps-h h2 { margin: 0; font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
+.bo-steps-h span { font-size: 12px; color: #8E8E93; text-align: right; }
+.bo-steps-h span.is-end { color: #8FE3B0; font-weight: 600; }
+.bo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fl-sec { margin: 6px 0 -4px; font-size: 13px; line-height: 18px; font-weight: 700; color: #C7C7CC; letter-spacing: .02em; }
+.bo-steps li.fl-st { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #19191C; color: #A6A6AB; cursor: pointer; }
+.bo-steps li.fl-st:hover { background: #202024; }
+.bo-steps li.fl-st > i { width: 22px; height: 22px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #2C2C30; color: #fff; font: 600 12px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; margin-top: 1px; }
+.bo-blk { min-width: 0; flex: 1; display: grid; gap: 7px; }
+.fl-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fl-tags em { font-style: normal; font-size: 13px; line-height: 18px; font-weight: 600; color: #E4E4E7; }
+.bo-pill { font-size: 12px; line-height: 16px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.bo-pill.p-app { background: #12333A; color: #7FD7E6; box-shadow: inset 0 0 0 1px #24474F; }
+.bo-pill.p-out { background: #2C2C30; color: #C7C7CC; }
+.fl-node { font-size: 12px; line-height: 16px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #2A1A24; color: #FF8FC7; box-shadow: inset 0 0 0 1px #5A2E46; }
+.bo-l { margin: 0; }
+.bo-l .bo-k { font-weight: 600; color: #E4E4E7; }
+.bo-l.is-li { padding-left: 14px; text-indent: -14px; }
+.bo-note { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #222225; color: #C7C7CC; font-size: 13px; line-height: 19px; }
+.bo-note .bo-k { font-weight: 600; color: #E4E4E7; }
+.fl-chk { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0 0; font-weight: 600; color: #E4E4E7; }
+.fl-chk i { width: 18px; height: 18px; flex: none; margin-top: 1px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px #5A5A60; display: grid; place-items: center; font: 700 11px/1 'Plus Jakarta Sans', sans-serif; font-style: normal; color: transparent; }
+.fl-chk.is-on i { background: #1F4D33; box-shadow: none; color: #8FE3B0; }
+.fl-chk-sub { padding-left: 26px; display: grid; gap: 5px; }
+.bo-tr { margin: 0; font-style: italic; color: #A6A6AB; }
+.bo-steps li.fl-st.is-on .bo-tr { color: #C7EEF5; }
+.fl-left-n { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #2A2312; color: #F5D58A; font-weight: 600; font-size: 13px; line-height: 19px; }
+.fl-left-n.is-flash { animation: fl-flash .9s ease-out 2; }
+@keyframes fl-flash { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,213,138,0); } 30% { box-shadow: 0 0 0 3px rgba(245,213,138,.75); background: #4A3B14; } }
+@media (prefers-reduced-motion: reduce) { .fl-left-n.is-flash { animation: none; outline: 2px solid #F5D58A; } }
+.fl-pass { margin: 2px 0 0; padding: 8px 10px; border-radius: 10px; background: #15281E; color: #8FE3B0; font-weight: 600; font-size: 13px; line-height: 19px; }
+.bo-steps li.fl-st b { font-weight: 600; color: #7FD7E6; }
+.bo-steps li.fl-st.is-on { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1px #17B6D3; }
+.bo-steps li.fl-st.is-on > i { background: #17B6D3; color: #0B1F24; }
+.bo-steps li.fl-st.is-done { color: #8E8E93; }
+.bo-steps li.fl-st.is-done > i { background: #1F4D33; color: #8FE3B0; }
+.bo-steps li.fl-st.is-done b, .bo-steps li.fl-st.is-done .bo-k, .bo-steps li.fl-st.is-done .bo-note, .bo-steps li.fl-st.is-done .fl-chk { color: #8E8E93; }
+.bo-steps li.fl-st.is-done .bo-pill, .bo-steps li.fl-st.is-done .fl-node { opacity: .6; }
+.bo-sim { display: flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; text-align: left; font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #7FD7E6; background: rgba(23,182,211,.06); border: 1px dashed #17B6D3; border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.bo-sim:hover { background: rgba(23,182,211,.14); color: #fff; }
+.bo-sim svg { width: 16px; height: 16px; flex: none; }
+.bo-sim[disabled] { cursor: default; color: #8FE3B0; background: #15281E; border: 1px solid #1F4D33; }
+/* waiting for an earlier step's tick: greyed, still dashed (not done) */
+.bo-sim.is-lock, .bo-sim.is-lock:hover { cursor: not-allowed; color: #6E6E73; background: transparent; border: 1px dashed #3A3A3C; }
+.bo-sim-n { display: block; margin-top: 4px; font-size: 12px; line-height: 17px; color: #8E8E93; }
+.bo-acts { display: flex; gap: 8px; align-items: center; }
+.bo-next { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.bo-next:hover { background: #3CC6DE; }
+.bo-next[disabled] { background: #2C2C30; color: #8E8E93; cursor: default; }
+.fl-read { margin: 0 0 2px; font-weight: 700; color: #fff; }
+.fl-got { justify-self: start; margin-top: 6px; }
+.bo-reset { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; padding: 10px 6px; cursor: pointer; }
+.bo-reset:hover { color: #fff; }
+.bo-tip { margin: 0; font-size: 13px; line-height: 19px; color: #8E8E93; }
+.bo-cases { display: flex; flex-wrap: wrap; gap: 6px; }
+.bo-cases a { font-size: 12px; line-height: 16px; padding: 6px 10px; border-radius: 999px; background: #1C1C1F; color: #A6A6AB; text-decoration: none; }
+.bo-cases a[aria-current=true] { background: #2C2C30; color: #fff; }
+.bo-cases a:hover { color: #fff; }
+/* the flow picker: sign up / log in / forgot password, on top of the guide */
+.au-pick { display: grid; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #222225; }
+.au-pick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.au-pick-row a { display: grid; justify-items: center; gap: 6px; padding: 12px 8px; border-radius: 14px; background: #1C1C1F; color: #C7C7CC; text-decoration: none; font-size: 13px; line-height: 18px; font-weight: 600; text-align: center; box-shadow: inset 0 0 0 1px #2C2C30; }
+.au-pick-row a:hover { background: #232327; color: #fff; }
+.au-pick-row a[aria-current=true] { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1.5px #17B6D3; }
+.au-pick-row svg { width: 22px; height: 22px; color: #7FD7E6; }
+.au-pick-row a[aria-current=true] svg { color: #17B6D3; }
+.fl-fill { border-style: solid; border-color: #24474F; background: #15262A; }
+.fl-fill:hover { background: #1A3A41; }
+.bo-card.au-data p { font-size: 13px; line-height: 19px; }
+.fl-below { display: none; margin: 0; font-size: 13px; line-height: 18px; color: #A6A6AB; text-align: center; }
+@media (max-width: 520px) { .bz-top { flex-wrap: wrap; } .bz-seg button { padding: 8px 10px; } }
+@media (max-width: 999px) {
+  .bz-top { padding: 12px 16px; }
+  .fl-main { flex-direction: column; align-items: center; }
+  .fl-left, .bo-col { height: auto; overflow: visible; }
+  .fl-left { padding: 16px 12px 8px; }
+  .bo-col { width: 100%; max-width: 560px; border-left: 0; padding: 8px 16px 40px; }
+  .fl-below { display: block; }
+  .fl-phones { flex-direction: column; }
+  .fl-arrow svg { transform: rotate(90deg); }
+}
+
+/* ---- app walkthrough: the phone (same frame as prototype.html) */
+.fl-left { justify-content: flex-start; }
+.ap-fit { position: relative; flex: none; }
+.ap-dev { position: absolute; left: 0; top: 0; width: 426px; height: 898px; box-sizing: border-box; padding: 12px; border-radius: 60px; background: #050506;
+  box-shadow: 0 0 0 1.5px #2E2E33, 0 30px 80px rgba(0,0,0,.55); transform-origin: 0 0; }
+.ap-scr { position: relative; width: 402px; height: 874px; border-radius: 48px; overflow: hidden; background: #000; isolation: isolate; }
+.ap-scr iframe { position: absolute; border: 0; left: 0; top: 0; background: transparent; }
+.ap-load { position: absolute; inset: 0; display: grid; place-items: center; background: #0B0B0C; color: #8D8D94; font-size: 13px; z-index: 2; transition: opacity .25s; text-align: center; padding: 24px; }
+.ap-load[hidden] { display: grid; opacity: 0; pointer-events: none; }
+.ap-load i { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #2C2C31; border-top-color: #17B6D3; animation: ap-sp .9s linear infinite; display: block; margin: 0 auto 10px; }
+@keyframes ap-sp { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ap-load i { animation: none; } }
+.ap-toast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: #2C2C31; color: #fff; padding: 10px 16px; border-radius: 14px; font-size: 13px; line-height: 18px; z-index: 5; width: max-content; max-width: 80%; text-align: center; }
+.ap-toast[hidden] { display: none; }
+/* ---- the placeholder for a screen the new design does not draw: plain, clearly not a design */
+.ap-hold { position: absolute; inset: 0; z-index: 3; background: #F4F5F7; color: #17171A; display: flex; flex-direction: column; }
+.ap-hold[hidden] { display: none; }
+.ap-hold[data-mode=dark] { background: #0E0E10; color: #ECECEF; }
+.hd-bar { display: flex; align-items: center; gap: 10px; padding: 60px 16px 12px; }
+.hd-bar b { font-size: 20px; line-height: 26px; font-weight: 600; }
+.hd-x { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: rgba(120,120,128,.16); color: inherit; font: 400 26px/1 'Plus Jakarta Sans', sans-serif; cursor: pointer; padding-bottom: 3px; }
+.hd-body { flex: 1; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 0 32px 120px; text-align: center; }
+.hd-k { font-size: 12px; line-height: 16px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px dashed currentColor; opacity: .7; }
+.hd-body p { margin: 0; font-size: 15px; line-height: 22px; opacity: .8; }
+.hd-b { font: 600 15px/1 'Plus Jakarta Sans', sans-serif; border: 0; border-radius: 999px; padding: 13px 26px; background: #00A8C6; color: #00181C; cursor: pointer; }
+.ap-hold[data-mode=dark] .hd-b { background: #2AC4DE; color: #061B1F; }
+/* ---- the guide */
+.ap-go { display: grid; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #222225; }
+.ap-go-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ap-go-row button { font: 600 13px/18px 'Plus Jakarta Sans', sans-serif; color: #C7C7CC; background: #1C1C1F; border: 0; border-radius: 12px; padding: 9px 6px; cursor: pointer; box-shadow: inset 0 0 0 1px #2C2C30; }
+.ap-go-row button:hover { background: #232327; color: #fff; }
+.ap-go-row button[aria-current=true] { background: #12333A; color: #fff; box-shadow: inset 0 0 0 1.5px #17B6D3; }
+.ap-go-row button b { font-weight: 600; }
+.ap-tag { display: inline-block; vertical-align: 3px; margin-left: 6px; font-size: 12px; line-height: 16px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #12333A; color: #7FD7E6; box-shadow: inset 0 0 0 1px #24474F; }
+.ap-tag.is-case { background: #2A1A24; color: #FF8FC7; box-shadow: inset 0 0 0 1px #5A2E46; }
+.ap-st { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ap-st button { font: 500 13px/18px 'Plus Jakarta Sans', sans-serif; text-align: left; color: #C7C7CC; background: #141416; border: 0; border-radius: 10px; padding: 8px 10px; cursor: pointer; box-shadow: inset 0 0 0 1px #2C2C30; }
+.ap-st button:hover { color: #fff; background: #202024; }
+.ap-st button[aria-pressed=true] { color: #fff; background: #12333A; box-shadow: inset 0 0 0 1.5px #17B6D3; font-weight: 600; }
+.ap-n { margin: 8px 0 0 !important; font-size: 12px; line-height: 17px; color: #8E8E93 !important; }
+.ap-shows { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2C2C30; }
+.ap-shows h3 { margin: 0 0 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: #8E8E93; }
+.bo-card p.is-li + p.is-li { margin-top: 6px; }
+.ap-soon { background: #2A1A24; box-shadow: inset 0 0 0 1px #5A2E46; }
+.ap-soon h2 { color: #FF8FC7 !important; }
+.ap-other p { font-size: 13px; line-height: 19px; color: #C7C7CC !important; }
+/* ---- the intro box for another flow */
+.bz-dlg { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0,0,0,.6); padding: 16px; }
+.bz-dlg[hidden] { display: none; }
+.bz-c { width: min(480px, 100%); max-height: min(86vh, 640px); overflow-y: auto; box-sizing: border-box; border-radius: 20px; background: #1C1C1F; box-shadow: inset 0 0 0 1px #2C2C30, 0 20px 60px rgba(0,0,0,.6); padding: 18px 20px 20px; }
+.bz-h { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.bz-h b { flex: 1; font-size: 17px; line-height: 24px; font-weight: 700; color: #fff; }
+.bz-x { width: 32px; height: 32px; border-radius: 10px; border: 0; background: #2C2C31; color: #fff; font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+.bz-c p { margin: 0 0 10px; color: #E4E4E7; }
+.bz-c p b { color: #7FD7E6; font-weight: 600; }
+.bz-c ol { margin: 0 0 14px; padding-left: 22px; display: grid; gap: 6px; color: #E4E4E7; }
+.bz-c ol li::marker { color: #17B6D3; font-weight: 700; }
+.bz-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bz-btn { font: 600 14px/1 'Plus Jakarta Sans', sans-serif; color: #0B1F24; background: #17B6D3; border-radius: 999px; padding: 11px 16px; text-decoration: none; }
+.bz-btn:hover { background: #3CC6DE; }
+.bz-btn.is-2 { color: #D6EEF3; background: transparent; box-shadow: inset 0 0 0 1px #2E5A63; }
+.bz-btn.is-2:hover { background: #1A3A41; }
+.bz-stay { font: 500 13px/1 'Plus Jakarta Sans', sans-serif; color: #A6A6AB; background: none; border: 0; padding: 10px 6px; cursor: pointer; }
+.bz-stay:hover { color: #fff; }
+.bz-c p.bz-n { margin: 10px 0 0; font-size: 12px; line-height: 16px; color: #8E8E93; }
+.bz-top-r { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+:focus-visible { outline: 2px solid #17B6D3; outline-offset: 2px; }
+@media (max-width: 999px) { .fl-left { width: 100%; align-self: stretch; } .bz-top { flex-wrap: wrap; } }
+</style>
+</head><body>
+<header class="bz-top">
+  <div class="bz-brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#00A8C6"/><g transform="translate(4.120 26.560) scale(0.52800)"><path d="M1.772 0.000L10.188 0.000A1.200 1.200 0 0 0 11.302 -0.754L20.022 -22.554A1.200 1.200 0 0 0 18.908 -24.200L10.492 -24.200A1.200 1.200 0 0 0 9.378 -23.446L0.658 -1.646A1.200 1.200 0 0 0 1.772 0.000Z" fill="#00181C"/><path d="M19.772 0.000L28.188 0.000A1.200 1.200 0 0 0 29.302 -0.754L44.342 -38.354A1.200 1.200 0 0 0 43.228 -40.000L34.812 -40.000A1.200 1.200 0 0 0 33.698 -39.246L18.658 -1.646A1.200 1.200 0 0 0 19.772 0.000Z" fill="#00181C"/></g></svg><span><span data-t="brand"></span><small data-t="sub"></small></span></div>
+  <div class="bz-top-r">
+    <div class="bz-seg" id="fl-mode" role="group" aria-label="Theme"><button data-v="light" data-t="light"></button><button data-v="dark" data-t="dark"></button></div>
+    <div class="bz-seg" id="fl-lang" role="group" aria-label="Language"><button data-v="vi">Tiếng Việt</button><button data-v="en">English</button><button data-v="zh">中文</button></div>
+  </div>
+</header>
+<main class="fl-main">
+  <div class="fl-left" id="fl-left">
+    <div class="ap-fit" id="fit"><div class="ap-dev" id="dev"><div class="ap-scr" id="scr">
+      <iframe id="fr" title="NextTrade app"></iframe>
+      <div class="ap-hold" id="hold" hidden><div class="hd-bar"><button type="button" class="hd-x" id="hd-x" aria-label="Back">‹</button><b id="hd-t"></b></div>
+        <div class="hd-body"><span class="hd-k" id="hd-k"></span><p id="hd-p"></p><button type="button" class="hd-b" id="hd-b"></button></div></div>
+      <div class="ap-load" id="load"><div><i></i><span data-t="loading"></span></div></div>
+    </div></div><div class="ap-toast" id="toast" role="status" hidden></div></div>
+    <p class="fl-below" data-t="below"></p>
+  </div>
+  <aside class="bo-col" id="bo-col"></aside>
+</main>
+<div class="bz-dlg" id="bz" hidden><div class="bz-c" role="dialog" aria-modal="true" aria-labelledby="bz-t"><div class="bz-h"><b id="bz-t"></b><button type="button" class="bz-x" id="bz-x" aria-label="Close">×</button></div><div id="bz-b"></div></div></div>
+<script>// Guide text for the app walkthrough (app-flow.html): VI is the source, EN and 中文 for the PMs. Every entry is [vi, en, zh].
+// [[...]] = a screen label or a stressed word, shown bold; screen labels stay in English in every language.
+window.NT_APP = {
+  ui: {
+    brand: ['App · trải nghiệm chung', 'App · free experience', 'App · 自由体验'],
+    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the client; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
+    light: ['Sáng', 'Light', '浅色'], dark: ['Tối', 'Dark', '深色'],
+    goto: ['Đi tới màn', 'Go to a screen', '前往页面'],
+    now: ['Bạn đang xem', 'You\'re viewing', '你正在查看'],
+    free: ['Tự do khám phá', 'Explore freely', '自由探索'],
+    cases: ['Có tình huống', 'With scenarios', '有场景'],
+    who: ['Bạn đang là', 'You are', '你的身份'],
+    whoN: ['Đổi loại khách thì Home, Markets, Position và Profile đổi theo.', 'Change the client type and Home, Markets, Position and Profile change with it.', '切换客户类型后，Home、Markets、Position 和 Profile 会随之变化。'],
+    shows: ['Với khách này, màn hiện', 'For this client, the screen shows', '对此客户，页面显示'],
+    same: ['Màn này giống nhau với mọi khách đã đăng nhập.', 'This screen is the same for every logged-in client.', '所有已登录客户看到的此页面都相同。'],
+    tryH: ['Thử bấm', 'Try tapping', '试着点击'],
+    other: ['Phần của nghiệp vụ khác', 'Parts owned by other flows', '其他业务的部分'],
+    otherP: ['Nút như [[Log In]], [[Verify identity]], [[Deposit]], [[Withdrawal]] thuộc luồng riêng. Bấm vào sẽ hiện hộp giới thiệu, dẫn sang canvas nghiệp vụ và trang trải nghiệm của luồng đó.',
+      'Buttons such as [[Log In]], [[Verify identity]], [[Deposit]] and [[Withdrawal]] belong to their own flows. Tapping one shows an intro box that leads to that flow\'s business canvas and walkthrough.',
+      '[[Log In]]、[[Verify identity]]、[[Deposit]]、[[Withdrawal]] 等按钮属于各自的流程。点击后会弹出介绍框，引导你查看该流程的业务画布和体验页。'],
+    holdH: ['Màn chưa vẽ lại', 'Screens not redrawn', '未重新绘制的页面'],
+    holdP: ['Nút dẫn tới màn giữ thiết kế app hiện tại hoặc trang web trong app (Notifications, News, Economic Calendar…) sẽ mở một màn giữ chỗ có nút [[Quay lại]]. Bạn không bị kẹt ở đâu cả.', 'Buttons that lead to a screen kept from the current app or to a web page (Notifications, News, Economic Calendar…) open a placeholder with a [[Back]] button. You never get stuck.', '指向沿用现有设计的页面或 App 内网页（Notifications、News、Economic Calendar…）的按钮，会打开带 [[返回]] 按钮的占位页。你不会被卡住。'],
+    scH: ['Chọn tình huống', 'Pick a scenario', '选择场景'],
+    scN: ['Màn này tự lên tình huống đang chọn. Danh sách đổi theo loại khách (chọn ở dưới).', 'The screen starts the chosen scenario by itself. The list changes with the client type (picked below).', '此页面会自动进入所选场景。列表随客户类型变化（在下方选择）。'],
+    scFtd: ['Khách chưa nạp tiền chưa đặt lệnh được: chỉ có tình huống này. Chọn loại khách khác để xem các tình huống đặt lệnh.', 'A client who hasn\'t deposited can\'t place orders yet: this is the only scenario. Pick another client type for the order scenarios.', '未入金的客户还不能下单：只有此场景。切换其他客户类型可查看下单场景。'],
+    steps: ['Các bước', 'Steps', '步骤'],
+    of: ['Bước {a} / {b}', 'Step {a} of {b}', '第 {a} / {b} 步'],
+    scDone: ['Xong tình huống ✓', 'Scenario done ✓', '场景完成 ✓'],
+    redo: ['Làm lại tình huống', 'Restart the scenario', '重新开始场景'],
+    scTip: ['Bước tự tick khi bạn làm đúng trên điện thoại. Bấm vào một bước để tick hoặc bỏ tick.', 'A step ticks by itself when you do it on the phone. Click a step to tick or untick it.', '在手机上完成操作后，步骤会自动打勾。点击步骤可手动打勾或取消。'],
+    scV: ['Biến thể', 'Variant', '变体'],
+    loading: ['Đang mở màn…', 'Opening the screen…', '正在打开页面…'],
+    noLocal: ['Không mở được màn. Hãy mở trang qua link web (không mở file trên máy).', 'The screen can\'t open. Open this page from its web link, not as a file on your computer.', '无法打开页面。请通过网页链接打开本页，不要直接打开本地文件。'],
+    partner: ['Partner chưa có trong bản này.', 'Partner isn\'t in this walkthrough yet.', '此体验暂未包含 Partner。'],
+    oneSym: ['Trong bản thiết kế, màn chi tiết vẽ cho {s}. Bấm {s} để mở.', 'The design draws the product page for {s}. Tap {s} to open it.', '设计稿只绘制了 {s} 的详情页。请点击 {s} 打开。'],
+    below: ['Hướng dẫn ở bên dưới ↓', 'The guide is below ↓', '指引在下方 ↓'],
+    // the intro box for a button that belongs to another flow
+    bzKicker: ['Phần này thuộc luồng khác', 'This belongs to another flow', '这属于另一个流程'],
+    bzP1: ['Bạn vừa bấm [[{b}]]. Phần này thuộc luồng [[{f}]], có trang trải nghiệm riêng.', 'You tapped [[{b}]]. This is part of the [[{f}]] flow, which has its own walkthrough.', '你点击了 [[{b}]]。这属于 [[{f}]] 流程，有单独的体验页。'],
+    bzGate: ['Khách chưa đăng nhập phải đăng nhập mới vào được [[{b}]]. Phần đăng nhập thuộc luồng [[{f}]], có trang trải nghiệm riêng.', 'A guest has to log in before opening [[{b}]]. Logging in is part of the [[{f}]] flow, which has its own walkthrough.', '访客需先登录才能打开 [[{b}]]。登录属于 [[{f}]] 流程，有单独的体验页。'],
+    bzP2: ['Để hiểu đúng, hãy làm theo thứ tự:', 'To get it right, go in this order:', '为正确理解，请按顺序：'],
+    bzS1: ['Đọc canvas nghiệp vụ: toàn bộ luồng, ai làm gì, ở đâu.', 'Read the business canvas: the whole flow, who does what, and where.', '阅读业务画布：完整流程、谁在哪里做什么。'],
+    bzS2: ['Trải nghiệm luồng cụ thể trên điện thoại, từng bước.', 'Try the flow step by step on the phone.', '在手机上逐步体验具体流程。'],
+    bzNoCanvas: ['Luồng này không có canvas, trang trải nghiệm đã gồm đủ các bước.', 'This flow has no canvas; its walkthrough covers every step.', '此流程没有画布，体验页已包含全部步骤。'],
+    bzCanvas: ['Xem canvas nghiệp vụ', 'Open the business canvas', '查看业务画布'],
+    bzTry: ['Trải nghiệm luồng', 'Try the flow', '体验流程'],
+    bzStay: ['Ở lại trang này', 'Stay on this page', '留在本页'],
+    bzTab: ['Mở ở tab mới.', 'Opens in a new tab.', '在新标签页打开。'],
+    // the placeholder for a screen the new design does not draw
+    back: ['Quay lại', 'Back', '返回'],
+    hk_keep: ['Giữ thiết kế app hiện tại', 'Kept from the current app', '沿用现有 App 设计'],
+    hk_web: ['Trang web trong app', 'Web page inside the app', 'App 内网页'],
+    hp_keep: ['Màn này giữ nguyên thiết kế của app hiện tại, chỉ đổi sang màu và chữ NextTrade. Bản thiết kế mới không vẽ lại màn này.', 'This screen keeps the current app\'s design, only in NextTrade colours and font. The new design doesn\'t redraw it.', '此页面沿用现有 App 的设计，仅换成 NextTrade 的颜色和字体。新设计未重新绘制此页面。'],
+    hp_web: ['Đây là trang web mở trong app (webview). Nội dung do trang web cung cấp, bản thiết kế app không vẽ.', 'This is a web page that opens inside the app (webview). The web page supplies the content; the app design doesn\'t draw it.', '这是在 App 内打开的网页（webview）。内容由网页提供，App 设计不绘制。'],
+    switched: ['Đã chuyển sang tài khoản {a}.', 'Switched to the {a} account.', '已切换到 {a} 账户。'],
+    loggedOut: ['Đã đăng xuất. Bạn đang là khách chưa đăng nhập.', 'Logged out. You\'re now a guest.', '已退出登录。你现在是未登录访客。'],
+    noDetail: ['Lệnh này không có màn chi tiết trong bản thiết kế.', 'This trade has no details screen in the design.', '设计稿中此订单没有详情页。'],
+    tipBox: ['Chạm vào [{l}] mở hộp giải thích. Hộp này chưa vẽ cho màn này; xem mẫu ở màn Đặt lệnh (nút ? cạnh Free Margin).', 'Tapping [{l}] opens an explanation box. It isn\'t drawn for this screen; see the one on the order screen (? next to Free Margin).', '点击 [{l}] 会打开说明框。此页面未绘制该框，可参考下单页（Free Margin 旁的 ?）。'],
+    chartT: ['Công cụ biểu đồ (kiểu nến, chỉ báo, giá trên biểu đồ) nằm trong khung biểu đồ web, giữ như app hiện tại.', 'Chart tools (chart type, indicators, price on chart) live inside the web chart and stay as in the current app.', '图表工具（K 线类型、指标、图上价格）位于网页图表内，沿用现有 App。'],
+    sortT: ['Đổi cách sắp xếp. Bản thiết kế giữ nguyên thứ tự để dễ xem.', 'Changes the sort order. The design keeps the order fixed so it\'s easy to follow.', '切换排序方式。设计稿保持固定顺序，便于查看。'],
+    filtT: ['Bộ lọc thời gian và trạng thái giữ thiết kế app hiện tại (ô chọn dạng danh sách).', 'The time and status filters keep the current app\'s design (a dropdown list).', '时间和状态筛选沿用现有 App 设计（下拉列表）。']
+  },
+
+  // screens a button leads to that the new design does not draw: n = title shown on the phone, k = keep | web
+  holds: {
+    notif: { n: 'Notifications', k: 'keep' }, cs: { n: 'Customer Support', k: 'keep' },
+    signals: { n: 'Trading Signal', k: 'keep' }, sigdetail: { n: 'Signal details', k: 'keep' },
+    news: { n: 'Economic News', k: 'keep' }, newsdetail: { n: 'News details', k: 'keep' },
+    calendar: { n: 'Economic Calendar', k: 'web' }, toptrader: { n: 'Top Trader', k: 'web' },
+    loyalty: { n: 'Loyalty', k: 'web' }, partner: { n: 'Partnership', k: 'web' }, rewardinfo: { n: 'Welcome reward', k: 'web' }, bonusinfo: { n: 'Welcome Bonus', k: 'web' },
+    info: { n: 'Your Information', k: 'keep' },
+    community: { n: 'Follow Us on Social Media', k: 'keep' }, language: { n: 'Language', k: 'keep' },
+    search: { n: 'Search', k: 'keep' }, chartfull: { n: 'Full-screen chart', k: 'keep' }
+  },
+
+  // user stages, in journey order; the stage picker shows them on every screen that changes with them
+  stages: [
+    ['guest', ['Chưa đăng nhập', 'Not logged in', '未登录']],
+    ['demo', ['Chưa trade demo', 'No demo trade yet', '未做模拟交易']],
+    ['kyc', ['Chưa KYC', 'Not verified (KYC)', '未完成 KYC']],
+    ['ftd', ['Chưa nạp tiền', 'No deposit yet', '未入金']],
+    ['reward', ['Chưa trade thật', 'No real trade yet', '未做真实交易']],
+    ['demosel', ['Đang dùng Demo', 'Using Demo', '正在使用 Demo']],
+    ['real1', ['Real 1 tài khoản', 'Real, 1 account', 'Real 1 个账户']]
+  ],
+
+  flows: {
+    auth: { name: ['Đăng ký và đăng nhập', 'Sign up and log in', '注册与登录'] },
+    kyc: { name: ['Xác minh danh tính (KYC)', 'Identity verification (KYC)', '身份认证（KYC）'] },
+    dep: { name: ['Nạp tiền', 'Deposit', '入金'] },
+    wd: { name: ['Rút tiền', 'Withdrawal', '出金'] }
+  },
+
+  pages: {
+    home: {
+      name: ['Home', 'Home', 'Home'],
+      st: {
+        guest: [['Thẻ chào [[Trade gold, forex and indices]] với 3 lợi ích, nút [[Log In]] và [[Sign Up]].', 'Không có lối tắt, chuông và thanh tab.', 'Giá của tín hiệu bị làm mờ sau nút [[Sign up to view]].'],
+          ['Welcome card [[Trade gold, forex and indices]] with 3 benefits, [[Log In]] and [[Sign Up]].', 'No shortcuts, bell or tab bar.', 'Signal prices are blurred behind [[Sign up to view]].'],
+          ['欢迎卡片 [[Trade gold, forex and indices]]，3 条权益，[[Log In]] 和 [[Sign Up]]。', '没有快捷入口、通知铃和标签栏。', '信号价位被模糊处理，显示 [[Sign up to view]]。']],
+        demo: [['Thẻ [[Welcome Bonus]] (tới $350, có đếm ngược). Thanh bước đang ở [[Demo Trade]].', 'Lời nhắc [[Complete your first trade]], nút [[Make a trade]].'],
+          ['[[Welcome Bonus]] card (up to $350, with a countdown). The step bar is at [[Demo Trade]].', 'Prompt [[Complete your first trade]], button [[Make a trade]].'],
+          ['[[Welcome Bonus]] 卡片（最高 $350，带倒计时）。进度条停在 [[Demo Trade]]。', '提示 [[Complete your first trade]]，按钮 [[Make a trade]]。']],
+        kyc: [['Cùng thẻ [[Welcome Bonus]]. [[Sign Up]] và [[Demo Trade]] đã tick, đang ở [[Verify ID]].', 'Lời nhắc [[Verify your identity]], nút [[Verify identity]].'],
+          ['Same [[Welcome Bonus]] card. [[Sign Up]] and [[Demo Trade]] are ticked; it\'s at [[Verify ID]].', 'Prompt [[Verify your identity]], button [[Verify identity]].'],
+          ['同一张 [[Welcome Bonus]] 卡片。[[Sign Up]] 和 [[Demo Trade]] 已打勾，停在 [[Verify ID]]。', '提示 [[Verify your identity]]，按钮 [[Verify identity]]。']],
+        ftd: [['Cùng thẻ, thanh bước đầy tới hộp quà.', 'Lời nhắc [[Make your first deposit]] và [[Deposit from $25 to unlock up to $350]], nút [[Deposit now]].'],
+          ['Same card; the step bar is full up to the gift.', 'Prompt [[Make your first deposit]] and [[Deposit from $25 to unlock up to $350]], button [[Deposit now]].'],
+          ['同一张卡片，进度条已满至礼盒。', '提示 [[Make your first deposit]] 和 [[Deposit from $25 to unlock up to $350]]，按钮 [[Deposit now]]。']],
+        reward: [['Thẻ [[Welcome reward]] $50 kèm đếm ngược, không còn thanh bước.', 'Lời nhắc [[Trade 2 more lots to claim it.]], nút [[Trade now]] và [[Details]].'],
+          ['[[Welcome reward]] card, $50 with a countdown; no step bar.', 'Prompt [[Trade 2 more lots to claim it.]], buttons [[Trade now]] and [[Details]].'],
+          ['[[Welcome reward]] 卡片，$50 加倒计时，没有进度条。', '提示 [[Trade 2 more lots to claim it.]]，按钮 [[Trade now]] 和 [[Details]]。']],
+        demosel: [['Thẻ tài khoản [[Demo]] #9100231: Balance $10,000.00, Floating P/L +$12.30, nút [[Deposit]].', 'Dòng [[Switch to a real account]] để chuyển sang tài khoản thật.'],
+          ['[[Demo]] account card #9100231: Balance $10,000.00, Floating P/L +$12.30, [[Deposit]].', 'A [[Switch to a real account]] line to move to the real account.'],
+          ['[[Demo]] 账户卡片 #9100231：Balance $10,000.00、Floating P/L +$12.30、[[Deposit]]。', '[[Switch to a real account]] 一行，用于切换到真实账户。']],
+        real1: [['Thẻ tài khoản [[Real]] #7100231: Balance $12,360.40, Floating P/L +$24.10, nút [[Deposit]].', 'Không còn thẻ thưởng.'],
+          ['[[Real]] account card #7100231: Balance $12,360.40, Floating P/L +$24.10, [[Deposit]].', 'No bonus card any more.'],
+          ['[[Real]] 账户卡片 #7100231：Balance $12,360.40、Floating P/L +$24.10、[[Deposit]]。', '不再显示奖励卡片。']]
+      },
+      try: {
+        guest: [['[[Log In]] hoặc [[Sign Up]] trên thẻ chào: mở hộp giới thiệu luồng Đăng ký và đăng nhập.', 'Cuộn xuống xem tín hiệu, tin tức và mục học trade.'],
+          ['[[Log In]] or [[Sign Up]] on the welcome card: opens the intro box for Sign up and log in.', 'Scroll down for signals, news and the learning section.'],
+          ['欢迎卡片上的 [[Log In]] 或 [[Sign Up]]：弹出注册与登录流程的介绍框。', '向下滚动查看信号、新闻和交易学习栏目。']],
+        all: [['Nút chính trên thẻ thưởng hoặc thẻ tài khoản ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'Số tài khoản trên thẻ tài khoản: mở sheet chọn tài khoản; chọn Demo hoặc Real để đổi tài khoản.', '[[Copy Signal]] ở mục Trading Signal: mở phiếu lệnh đã điền sẵn theo tín hiệu.', 'Ô giá [[XAUUSD]]: mở màn chi tiết mã. [[More products]]: mở Markets.', 'Thanh tab dưới cùng: [[Market]], [[Position]], [[Profile]].'],
+          ['The main button on the bonus or account card ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'The account number on the account card: opens the account sheet; pick Demo or Real to switch accounts.', '[[Copy Signal]] under Trading Signal: opens the order ticket filled in from the signal.', 'The [[XAUUSD]] price tile: opens the product page. [[More products]]: opens Markets.', 'The tab bar at the bottom: [[Market]], [[Position]], [[Profile]].'],
+          ['奖励卡片或账户卡片上的主按钮（[[Make a trade]]、[[Verify identity]]、[[Deposit now]]、[[Trade now]]、[[Deposit]]）。', '账户卡片上的账号：打开账户面板；选择 Demo 或 Real 即可切换账户。', 'Trading Signal 栏目中的 [[Copy Signal]]：打开按信号预填的下单页。', '[[XAUUSD]] 报价卡：打开品种详情页。[[More products]]：打开 Markets。', '底部标签栏：[[Market]]、[[Position]]、[[Profile]]。']]
+      }
+    },
+    market: {
+      name: ['Markets', 'Markets', 'Markets'],
+      st: {
+        guest: [['Bảng giá đầy đủ, không có thanh tài khoản ở đáy.', 'Tab [[Favorite]] luôn trống, vì khách chưa có danh sách riêng.'],
+          ['The full price list, with no account bar at the bottom.', 'The [[Favorite]] tab is always empty: a guest has no list of their own.'],
+          ['完整的报价列表，底部没有账户栏。', '[[Favorite]] 标签始终为空，因为访客还没有自己的列表。']],
+        kyc: [['Thanh tài khoản [[Demo]] #9100231 ở đáy (Equity, Profit).', 'Khách chưa có tài khoản thật nên app dùng tài khoản Demo.'],
+          ['The [[Demo]] account bar #9100231 at the bottom (Equity, Profit).', 'The client has no real account yet, so the app uses the Demo account.'],
+          ['底部显示 [[Demo]] 账户栏 #9100231（Equity、Profit）。', '客户还没有真实账户，所以 App 使用 Demo 账户。']],
+        demo: [['Thanh tài khoản [[Demo]] #9100231 ở đáy, vì khách đang chọn tài khoản Demo.'],
+          ['The [[Demo]] account bar #9100231 at the bottom, because the client picked the Demo account.'],
+          ['底部显示 [[Demo]] 账户栏 #9100231，因为客户当前选择了 Demo 账户。']],
+        real: [['Thanh tài khoản [[Real]] #7100231 ở đáy (Equity, Profit).'],
+          ['The [[Real]] account bar #7100231 at the bottom (Equity, Profit).'],
+          ['底部显示 [[Real]] 账户栏 #7100231（Equity、Profit）。']]
+      },
+      try: {
+        guest: [['Bấm dòng [[XAUUSD]]: mở màn chi tiết mã.', 'Đổi tab [[Hot]], [[Metal]], [[Forex]]…'],
+          ['Tap the [[XAUUSD]] row: the product page opens.', 'Switch tabs: [[Hot]], [[Metal]], [[Forex]]…'],
+          ['点击 [[XAUUSD]] 一行：打开品种详情页。', '切换标签：[[Hot]]、[[Metal]]、[[Forex]]…']],
+        all: [['Bấm dòng [[XAUUSD]]: mở màn chi tiết mã.', 'Giữ một dòng: menu thêm hoặc bỏ khỏi [[Favorite]].', 'Bấm số tài khoản ở đáy: mở sheet tài khoản (Equity, Margin, lối tắt).'],
+          ['Tap the [[XAUUSD]] row: the product page opens.', 'Hold a row: the menu to add it to or remove it from [[Favorite]].', 'Tap the account number at the bottom: the account sheet opens (Equity, Margin, shortcuts).'],
+          ['点击 [[XAUUSD]] 一行：打开品种详情页。', '长按一行：弹出加入或移出 [[Favorite]] 的菜单。', '点击底部账号：打开账户面板（Equity、Margin、快捷入口）。']]
+      }
+    },
+    symbol: {
+      name: ['Chi tiết mã', 'Product details', '品种详情'],
+      st: {
+        guest: [['Nút [[Sell]] và [[Buy]] vẫn hiện giá.', 'Dưới hai nút là dòng [[Please Sign Up or Login to trade]] thay cho thanh tài khoản.'],
+          ['[[Sell]] and [[Buy]] still show prices.', 'Under them, [[Please Sign Up or Login to trade]] replaces the account bar.'],
+          ['[[Sell]] 和 [[Buy]] 仍显示价格。', '下方显示 [[Please Sign Up or Login to trade]]，取代账户栏。']],
+        kyc: [['Dưới [[Sell]] / [[Buy]] là thanh tài khoản [[Demo]] #9100231.'], ['The [[Demo]] account bar #9100231 sits under [[Sell]] / [[Buy]].'], ['[[Sell]] / [[Buy]] 下方是 [[Demo]] 账户栏 #9100231。']],
+        demo: [['Dưới [[Sell]] / [[Buy]] là thanh tài khoản [[Demo]] #9100231.'], ['The [[Demo]] account bar #9100231 sits under [[Sell]] / [[Buy]].'], ['[[Sell]] / [[Buy]] 下方是 [[Demo]] 账户栏 #9100231。']],
+        real: [['Dưới [[Sell]] / [[Buy]] là thanh tài khoản [[Real]] #7100231.'], ['The [[Real]] account bar #7100231 sits under [[Sell]] / [[Buy]].'], ['[[Sell]] / [[Buy]] 下方是 [[Real]] 账户栏 #7100231。']]
+      },
+      try: {
+        guest: [['[[Sell]], [[Buy]] hoặc dòng [[Please Sign Up or Login to trade]]: mở hộp giới thiệu luồng Đăng ký và đăng nhập.', 'Các tab [[Chart]], [[News]], [[Signals]].'],
+          ['[[Sell]], [[Buy]] or [[Please Sign Up or Login to trade]]: opens the intro box for Sign up and log in.', 'The [[Chart]], [[News]] and [[Signals]] tabs.'],
+          ['[[Sell]]、[[Buy]] 或 [[Please Sign Up or Login to trade]]：弹出注册与登录流程的介绍框。', '[[Chart]]、[[News]]、[[Signals]] 标签。']],
+        all: [['[[Buy]] hoặc [[Sell]]: mở màn Đặt lệnh.', 'Các tab [[Chart]], [[News]], [[Signals]], [[Position]], [[Order]].', 'Ngôi sao góc trên: thêm vào [[Favorite]].'],
+          ['[[Buy]] or [[Sell]]: the order screen opens.', 'The [[Chart]], [[News]], [[Signals]], [[Position]] and [[Order]] tabs.', 'The star at the top: add to [[Favorite]].'],
+          ['[[Buy]] 或 [[Sell]]：打开下单页。', '[[Chart]]、[[News]]、[[Signals]]、[[Position]]、[[Order]] 标签。', '右上角星标：加入 [[Favorite]]。']]
+      }
+    },
+    order: {
+      name: ['Đặt lệnh', 'Place an order', '下单'],
+      st: {
+        kyc: [['Lệnh đặt trên tài khoản [[Demo]] #9100231 (khách chưa có tài khoản thật).'], ['Orders go to the [[Demo]] account #9100231 (the client has no real account yet).'], ['订单下在 [[Demo]] 账户 #9100231（客户还没有真实账户）。']],
+        demo: [['Lệnh đặt trên tài khoản [[Demo]] #9100231.'], ['Orders go to the [[Demo]] account #9100231.'], ['订单下在 [[Demo]] 账户 #9100231。']],
+        real: [['Lệnh đặt trên tài khoản [[Real]] #7100231.'], ['Orders go to the [[Real]] account #7100231.'], ['订单下在 [[Real]] 账户 #7100231。']]
+      },
+      try: {
+        all: [['Đổi số lot bằng nút [[−]] [[+]] hoặc chip lot.', 'Mở [[Take Profit]] / [[Stop Loss]] rồi kéo thanh [[Near]] / [[Mid]] / [[Far]].', 'Bấm [[?]] cạnh [[Free Margin]] để xem giải thích.'],
+          ['Change the lot with [[−]] [[+]] or a lot chip.', 'Open [[Take Profit]] / [[Stop Loss]] and drag the [[Near]] / [[Mid]] / [[Far]] slider.', 'Tap [[?]] next to [[Free Margin]] for an explanation.'],
+          ['用 [[−]] [[+]] 或手数标签调整手数。', '打开 [[Take Profit]] / [[Stop Loss]]，拖动 [[Near]] / [[Mid]] / [[Far]] 滑杆。', '点击 [[Free Margin]] 旁的 [[?]] 查看说明。']]
+      }
+    },
+    position: {
+      name: ['Position', 'Position', 'Position'],
+      st: {
+        guest: [['Khách chưa đăng nhập không vào được Position. Bấm tab [[Position]] sẽ hiện hộp mời sang luồng Đăng ký và đăng nhập.'],
+          ['A guest can\'t open Position. Tapping the [[Position]] tab shows the intro box for Sign up and log in.'],
+          ['未登录的访客无法进入 Position。点击 [[Position]] 标签会弹出注册与登录流程的介绍框。']],
+        kyc: [['Thẻ tài khoản [[Demo]] #9100231, 3 lối tắt.', 'Thêm thẻ [[You don\'t have a real account]] với nút [[Open Account]].'],
+          ['[[Demo]] account card #9100231 with 3 shortcuts.', 'Plus the [[You don\'t have a real account]] card with [[Open Account]].'],
+          ['[[Demo]] 账户卡片 #9100231，3 个快捷入口。', '另有 [[You don\'t have a real account]] 卡片和 [[Open Account]] 按钮。']],
+        demo: [['Thẻ tài khoản [[Demo]] #9100231 (Equity, Profit, Margin, Free Margin, Margin Level), 3 lối tắt, rồi danh sách lệnh.'],
+          ['[[Demo]] account card #9100231 (Equity, Profit, Margin, Free Margin, Margin Level), 3 shortcuts, then the trade list.'],
+          ['[[Demo]] 账户卡片 #9100231（Equity、Profit、Margin、Free Margin、Margin Level），3 个快捷入口，然后是订单列表。']],
+        real: [['Thẻ tài khoản [[Real]] #7100231 (Equity, Profit, Margin, Free Margin, Margin Level), 3 lối tắt, rồi danh sách lệnh.'],
+          ['[[Real]] account card #7100231 (Equity, Profit, Margin, Free Margin, Margin Level), 3 shortcuts, then the trade list.'],
+          ['[[Real]] 账户卡片 #7100231（Equity、Profit、Margin、Free Margin、Margin Level），3 个快捷入口，然后是订单列表。']]
+      },
+      try: {
+        all: [['Đổi tab [[Position]], [[Pending]], [[History]].', 'Nút chart trên một lệnh: thẻ dài ra, hiện biểu đồ của lệnh. Chạm vào thân thẻ: mở chi tiết lệnh.', 'Nút ⇆ cạnh số tài khoản: sheet chọn tài khoản. Nút Customize góc trên: đổi kiểu thẻ.'],
+          ['Switch tabs: [[Position]], [[Pending]], [[History]].', 'The chart button on a trade: the card grows to show its chart. Tap the card itself: the trade details open.', 'The ⇆ button next to the account number: the account sheet. The Customize button at the top: change the card style.'],
+          ['切换标签：[[Position]]、[[Pending]]、[[History]]。', '订单上的图表按钮：卡片展开，显示该订单的图表。点击卡片本身：打开订单详情。', '账号旁的 ⇆ 按钮：账户面板。右上角 Customize 按钮：更改卡片样式。']]
+      }
+    },
+    accsheet: { name: ['Sheet tài khoản', 'Account sheet', '账户面板'],
+      try: { all: [['Chọn một tài khoản: app chuyển sang tài khoản đó (Real hoặc Demo) rồi đóng sheet.', '[[Archived Accounts]]: danh sách tài khoản lưu trữ, nút tròn để quay lại.', 'Chạm ra ngoài sheet để đóng.'],
+        ['Pick an account: the app switches to it (Real or Demo) and closes the sheet.', '[[Archived Accounts]]: the archived list, with a round button to go back.', 'Tap outside the sheet to close it.'],
+        ['选择一个账户：App 切换到该账户（Real 或 Demo）并关闭面板。', '[[Archived Accounts]]：存档账户列表，圆形按钮返回。', '点击面板外部即可关闭。']] } },
+    delacc: { name: ['Xoá tài khoản', 'Delete account', '删除账户'],
+      try: { all: [['Còn lệnh đang mở thì không xoá được tài khoản. Bấm [[Close]] để quay lại.'], ['You can\'t delete the account while trades are open. Tap [[Close]] to go back.'], ['仍有未平仓订单时无法删除账户。点击 [[Close]] 返回。']] } },
+    newacc: { name: ['Mở tài khoản giao dịch', 'New Trading Account', '开立交易账户'],
+      try: { all: [['Chọn [[Demo Account]] hoặc [[Real Account]].', '[[Open Account]]: tài khoản thật cần xác minh danh tính, mở hộp giới thiệu luồng KYC.', 'Nút tròn góc trên để quay lại.'],
+        ['Choose [[Demo Account]] or [[Real Account]].', '[[Open Account]]: a real account needs identity verification; opens the KYC intro box.', 'The round button at the top goes back.'],
+        ['选择 [[Demo Account]] 或 [[Real Account]]。', '[[Open Account]]：真实账户需要身份认证，弹出 KYC 介绍框。', '左上角圆形按钮返回。']] } },
+    profile: {
+      name: ['Profile', 'Profile', 'Profile'],
+      st: {
+        guest: [['Thẻ [[You haven\'t logged in]] với [[Sign Up]] và [[Log In]].', 'Chỉ còn mục [[Language]] và [[Dark Mode]].'],
+          ['The [[You haven\'t logged in]] card with [[Sign Up]] and [[Log In]].', 'Only [[Language]] and [[Dark Mode]] remain.'],
+          ['[[You haven\'t logged in]] 卡片，含 [[Sign Up]] 和 [[Log In]]。', '只剩 [[Language]] 和 [[Dark Mode]]。']],
+        unver: [['Thẻ thành viên có tag [[Unverified]] màu đỏ.', 'Dưới là thẻ [[Welcome Bonus]] gọn, đang ở [[Step 3 / 4]], nút [[Verify identity]].'],
+          ['The member card has a red [[Unverified]] tag.', 'Below it, a compact [[Welcome Bonus]] card at [[Step 3 / 4]] with [[Verify identity]].'],
+          ['会员卡带红色 [[Unverified]] 标签。', '下方是精简的 [[Welcome Bonus]] 卡片，停在 [[Step 3 / 4]]，按钮 [[Verify identity]]。']],
+        ver: [['Thẻ thành viên có tag [[Verified]] màu xanh, không còn thẻ thưởng.'],
+          ['The member card has a green [[Verified]] tag; no bonus card.'],
+          ['会员卡带绿色 [[Verified]] 标签，不再显示奖励卡片。']]
+      },
+      try: {
+        guest: [['[[Sign Up]] hoặc [[Log In]]: mở hộp giới thiệu luồng Đăng ký và đăng nhập.', 'Công tắc [[Dark Mode]].'],
+          ['[[Sign Up]] or [[Log In]]: opens the intro box for Sign up and log in.', 'The [[Dark Mode]] switch.'],
+          ['[[Sign Up]] 或 [[Log In]]：弹出注册与登录流程的介绍框。', '[[Dark Mode]] 开关。']],
+        all: [['Bấm UID để sao chép.', 'Cuộn xuống [[Settings]]: mở [[Security]] ([[Delete Account]] hiện hộp chặn xoá), [[Dark Mode]].', '[[Deposit]], [[Withdrawal accounts]], [[Your Documents]], [[Change Password]]: mở hộp giới thiệu luồng tương ứng.', '[[Log Out]]: bạn thành khách chưa đăng nhập, quay về Home.'],
+          ['Tap the UID to copy it.', 'Scroll down to [[Settings]]: open [[Security]] ([[Delete Account]] shows the blocking popup), [[Dark Mode]].', '[[Deposit]], [[Withdrawal accounts]], [[Your Documents]], [[Change Password]]: open the intro box for that flow.', '[[Log Out]]: you become a guest and go back to Home.'],
+          ['点击 UID 复制。', '向下滚动到 [[Settings]]：打开 [[Security]]（[[Delete Account]] 会弹出禁止删除提示）、[[Dark Mode]]。', '[[Deposit]]、[[Withdrawal accounts]]、[[Your Documents]]、[[Change Password]]：弹出对应流程的介绍框。', '[[Log Out]]：你变为未登录访客，返回 Home。']]
+      }
+    }
+  },
+
+  // scenarios on the order and position screens: each starts by itself when the screen opens (presets on the phone),
+  // its steps tick from what happens on the phone (a: tokens the guide watches for)
+  cases: {
+    order: {
+      mkt: { n: ['Lệnh Market thành công', 'Market order succeeds', '市价单成功'],
+        sit: ['Tài khoản có tiền, chợ đang mở. Lệnh khớp ngay theo giá thị trường.', 'The account is funded and the market is open. The order fills at once at the market price.', '账户有资金，市场开放。订单按市价立即成交。'],
+        s: [
+          { t: ['Chọn [[Buy]] hoặc [[Sell]] ở đầu vé lệnh. Đổi lot bằng chip lot hoặc [[−]] [[+]] (tuỳ chọn).', 'Choose [[Buy]] or [[Sell]] at the top of the ticket. Change the lot with a lot chip or [[−]] [[+]] (optional).', '在下单页顶部选择 [[Buy]] 或 [[Sell]]。用手数标签或 [[−]] [[+]] 调整手数（可选）。'], a: ['lot'] },
+          { t: ['Bấm nút đặt lệnh ở đáy (ví dụ [[Buy · 0.01 Lots]]). Chip chờ hiện khoảng 1 giây.', 'Tap the order button at the bottom (e.g. [[Buy · 0.01 Lots]]). A loading chip shows for about 1 second.', '点击底部下单按钮（如 [[Buy · 0.01 Lots]]）。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo [[Open Market Order Successfully]] hiện ở đầu màn: chiều lệnh, lot, mã, giá khớp, SL / TP nếu có.', 'The [[Open Market Order Successfully]] message shows at the top: side, lot, symbol, fill price, and SL / TP if set.', '顶部显示 [[Open Market Order Successfully]]：方向、手数、品种、成交价，以及已设置的 SL / TP。'], a: ['ok'] }
+        ] },
+      pend: { n: ['Đặt lệnh chờ', 'Pending order', '挂单'],
+        sit: ['Lệnh chỉ khớp khi giá chạm mức bạn đặt. Loại lệnh (Buy Limit, Buy Stop…) tự đổi theo giá đặt so với giá hiện tại.', 'The order fills only when the price reaches your level. The order type (Buy Limit, Buy Stop…) follows your price versus the current price.', '只有价格到达你设定的价位才会成交。订单类型（Buy Limit、Buy Stop…）根据挂单价与现价的关系自动变化。'],
+        s: [
+          { t: ['Bấm tab [[Pending]] ở đầu vé lệnh.', 'Tap the [[Pending]] tab at the top of the ticket.', '点击下单页顶部的 [[Pending]] 标签。'], a: ['tab:Pending'] },
+          { t: ['Nhập giá đặt hoặc bấm một mốc giá gợi ý. Có thể bật [[Take Profit]] / [[Stop Loss]] và chọn hạn lệnh.', 'Type the order price or tap a suggested level. You can turn on [[Take Profit]] / [[Stop Loss]] and pick an expiry.', '输入挂单价或点击建议价位。可开启 [[Take Profit]] / [[Stop Loss]] 并选择有效期。'], a: [] },
+          { t: ['Bấm nút đặt lệnh. Chip chờ hiện khoảng 1 giây.', 'Tap the order button. A loading chip shows for about 1 second.', '点击下单按钮。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo [[Open Pending Order Successfully]]: số lệnh, mã, lot, loại lệnh, giá đặt.', 'The [[Open Pending Order Successfully]] message: order number, symbol, lot, order type, order price.', '显示 [[Open Pending Order Successfully]]：订单号、品种、手数、订单类型、挂单价。'], a: ['ok'] }
+        ] },
+      sig: { n: ['Copy tín hiệu (có Disclaimer)', 'Copy a signal (with Disclaimer)', '跟单信号（含免责声明）'],
+        sit: ['Vé lệnh đã điền sẵn theo tín hiệu: chiều lệnh, giá vào, TP, SL. Lần nào bấm đặt lệnh cũng phải đồng ý Disclaimer.', 'The ticket is filled in from the signal: side, entry, TP, SL. Every time the order button is pressed, the Disclaimer must be accepted.', '下单页已按信号预填：方向、入场价、TP、SL。每次点击下单都必须同意免责声明。'],
+        s: [
+          { t: ['Chip [[Copying Signal]] ở đầu vé lệnh. Bấm chip để xem lại thẻ tín hiệu, chạm ra ngoài để đóng.', 'The [[Copying Signal]] chip at the top of the ticket. Tap it to see the signal card again; tap outside to close.', '下单页顶部的 [[Copying Signal]] 标签。点击可再次查看信号卡片，点击外部关闭。'], a: ['menu'] },
+          { t: ['Bấm nút đặt lệnh: hộp [[Disclaimer]] hiện.', 'Tap the order button: the [[Disclaimer]] box opens.', '点击下单按钮：弹出 [[Disclaimer]] 框。'], a: ['dlg'] },
+          { t: ['Bấm [[I Accept to copy]]. Chip chờ hiện khoảng 1 giây.', 'Tap [[I Accept to copy]]. A loading chip shows for about 1 second.', '点击 [[I Accept to copy]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo [[Open Market Order Successfully]].', 'The [[Open Market Order Successfully]] message.', '显示 [[Open Market Order Successfully]]。'], a: ['ok'] }
+        ] },
+      money: { n: ['Không đủ tiền', 'Not enough money', '资金不足'],
+        sit: ['Margin cần cho lệnh lớn hơn Free Margin của tài khoản.', 'The margin the order needs is more than the account\'s Free Margin.', '订单所需保证金超过账户的 Free Margin。'],
+        s: [
+          { t: ['Bấm nút đặt lệnh. Chip chờ hiện khoảng 1 giây.', 'Tap the order button. A loading chip shows for about 1 second.', '点击下单按钮。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo lỗi [[Not enough money.]] kèm nút [[Contact CS]]. Lệnh không được mở.', 'The error [[Not enough money.]] with a [[Contact CS]] button. No order is opened.', '错误提示 [[Not enough money.]]，带 [[Contact CS]] 按钮。订单未开立。'], a: ['err'] },
+          { t: ['Giảm lot rồi bấm lại, hoặc nạp thêm tiền.', 'Lower the lot and try again, or deposit more.', '降低手数后重试，或追加入金。'], a: [] }
+        ] },
+      closed: { n: ['Chợ đóng', 'Market closed', '休市'],
+        sit: ['Đang ngoài giờ giao dịch của mã.', 'It\'s outside the symbol\'s trading hours.', '当前不在该品种的交易时间内。'],
+        s: [
+          { t: ['Bấm nút đặt lệnh. Chip chờ hiện khoảng 1 giây.', 'Tap the order button. A loading chip shows for about 1 second.', '点击下单按钮。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo lỗi [[The market is currently closed.]] / [[Please try again later]]. Vé lệnh giữ nguyên để đặt lại sau.', 'The error [[The market is currently closed.]] / [[Please try again later]]. The ticket stays as it is, to try again later.', '错误提示 [[The market is currently closed.]] / [[Please try again later]]。下单页保持不变，可稍后再下单。'], a: ['err'] }
+        ] },
+      acct: { n: ['Chưa nạp tiền / chưa có tài khoản', 'Not funded / no trading account', '未入金 / 无交易账户'],
+        sit: ['Tài khoản chưa nạp lần nào, hoặc khách không còn tài khoản giao dịch nào đang hoạt động. Bấm đặt lệnh sẽ hiện sheet hướng dẫn thay vì đặt lệnh.', 'The account was never funded, or the client has no active trading account. The order button shows a guiding sheet instead of placing the order.', '账户从未入金，或客户没有可用的交易账户。点击下单会弹出引导面板，而不是下单。'],
+        v: { unfunded: ['Tài khoản chưa nạp', 'Account not funded', '账户未入金'], none: ['Không có tài khoản giao dịch', 'No trading account', '无交易账户'] },
+        s: [
+          { t: ['Bấm nút đặt lệnh: sheet [[This account has not been funded]] (hoặc [[No trading account]]) hiện.', 'Tap the order button: the [[This account has not been funded]] sheet (or [[No trading account]]) opens.', '点击下单按钮：弹出 [[This account has not been funded]] 面板（或 [[No trading account]]）。'], a: ['sheet'] },
+          { t: ['[[Deposit Now]]: mở hộp giới thiệu luồng Nạp tiền. [[New Trading Account]]: mở màn tạo tài khoản. [[Back]]: đóng sheet.', '[[Deposit Now]]: opens the Deposit intro box. [[New Trading Account]]: opens the new account screen. [[Back]]: closes the sheet.', '[[Deposit Now]]：弹出入金流程介绍框。[[New Trading Account]]：打开开户页面。[[Back]]：关闭面板。'], a: ['biz', 'go:newacc', 'shx'] }
+        ] }
+    },
+    position: {
+      part: { n: ['Đóng một phần lệnh', 'Close part of a trade', '部分平仓'],
+        sit: ['Đóng bớt một phần lot của lệnh đang mở, phần còn lại vẫn chạy.', 'Close some of an open trade\'s lots; the rest stays open.', '平掉持仓的部分手数，其余继续持有。'],
+        s: [
+          { t: ['Ở tab [[Position]], bấm [[Close]] trên một lệnh: sheet [[Close Position]] hiện.', 'On the [[Position]] tab, tap [[Close]] on a trade: the [[Close Position]] sheet opens.', '在 [[Position]] 标签中，点击某订单的 [[Close]]：弹出 [[Close Position]] 面板。'], a: ['sh:Close Position'] },
+          { t: ['Giảm lot bằng [[−]] hoặc gõ số nhỏ hơn số lot của lệnh. Số sai sẽ hiện lỗi ngay dưới ô.', 'Lower the lot with [[−]] or type a number below the trade\'s lots. A wrong number shows an error under the field.', '用 [[−]] 减少手数，或输入小于订单手数的数字。输入错误会在输入框下方提示。'], a: [] },
+          { t: ['Bấm [[Close Out]]. Chip chờ hiện khoảng 1 giây.', 'Tap [[Close Out]]. A loading chip shows for about 1 second.', '点击 [[Close Out]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo [[Closed Position Successfully]]: lãi / lỗ của phần đã đóng, lot, giá đóng.', 'The [[Closed Position Successfully]] message: profit / loss of the closed part, lot, close price.', '显示 [[Closed Position Successfully]]：已平部分的盈亏、手数、平仓价。'], a: ['ok'] }
+        ] },
+      edit: { n: ['Sửa SL / TP', 'Edit SL / TP', '修改 SL / TP'],
+        sit: ['Đổi mức chốt lời / cắt lỗ của lệnh đang mở.', 'Change an open trade\'s take profit / stop loss.', '修改持仓的止盈 / 止损。'],
+        s: [
+          { t: ['Bấm [[Edit]] trên một lệnh: trang sửa SL / TP mở.', 'Tap [[Edit]] on a trade: the SL / TP page opens.', '点击某订单的 [[Edit]]：打开 SL / TP 修改页。'], a: ['edit'] },
+          { t: ['Bật hoặc đổi [[Take Profit]] / [[Stop Loss]]: gõ giá hoặc kéo thanh [[Near]] / [[Mid]] / [[Far]].', 'Turn on or change [[Take Profit]] / [[Stop Loss]]: type a price or drag the [[Near]] / [[Mid]] / [[Far]] slider.', '开启或修改 [[Take Profit]] / [[Stop Loss]]：输入价格或拖动 [[Near]] / [[Mid]] / [[Far]] 滑杆。'], a: [] },
+          { t: ['Bấm [[Save]]. Chip chờ hiện khoảng 1 giây.', 'Tap [[Save]]. A loading chip shows for about 1 second.', '点击 [[Save]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Trang đóng, thông báo [[Update TP / SL Successfully]] hiện trên danh sách.', 'The page closes and [[Update TP / SL Successfully]] shows over the list.', '页面关闭，列表上方显示 [[Update TP / SL Successfully]]。'], a: ['ok'] }
+        ] },
+      cancel: { n: ['Huỷ lệnh chờ', 'Cancel a pending order', '撤销挂单'],
+        sit: ['Huỷ một lệnh chờ chưa khớp.', 'Cancel a pending order that hasn\'t filled.', '撤销尚未成交的挂单。'],
+        s: [
+          { t: ['Bấm tab [[Pending]].', 'Tap the [[Pending]] tab.', '点击 [[Pending]] 标签。'], a: ['ptab:pend'] },
+          { t: ['Bấm [[Cancel]] trên một lệnh chờ: sheet [[Cancel Pending Order]] hiện.', 'Tap [[Cancel]] on a pending order: the [[Cancel Pending Order]] sheet opens.', '点击某挂单的 [[Cancel]]：弹出 [[Cancel Pending Order]] 面板。'], a: ['sh:Cancel Pending Order'] },
+          { t: ['Bấm [[Confirm]]. Chip chờ hiện khoảng 1 giây.', 'Tap [[Confirm]]. A loading chip shows for about 1 second.', '点击 [[Confirm]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo [[Pending Order Canceled]]: số lệnh, loại lệnh, mã, lot.', 'The [[Pending Order Canceled]] message: order number, type, symbol, lot.', '显示 [[Pending Order Canceled]]：订单号、类型、品种、手数。'], a: ['ok'] }
+        ] },
+      epend: { n: ['Sửa lệnh chờ', 'Edit a pending order', '修改挂单'],
+        sit: ['Đổi giá đặt, SL / TP hoặc hạn của lệnh chờ.', 'Change a pending order\'s price, SL / TP or expiry.', '修改挂单的价格、SL / TP 或有效期。'],
+        s: [
+          { t: ['Bấm tab [[Pending]].', 'Tap the [[Pending]] tab.', '点击 [[Pending]] 标签。'], a: ['ptab:pend'] },
+          { t: ['Bấm [[Edit]] trên một lệnh chờ: trang sửa mở.', 'Tap [[Edit]] on a pending order: the edit page opens.', '点击某挂单的 [[Edit]]：打开修改页。'], a: ['edit'] },
+          { t: ['Đổi giá đặt rồi bấm [[Submit]]. Chip chờ hiện khoảng 1 giây.', 'Change the price and tap [[Submit]]. A loading chip shows for about 1 second.', '修改价格后点击 [[Submit]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Trang đóng, thông báo [[Pending Order Updated]].', 'The page closes and [[Pending Order Updated]] shows.', '页面关闭，显示 [[Pending Order Updated]]。'], a: ['ok'] }
+        ] },
+      det: { n: ['Chi tiết lệnh + History', 'Trade details + History', '订单详情 + History'],
+        sit: ['Xem đủ thông tin một lệnh, rồi xem các lệnh đã đóng.', 'See everything about one trade, then the closed trades.', '查看单个订单的完整信息，再查看已平仓订单。'],
+        s: [
+          { t: ['Chạm vào thân một thẻ lệnh: trang [[Position details]] mở.', 'Tap the body of a trade card: the [[Position details]] page opens.', '点击订单卡片主体：打开 [[Position details]] 页面。'], a: ['det'] },
+          { t: ['Trên trang chi tiết: bấm dòng [[Take Profit]] / [[Stop Loss]] để sửa, hoặc [[Close]]. Bấm nút quay lại để về danh sách.', 'On the details page: tap the [[Take Profit]] / [[Stop Loss]] row to edit it, or [[Close]]. Tap back to return to the list.', '在详情页：点击 [[Take Profit]] / [[Stop Loss]] 一行可修改，或点击 [[Close]]。点击返回回到列表。'], a: ['list'] },
+          { t: ['Bấm tab [[History]]: các lệnh đã đóng, có bộ lọc [[Time range]] và [[Status]].', 'Tap the [[History]] tab: the closed trades, with [[Time range]] and [[Status]] filters.', '点击 [[History]] 标签：已平仓订单，带 [[Time range]] 和 [[Status]] 筛选。'], a: ['ptab:hist'] }
+        ] },
+      closed: { n: ['Đóng lệnh khi chợ đóng', 'Close while the market is closed', '休市时平仓'],
+        sit: ['Đang ngoài giờ giao dịch: lệnh không đóng được.', 'Outside trading hours: the trade can\'t be closed.', '非交易时间：无法平仓。'],
+        s: [
+          { t: ['Bấm [[Close]] trên một lệnh: sheet [[Close Position]] hiện.', 'Tap [[Close]] on a trade: the [[Close Position]] sheet opens.', '点击某订单的 [[Close]]：弹出 [[Close Position]] 面板。'], a: ['sh:Close Position'] },
+          { t: ['Bấm [[Close Out]]. Chip chờ hiện khoảng 1 giây.', 'Tap [[Close Out]]. A loading chip shows for about 1 second.', '点击 [[Close Out]]。加载标签显示约 1 秒。'], a: ['ld'] },
+          { t: ['Thông báo lỗi [[The market is currently closed.]] / [[Please try again later]]. Lệnh vẫn còn trong danh sách.', 'The error [[The market is currently closed.]] / [[Please try again later]]. The trade stays in the list.', '错误提示 [[The market is currently closed.]] / [[Please try again later]]。订单仍在列表中。'], a: ['err'] }
+        ] },
+      lock: { n: ['Tài khoản bị khoá thao tác', 'Account locked for trading', '账户禁止操作'],
+        sit: ['Tài khoản bị khoá: xem được lệnh nhưng không đóng, sửa hay huỷ được.', 'The account is locked: trades can be viewed but not closed, edited or cancelled.', '账户被锁定：可以查看订单，但不能平仓、修改或撤单。'],
+        s: [
+          { t: ['Bấm [[Close]] trên một lệnh: sheet hiện cảnh báo [[Close Position is disabled for this account.]] kèm [[Contact CS]], không có nút đóng lệnh.', 'Tap [[Close]] on a trade: the sheet shows the warning [[Close Position is disabled for this account.]] with [[Contact CS]], and no close button.', '点击某订单的 [[Close]]：面板显示警告 [[Close Position is disabled for this account.]] 和 [[Contact CS]]，没有平仓按钮。'], a: ['warn'] },
+          { t: ['Bấm [[Back]] để đóng sheet. Sửa lệnh và huỷ lệnh chờ cũng bị khoá như vậy.', 'Tap [[Back]] to close the sheet. Editing and cancelling pending orders are locked the same way.', '点击 [[Back]] 关闭面板。修改订单和撤销挂单同样被锁定。'], a: ['shx'] }
+        ] }
+    }
+  }
+
+};
+</script>
+<script>/* NextTrade app walkthrough (app-flow.html): explore Home, Markets, Product details, Order, Position and Profile freely.
+   The phone loads each approved screen page in an iframe (same pages as prototype.html), shows only its phone and drives
+   it through the page's own review buttons, so every state is the approved one. The guide on the right follows the screen
+   on the phone: the client type picker where the screen changes with it, what this client sees, what to try.
+   Buttons that belong to another flow (log in, KYC, deposit, withdrawal) open an intro box that leads to that flow's
+   business canvas and walkthrough instead of opening it. Nothing is stored; the address keeps screen, client and language. */
+(() => {
+  const D = window.NT_APP, LANGS = ['vi', 'en', 'zh'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const md = s => esc(s).replace(/\[\[(.+?)\]\]/g, '<b>$1</b>');
+  const h0 = new URLSearchParams(location.hash.slice(1));
+  const nl = (navigator.language || '').toLowerCase();
+  const G = {
+    lang: LANGS.includes(h0.get('l')) ? h0.get('l') : nl.startsWith('zh') ? 'zh' : nl.startsWith('vi') ? 'vi' : 'en',
+    mode: h0.get('m') === 'dark' ? 'dark' : 'light',
+    stage: D.stages.some(s => s[0] === h0.get('s')) ? h0.get('s') : 'real1'
+  };
+  const L = () => LANGS.indexOf(G.lang), x = a => a ? a[L()] : '', t = k => x(D.ui[k]);
+  const fill = (s, o) => { for (const k in o) s = s.split('{' + k + '}').join(o[k]); return s; };
+
+  // ---------- the screens: file, phone selector, the page's own review groups for mode / mockup language / client
+  const MK = { guest: 'guest', demo: 'kyc', kyc: 'kyc', ftd: 'real', reward: 'real', real1: 'real', demosel: 'demo' };
+  const PF = { guest: 'guest', demo: 'unver', kyc: 'unver', ftd: 'ver', reward: 'ver', real1: 'ver', demosel: 'ver' };
+  const MKT = { frame: '#scr', mode: 'modes', stage: ['states', MK] };
+  const PAGES = {
+    home: { file: 'home.html', frame: '#scr', mode: 'modes', lang: 'langs', stage: ['states', null] },
+    market: { file: 'market.html', ...MKT },
+    symbol: { file: 'symbol.html', ...MKT },
+    order: { file: 'order.html', ...MKT, cases: true, login: true },
+    position: { file: 'position.html', ...MKT, cases: true, login: true },
+    profile: { file: 'profile.html', frame: '#scr', mode: 'pf-mode', lang: 'pf-lang', stage: ['pf-st', PF] },
+    // screens opened from a button, with a way back (the stack): not in the "Go to a screen" list
+    accsheet: { file: 'popups.html', frame: '#scr', mode: 'modes', lang: 'langs', stage: ['states', null], sub: true,
+      pick: () => ['pp-st', ['demo', 'kyc'].includes(G.stage) ? 'acc0' : 'acc'] },
+    delacc: { file: 'popups.html', frame: '#scr', mode: 'modes', lang: 'langs', stage: ['states', null], sub: true, pick: () => ['pp-st', 'dl'] },
+    newacc: { file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: 'mds', lang: 'lgs', sub: true }
+  };
+  const ORDER = ['home', 'market', 'symbol', 'order', 'position', 'profile'];
+  const MARKET_BUILD = ['market.html', 'symbol.html', 'order.html', 'position.html'];
+  const TAB = ['home', 'market', 'position', null, 'profile'];
+  let cur = ORDER.includes(h0.get('p')) ? h0.get('p') : 'home';
+  const STACK = [];   // where Back returns to from a sub screen or a placeholder
+  if (G.stage === 'guest' && PAGES[cur].login) cur = 'home';
+  let file = null, doc = null, sync = 0, side = '';   // side: the ticket's Buy / Sell, kept when the order page loads
+  const fr = $('fr'), load = $('load');
+  const stKey = id => { const s = PAGES[id].stage; return s && s[1] ? s[1][G.stage] : G.stage; };
+
+  // ---------- other flows: where the intro box leads (relative links stay on the same site as this page)
+  const BIZ = {
+    auth: { canvas: null, try: v => 'auth-flow.html?f=' + (v || 'login') + '#l=' + G.lang },
+    kyc: { canvas: () => 'flow.html#l=' + G.lang, try: () => 'kyc-business.html#l=' + G.lang },   // the site's KYC overview: the canvas itself is private
+    dep: { canvas: () => 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz#page-' + G.lang, try: () => 'pay-flow.html?f=1#l=' + G.lang },
+    wd: { canvas: () => 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9#page-' + G.lang, try: () => 'pay-flow.html?f=r1#l=' + G.lang }
+  };
+  // a tapped label (the innermost element whose whole text is the label) → [flow, variant]
+  const LABELS = [
+    [['Log In', 'Login'], 'auth', 'login'], [['Sign Up', 'Sign up to view', 'Please Sign Up or Login to trade'], 'auth', 'signup'],
+    [['Verify identity', 'Unverified', 'Rejected', 'Your Documents', 'Documents', 'Open Account'], 'kyc'],
+    [['Deposit', 'Deposit now', 'Deposit Now', 'Transaction History'], 'dep'],
+    [['Withdrawal', 'Withdrawal accounts', 'Withdraw'], 'wd']
+  ];
+  const norm = s => s.replace(/\s+/g, ' ').trim().replace(/\s*→$/, '').trim();
+  // every other tappable that the approved page leaves without an action: [screens, match, action]
+  // match: s = CSS selector (closest), t = exact text, pre = text starts with; no = selector that keeps the page's own tap
+  // action: go:<screen>[:<option group>=<value>] | sub:<screen> | hold:<placeholder> | biz:<flow>[:variant] | acc | back | logout | fp | detail | tile | tip | sort | filt
+  const ROUTES = [
+    [['home'], { s: '.hm-acc-in, .hm-tab, .hm-switch' }, 'acc'],
+    [['home'], { s: '[aria-label=Notifications]' }, 'hold:notif'],
+    [['home'], { s: '[aria-label=Support]' }, 'hold:cs'],
+    [['home'], { s: '.hm-sec-sig .b-link' }, 'hold:signals'],
+    [['home'], { s: '.hm-news .b-link' }, 'hold:news'],
+    [['home'], { t: ['Copy Signal'] }, 'go:order:sc=sig'],
+    [['home'], { s: '.hm-sinfo' }, 'hold:sigdetail'],
+    [['home'], { s: '.hm-srow', no: '.hm-srow-acts .b-btn' }, 'hold:sigdetail'],
+    [['home'], { t: ['More news'] }, 'hold:news'],
+    [['home'], { s: '.hm-nhero, .hm-nhi-i, a.hm-nmc' }, 'hold:newsdetail'],
+    [['home'], { t: ['More products'] }, 'go:market'],
+    [['home'], { s: '.hm-tile', no: '.hm-locked' }, 'tile'],
+    [['home'], { s: '.hm-bx1' }, 'hold:partner'],
+    [['home'], { s: '.hm-bx2' }, 'hold:loyalty'],
+    [['home'], { s: '.hm-gr-fine' }, 'hold:rewardinfo'],
+    [['home', 'profile'], { s: '.hm-gr', no: '.b-btn, [role=button], a, .hm-gr-fine' }, 'hold:bonusinfo'],
+    [['home'], { t: ['Make a trade', 'Trade now'] }, 'go:market'],
+    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Economic Calendar'] }, 'hold:calendar'],
+    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Top Trader'] }, 'hold:toptrader'],
+    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Loyalty', 'HOT Loyalty', 'HOTLoyalty', 'HOT'] }, 'hold:loyalty'],
+    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Customer Support', 'Help Center'] }, 'hold:cs'],
+    [['market', 'symbol', 'order', 'position'], { s: '[aria-label=Search]' }, 'hold:search'],
+    [['market', 'symbol', 'order', 'position'], { t: ['Switch'] }, 'acc'],
+    [['market', 'symbol', 'order', 'position'], { s: '.po-sw' }, 'acc'],
+    [['market', 'symbol', 'order', 'position'], { s: '.mk-help, .po-hl, .mk-sh-row' }, 'tip'],
+    [['symbol', 'order'], { s: '[aria-label="Full screen"]' }, 'hold:chartfull'],
+    [['symbol', 'order'], { s: '.sd-ib, .sd-tf, .ox-chtf, .ox-chx' }, 'chart'],
+    [['newacc'], { s: '.mo-opt' }, 'radio'],
+    [['symbol'], { s: '.sd-nrow' }, 'hold:newsdetail'],
+    [['symbol'], { s: '.sd-sinfo' }, 'hold:sigdetail'],
+    [['symbol'], { s: '.sd-scard', no: '.sd-sact' }, 'hold:sigdetail'],
+    [['position', 'symbol'], { t: ['Symbol A–Z', 'Profit'] }, 'sort'],
+    [['position'], { pre: ['Time range', 'Status'] }, 'filt'],
+    [['position', 'symbol'], { s: '.k-box.k-rim', no: 'a, button, [role=button], .b-btn, .po-rb' }, 'detail'],
+    [['profile'], { s: '.pa-card', no: '.pf-uid, .m-tag' }, 'hold:info'],
+    [['profile'], { t: ['Invite Friends'] }, 'hold:partner'],   // part of the partner programme
+    [['profile'], { pre: ['Your Information'] }, 'hold:info'],
+    [['profile'], { pre: ['Customer Support'] }, 'hold:cs'],
+    [['profile'], { pre: ['Follow Us on Social Media'] }, 'hold:community'],
+    [['profile'], { pre: ['Language'] }, 'hold:language'],
+    [['profile'], { pre: ['Fingerprint Login'], no: '.s-switch-track, .s-switch-thumb, [role=switch]' }, 'fp'],
+    [['profile'], { pre: ['Change Password'] }, 'biz:auth:forgot'],
+    [['profile'], { pre: ['Delete Account'] }, 'sub:delacc'],
+    [['profile'], { t: ['Log Out'] }, 'logout'],
+    [['profile'], { pre: ['Your Documents'] }, 'biz:kyc'],
+    [['profile'], { pre: ['Withdrawal accounts'] }, 'biz:wd'],
+    // the account sheet: rows switch the account, Archived Accounts and its Back stay in the sheet, outside closes it
+    [['accsheet'], { s: '.ar-back' }, 'pick:pp-st=acc'],
+    [['accsheet'], { pre: ['Archived Accounts'], no: '.ac-row' }, 'pick:pp-st=arch'],
+    [['accsheet'], { s: '.ac-row:not(.is-ro)' }, 'pickacc'],
+    [['accsheet', 'order'], { t: ['New Trading Account'] }, 'sub:newacc'],
+    [['order', 'position'], { s: '.o-tcs, .ox-wcs' }, 'hold:cs'],
+    [['accsheet', 'delacc'], { t: ['Close'] }, 'back'],
+    [['newacc'], { s: '.mo-back' }, 'back']
+  ];
+  // the innermost match wins: a row's own label before the group around it
+  // a label as shown (CSS may upper-case it) and as written; lower-cased for matching
+  const texts = el => [...new Set([el.innerText, el.textContent].map(v => norm(v || '').toLowerCase()))].filter(Boolean);
+  function routeOf(target) {
+    const root = doc.querySelector('[data-proto]');
+    let best = null, bd = 99;
+    ROUTES.forEach(([pg, m, a], i) => {
+      if (!pg.includes(cur)) return;
+      let n = 0;
+      for (let el = target; el && el !== root && n < 10; el = el.parentElement, n++) {
+        if (n >= bd) return;
+        if (m.no && el.matches(m.no) && !(m.s && el.matches(m.s))) return;   // the page's own control keeps its tap
+        let hit = false;
+        if (m.s) hit = el.matches(m.s);
+        else hit = texts(el).some(s => s.length <= 90 && ((m.t && m.t.some(v => v.toLowerCase() === s)) || (m.pre && m.pre.some(p => s.startsWith(p.toLowerCase())))));
+        if (hit) { best = [a, el]; bd = n; return; }
+      }
+    });
+    return best;
+  }
+  function bizOf(target) {
+    const root = doc.querySelector('[data-proto]');
+    for (let el = target, n = 0; el && el !== root && n < 8; el = el.parentElement, n++) {
+      const s = norm(el.innerText || el.textContent || ''); if (!s || s.length > 48) continue;
+      const ls = texts(el);
+      for (const [labels, f, v] of LABELS) { const hit = labels.find(l => ls.includes(l.toLowerCase())); if (hit) return [f, v, hit]; }
+      // a guest on the product page: Sell / Buy lead to log in
+      if (G.stage === 'guest' && /^(Sell|Buy) ?[\d,.]+$/.test(s)) return ['auth', 'login', s.split(' ')[0].replace(/[\d,.]+$/, '')];
+    }
+    return null;
+  }
+
+  // ---------- the intro box
+  let lastFocus = null;
+  function bizBox(f, v, label, gate) {
+    const B = BIZ[f], name = x(D.flows[f].name), canvas = B.canvas && B.canvas();
+    $('bz-t').textContent = t('bzKicker');
+    $('bz-b').innerHTML = '<p>' + md(fill(t(gate ? 'bzGate' : 'bzP1'), { b: label, f: name })) + '</p>' +
+      (canvas ? '<p>' + esc(t('bzP2')) + '</p><ol><li>' + md(t('bzS1')) + '</li><li>' + md(t('bzS2')) + '</li></ol>' : '<p>' + md(t('bzNoCanvas')) + '</p>') +
+      '<div class="bz-acts">' + (canvas ? '<a class="bz-btn" href="' + esc(canvas) + '" target="_blank" rel="noopener">' + esc(t('bzCanvas')) + ' ↗</a>' : '') +
+      '<a class="bz-btn' + (canvas ? ' is-2' : '') + '" href="' + esc(B.try(v)) + '" target="_blank" rel="noopener">' + esc(t('bzTry')) + ' ↗</a>' +
+      '<button type="button" class="bz-stay" id="bz-stay">' + esc(t('bzStay')) + '</button></div><p class="bz-n">' + esc(t('bzTab')) + '</p>';
+    lastFocus = document.activeElement; $('bz').hidden = false; $('bz-x').focus();
+  }
+  const bizClose = () => { $('bz').hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  $('bz').addEventListener('click', e => { if (e.target === $('bz') || e.target.closest('#bz-x, #bz-stay')) bizClose(); else if (e.target.closest('a.bz-btn')) setTimeout(bizClose, 0); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('bz').hidden) bizClose(); });
+
+  const toast = s => { const el = $('toast'); el.textContent = s; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); };
+  const hash = () => history.replaceState(null, '', location.pathname + location.search + '#' + new URLSearchParams({ p: PAGES[cur].sub ? (STACK[0] || 'home') : cur, s: G.stage, m: G.mode, l: G.lang }));
+
+  // ---------- driving the loaded page through its own review buttons
+  const val = b => Object.values(b.dataset)[0];
+  const press = (id, v) => {
+    const g = doc && doc.getElementById(id); if (!g || v == null) return;
+    const b = [...g.querySelectorAll('button')].find(y => val(y) === v);
+    if (b && b.getAttribute('aria-pressed') !== 'true') b.click();
+  };
+  let pend = [];   // option groups to press once the next screen is up (e.g. the order ticket opened from Copy Signal)
+  function applyGlobal() {
+    if (!doc) return;
+    const p = PAGES[cur];
+    press(p.mode, G.mode);
+    if (p.lang) press(p.lang, 'en');
+    if (p.stage) press(p.stage[0], stKey(cur));
+    if (p.pick) press(...p.pick());
+    const q = pend; pend = [];
+    if (q.length) setTimeout(() => { q.forEach(([g, v]) => press(g, v)); settle(); }, 250);
+  }
+  // show only the phone: hide the review page around it and line the screen up with it
+  function place() {
+    if (!doc) return;
+    doc.querySelectorAll('[data-proto]').forEach(e => e.removeAttribute('data-proto'));
+    const el = doc.querySelectorAll(PAGES[cur].frame)[PAGES[cur].idx || 0]; if (!el) return;
+    el.setAttribute('data-proto', '');
+    const H = Math.max(doc.documentElement.scrollHeight, 1000);
+    if (fr.offsetHeight !== H) fr.style.height = H + 'px';
+    const r = el.getBoundingClientRect(), w = fr.contentWindow;
+    fr.style.left = -(r.left + w.scrollX) + 'px'; fr.style.top = -(r.top + w.scrollY) + 'px';
+  }
+  function settle() { clearTimeout(sync); place(); sync = setTimeout(() => { place(); detect(); }, 350); }
+  // inside the market build, taps move between Markets, Product, Order and Position: the guide follows
+  function detect() {
+    if (!doc || !MARKET_BUILD.includes(file)) return;
+    const s = doc.getElementById('scr'); if (!s) return;
+    const ox = doc.getElementById('ox'), ed = s.classList.contains('is-ox') && ox && (ox.hasAttribute('data-det') || !!ox.querySelector('.ox-edok'));
+    const id = s.classList.contains('is-pos') ? 'position' : ed ? (file === 'position.html' ? 'position' : cur) : s.classList.contains('is-ox') ? 'order' : s.classList.contains('is-sd') ? 'symbol' : 'market';
+    if (id === cur) return;
+    if (id === 'order') { const c = ox && ox.querySelector('.ox-sigc'); if (c && c.getBoundingClientRect().width > 0) SEL.order = 'sig'; side = ox && ox.querySelector('.ox-go.sell') ? 'sell' : ''; }
+    // the scenarios need their own page (its review buttons): load it
+    if (SCF[id] && file !== SCF[id]) { go(id); return; }
+    cur = id; hash(); render();
+    if (SCF[id]) setTimeout(() => scStart(true), 300);
+  }
+  // ---------- the placeholder: a screen the new design does not draw (kept from the current app, a web page, a box)
+  function hold(k) {
+    const H = D.holds[k] || { n: k, k: 'keep' };
+    $('hd-t').textContent = H.n;
+    $('hd-k').textContent = t('hk_' + H.k);
+    $('hd-p').innerHTML = md(t('hp_' + H.k)) + (H.d ? '<br>' + md(x(H.d)) : '');
+    $('hd-b').textContent = t('back');
+    $('hold').dataset.mode = G.mode; $('hold').hidden = false; $('hd-x').focus();
+  }
+  const unhold = () => { $('hold').hidden = true; };
+  $('hold').addEventListener('click', e => { if (e.target.closest('#hd-x, #hd-b')) unhold(); });
+  function back() {
+    unhold();
+    const to = STACK.pop() || 'home';
+    go(to, { noPush: true });
+  }
+  function act(a, el) {
+    const [k, v, w] = a.split(':');
+    if (k === 'go') { if (w && w.startsWith('sc=')) SEL[v] = w.slice(3); else if (w) pend.push(w.split('=')); go(v); return; }
+    if (k === 'sub') { if (SC.pg === cur) feed('go:' + v); go(v, { push: true }); return; }
+    if (k === 'hold') { hold(v); return; }
+    if (k === 'biz') { bizBox(v, w, norm(el.innerText || el.textContent || '') || x(D.flows[v].name)); return; }
+    if (k === 'back') { back(); return; }
+    if (k === 'pick') { press(...v.split('=')); settle(); return; }
+    if (k === 'acc') { if (G.stage === 'guest') { bizBox('auth', 'login', norm(el.innerText || el.textContent || '') || 'Account', true); return; } go('accsheet', { push: true }); return; }
+    if (k === 'pickacc') {
+      const tag = norm((el.querySelector('.m-tag') || {}).textContent || '');
+      const was = G.stage;
+      if (tag === 'Demo' && !['demo', 'kyc'].includes(G.stage)) G.stage = 'demosel';
+      else if (tag === 'Real' && G.stage === 'demosel') G.stage = 'real1';
+      setTimeout(back, 450);
+      if (G.stage !== was) toast(fill(t('switched'), { a: tag }));
+      return;
+    }
+    if (k === 'logout') { G.stage = 'guest'; STACK.length = 0; toast(t('loggedOut')); go('home'); return; }
+    if (k === 'fp') { let r = el, sw = null; for (let n = 0; r && n < 5 && !sw; r = r.parentElement, n++) sw = r.querySelector('.s-switch-track, [role=switch]'); if (sw) sw.click(); settle(); return; }
+    if (k === 'detail') { const b = el.querySelector('[aria-label=Detail]'); if (b) { b.click(); settle(); } else toast(t('noDetail')); return; }
+    if (k === 'tile') {
+      const sym = norm((el.querySelector('.hm-tile-sym') || {}).textContent || '');
+      if (sym === 'XAUUSD') go('symbol'); else toast(fill(t('oneSym'), { s: 'XAUUSD' }));
+      return;
+    }
+    if (k === 'tip') { const lb = el.querySelector('.mk-help') || el; toast(fill(t('tipBox'), { l: norm(lb.innerText || lb.textContent || '') })); return; }
+    if (k === 'sort') { toast(t('sortT')); return; }
+    if (k === 'chart') { toast(t('chartT')); return; }
+    if (k === 'radio') { el.parentElement.querySelectorAll('.mo-radio').forEach(r => r.classList.toggle('on', r.closest('.mo-opt') === el)); return; }
+    if (k === 'filt') { toast(t('filtT')); return; }
+  }
+  // ---------- scenarios (order, position): the chosen one starts by itself when the screen opens; its steps tick from what
+  // happens on the phone (loader, toast, sheet, disclaimer, tab, edit or details page), or by a click on the step
+  const SCF = { order: 'order.html', position: 'position.html' };
+  const SEL = { order: null, position: null }, VAR = { acct: 'unfunded' };
+  const SC = { pg: null, id: null, done: new Set(), cur: 0, prev: new Set(), quiet: 0, k0: null };
+  const scList = pg => pg === 'order' ? (G.stage === 'ftd' ? ['acct'] : ['mkt', 'pend', 'sig', 'money', 'closed']) : Object.keys(D.cases.position);
+  const scId = pg => { const l = scList(pg); return l.includes(SEL[pg]) ? SEL[pg] : l[0]; };
+  const pressF = (id, v) => { const g = doc && doc.getElementById(id), b = g && [...g.querySelectorAll('button')].find(y => val(y) === v); if (b) b.click(); };
+  const firstOpen = () => { const n = D.cases[SC.pg][SC.id].s.length; for (let i = 0; i < n; i++) if (!SC.done.has(i)) return i; return n; };
+  function scStart(keep) {
+    if (!doc || !PAGES[cur].cases || file !== SCF[cur]) return;
+    const pg = cur, id = scId(pg);
+    if (!keep || SC.pg !== pg || SC.id !== id) { SC.done = new Set(); SC.cur = 0; }
+    SC.pg = pg; SC.id = id; SEL[pg] = id;
+    if (pg === 'order') {
+      press('oxopt-q', 'on'); press('oxopt-show', 'none');
+      press('oxopt-acct', id === 'acct' ? VAR.acct : 'ok');
+      press('oxopt-res', id === 'money' ? 'money' : id === 'closed' ? 'closed' : 'ok');
+      pressF('oxopt-sig', id === 'sig' ? 'copy' : 'off');   // always pressed: it opens a fresh ticket
+    } else {
+      press('edopt-q', 'on'); press('edopt-lock', id === 'lock' ? 'on' : 'off'); press('edopt-res', id === 'closed' ? 'closed' : 'ok');
+      pressF('edopt-open', 'none');
+      const tb = doc.querySelector('#po .po-tabs2 .r-cb-item[data-t=pos]'); if (tb && !tb.classList.contains('is-on')) tb.click();
+    }
+    const ts = doc.getElementById('oxtst'); if (ts) ts.innerHTML = '';
+    SC.quiet = Date.now() + 800; SC.k0 = null; render(); settle();
+  }
+  function snap() {
+    const T = new Set(), g = id => doc.getElementById(id), on = el => !!el && !el.hidden && el.getBoundingClientRect().width > 0;
+    const s = g('scr'); if (!s) return T;
+    if (on(g('oxld'))) T.add('ld');
+    const to = g('oxtst') && g('oxtst').querySelector('.o-toast:not(.is-out)'); if (to) T.add(to.classList.contains('is-err') ? 'err' : 'ok');
+    const sh = g('oxsheet');
+    if (on(sh)) { T.add('sheet'); const ti = sh.querySelector('.o-title'); if (ti) T.add('sh:' + norm(ti.textContent)); if (sh.querySelector('.ox-warn')) T.add('warn'); } else T.add('shx');
+    if (on(g('oxdlg'))) T.add('dlg');
+    if (on(g('oxsigm'))) T.add('menu');
+    const ox = g('ox');
+    if (s.classList.contains('is-ox') && ox) {
+      const tb = ox.querySelector('.ox-tabs .r-cb-item.is-on'); if (tb) T.add('tab:' + tb.dataset.x);
+      if (ox.hasAttribute('data-det')) T.add('det'); else if (ox.querySelector('.ox-edok')) T.add('edit');
+      const gb = ox.querySelector('.ox-go'), lv = ox.querySelector('.ox-v');
+      if (gb) T.k = (gb.classList.contains('sell') ? 'sell' : 'buy') + '|' + (lv ? lv.value : '');
+    } else if (s.classList.contains('is-pos')) { T.add('list'); const pt = doc.querySelector('#po .po-tabs2 .r-cb-item.is-on'); if (pt) T.add('ptab:' + pt.dataset.t); }
+    if (!$('bz').hidden) T.add('biz');
+    return T;
+  }
+  function feed(tok) {
+    const steps = D.cases[SC.pg][SC.id].s;
+    const i = steps.findIndex((st, k) => !SC.done.has(k) && k >= SC.cur && st.a.includes(tok));
+    if (i < 0) return;
+    for (let k = 0; k <= i; k++) SC.done.add(k);
+    SC.cur = firstOpen(); render();
+  }
+  setInterval(() => {
+    if (!doc || !SC.pg || cur !== SC.pg || file !== SCF[cur]) return;
+    const T = snap();
+    if (Date.now() < SC.quiet) { SC.prev = T; SC.k0 = T.k == null ? null : T.k; return; }
+    if (T.k != null) { if (SC.k0 == null) SC.k0 = T.k; else if (T.k !== SC.k0) T.add('lot'); }
+    const fresh = [...T].filter(k => !SC.prev.has(k)); SC.prev = T;
+    fresh.forEach(feed);
+  }, 250);
+
+  function hook() {
+    const st = doc.createElement('style');
+    st.textContent = 'html,body{overflow:hidden!important;scrollbar-width:none} body{visibility:hidden} [data-proto]{visibility:visible}';
+    doc.head.appendChild(st);
+    doc.addEventListener('click', e => {
+      if (!e.target.closest('[data-proto]')) return;
+      const it = e.target.closest('.r-tb-item');
+      if (it) {
+        const to = TAB[[...it.parentElement.children].indexOf(it)];
+        if (to === 'position' && G.stage === 'guest') { e.stopPropagation(); e.preventDefault(); bizBox('auth', 'login', 'Position', true); return; }
+        if (MARKET_BUILD.includes(file) && (to === 'market' || to === 'position')) { settle(); return; }
+        e.stopPropagation(); e.preventDefault();
+        if (!to) { hold('partner'); return; }
+        if (to !== cur) go(to);
+        return;
+      }
+      // a sheet or popup screen: a tap outside its card closes it
+      if ((cur === 'accsheet' && !e.target.closest('.o-sheet')) || (cur === 'delacc' && !e.target.closest('.pp-card'))) { e.stopPropagation(); e.preventDefault(); back(); return; }
+      const ro = routeOf(e.target);
+      if (ro && ro[0] === 'pickacc') { act(ro[0], ro[1]); settle(); return; }   // let the sheet tick the row, then go back
+      if (ro) { e.stopPropagation(); e.preventDefault(); act(ro[0], ro[1]); return; }
+      const bz = bizOf(e.target);
+      if (bz) { e.stopPropagation(); e.preventDefault(); bizBox(bz[0], bz[1], bz[2]); return; }
+      // the market list: only one symbol has the full product page in the design
+      const row = MARKET_BUILD.includes(file) && e.target.closest('.mk-row[data-sym]'), q = fr.contentWindow.__SDQ;
+      if (row && q && row.dataset.sym !== q.sym) toast(fill(t('oneSym'), { s: q.sym }));
+      settle();
+    }, true);
+    new (fr.contentWindow.ResizeObserver)(() => place()).observe(doc.body);
+  }
+  function go(id, o = {}) {
+    if (!PAGES[id]) return;
+    if (PAGES[id].login && G.stage === 'guest') { bizBox('auth', 'login', x(D.pages[id].name), true); return; }
+    unhold();
+    if (o.push) STACK.push(cur); else if (!o.noPush && !PAGES[id].sub) STACK.length = 0;
+    cur = id; hash(); render();
+    const p = PAGES[id];
+    if (p.file === file && doc) { applyGlobal(); settle(); if (p.cases) setTimeout(() => scStart(true), 300); return; }
+    file = p.file; doc = null; load.hidden = false;
+    fr.style.width = '1400px'; fr.style.height = '1000px';
+    fr.src = p.file + (id === 'order' && side ? '?ox=' + side : ''); side = '';
+  }
+  fr.addEventListener('load', () => {
+    try { doc = fr.contentDocument; doc.body; } catch (e) { doc = null; }
+    if (!doc) { load.innerHTML = '<div>' + esc(t('noLocal')) + '</div>'; return; }
+    hook();
+    const ready = doc.fonts ? doc.fonts.ready : Promise.resolve();
+    ready.then(() => setTimeout(() => { applyGlobal(); place(); setTimeout(() => { place(); detect(); load.hidden = true; scStart(true); }, 300); }, 150));
+  });
+
+  // ---------- the guide
+  const lines = a => (a || []).map(s => '<p class="is-li">• ' + md(s) + '</p>').join('');
+  function scBlock() {
+    const C = D.cases[cur], here = SC.pg === cur, id = here ? SC.id : scId(cur), S = C[id], N = S.s.length;
+    const done = here ? SC.done : new Set(), at = here ? SC.cur : 0, end = done.size === N;
+    return '<div class="bo-card"><h2>' + esc(t('scH')) + '</h2><div class="ap-st ap-sc">' +
+        scList(cur).map((k, i) => '<button type="button" data-sc="' + k + '" aria-pressed="' + (k === id) + '">' + (i + 1) + '. ' + esc(x(C[k].n)) + '</button>').join('') + '</div>' +
+        '<p class="ap-n">' + esc(cur === 'order' && G.stage === 'ftd' ? t('scFtd') : t('scN')) + '</p>' +
+        '<div class="ap-shows"><h3>' + esc(x(S.n)) + '</h3><p>' + md(x(S.sit)) + '</p>' +
+        (S.v ? '<div class="ap-st">' + Object.keys(S.v).map(k => '<button type="button" data-scv="' + k + '" aria-pressed="' + (VAR.acct === k) + '">' + esc(x(S.v[k])) + '</button>').join('') + '</div>' : '') + '</div></div>' +
+      '<div class="bo-steps-h"><h2>' + esc(t('steps')) + '</h2><span' + (end ? ' class="is-end"' : '') + '>' + esc(end ? t('scDone') : fill(t('of'), { a: at + 1, b: N })) + '</span></div>' +
+      '<ol class="bo-steps">' + S.s.map((st, i) => '<li data-i="' + i + '" class="fl-st ' + (done.has(i) ? 'is-done' : i === at && !end ? 'is-on' : '') + '"' + (i === at && !end ? ' aria-current="step"' : '') + '><i>' + (done.has(i) ? '✓' : i + 1) + '</i><div class="bo-blk"><p class="bo-l">' + md(x(st.t)) + '</p></div></li>').join('') + '</ol>' +
+      '<div class="bo-acts"><button type="button" class="bo-reset" id="ap-redo">' + esc(t('redo')) + '</button></div>' +
+      '<p class="bo-tip">' + esc(t('scTip')) + '</p>';
+  }
+  function render() {
+    document.documentElement.lang = G.lang === 'zh' ? 'zh-Hans' : G.lang;
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
+    document.querySelectorAll('#fl-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === G.lang)));
+    document.querySelectorAll('#fl-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === G.mode)));
+    const P = D.pages[cur], p = PAGES[cur], k = stKey(cur);
+    document.title = 'NextTrade · ' + x(P.name) + ' · ' + t('brand');
+    const st = P.st && P.st[k];
+    const tries = P.try && (G.stage === 'guest' && P.try.guest ? P.try.guest : P.try.all);
+    $('bo-col').innerHTML =
+      '<div class="ap-go"><div class="bo-now">' + esc(t('goto')) + '</div><div class="ap-go-row">' +
+        ORDER.map(id => '<button type="button" data-go="' + id + '" aria-current="' + (id === cur) + '">' + md(x(D.pages[id].name)) + '</button>').join('') + '</div></div>' +
+      '<div><div class="bo-now">' + esc(t('now')) + '</div><h1>' + md(x(P.name)) + ' <span class="ap-tag' + (p.cases ? ' is-case' : '') + '">' + esc(p.cases ? t('cases') : t('free')) + '</span></h1></div>' +
+      (p.cases ? scBlock() : '') +
+      (P.st ? '<div class="bo-card"><h2>' + esc(t('who')) + '</h2><div class="ap-st">' +
+        D.stages.map(([id, nm]) => '<button type="button" data-st="' + id + '" aria-pressed="' + (id === G.stage) + '">' + esc(x(nm)) + '</button>').join('') + '</div>' +
+        '<p class="ap-n">' + esc(t('whoN')) + '</p>' +
+        (st ? '<div class="ap-shows"><h3>' + esc(t('shows')) + '</h3>' + lines(x(st)) + '</div>' : '') + '</div>' : '') +
+      (tries ? '<div class="bo-card"><h2>' + esc(t('tryH')) + '</h2>' + lines(x(tries)) + '</div>' : '') +
+      '<div class="bo-card ap-other"><h2>' + esc(t('other')) + '</h2><p>' + md(t('otherP')) + '</p></div>' +
+      '<div class="bo-card ap-other"><h2>' + esc(t('holdH')) + '</h2><p>' + md(t('holdP')) + '</p></div>';
+  }
+  $('bo-col').addEventListener('click', e => {
+    const g = e.target.closest('[data-go]'); if (g) { go(g.dataset.go); return; }
+    const sc = e.target.closest('[data-sc]'); if (sc) { SEL[cur] = sc.dataset.sc; if (file === SCF[cur]) scStart(false); else render(); return; }
+    const sv = e.target.closest('[data-scv]'); if (sv) { VAR.acct = sv.dataset.scv; scStart(false); return; }
+    if (e.target.closest('#ap-redo')) { scStart(false); return; }
+    const li = e.target.closest('li.fl-st'); if (li && SC.pg === cur) { const i = +li.dataset.i; if (SC.done.has(i)) SC.done.delete(i); else SC.done.add(i); SC.cur = firstOpen(); render(); return; }
+    const s = e.target.closest('[data-st]');
+    if (s) {
+      G.stage = s.dataset.st; hash();
+      if (G.stage === 'guest' && PAGES[cur].login) { go('home'); return; }
+      render(); applyGlobal(); settle();
+      if (PAGES[cur].cases) setTimeout(() => scStart(false), 300);
+    }
+  });
+  $('fl-lang').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; G.lang = b.dataset.v; hash(); render(); });
+  $('fl-mode').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; G.mode = b.dataset.v; hash(); render(); applyGlobal(); settle(); });
+
+  // ---------- scaling the phone to the left pane
+  function scale() {
+    const left = $('fl-left'), fit = $('fit'), dev = $('dev');
+    const wide = innerWidth >= 1000;
+    const W = left.clientWidth - 32, H = wide ? left.clientHeight - 60 : Math.max(480, innerHeight - 120);
+    const k = Math.min(1, W / 426, H / 898);
+    fit.style.width = Math.round(426 * k) + 'px'; fit.style.height = Math.round(898 * k) + 'px';
+    dev.style.transform = 'scale(' + k + ')';
+  }
+  new ResizeObserver(scale).observe($('fl-left')); scale();
+  // Position's first-run tip would cover the page on every visit here
+  try { localStorage.setItem('nt.position.customize.hint', '1'); } catch (e) {}
+  render(); go(cur);
+})();
+</script>
+</body></html>
