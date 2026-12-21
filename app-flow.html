@@ -256,9 +256,7 @@ window.NT_APP = {
     same: ['Màn này giống nhau với mọi khách đã đăng nhập.', 'This screen is the same for every logged-in client.', '所有已登录客户看到的此页面都相同。'],
     tryH: ['Thử bấm', 'Try tapping', '试着点击'],
     other: ['Phần của nghiệp vụ khác', 'Parts owned by other flows', '其他业务的部分'],
-    otherP: ['Nút như [[Log In]], [[Verify identity]], [[Deposit]], [[Withdrawal]] thuộc luồng riêng. Bấm vào sẽ hiện hộp giới thiệu, dẫn sang canvas nghiệp vụ và trang trải nghiệm của luồng đó.',
-      'Buttons such as [[Log In]], [[Verify identity]], [[Deposit]] and [[Withdrawal]] belong to their own flows. Tapping one shows an intro box that leads to that flow\'s business canvas and walkthrough.',
-      '[[Log In]]、[[Verify identity]]、[[Deposit]]、[[Withdrawal]] 等按钮属于各自的流程。点击后会弹出介绍框，引导你查看该流程的业务画布和体验页。'],
+    otherP: ['Nút như [[Log In]], [[Verify identity]], [[Deposit]], [[Withdrawal]] thuộc luồng riêng. Bấm vào sẽ hiện hộp giới thiệu, dẫn sang canvas nghiệp vụ của luồng đó; từ canvas bấm từng luồng để trải nghiệm. Đăng ký và đăng nhập chưa có canvas nên dẫn thẳng sang trang trải nghiệm.', 'Buttons such as [[Log In]], [[Verify identity]], [[Deposit]] and [[Withdrawal]] belong to their own flows. Tapping one opens an intro box that leads to that flow\'s business canvas; from the canvas, tap a flow to try it. Sign up and log in has no canvas yet, so it leads straight to its walkthrough.', '[[Log In]]、[[Verify identity]]、[[Deposit]]、[[Withdrawal]] 等按钮属于各自的流程。点击会弹出介绍框，引导至该流程的业务画布；在画布中点击某个流程即可体验。注册与登录尚无画布，直接进入体验页。'],
     holdH: ['Trang web trong app', 'Web pages inside the app', 'App 内网页'],
     holdP: ['Các màn giữ thiết kế app hiện tại (Trading Signal, Economic News, Notification, Search…) đã dựng lại để bấm thử. Nút dẫn tới trang web trong app (Economic Calendar, Top Trader, Loyalty…) mở một màn giữ chỗ có nút [[Quay lại]]. Bạn không bị kẹt ở đâu cả.', 'Screens kept from the current app (Trading Signal, Economic News, Notification, Search…) are drawn so you can try them. Buttons that lead to a web page inside the app (Economic Calendar, Top Trader, Loyalty…) open a placeholder with a [[Back]] button. You never get stuck.', '沿用现有 App 设计的页面（Trading Signal、Economic News、Notification、Search…）已重新绘制，可直接试用。指向 App 内网页的按钮（Economic Calendar、Top Trader、Loyalty…）会打开带 [[返回]] 按钮的占位页。你不会被卡住。'],
     scH: ['Chọn tình huống', 'Pick a scenario', '选择场景'],
@@ -279,9 +277,7 @@ window.NT_APP = {
     bzKicker: ['Phần này thuộc luồng khác', 'This belongs to another flow', '这属于另一个流程'],
     bzP1: ['Bạn vừa bấm [[{b}]]. Phần này thuộc luồng [[{f}]], có trang trải nghiệm riêng.', 'You tapped [[{b}]]. This is part of the [[{f}]] flow, which has its own walkthrough.', '你点击了 [[{b}]]。这属于 [[{f}]] 流程，有单独的体验页。'],
     bzGate: ['Khách chưa đăng nhập phải đăng nhập mới vào được [[{b}]]. Phần đăng nhập thuộc luồng [[{f}]], có trang trải nghiệm riêng.', 'A guest has to log in before opening [[{b}]]. Logging in is part of the [[{f}]] flow, which has its own walkthrough.', '访客需先登录才能打开 [[{b}]]。登录属于 [[{f}]] 流程，有单独的体验页。'],
-    bzP2: ['Để hiểu đúng, hãy làm theo thứ tự:', 'To get it right, go in this order:', '为正确理解，请按顺序：'],
-    bzS1: ['Đọc canvas nghiệp vụ: toàn bộ luồng, ai làm gì, ở đâu.', 'Read the business canvas: the whole flow, who does what, and where.', '阅读业务画布：完整流程、谁在哪里做什么。'],
-    bzS2: ['Trải nghiệm luồng cụ thể trên điện thoại, từng bước.', 'Try the flow step by step on the phone.', '在手机上逐步体验具体流程。'],
+    bzVia: ['Mở canvas nghiệp vụ để xem toàn bộ luồng: ai làm gì, ở đâu. Trong canvas, bấm vào từng luồng để trải nghiệm trên điện thoại.', 'Open the business canvas to see the whole flow: who does what, and where. In the canvas, tap a flow to try it on the phone.', '打开业务画布，查看完整流程：谁在哪里做什么。在画布中点击某个流程，即可在手机上体验。'],
     bzNoCanvas: ['Luồng này không có canvas, trang trải nghiệm đã gồm đủ các bước.', 'This flow has no canvas; its walkthrough covers every step.', '此流程没有画布，体验页已包含全部步骤。'],
     bzCanvas: ['Xem canvas nghiệp vụ', 'Open the business canvas', '查看业务画布'],
     bzTry: ['Trải nghiệm luồng', 'Try the flow', '体验流程'],
@@ -787,9 +783,9 @@ window.NT_APP = {
     const B = BIZ[f], name = x(D.flows[f].name), canvas = B.canvas && B.canvas();
     $('bz-t').textContent = t('bzKicker');
     $('bz-b').innerHTML = '<p>' + md(fill(t(gate ? 'bzGate' : 'bzP1'), { b: label, f: name })) + '</p>' +
-      (canvas ? '<p>' + esc(t('bzP2')) + '</p><ol><li>' + md(t('bzS1')) + '</li><li>' + md(t('bzS2')) + '</li></ol>' : '<p>' + md(t('bzNoCanvas')) + '</p>') +
-      '<div class="bz-acts">' + (canvas ? '<a class="bz-btn" href="' + esc(canvas) + '" target="_blank" rel="noopener">' + esc(t('bzCanvas')) + ' ↗</a>' : '') +
-      '<a class="bz-btn' + (canvas ? ' is-2' : '') + '" href="' + esc(B.try(v)) + '" target="_blank" rel="noopener">' + esc(t('bzTry')) + ' ↗</a>' +
+      // a flow with a process canvas leads only there (its flows open the walkthroughs); without one, straight to the walkthrough
+      '<p>' + md(t(canvas ? 'bzVia' : 'bzNoCanvas')) + '</p>' +
+      '<div class="bz-acts"><a class="bz-btn" href="' + esc(canvas || B.try(v)) + '" target="_blank" rel="noopener">' + esc(t(canvas ? 'bzCanvas' : 'bzTry')) + ' ↗</a>' +
       '<button type="button" class="bz-stay" id="bz-stay">' + esc(t('bzStay')) + '</button></div><p class="bz-n">' + esc(t('bzTab')) + '</p>';
     lastFocus = document.activeElement; $('bz').hidden = false; $('bz-x').focus();
   }
