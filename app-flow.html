@@ -673,8 +673,8 @@ window.NT_APP = {
   const BIZ = {
     auth: { canvas: null, try: v => 'auth-flow.html?f=' + (v || 'login') + '#l=' + G.lang },
     kyc: { canvas: () => 'flow.html#l=' + G.lang, try: () => 'kyc-business.html#l=' + G.lang },   // the site's KYC overview: the canvas itself is private
-    dep: { canvas: () => 'https://claude.ai/artifact/LBrA2cHcjMLH3RJJyPnbGz#page-' + G.lang, try: () => 'pay-flow.html?f=1#l=' + G.lang },
-    wd: { canvas: () => 'https://claude.ai/artifact/GeQHqQzmjHTJacGaxKpxq9#page-' + G.lang, try: () => 'pay-flow.html?f=r1#l=' + G.lang }
+    dep: { canvas: () => 'pay-canvas-nap.html#l=' + G.lang, try: () => 'pay-flow.html?f=1#l=' + G.lang },
+    wd: { canvas: () => 'pay-canvas-rut.html#l=' + G.lang, try: () => 'pay-flow.html?f=r1#l=' + G.lang }
   };
   // a tapped label (the innermost element whose whole text is the label) → [flow, variant]
   const LABELS = [
