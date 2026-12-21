@@ -672,7 +672,7 @@ window.NT_APP = {
   // ---------- other flows: where the intro box leads (relative links stay on the same site as this page)
   const BIZ = {
     auth: { canvas: null, try: v => 'auth-flow.html?f=' + (v || 'login') + '#l=' + G.lang },
-    kyc: { canvas: () => 'flow.html#l=' + G.lang, try: () => 'kyc-business.html#l=' + G.lang },   // the site's KYC overview: the canvas itself is private
+    kyc: { canvas: () => 'kyc-canvas.html#l=' + G.lang, try: () => 'kyc-business.html#l=' + G.lang },   // the KYC flow diagram as a static page of the site
     dep: { canvas: () => 'pay-canvas-nap.html#l=' + G.lang, try: () => 'pay-flow.html?f=1#l=' + G.lang },
     wd: { canvas: () => 'pay-canvas-rut.html#l=' + G.lang, try: () => 'pay-flow.html?f=r1#l=' + G.lang }
   };
