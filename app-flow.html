@@ -259,8 +259,8 @@ window.NT_APP = {
     otherP: ['Nút như [[Log In]], [[Verify identity]], [[Deposit]], [[Withdrawal]] thuộc luồng riêng. Bấm vào sẽ hiện hộp giới thiệu, dẫn sang canvas nghiệp vụ và trang trải nghiệm của luồng đó.',
       'Buttons such as [[Log In]], [[Verify identity]], [[Deposit]] and [[Withdrawal]] belong to their own flows. Tapping one shows an intro box that leads to that flow\'s business canvas and walkthrough.',
       '[[Log In]]、[[Verify identity]]、[[Deposit]]、[[Withdrawal]] 等按钮属于各自的流程。点击后会弹出介绍框，引导你查看该流程的业务画布和体验页。'],
-    holdH: ['Màn chưa vẽ lại', 'Screens not redrawn', '未重新绘制的页面'],
-    holdP: ['Nút dẫn tới màn giữ thiết kế app hiện tại hoặc trang web trong app (Notifications, News, Economic Calendar…) sẽ mở một màn giữ chỗ có nút [[Quay lại]]. Bạn không bị kẹt ở đâu cả.', 'Buttons that lead to a screen kept from the current app or to a web page (Notifications, News, Economic Calendar…) open a placeholder with a [[Back]] button. You never get stuck.', '指向沿用现有设计的页面或 App 内网页（Notifications、News、Economic Calendar…）的按钮，会打开带 [[返回]] 按钮的占位页。你不会被卡住。'],
+    holdH: ['Trang web trong app', 'Web pages inside the app', 'App 内网页'],
+    holdP: ['Các màn giữ thiết kế app hiện tại (Trading Signal, Economic News, Notification, Search…) đã dựng lại để bấm thử. Nút dẫn tới trang web trong app (Economic Calendar, Top Trader, Loyalty…) mở một màn giữ chỗ có nút [[Quay lại]]. Bạn không bị kẹt ở đâu cả.', 'Screens kept from the current app (Trading Signal, Economic News, Notification, Search…) are drawn so you can try them. Buttons that lead to a web page inside the app (Economic Calendar, Top Trader, Loyalty…) open a placeholder with a [[Back]] button. You never get stuck.', '沿用现有 App 设计的页面（Trading Signal、Economic News、Notification、Search…）已重新绘制，可直接试用。指向 App 内网页的按钮（Economic Calendar、Top Trader、Loyalty…）会打开带 [[返回]] 按钮的占位页。你不会被卡住。'],
     scH: ['Chọn tình huống', 'Pick a scenario', '选择场景'],
     scN: ['Màn này tự lên tình huống đang chọn. Danh sách đổi theo loại khách (chọn ở dưới).', 'The screen starts the chosen scenario by itself. The list changes with the client type (picked below).', '此页面会自动进入所选场景。列表随客户类型变化（在下方选择）。'],
     scFtd: ['Khách chưa nạp tiền chưa đặt lệnh được: chỉ có tình huống này. Chọn loại khách khác để xem các tình huống đặt lệnh.', 'A client who hasn\'t deposited can\'t place orders yet: this is the only scenario. Pick another client type for the order scenarios.', '未入金的客户还不能下单：只有此场景。切换其他客户类型可查看下单场景。'],
@@ -304,14 +304,8 @@ window.NT_APP = {
 
   // screens a button leads to that the new design does not draw: n = title shown on the phone, k = keep | web
   holds: {
-    notif: { n: 'Notifications', k: 'keep' }, cs: { n: 'Customer Support', k: 'keep' },
-    signals: { n: 'Trading Signal', k: 'keep' }, sigdetail: { n: 'Signal details', k: 'keep' },
-    news: { n: 'Economic News', k: 'keep' }, newsdetail: { n: 'News details', k: 'keep' },
     calendar: { n: 'Economic Calendar', k: 'web' }, toptrader: { n: 'Top Trader', k: 'web' },
-    loyalty: { n: 'Loyalty', k: 'web' }, partner: { n: 'Partnership', k: 'web' }, rewardinfo: { n: 'Welcome reward', k: 'web' }, bonusinfo: { n: 'Welcome Bonus', k: 'web' },
-    info: { n: 'Your Information', k: 'keep' },
-    community: { n: 'Follow Us on Social Media', k: 'keep' }, language: { n: 'Language', k: 'keep' },
-    search: { n: 'Search', k: 'keep' }, chartfull: { n: 'Full-screen chart', k: 'keep' }
+    loyalty: { n: 'Loyalty', k: 'web' }, partner: { n: 'Partnership', k: 'web' }, rewardinfo: { n: 'Welcome reward', k: 'web' }, bonusinfo: { n: 'Welcome Bonus', k: 'web' }
   },
 
   // user stages, in journey order; the stage picker shows them on every screen that changes with them
@@ -362,9 +356,9 @@ window.NT_APP = {
         guest: [['[[Log In]] hoặc [[Sign Up]] trên thẻ chào: mở hộp giới thiệu luồng Đăng ký và đăng nhập.', 'Cuộn xuống xem tín hiệu, tin tức và mục học trade.'],
           ['[[Log In]] or [[Sign Up]] on the welcome card: opens the intro box for Sign up and log in.', 'Scroll down for signals, news and the learning section.'],
           ['欢迎卡片上的 [[Log In]] 或 [[Sign Up]]：弹出注册与登录流程的介绍框。', '向下滚动查看信号、新闻和交易学习栏目。']],
-        all: [['Nút chính trên thẻ thưởng hoặc thẻ tài khoản ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'Số tài khoản trên thẻ tài khoản: mở sheet chọn tài khoản; chọn Demo hoặc Real để đổi tài khoản.', '[[Copy Signal]] ở mục Trading Signal: mở phiếu lệnh đã điền sẵn theo tín hiệu.', 'Ô giá [[XAUUSD]]: mở màn chi tiết mã. [[More products]]: mở Markets.', 'Thanh tab dưới cùng: [[Market]], [[Position]], [[Profile]].'],
-          ['The main button on the bonus or account card ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'The account number on the account card: opens the account sheet; pick Demo or Real to switch accounts.', '[[Copy Signal]] under Trading Signal: opens the order ticket filled in from the signal.', 'The [[XAUUSD]] price tile: opens the product page. [[More products]]: opens Markets.', 'The tab bar at the bottom: [[Market]], [[Position]], [[Profile]].'],
-          ['奖励卡片或账户卡片上的主按钮（[[Make a trade]]、[[Verify identity]]、[[Deposit now]]、[[Trade now]]、[[Deposit]]）。', '账户卡片上的账号：打开账户面板；选择 Demo 或 Real 即可切换账户。', 'Trading Signal 栏目中的 [[Copy Signal]]：打开按信号预填的下单页。', '[[XAUUSD]] 报价卡：打开品种详情页。[[More products]]：打开 Markets。', '底部标签栏：[[Market]]、[[Position]]、[[Profile]]。']]
+        all: [['Nút chính trên thẻ thưởng hoặc thẻ tài khoản ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'Số tài khoản trên thẻ tài khoản: mở sheet chọn tài khoản; chọn Demo hoặc Real để đổi tài khoản.', '[[Copy Signal]] ở mục Trading Signal: mở phiếu lệnh đã điền sẵn theo tín hiệu.', 'Ô giá [[XAUUSD]]: mở màn chi tiết mã. [[More products]]: mở Markets.', 'Thanh tab dưới cùng: [[Market]], [[Position]], [[Profile]].', '[[View all]] ở Trading Signal / Economic News, chuông, nút hỗ trợ: mở màn tương ứng.'],
+          ['The main button on the bonus or account card ([[Make a trade]], [[Verify identity]], [[Deposit now]], [[Trade now]], [[Deposit]]).', 'The account number on the account card: opens the account sheet; pick Demo or Real to switch accounts.', '[[Copy Signal]] under Trading Signal: opens the order ticket filled in from the signal.', 'The [[XAUUSD]] price tile: opens the product page. [[More products]]: opens Markets.', 'The tab bar at the bottom: [[Market]], [[Position]], [[Profile]].', '[[View all]] on Trading Signal / Economic News, the bell, the support button: open those screens.'],
+          ['奖励卡片或账户卡片上的主按钮（[[Make a trade]]、[[Verify identity]]、[[Deposit now]]、[[Trade now]]、[[Deposit]]）。', '账户卡片上的账号：打开账户面板；选择 Demo 或 Real 即可切换账户。', 'Trading Signal 栏目中的 [[Copy Signal]]：打开按信号预填的下单页。', '[[XAUUSD]] 报价卡：打开品种详情页。[[More products]]：打开 Markets。', '底部标签栏：[[Market]]、[[Position]]、[[Profile]]。', 'Trading Signal / Economic News 的 [[View all]]、通知铃、客服按钮：打开对应页面。']]
       }
     },
     market: {
@@ -456,6 +450,43 @@ window.NT_APP = {
       try: { all: [['Chọn [[Demo Account]] hoặc [[Real Account]].', '[[Open Account]]: tài khoản thật cần xác minh danh tính, mở hộp giới thiệu luồng KYC.', 'Nút tròn góc trên để quay lại.'],
         ['Choose [[Demo Account]] or [[Real Account]].', '[[Open Account]]: a real account needs identity verification; opens the KYC intro box.', 'The round button at the top goes back.'],
         ['选择 [[Demo Account]] 或 [[Real Account]]。', '[[Open Account]]：真实账户需要身份认证，弹出 KYC 介绍框。', '左上角圆形按钮返回。']] } },
+    // screens kept from the current app (app-kept.html): drawn so they can be tried; Back returns where you came from
+    signals: { name: ['Trading Signal', 'Trading Signal', 'Trading Signal'],
+      try: { all: [['[[Product Filter]]: chọn một mã, danh sách lọc theo mã đó.', '[[Active]] / [[Expired]]: bật tắt từng trạng thái; tắt cả hai thì hiện [[No Signal]].', '[[Copy Signal]]: mở phiếu lệnh đã điền sẵn theo tín hiệu.', 'Nút (!) hoặc chạm vào thẻ: mở chi tiết tín hiệu.'],
+        ['[[Product Filter]]: pick a symbol and the list shows only its signals.', '[[Active]] / [[Expired]]: turn each status on or off; with both off you see [[No Signal]].', '[[Copy Signal]]: opens the order ticket filled in from the signal.', 'The (!) button or the card: opens the signal details.'],
+        ['[[Product Filter]]：选择一个品种，列表只显示该品种的信号。', '[[Active]] / [[Expired]]：分别开关状态；两个都关闭时显示 [[No Signal]]。', '[[Copy Signal]]：打开按信号预填的下单页。', '(!) 按钮或点击卡片：打开信号详情。']] } },
+    sigdetail: { name: ['Chi tiết tín hiệu', 'Signal details', '信号详情'],
+      try: { all: [['Xem nhận định [[Our Preferences]], các mức giá, biểu đồ có đường Entry / TP / SL và phân tích.', '[[Copy Signal]] (chỉ tín hiệu còn hiệu lực): mở phiếu lệnh đã điền sẵn.', 'Nút tròn góc trên để quay lại.'],
+        ['Read [[Our Preferences]], the price levels, the chart with its Entry / TP / SL lines and the analysis.', '[[Copy Signal]] (active signals only): opens the order ticket filled in.', 'The round button at the top goes back.'],
+        ['查看 [[Our Preferences]]、价位、带 Entry / TP / SL 线的图表和分析。', '[[Copy Signal]]（仅有效信号）：打开预填的下单页。', '左上角圆形按钮返回。']] } },
+    news: { name: ['Economic News', 'Economic News', 'Economic News'],
+      try: { all: [['[[Product Filter]]: chọn một mã, chỉ còn tin của mã đó.', 'Chạm một tin: mở bài đọc.'],
+        ['[[Product Filter]]: pick a symbol and only its news stays.', 'Tap a news row: the article opens.'],
+        ['[[Product Filter]]：选择一个品种，只保留该品种的新闻。', '点击一条新闻：打开文章。']] } },
+    newsdetail: { name: ['Bài tin', 'News article', '新闻文章'],
+      try: { all: [['Cuộn đọc bài. Nút tròn góc trên để quay lại.'], ['Scroll to read. The round button at the top goes back.'], ['滚动阅读。左上角圆形按钮返回。']] } },
+    notif: { name: ['Thông báo', 'Notification', '通知'],
+      try: { all: [['Tab [[Activity]] / [[Promotion]], số trên tab là thông báo chưa đọc.', 'Chạm một thông báo: chấm đỏ mất, số giảm.', 'Nút ✓ góc trên: đánh dấu đã đọc tất cả.', 'Khách chưa có tài khoản real chỉ thấy thông báo chung (không có nạp tiền, khớp lệnh).'],
+        ['The [[Activity]] / [[Promotion]] tabs; the number on a tab counts unread items.', 'Tap a notification: its red dot goes and the number drops.', 'The ✓ button at the top: marks all as read.', 'A client without a real account sees only general notices (no deposit or filled order).'],
+        ['[[Activity]] / [[Promotion]] 标签，标签上的数字是未读数量。', '点击一条通知：红点消失，数字减少。', '右上角 ✓ 按钮：全部标为已读。', '没有真实账户的客户只看到一般通知（没有入金、成交）。']] } },
+    search: { name: ['Tìm kiếm', 'Search', '搜索'],
+      try: { all: [['Gõ vào ô [[Quick Search...]] (ví dụ "usd", "gold"): danh sách lọc theo mã hoặc tên; không khớp thì hiện [[No search records]].', 'Ngôi sao: thêm hoặc bỏ khỏi danh sách yêu thích.', 'Chạm [[XAUUSD]]: mở màn chi tiết mã.'],
+        ['Type in [[Quick Search...]] (for example "usd", "gold"): the list filters by symbol or name; with no match you see [[No search records]].', 'The star: adds to or removes from Favorites.', 'Tap [[XAUUSD]]: the product page opens.'],
+        ['在 [[Quick Search...]] 中输入（例如 "usd"、"gold"）：按代码或名称筛选；无结果时显示 [[No search records]]。', '星标：加入或移出收藏。', '点击 [[XAUUSD]]：打开品种详情页。']] } },
+    cs: { name: ['Liên hệ hỗ trợ', 'Contact Support', '联系客服'],
+      try: { all: [['[[CONNECT]] ở dòng Email: app mở ứng dụng email với thư mới gửi bộ phận hỗ trợ.', 'Ô dưới là thông tin công ty (app hiện tại còn để chữ TBC).'],
+        ['[[CONNECT]] on the Email row: the app opens the email app with a new message to support.', 'The box below holds the company details (the current app still shows TBC).'],
+        ['Email 行的 [[CONNECT]]：App 打开邮件应用，新建发给客服的邮件。', '下方是公司信息（现有 App 仍显示 TBC）。']] } },
+    info: { name: ['Thông tin của bạn', 'Your Information', '您的信息'],
+      try: { all: [['Biểu tượng sao chép ở mỗi dòng: chép giá trị.', 'Đổi loại khách sang chưa KYC: tên và các dòng giấy tờ thành "—".'],
+        ['The copy icon on each row copies the value.', 'Switch the client to not verified: the name and ID rows show "—".'],
+        ['每行的复制图标：复制该值。', '把客户类型切换为未完成 KYC：姓名和证件行显示 "—"。']] } },
+    language: { name: ['Ngôn ngữ', 'Language', '语言'],
+      try: { all: [['Chọn một ngôn ngữ: app đổi ngay, không cần xác nhận. (Trang này giữ tiếng Anh để dễ theo dõi.)'], ['Pick a language: the app switches at once, no confirm step. (This walkthrough stays in English.)'], ['选择一种语言：App 立即切换，无需确认。（本演示保持英文。）']] } },
+    community: { name: ['Cộng đồng NextTrade', 'NextTrade Community', 'NextTrade 社区'],
+      try: { all: [['Chạm một mạng xã hội: app mở trang NextTrade trên mạng đó.'], ['Tap a social network: the app opens NextTrade\'s page on it.'], ['点击一个社交平台：App 打开 NextTrade 在该平台的主页。']] } },
+    chartfull: { name: ['Biểu đồ toàn màn hình', 'Full-screen chart', '全屏图表'],
+      try: { all: [['Điện thoại xoay ngang. Đổi khung thời gian ở thanh bên.', 'Nút thu nhỏ: quay lại màn trước.'], ['The phone turns sideways. Change the timeframe on the side bar.', 'The shrink button goes back.'], ['手机横屏。在侧栏切换时间周期。', '缩小按钮：返回上一页。']] } },
     profile: {
       name: ['Profile', 'Profile', 'Profile'],
       st: {
@@ -624,6 +655,10 @@ window.NT_APP = {
     delacc: { file: 'popups.html', frame: '#scr', mode: 'modes', lang: 'langs', stage: ['states', null], sub: true, pick: () => ['pp-st', 'dl'] },
     newacc: { file: 'open-account.html', frame: '.dev .scr', idx: 3, mode: 'mds', lang: 'lgs', sub: true }
   };
+  // screens kept from the current app, drawn again on the kit (app-kept.html, one phone each, in this order)
+  ['signals', 'sigdetail', 'news', 'newsdetail', 'notif', 'search', 'cs', 'info', 'language', 'community', 'chartfull']
+    .forEach((id, idx) => { PAGES[id] = { file: 'app-kept.html', frame: '.dev .scr', idx, mode: 'mds', sub: true, kept: true }; });
+  const KEPT = Object.keys(PAGES).filter(id => PAGES[id].kept);
   const ORDER = ['home', 'market', 'symbol', 'order', 'position', 'profile'];
   const MARKET_BUILD = ['market.html', 'symbol.html', 'order.html', 'position.html'];
   const TAB = ['home', 'market', 'position', null, 'profile'];
@@ -654,15 +689,15 @@ window.NT_APP = {
   // action: go:<screen>[:<option group>=<value>] | sub:<screen> | hold:<placeholder> | biz:<flow>[:variant] | acc | back | logout | fp | detail | tile | tip | sort | filt
   const ROUTES = [
     [['home'], { s: '.hm-acc-in, .hm-tab, .hm-switch' }, 'acc'],
-    [['home'], { s: '[aria-label=Notifications]' }, 'hold:notif'],
-    [['home'], { s: '[aria-label=Support]' }, 'hold:cs'],
-    [['home'], { s: '.hm-sec-sig .b-link' }, 'hold:signals'],
-    [['home'], { s: '.hm-news .b-link' }, 'hold:news'],
+    [['home'], { s: '[aria-label=Notifications]' }, 'sub:notif'],
+    [['home'], { s: '[aria-label=Support]' }, 'sub:cs'],
+    [['home'], { s: '.hm-sec-sig .b-link' }, 'sub:signals'],
+    [['home'], { s: '.hm-news .b-link' }, 'sub:news'],
     [['home'], { t: ['Copy Signal'] }, 'go:order:sc=sig'],
-    [['home'], { s: '.hm-sinfo' }, 'hold:sigdetail'],
-    [['home'], { s: '.hm-srow', no: '.hm-srow-acts .b-btn' }, 'hold:sigdetail'],
-    [['home'], { t: ['More news'] }, 'hold:news'],
-    [['home'], { s: '.hm-nhero, .hm-nhi-i, a.hm-nmc' }, 'hold:newsdetail'],
+    [['home'], { s: '.hm-sinfo' }, 'kd:sigdetail'],
+    [['home'], { s: '.hm-srow', no: '.hm-srow-acts .b-btn' }, 'kd:sigdetail'],
+    [['home'], { t: ['More news'] }, 'sub:news'],
+    [['home'], { s: '.hm-nhero, .hm-nhi-i, a.hm-nmc' }, 'kd:newsdetail'],
     [['home'], { t: ['More products'] }, 'go:market'],
     [['home'], { s: '.hm-tile', no: '.hm-locked' }, 'tile'],
     [['home'], { s: '.hm-bx1' }, 'hold:partner'],
@@ -673,26 +708,26 @@ window.NT_APP = {
     [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Economic Calendar'] }, 'hold:calendar'],
     [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Top Trader'] }, 'hold:toptrader'],
     [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Loyalty', 'HOT Loyalty', 'HOTLoyalty', 'HOT'] }, 'hold:loyalty'],
-    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Customer Support', 'Help Center'] }, 'hold:cs'],
-    [['market', 'symbol', 'order', 'position'], { s: '[aria-label=Search]' }, 'hold:search'],
+    [['home', 'market', 'symbol', 'order', 'position', 'profile'], { t: ['Customer Support', 'Help Center'] }, 'sub:cs'],
+    [['market', 'symbol', 'order', 'position'], { s: '[aria-label=Search]' }, 'sub:search'],
     [['market', 'symbol', 'order', 'position'], { t: ['Switch'] }, 'acc'],
     [['market', 'symbol', 'order', 'position'], { s: '.po-sw' }, 'acc'],
     [['market', 'symbol', 'order', 'position'], { s: '.mk-help, .po-hl, .mk-sh-row' }, 'tip'],
-    [['symbol', 'order'], { s: '[aria-label="Full screen"]' }, 'hold:chartfull'],
+    [['symbol', 'order'], { s: '[aria-label="Full screen"]' }, 'sub:chartfull'],
     [['symbol', 'order'], { s: '.sd-ib' }, 'chart'],   // chart type / indicators / price: no handler on the page. Timeframes and close are the page's own
     [['newacc'], { s: '.mo-opt' }, 'radio'],
-    [['symbol'], { s: '.sd-nrow' }, 'hold:newsdetail'],
-    [['symbol'], { s: '.sd-sinfo' }, 'hold:sigdetail'],
-    [['symbol'], { s: '.sd-scard', no: '.sd-sact' }, 'hold:sigdetail'],
+    [['symbol'], { s: '.sd-nrow' }, 'kd:newsdetail'],
+    [['symbol'], { s: '.sd-sinfo' }, 'kd:sigdetail'],
+    [['symbol'], { s: '.sd-scard', no: '.sd-sact' }, 'kd:sigdetail'],
     [['position', 'symbol'], { t: ['Symbol A–Z', 'Profit'] }, 'sort'],
     [['position'], { pre: ['Time range', 'Status'] }, 'filt'],
     [['position', 'symbol'], { s: '.k-box.k-rim', no: 'a, button, [role=button], .b-btn, .po-rb, .po-chb, .po-cc' }, 'detail'],   // the card's own chart opens / closes in place
-    [['profile'], { s: '.pa-card', no: '.pf-uid, .m-tag' }, 'hold:info'],
+    [['profile'], { s: '.pa-card', no: '.pf-uid, .m-tag' }, 'sub:info'],
     [['profile'], { t: ['Invite Friends'] }, 'hold:partner'],   // part of the partner programme
-    [['profile'], { pre: ['Your Information'] }, 'hold:info'],
-    [['profile'], { pre: ['Customer Support'] }, 'hold:cs'],
-    [['profile'], { pre: ['Follow Us on Social Media'] }, 'hold:community'],
-    [['profile'], { pre: ['Language'] }, 'hold:language'],
+    [['profile'], { pre: ['Your Information'] }, 'sub:info'],
+    [['profile'], { pre: ['Customer Support'] }, 'sub:cs'],
+    [['profile'], { pre: ['Follow Us on Social Media'] }, 'sub:community'],
+    [['profile'], { pre: ['Language'] }, 'sub:language'],
     [['profile'], { pre: ['Fingerprint Login'], no: '.s-switch-track, .s-switch-thumb, [role=switch]' }, 'fp'],
     [['profile'], { pre: ['Change Password'] }, 'biz:auth:forgot'],
     [['profile'], { pre: ['Delete Account'] }, 'sub:delacc'],
@@ -704,9 +739,15 @@ window.NT_APP = {
     [['accsheet'], { pre: ['Archived Accounts'], no: '.ac-row' }, 'pick:pp-st=arch'],
     [['accsheet'], { s: '.ac-row:not(.is-ro)' }, 'pickacc'],
     [['accsheet', 'order'], { t: ['New Trading Account'] }, 'sub:newacc'],
-    [['order', 'position'], { s: '.o-tcs, .ox-wcs' }, 'hold:cs'],
+    [['order', 'position'], { s: '.o-tcs, .ox-wcs' }, 'sub:cs'],
     [['accsheet', 'delacc'], { t: ['Close'] }, 'back'],
-    [['newacc'], { s: '.mo-back' }, 'back']
+    [['newacc'], { s: '.mo-back' }, 'back'],
+    // the kept screens: Back, details, Copy Signal, a symbol from Search
+    [KEPT, { s: '.kp-back' }, 'back'],
+    [['signals', 'sigdetail'], { s: '.sd-scopy, .kp-copy' }, 'go:order:sc=sig'],
+    [['signals'], { s: '.sd-sinfo, .kp-feed .sd-scard', no: '.sd-scopy' }, 'kd:sigdetail'],
+    [['news'], { s: '.kp-nrow' }, 'kd:newsdetail'],
+    [['search'], { s: '.kp-srow', no: '.kp-star' }, 'symrow']
   ];
   // the innermost match wins: a row's own label before the group around it
   // a label as shown (CSS may upper-case it) and as written; lower-cased for matching
@@ -774,6 +815,8 @@ window.NT_APP = {
     if (p.lang) press(p.lang, 'en');
     if (p.stage) press(p.stage[0], stKey(cur));
     if (p.pick) press(...p.pick());
+    const K = p.kept && doc.defaultView.__kept;
+    if (K) { K.ctx({ stage: G.stage }); if (KFILL && KFILL[0] === cur) K.fill(KFILL[0], KFILL[1]); KFILL = null; }
     const q = pend; pend = [];
     if (q.length) setTimeout(() => { q.forEach(([g, v]) => press(g, v)); settle(); }, 250);
   }
@@ -802,6 +845,15 @@ window.NT_APP = {
     cur = id; hash(); render();
     if (SCF[id]) setTimeout(() => scStart(true), 300);
   }
+  // which signal or article a tapped card is: its key on the kept page, else its symbol or title
+  let KFILL = null;
+  function keyOf(el) {
+    const c = el.closest('[data-key]'); if (c) return c.dataset.key;
+    const row = el.closest('.hm-srow'); if (row) return norm((row.querySelector('.hm-srow-sym') || {}).textContent || '');
+    if (el.closest('.sd-scard, .sd-sinfo')) return 'XAUUSD';   // the product page's signals are XAUUSD's
+    const tt = el.querySelector('.sd-ntt, .hm-nhero-t, .hm-nhi-t, .hm-nm-t');
+    return norm((tt || el).textContent || '');
+  }
   // ---------- the placeholder: a screen the new design does not draw (kept from the current app, a web page, a box)
   function hold(k) {
     const H = D.holds[k] || { n: k, k: 'keep' };
@@ -823,6 +875,8 @@ window.NT_APP = {
     if (k === 'go') { if (w && w.startsWith('sc=')) SEL[v] = w.slice(3); else if (w) pend.push(w.split('=')); go(v); return; }
     if (k === 'sub') { if (SC.pg === cur) feed('go:' + v); go(v, { push: true }); return; }
     if (k === 'hold') { hold(v); return; }
+    if (k === 'kd') { KFILL = [v, keyOf(el)]; act('sub:' + v, el); return; }
+    if (k === 'symrow') { if (el.dataset.ps === 'XAUUSD') go('symbol'); else toast(fill(t('oneSym'), { s: 'XAUUSD' })); return; }
     if (k === 'biz') { bizBox(v, w, norm(el.innerText || el.textContent || '') || x(D.flows[v].name)); return; }
     if (k === 'back') { back(); return; }
     if (k === 'pick') { press(...v.split('=')); settle(); return; }
