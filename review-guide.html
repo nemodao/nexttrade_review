@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextTrade prototype review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8f9,#0b1416);
+--card:light-dark(#ffffff,#112226);
+--ink:light-dark(#0d1b1e,#e6f1f3);
+--mute:light-dark(#4b5d61,#9db2b6);
+--line:light-dark(#dde7e9,#22363a);
+--brand:light-dark(#00a8c6,#2ac4de);
+--brand-ink:light-dark(#007a90,#5fd3e8);
+--warn:light-dark(#fff4d6,#2c2410);
+--warn-ink:light-dark(#6b4a00,#f2cf7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:32px;line-height:1.1;font-weight:800;margin:0 0 10px}
+p{margin:0 0 8px}
+.intro p{color:var(--mute)}
+.note{background:var(--warn);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:12px 0 20px;font-size:14.5px}
+.note p{margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:12px}
+.n{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#00181c;font-weight:800;display:grid;place-items:center;font-size:15px}
+h2{font-size:18px;line-height:30px;margin:0 0 4px}
+section p{color:var(--mute);font-size:15px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--brand);color:var(--brand-ink);text-decoration:none;font-weight:700;font-size:14.5px}
+.links a small{font-weight:400;color:var(--mute);font-size:14px}
+.links a:hover{background:var(--brand);color:#00181c}
+.links a:hover small{color:#00313a}
+.links a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+
+<div class="intro">
+<h1>Hướng dẫn review prototype NextTrade</h1>
+<p>Tài liệu này được thiết kế để bạn review kỹ từng story mà không bị sót. Vui lòng làm theo hướng dẫn của tài liệu để có đủ trải nghiệm, không sót case.</p>
+<p>Các mục App và BO vẫn cho phép bạn bấm để tự do khám phá, nhưng chúng tôi không khuyến khích, vì bạn sẽ dễ bị lạc và có nhiều câu hỏi mà các phần trải nghiệm khác đã có sẵn câu trả lời.</p>
+</div>
+<div class="note"><p><b>Lưu ý chung:</b> Các trang cấu hình khác trong BO đang được lên kế hoạch. Các phần như Roles trong BO chỉ để tham khảo, là bản nháp dựng nhanh, không phải bản chính thức. Các trang BO còn trống sẽ được lên kế hoạch liên tục để lấp đầy.</p></div>
+
+<section id="auth">
+<div class="n">1</div>
+<div>
+<h2>Auth</h2>
+<p>Trải nghiệm prototype trên app, sau đó trên BO.</p>
+<div class="links">
+<a href="auth-flow.html" target="_blank" rel="noopener">App <small>signup, login</small> ↗</a>
+<a href="crm-demo/#/clients" target="_blank" rel="noopener">BO <small>danh sách khách hàng, lấy OTP</small> ↗</a>
+</div>
+</div>
+</section>
+
+<section id="kyc">
+<div class="n">2</div>
+<div>
+<h2>KYC</h2>
+<p>Luồng SOP từ client-side sang BO: trọn vẹn quy trình KYC, duyệt KYC và các tình huống.</p>
+<p>Đọc canvas quy trình để hiểu luồng nghiệp vụ, rồi bấm các nút trải nghiệm luồng. Xong một luồng thì quay lại quy trình để làm luồng tiếp theo, cho đến khi hết.</p>
+<div class="links">
+<a href="kyc-canvas.html#l=vi" target="_blank" rel="noopener">KYC ↗</a>
+</div>
+</div>
+</section>
+
+<section id="adjustment">
+<div class="n">3</div>
+<div>
+<h2>Adjustment</h2>
+<p>Luồng SOP từ client-side sang BO: trọn vẹn quy trình Deposit / Withdrawal / Balance Adjustment và các tình huống.</p>
+<p>Mỗi mục làm giống KYC: đọc canvas quy trình, bấm các nút trải nghiệm luồng, xong một luồng thì quay lại quy trình làm luồng tiếp theo, cho đến khi hết.</p>
+<div class="links">
+<a href="pay-canvas-nap.html" target="_blank" rel="noopener">Deposit ↗</a>
+<a href="pay-canvas-rut.html" target="_blank" rel="noopener">Withdrawal ↗</a>
+<a href="pay-canvas-adj.html" target="_blank" rel="noopener">Balance Adjustment ↗</a>
+</div>
+</div>
+</section>
+
+<section id="app">
+<div class="n">4</div>
+<div>
+<h2>App All</h2>
+<p>Trải nghiệm giao diện app: tự do khám phá, hoặc bấm các tab tình huống có sẵn trong từng trang để trải nghiệm theo hướng dẫn.</p>
+<p>Auth, KYC, Payment đã có ở các mục trên nên không trình diễn lại ở đây. Bấm vào các nút đó trong app, prototype sẽ gợi ý bạn quay về mục tương ứng.</p>
+<div class="links">
+<a href="app-flow.html#l=vi" target="_blank" rel="noopener">App All ↗</a>
+</div>
+</div>
+</section>
+
+</main>
+</body>
+</html>
