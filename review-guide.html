@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="zh-Hans" data-lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,9 +20,15 @@
 --warn-ink:light-dark(#6b4a00,#f2cf7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:860px;margin:0 auto;padding:28px 16px 40px}
-h1{font-size:32px;line-height:1.1;font-weight:800;margin:0 0 10px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Plus Jakarta Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;justify-content:flex-end;gap:6px;margin-bottom:12px}
+.top button{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.top button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#00181c}
+.top button:focus-visible,.links a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+[data-l]{display:none}
+html[data-lang=zh] [data-l=zh],html[data-lang=en] [data-l=en],html[data-lang=vi] [data-l=vi]{display:block}
+h1{font-size:32px;line-height:1.15;font-weight:800;margin:0 0 10px}
 p{margin:0 0 8px}
 .intro p{color:var(--mute)}
 .note{background:var(--warn);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:12px 0 20px;font-size:14.5px}
@@ -36,12 +42,109 @@ section p{color:var(--mute);font-size:15px}
 .links a small{font-weight:400;color:var(--mute);font-size:14px}
 .links a:hover{background:var(--brand);color:#00181c}
 .links a:hover small{color:#00313a}
-.links a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
 
+<div class="top" role="group" aria-label="Language">
+<button type="button" id="b-zh" data-set="zh">中文</button>
+<button type="button" id="b-en" data-set="en">English</button>
+<button type="button" id="b-vi" data-set="vi">Tiếng Việt</button>
+</div>
+
+<!-- 中文 -->
+<div data-l="zh" lang="zh-Hans">
+<div class="intro">
+<h1>NextTrade 原型评审指南</h1>
+<p>本文档旨在帮助您逐个 story 仔细评审，不遗漏任何内容。请按照本文档的指引操作，以获得完整体验，不遗漏任何场景。</p>
+<p>App 和 BO 中的页面仍可自由点击探索，但我们不建议这样做：您容易迷失方向，并会产生许多其他原型体验部分已经解答的问题。</p>
+</div>
+<div class="note"><p><b>总体说明：</b>BO 中的其他配置页面仍在规划中。BO 中的 Roles 等部分仅供参考，是快速搭建的草稿，并非正式版本。BO 中目前空白的页面也会持续规划并补齐。</p></div>
+
+<section><div class="n">1</div><div>
+<h2>Auth</h2>
+<p>先在 App 上体验原型，再到 BO 上体验。</p>
+<div class="links">
+<a data-h="auth-flow.html" target="_blank" rel="noopener">App <small>注册、登录</small> ↗</a>
+<a data-h="crm-demo/#/clients" target="_blank" rel="noopener">BO <small>客户列表</small> ↗</a>
+<a data-h="crm-demo/#/clients/otp" target="_blank" rel="noopener">BO <small>获取 OTP（OTP log）</small> ↗</a>
+</div></div></section>
+
+<section><div class="n">2</div><div>
+<h2>KYC</h2>
+<p>从客户端到 BO 的 SOP 流程：完整了解 KYC 流程、KYC 审核及各种场景。</p>
+<p>先阅读流程画布，理解业务流程，然后点击各流程的体验按钮。体验完一个流程后，返回流程画布继续下一个流程，直到全部完成。</p>
+<div class="links">
+<a data-h="kyc-canvas.html" target="_blank" rel="noopener">KYC ↗</a>
+</div></div></section>
+
+<section><div class="n">3</div><div>
+<h2>Adjustment</h2>
+<p>从客户端到 BO 的 SOP 流程：完整了解 Deposit / Withdrawal / Balance Adjustment 流程及各种场景。</p>
+<p>每一项的体验方式与 KYC 相同：阅读流程画布，点击各流程的体验按钮，体验完一个流程后返回画布继续下一个流程，直到全部完成。</p>
+<div class="links">
+<a data-h="pay-canvas-nap.html" target="_blank" rel="noopener">Deposit ↗</a>
+<a data-h="pay-canvas-rut.html" target="_blank" rel="noopener">Withdrawal ↗</a>
+<a data-h="pay-canvas-adj.html" target="_blank" rel="noopener">Balance Adjustment ↗</a>
+</div></div></section>
+
+<section><div class="n">4</div><div>
+<h2>App All</h2>
+<p>体验 App 界面：可以自由探索，也可以点击每个页面中预设的场景标签，按指引体验。</p>
+<p>Auth、KYC、Payment 已在上面各部分中，这里不再演示。在 App 中点击这些按钮时，原型会提示您返回对应部分。</p>
+<div class="links">
+<a data-h="app-flow.html" target="_blank" rel="noopener">App All ↗</a>
+</div></div></section>
+</div>
+
+<!-- English -->
+<div data-l="en" lang="en">
+<div class="intro">
+<h1>NextTrade prototype review guide</h1>
+<p>This document is designed to help you review every story carefully, without missing anything. Please follow its guidance to get the full experience and cover every case.</p>
+<p>The App and BO screens still let you click around and explore freely, but we don't recommend it: you may get lost, and you will have many questions that the other prototype walkthroughs already answer.</p>
+</div>
+<div class="note"><p><b>General note:</b> The other configuration pages in the BO are still being planned. Parts such as Roles that you see in the BO are for reference only: a quick draft, not the final version. Empty BO pages will be planned and filled in continuously.</p></div>
+
+<section><div class="n">1</div><div>
+<h2>Auth</h2>
+<p>Try the prototype on the app first, then on the BO.</p>
+<div class="links">
+<a data-h="auth-flow.html" target="_blank" rel="noopener">App <small>sign up, log in</small> ↗</a>
+<a data-h="crm-demo/#/clients" target="_blank" rel="noopener">BO <small>client list</small> ↗</a>
+<a data-h="crm-demo/#/clients/otp" target="_blank" rel="noopener">BO <small>get OTP (OTP log)</small> ↗</a>
+</div></div></section>
+
+<section><div class="n">2</div><div>
+<h2>KYC</h2>
+<p>The SOP flow from client side to BO: the full KYC process, KYC review and every scenario.</p>
+<p>Read the process canvas to understand the business flow, then click the buttons to try each flow. When you finish a flow, go back to the canvas and try the next one, until all are done.</p>
+<div class="links">
+<a data-h="kyc-canvas.html" target="_blank" rel="noopener">KYC ↗</a>
+</div></div></section>
+
+<section><div class="n">3</div><div>
+<h2>Adjustment</h2>
+<p>The SOP flow from client side to BO: the full Deposit / Withdrawal / Balance Adjustment process and every scenario.</p>
+<p>Each one works like KYC: read the process canvas, click the buttons to try each flow, and when you finish a flow, go back to the canvas for the next one, until all are done.</p>
+<div class="links">
+<a data-h="pay-canvas-nap.html" target="_blank" rel="noopener">Deposit ↗</a>
+<a data-h="pay-canvas-rut.html" target="_blank" rel="noopener">Withdrawal ↗</a>
+<a data-h="pay-canvas-adj.html" target="_blank" rel="noopener">Balance Adjustment ↗</a>
+</div></div></section>
+
+<section><div class="n">4</div><div>
+<h2>App All</h2>
+<p>Explore the app's interface: browse freely, or click the scenario tabs on each page to follow a guided walkthrough.</p>
+<p>Auth, KYC and Payment are covered in the sections above and are not shown again here. When you click those buttons in the app, the prototype will point you back to the matching section.</p>
+<div class="links">
+<a data-h="app-flow.html" target="_blank" rel="noopener">App All ↗</a>
+</div></div></section>
+</div>
+
+<!-- Tiếng Việt -->
+<div data-l="vi" lang="vi">
 <div class="intro">
 <h1>Hướng dẫn review prototype NextTrade</h1>
 <p>Tài liệu này được thiết kế để bạn review kỹ từng story mà không bị sót. Vui lòng làm theo hướng dẫn của tài liệu để có đủ trải nghiệm, không sót case.</p>
@@ -49,56 +152,78 @@ section p{color:var(--mute);font-size:15px}
 </div>
 <div class="note"><p><b>Lưu ý chung:</b> Các trang cấu hình khác trong BO đang được lên kế hoạch. Các phần như Roles trong BO chỉ để tham khảo, là bản nháp dựng nhanh, không phải bản chính thức. Các trang BO còn trống sẽ được lên kế hoạch liên tục để lấp đầy.</p></div>
 
-<section id="auth">
-<div class="n">1</div>
-<div>
+<section><div class="n">1</div><div>
 <h2>Auth</h2>
 <p>Trải nghiệm prototype trên app, sau đó trên BO.</p>
 <div class="links">
-<a href="auth-flow.html" target="_blank" rel="noopener">App <small>signup, login</small> ↗</a>
-<a href="crm-demo/#/clients" target="_blank" rel="noopener">BO <small>danh sách khách hàng, lấy OTP</small> ↗</a>
-</div>
-</div>
-</section>
+<a data-h="auth-flow.html" target="_blank" rel="noopener">App <small>signup, login</small> ↗</a>
+<a data-h="crm-demo/#/clients" target="_blank" rel="noopener">BO <small>danh sách khách hàng</small> ↗</a>
+<a data-h="crm-demo/#/clients/otp" target="_blank" rel="noopener">BO <small>lấy OTP (OTP log)</small> ↗</a>
+</div></div></section>
 
-<section id="kyc">
-<div class="n">2</div>
-<div>
+<section><div class="n">2</div><div>
 <h2>KYC</h2>
 <p>Luồng SOP từ client-side sang BO: trọn vẹn quy trình KYC, duyệt KYC và các tình huống.</p>
 <p>Đọc canvas quy trình để hiểu luồng nghiệp vụ, rồi bấm các nút trải nghiệm luồng. Xong một luồng thì quay lại quy trình để làm luồng tiếp theo, cho đến khi hết.</p>
 <div class="links">
-<a href="kyc-canvas.html#l=vi" target="_blank" rel="noopener">KYC ↗</a>
-</div>
-</div>
-</section>
+<a data-h="kyc-canvas.html" target="_blank" rel="noopener">KYC ↗</a>
+</div></div></section>
 
-<section id="adjustment">
-<div class="n">3</div>
-<div>
+<section><div class="n">3</div><div>
 <h2>Adjustment</h2>
 <p>Luồng SOP từ client-side sang BO: trọn vẹn quy trình Deposit / Withdrawal / Balance Adjustment và các tình huống.</p>
 <p>Mỗi mục làm giống KYC: đọc canvas quy trình, bấm các nút trải nghiệm luồng, xong một luồng thì quay lại quy trình làm luồng tiếp theo, cho đến khi hết.</p>
 <div class="links">
-<a href="pay-canvas-nap.html" target="_blank" rel="noopener">Deposit ↗</a>
-<a href="pay-canvas-rut.html" target="_blank" rel="noopener">Withdrawal ↗</a>
-<a href="pay-canvas-adj.html" target="_blank" rel="noopener">Balance Adjustment ↗</a>
-</div>
-</div>
-</section>
+<a data-h="pay-canvas-nap.html" target="_blank" rel="noopener">Deposit ↗</a>
+<a data-h="pay-canvas-rut.html" target="_blank" rel="noopener">Withdrawal ↗</a>
+<a data-h="pay-canvas-adj.html" target="_blank" rel="noopener">Balance Adjustment ↗</a>
+</div></div></section>
 
-<section id="app">
-<div class="n">4</div>
-<div>
+<section><div class="n">4</div><div>
 <h2>App All</h2>
 <p>Trải nghiệm giao diện app: tự do khám phá, hoặc bấm các tab tình huống có sẵn trong từng trang để trải nghiệm theo hướng dẫn.</p>
 <p>Auth, KYC, Payment đã có ở các mục trên nên không trình diễn lại ở đây. Bấm vào các nút đó trong app, prototype sẽ gợi ý bạn quay về mục tương ứng.</p>
 <div class="links">
-<a href="app-flow.html#l=vi" target="_blank" rel="noopener">App All ↗</a>
+<a data-h="app-flow.html" target="_blank" rel="noopener">App All ↗</a>
+</div></div></section>
 </div>
-</div>
-</section>
 
 </main>
+<script>
+{
+  const BASE = ''; // link tương đối theo quy ước site public
+  const LANGS = ['zh', 'en', 'vi'];
+  const HTML_LANG = { zh: 'zh-Hans', en: 'en', vi: 'vi' };
+  const TITLE = { zh: 'NextTrade 原型评审指南', en: 'NextTrade prototype review guide', vi: 'Hướng dẫn review prototype NextTrade' };
+
+  const fromHash = () => {
+    const m = /(?:^#|&)l=(zh|en|vi)\b/.exec(location.hash);
+    return m ? m[1] : 'zh';
+  };
+
+  const apply = (lang) => {
+    const root = document.documentElement;
+    root.dataset.lang = lang;
+    root.lang = HTML_LANG[lang];
+    document.title = TITLE[lang];
+    for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-pressed', String(b.dataset.set === lang));
+    // Mọi trang đích đọc ngôn ngữ từ #l=; riêng crm-demo dùng hash cho route và chỉ có tiếng Anh nên giữ nguyên.
+    for (const a of document.querySelectorAll('a[data-h]')) {
+      const h = a.dataset.h;
+      a.href = BASE + (h.includes('#') ? h : h + '#l=' + lang);
+    }
+  };
+
+  for (const b of document.querySelectorAll('[data-set]')) {
+    b.addEventListener('click', () => {
+      const lang = b.dataset.set;
+      apply(lang);
+      try { history.replaceState(null, '', '#l=' + lang); } catch (e) {}
+    });
+  }
+  addEventListener('hashchange', () => apply(fromHash()));
+  apply(LANGS.includes(fromHash()) ? fromHash() : 'zh');
+}
+</script>
 </body>
 </html>
