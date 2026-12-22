@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -605,7 +605,7 @@ html,body{height:100%;margin:0;background:#101012;color:#E4E4E7;font-family:'Plu
   document.getElementById('zf').onclick = fit;
 
   const setLangCommon = L => {
-    document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L;
+    document.documentElement.lang = L === 'zh' ? 'zh-CN' : L;
     document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
     document.querySelectorAll('#tabs a').forEach(a => { a.textContent = a.dataset[L]; a.href = a.dataset.f + '#l=' + L; });
     document.querySelectorAll('[data-t-vi]').forEach(n => n.textContent = n.getAttribute('data-t-' + L));
