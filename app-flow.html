@@ -1028,7 +1028,7 @@ window.NT_APP = {
       '<p class="bo-tip">' + esc(t('scTip')) + '</p>';
   }
   function render() {
-    document.documentElement.lang = G.lang === 'zh' ? 'zh-Hans' : G.lang;
+    document.documentElement.lang = G.lang === 'zh' ? 'zh-CN' : G.lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#fl-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === G.lang)));
     document.querySelectorAll('#fl-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === G.mode)));

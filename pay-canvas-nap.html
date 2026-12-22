@@ -660,7 +660,7 @@ html,body{height:100%;margin:0;background:#101012;color:#E4E4E7;font-family:'Plu
   document.getElementById('zp').onclick = () => zoomAt(1, ...c());
   document.getElementById('zf').onclick = fit;
   const setLang = L => { if (!UI[L]) L = 'vi';
-    document.documentElement.lang = L === 'zh' ? 'zh-Hans' : L;
+    document.documentElement.lang = L === 'zh' ? 'zh-CN' : L;
     document.querySelectorAll('.lg').forEach(d => d.classList.toggle('on', d.dataset.l === L));
     document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
     document.querySelectorAll('#tabs a').forEach(a => { a.textContent = a.dataset[L]; a.href = a.dataset.f + '#l=' + L; });

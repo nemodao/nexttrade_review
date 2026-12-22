@@ -1842,7 +1842,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     return '<ol class="bo-steps">' + out + '</ol>' + (open ? '</section>' : '');
   }
   function render() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = 'NextTrade · ' + t('title');
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bo-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));

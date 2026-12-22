@@ -973,9 +973,9 @@ window.NT_KYC_STR = (() => {
   }
   const PFV = { en: 'Verified', zh: '已认证' };   // Profile's own Verified tag (profile.html)
   const mlBar = () => '<div class="bz-ml"><span>' + t('mlH') + '</span><div class="bz-seg" id="bz-ml" role="group" aria-label="' + esc(t('mlH')) + '">' +
-    MLS.map(x => '<button data-v="' + x[0] + '" aria-pressed="' + (x[0] === ml) + '"' + (x[0] === 'zh' ? ' lang="zh-Hans"' : '') + '>' + x[1] + '</button>').join('') + '</div></div>';
+    MLS.map(x => '<button data-v="' + x[0] + '" aria-pressed="' + (x[0] === ml) + '"' + (x[0] === 'zh' ? ' lang="zh-CN"' : '') + '>' + x[1] + '</button>').join('') + '</div></div>';
   function render() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
     const fl = $('bz-flow'); if (fl) fl.href = 'kyc-canvas.html#l=' + lang;   // the business entry page: the KYC flow diagram

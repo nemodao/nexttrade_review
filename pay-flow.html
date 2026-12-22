@@ -1016,7 +1016,7 @@ window.NT_FLOW = {
   }
   const paras = a => a.map(s => '<p' + (/^(•|\d+\.) /.test(s) ? ' class="is-li"' : '') + '>' + md(s) + '</p>').join('');
   function render() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = 'NextTrade · ' + t('flowN').replace('{n}', FN) + ' · ' + x(FL.name);
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(W && D.ui[el.dataset.t + 'W'] ? el.dataset.t + 'W' : el.dataset.t); });
     document.querySelectorAll('#fl-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));

@@ -340,7 +340,7 @@ window.BZH = (() => {
   }
   const againCard = () => '<section class="bz-card"><div class="bz-out"><button class="bz-oa is-again" id="bz-again"><b>' + t('again') + '</b><span>' + t('againD') + '</span></button></div></section>';
   function render() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bz-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));
     const d = st.done || {}, next = d.wd ? 'nextDone' : !d.dep ? (d.acc ? 'nextDep' : null) : d.acc ? 'nextWd' : 'nextAcc';

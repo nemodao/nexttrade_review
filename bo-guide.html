@@ -467,7 +467,7 @@ window.NT_BO = (() => {
       '<div class="bo-card"><h2>' + t('do') + '</h2><p>' + md(d[0]) + '</p><ol class="bo-do">' + d.slice(1).map(x => '<li>' + md(x) + '</li>').join('') + '</ol></div>';
   }
   function render() {
-    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     document.title = 'NextTrade · ' + t('title');
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
     document.querySelectorAll('#bo-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lang)));

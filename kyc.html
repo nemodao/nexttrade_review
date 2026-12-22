@@ -7578,7 +7578,7 @@ window.NT_KYC_STR = (() => {
     let o = ML !== 'en' && STR.t[s] && STR.t[s][ML] || s; if (v) o = o.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m); return o; };
   const trList = a => a.map(x => tr(x)).join(ML === 'zh' ? '、' : ', ');
   const cn = name => tr(name);
-  const setLang = () => { document.documentElement.lang = ML === 'zh' ? 'zh-Hans' : ML; };
+  const setLang = () => { document.documentElement.lang = ML === 'zh' ? 'zh-CN' : ML; };
   if (ML !== 'en') setLang();
 
   // ---------- configuration (document types per nationality), shared with the Business page ----------
