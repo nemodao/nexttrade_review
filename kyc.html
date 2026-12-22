@@ -6213,14 +6213,14 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="2"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ka-sc">
       <button data-v="AddrEmpty">AddrEmpty · trống</button><button data-v="Address">Address · chưa tick cam kết</button><button data-v="AddrComplete">AddrComplete · đủ</button>
-      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button><button data-v="AddrUS">AddrUS · Mỹ, cam kết bị khoá</button>
+      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button>
       <button data-v="AddrSaving">AddrSaving · đang lưu</button><button data-v="AddrSaveError">AddrSaveError · lưu lỗi</button>
     </div>
   </div>
   <div class="rv-row" data-step="2"><span class="rv-lab">Màn phụ</span>
     <div class="rv-seg" id="ka-aux">
       <button data-v="AddMore">+ District / postal code</button><button data-v="CountryPickerResidence">CountryPickerResidence</button>
-      <button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="DeclarationAppliesUS">DeclarationAppliesUS</button><button data-v="NotEligible">NotEligible</button>
+      <button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="NotEligible">NotEligible</button>
     </div>
   </div>
   <div class="rv-row" data-step="3"><span class="rv-lab">Tình huống</span>
@@ -7144,7 +7144,7 @@ window.NT_KYC_CFG = (() => {
   // country list: name, local name, flag, configured group (unconfigured countries = passport only)
   const COUNTRIES = [['China', '中国', 'cn', 'CN'], ['Hong Kong SAR', '中国香港', 'hk', 'OTHER'], ['Macao SAR', '中国澳门', 'mo', 'OTHER'], ['Malaysia', '马来西亚', 'my', 'MY'],
     ['Singapore', '新加坡', 'sg', 'OTHER'], ['Thailand', '泰国', 'th', 'TH'], ['Vietnam', '越南', 'vn', 'VN'], ['Indonesia', '印度尼西亚', 'id', 'ID'], ['Philippines', '菲律宾', 'ph', 'PH'],
-    ['India', '印度', 'in', 'IN'], ['Japan', '日本', 'jp', 'OTHER'], ['South Korea', '韩国', 'kr', 'OTHER'], ['Australia', '澳大利亚', 'au', 'OTHER'], ['United States', '美国', 'us', 'OTHER']];
+    ['India', '印度', 'in', 'IN'], ['Japan', '日本', 'jp', 'OTHER'], ['South Korea', '韩国', 'kr', 'OTHER'], ['Australia', '澳大利亚', 'au', 'OTHER']];
   const GROUP_NAME = { CN: 'China', VN: 'Vietnam', ID: 'Indonesia', MY: 'Malaysia', TH: 'Thailand', PH: 'Philippines', IN: 'India', OTHER: 'Australia' };
   const SAMPLES = {
     CN: { number: '44030519900512123X', fullName: '王小明', latinName: 'WANG XIAOMING', expiry: '2036-05-12' },
@@ -7172,8 +7172,7 @@ window.NT_KYC_CFG = (() => {
     in: { regionText: 'Maharashtra', city: 'Mumbai', street: '21 Marine Drive, Flat 4B', district: '', postal: '400020' },
     jp: { regionText: 'Tokyo', city: 'Minato', street: '1-2-3 Roppongi, Room 405', district: '', postal: '106-0032' },
     kr: { regionText: 'Seoul', city: 'Gangnam-gu', street: '123 Teheran-ro, Unit 1502', district: '', postal: '06133' },
-    au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' },
-    us: { regionText: 'California', city: 'San Jose', street: '100 Example Street, Apt 4', district: '', postal: '95110' }
+    au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' }
   };
   return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX };
 })();
@@ -7335,7 +7334,6 @@ window.NT_KYC_STR = (() => {
     '+ Add district and postal code (optional)': '+ 添加区和邮政编码（选填）',
     'Declaration': '声明',
     'I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).': '本人不是美国公民或美国税务居民，也不是政治公众人物（PEP）。',
-    'You can\'t tick this because your nationality or country of residence is the United States.': '由于您的国籍或居住国家/地区为美国，无法勾选此项。',
     'A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.': '政治公众人物（PEP）指现任或曾任高级公职的人士（如部长、法官、高级军官或国有企业负责人），或其家庭成员、关系密切人士。',
     'One of these applies to me': '以上有一项适用于本人',
     'Add your building and unit number': '请补充楼栋和门牌号',
@@ -7351,7 +7349,6 @@ window.NT_KYC_STR = (() => {
     'Which of these applies to you?': '以下哪项适用于您？',
     'Select all that apply.': '请选择所有适用项。',
     'I am a US citizen or US tax resident': '本人是美国公民或美国税务居民',
-    'Based on your nationality or country of residence.': '根据您的国籍或居住国家/地区判定。',
     'I am a politically exposed person (PEP), or a family member or close associate of one': '本人是政治公众人物（PEP），或其家庭成员、关系密切人士',
     'We can\'t verify your account': '我们无法验证您的账户',
     'Based on your answers, we can\'t complete verification. We don\'t accept US citizens, US tax residents or politically exposed persons.': '根据您的回答，我们无法完成验证。我们不接受美国公民、美国税务居民或政治公众人物。',
@@ -7549,8 +7546,7 @@ window.NT_KYC_STR = (() => {
     'India': '印度',
     'Japan': '日本',
     'South Korea': '韩国',
-    'Australia': '澳大利亚',
-    'United States': '美国'
+    'Australia': '澳大利亚'
   };
   const t = {};
   Object.keys(D).forEach(k => { t[k] = { zh: D[k] }; });
@@ -7914,24 +7910,23 @@ window.NT_KYC_STR = (() => {
   const ADDR = {
     CN: { province: 'CN-GD', regionText: '', city: 'Shenzhen', district: 'Nanshan', street: '88 Keyuan South Road, Building 3, Unit 1201', postal: '518057' },
     MY: { province: '', regionText: 'Selangor', city: 'Petaling Jaya', district: '', street: '12 Jalan SS 2/24, Block B, Unit 5-3', postal: '47300' },
-    US: { province: '', regionText: 'California', city: 'San Jose', district: '', street: '100 Example Street, Apt 4', postal: '95110' }
   };
-  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrUS: 'sample', AddrSaving: 'saving', AddrSaveError: 'saveError' };
-  const RES_OF = { AddrMY: 'Malaysia', AddrUS: 'United States' };
-  const resCode = name => name === 'China' ? 'CN' : name === 'United States' ? 'US' : name === 'Malaysia' ? 'MY' : 'TEXT';
+  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrSaving: 'saving', AddrSaveError: 'saveError' };
+  const RES_OF = { AddrMY: 'Malaysia' };
+  const resCode = name => name === 'China' ? 'CN' : name === 'Malaysia' ? 'MY' : 'TEXT';
   function addrState(resName, sc, fix) {
     const code = resCode(resName), d = ADDR[code] || Object.assign({}, ADDR.MY, { regionText: '', city: '', street: '', postal: '' });
     let st = Object.assign({ showMore: false, declared: false, cityTouched: true, streetTouched: true, regionTouched: true, blur: {} }, d);
     if (fix) st.street = '88 Keyuan South Road';
     if (sc === 'empty') st = { province: '', regionText: '', city: '', district: '', street: '', postal: '', showMore: false, declared: false, cityTouched: false, streetTouched: false, regionTouched: false, blur: {} };
-    if (sc === 'complete' || sc === 'saving' || sc === 'saveError') st.declared = code !== 'US';
-    if (sc === 'errors') Object.assign(st, { city: '', street: 'Rd 8', regionText: '', declared: code !== 'US' });
+    if (sc === 'complete' || sc === 'saving' || sc === 'saveError') st.declared = true;
+    if (sc === 'errors') Object.assign(st, { city: '', street: 'Rd 8', regionText: '', declared: true });
     st.sc = sc; return st;
   }
   const resetAddr = (sc, resName) => { S.resName = resName || 'China'; S.a = addrState(S.resName, SC_ADDR[sc] || 'sample', S.afix); S.abusy = SC_ADDR[sc] === 'saving'; S.abanner = SC_ADDR[sc] === 'saveError' ? 'saveError' : null; };
   function avals() {
     const st = S.a, fix = S.afix, code = resCode(S.resName), sc = st.sc;
-    const hasList = code === 'CN', usLocked = !fix && (code === 'US' || S.natName === 'United States');
+    const hasList = code === 'CN';
     const region = hasList ? st.province : st.regionText.trim();
     const cityError = sc === 'errors' && st.cityTouched && !st.city.trim() ? 'Enter your city.' : '';
     const streetTrim = st.street.trim();
@@ -7942,11 +7937,11 @@ window.NT_KYC_STR = (() => {
     if (!region) missing.push('province or state');
     if (!st.city.trim()) missing.push('city');
     if (streetTrim.length < 5) missing.push('street address');
-    if (!fix && !usLocked && !st.declared) missing.push('declaration tick');
-    const ok = missing.length === 0 && !S.abusy && !usLocked;
-    const reason = usLocked ? '' : missing.length ? tr('Still needed: {x}.', { x: trList(missing) }) : '';
+    if (!fix && !st.declared) missing.push('declaration tick');
+    const ok = missing.length === 0 && !S.abusy;
+    const reason = missing.length ? tr('Still needed: {x}.', { x: trList(missing) }) : '';
     const regionName = hasList ? tr((REGIONS.find(r => r[0] === st.province) || [])[1] || '–') : (st.regionText || '–');
-    return { code, hasList, usLocked, cityError, streetError, regionError, ok, reason, regionName, fix };
+    return { code, hasList, cityError, streetError, regionError, ok, reason, regionName, fix };
   }
   function addrScreen() {
     const st = S.a, v = avals(), c = country(S.resName);
@@ -7966,9 +7961,7 @@ window.NT_KYC_STR = (() => {
           tf({ id: 'postal', f: 'postal', obj: 'a', label: opt('Postal code'), value: st.postal, attrs: ' inputmode="' + (v.hasList ? 'numeric' : 'text') + '" autocomplete="postal-code"' })
           : '<div class="ky-more k-bubble k-press-neutral" role="button" data-act="more">' + tr('+ Add district and postal code (optional)') + '</div>') +
         '<div class="ky-decl"><h2>' + tr('Declaration') + '</h2>' +
-        (v.usLocked ? '<div class="ky-chk is-off" aria-disabled="true">' + check(false) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>' +
-            '<div class="ky-lock" role="status">' + ic('lock') + '<span>' + tr('You can\'t tick this because your nationality or country of residence is the United States.') + '</span></div>'
-          : '<div class="ky-chk" role="button" data-act="declare">' + check(st.declared) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>') +
+        ('<div class="ky-chk" role="button" data-act="declare">' + check(st.declared) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>') +
         '<div class="ky-hint" style="padding-left:0">' + tr('A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.') + '</div>' +
         '<span class="ky-link k-bubble k-press-neutral" role="button" data-act="applies">' + tr('One of these applies to me') + '</span></div>';
     const cta = v.fix ? 'Save fix' : 'Continue';
@@ -7981,12 +7974,12 @@ window.NT_KYC_STR = (() => {
   }
   function declSheet() {
     if (!S.decl) return '';
-    const locked = avals().usLocked, any = S.decl.us || S.decl.pep;
+    const any = S.decl.us || S.decl.pep;
     const row = (k, inner, off) => '<div class="f-opt k-box k-bubble f-po ky-dopt ' + (S.decl[k] ? 'k-ring f-ring-sel-o' : 'k-rim') + (off ? ' is-off' : '') + '" role="checkbox" aria-checked="' + S.decl[k] + '"' +
       (off ? ' aria-disabled="true"' : ' data-act="decl" data-v="' + k + '"') + '>' + check(S.decl[k]) + '<span class="ky-dopt-t">' + inner + '</span></div>';
     return '<div class="ky-ov"><div class="o-scrim" data-act="declno"></div><div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="sheetTitle"><div class="ky-sh">' +
       '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div><div class="ky-sh-h"><div class="o-title" id="sheetTitle">' + tr('Which of these applies to you?') + '</div><div class="o-hero-t">' + tr('Select all that apply.') + '</div></div>' +
-      '<div class="ky-rows">' + row('us', '<span>' + tr('I am a US citizen or US tax resident') + '</span>' + (locked ? '<small>' + tr('Based on your nationality or country of residence.') + '</small>' : ''), locked) +
+      '<div class="ky-rows">' + row('us', '<span>' + tr('I am a US citizen or US tax resident') + '</span>') +
       row('pep', '<span>' + tr('I am a politically exposed person (PEP), or a family member or close associate of one') + '</span>') + '</div>' +
       '<div class="ky-btns" style="margin-top:0">' + (any ? btn('Continue', 'declyes') : btn('Continue', null, 'off')) + btn('Cancel', 'declno', 'glass') + '</div><div class="ky-sh-foot"></div></div></div></div>';
   }
@@ -8407,7 +8400,7 @@ window.NT_KYC_STR = (() => {
       case 'ddpick': { const o = DD[S.dd]()[3]; o[S.dd] = el.dataset.v; S.dd = null; } break;
       case 'more': S.a.showMore = true; break;
       case 'declare': S.a.declared = !S.a.declared; break;
-      case 'applies': S.decl = { us: avals().usLocked, pep: false }; break;
+      case 'applies': S.decl = { us: false, pep: false }; break;
       case 'decl': S.decl[el.dataset.v] = !S.decl[el.dataset.v]; break;
       case 'declno': S.decl = null; break;
       case 'declyes': S.decl = null; S.neSrc = 'answers'; S.view = 'ne'; break;
@@ -8507,13 +8500,12 @@ window.NT_KYC_STR = (() => {
     else if (v === 'Approved') S.view = 'approved';
     else { S.view = 'ne'; S.neSrc = v === 'NotEligibleReview' ? 'review' : 'answers'; } });
   bind('kf-sc', v => { S.view = 'fin'; resetFin(v); }, v => v === 'FinComplete' ? '.ky-agree' : null);
-  bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl', AddrUS: '.ky-lock' })[v] || null);
+  bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl' })[v] || null);
   function applyAAux(v) {
     S.aaux = v; S.decl = null; S.afix = false; S.view = 'addr';
     if (v === 'AddMore') S.a.showMore = true;
     else if (v === 'CountryPickerResidence') { S.view = 'rcountry'; S.cq = ''; }
-    else if (v === 'DeclarationApplies') { if (resCode(S.resName) === 'US') resetAddr('Address'); S.decl = { us: false, pep: false }; }
-    else if (v === 'DeclarationAppliesUS') { resetAddr('AddrUS', 'United States'); S.decl = { us: true, pep: false }; }
+    else if (v === 'DeclarationApplies') { S.decl = { us: false, pep: false }; }
     else if (v === 'NotEligible') { S.view = 'ne'; S.neSrc = 'answers'; }
   }
   bind('ka-aux', applyAAux, v => v === 'AddMore' ? '#district' : null);
@@ -8558,8 +8550,7 @@ window.NT_KYC_STR = (() => {
     ['Nước chưa có danh sách tỉnh (ô nhập chữ) · AddrMY', 'Tình huống <code>AddrMY</code>'],
     ['Mở quận/huyện + mã bưu chính (tuỳ chọn)', 'Màn phụ <code>+ District / postal code</code>; hoặc bấm "+ Add district and postal code" trong máy'],
     ['Đổi nước cư trú · CountryPickerResidence', 'Màn phụ <code>CountryPickerResidence</code>; hoặc bấm Change'],
-    ['Quốc tịch hoặc nơi cư trú là Mỹ: cam kết bị khoá · AddrUS', 'Tình huống <code>AddrUS</code>'],
-    ['"One of these applies to me" · DeclarationApplies / DeclarationAppliesUS', 'Màn phụ <code>DeclarationApplies</code>, <code>DeclarationAppliesUS</code>; hoặc bấm link trong máy'],
+    ['"One of these applies to me" · DeclarationApplies', 'Màn phụ <code>DeclarationApplies</code>; hoặc bấm link trong máy'],
     ['Đang lưu · AddrSaving / Lưu lỗi · AddrSaveError', 'Tình huống <code>AddrSaving</code>, <code>AddrSaveError</code> (bấm Try again → lưu lại)'],
     ['Bị chặn do tự khai · NotEligible', 'Màn phụ <code>NotEligible</code>; hoặc trong sheet tick một dòng → Continue. "Change my answers" về lại Address'],
   ];

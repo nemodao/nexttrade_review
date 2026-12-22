@@ -177,7 +177,7 @@ window.NT_KYC_CFG = (() => {
   // country list: name, local name, flag, configured group (unconfigured countries = passport only)
   const COUNTRIES = [['China', '中国', 'cn', 'CN'], ['Hong Kong SAR', '中国香港', 'hk', 'OTHER'], ['Macao SAR', '中国澳门', 'mo', 'OTHER'], ['Malaysia', '马来西亚', 'my', 'MY'],
     ['Singapore', '新加坡', 'sg', 'OTHER'], ['Thailand', '泰国', 'th', 'TH'], ['Vietnam', '越南', 'vn', 'VN'], ['Indonesia', '印度尼西亚', 'id', 'ID'], ['Philippines', '菲律宾', 'ph', 'PH'],
-    ['India', '印度', 'in', 'IN'], ['Japan', '日本', 'jp', 'OTHER'], ['South Korea', '韩国', 'kr', 'OTHER'], ['Australia', '澳大利亚', 'au', 'OTHER'], ['United States', '美国', 'us', 'OTHER']];
+    ['India', '印度', 'in', 'IN'], ['Japan', '日本', 'jp', 'OTHER'], ['South Korea', '韩国', 'kr', 'OTHER'], ['Australia', '澳大利亚', 'au', 'OTHER']];
   const GROUP_NAME = { CN: 'China', VN: 'Vietnam', ID: 'Indonesia', MY: 'Malaysia', TH: 'Thailand', PH: 'Philippines', IN: 'India', OTHER: 'Australia' };
   const SAMPLES = {
     CN: { number: '44030519900512123X', fullName: '王小明', latinName: 'WANG XIAOMING', expiry: '2036-05-12' },
@@ -205,8 +205,7 @@ window.NT_KYC_CFG = (() => {
     in: { regionText: 'Maharashtra', city: 'Mumbai', street: '21 Marine Drive, Flat 4B', district: '', postal: '400020' },
     jp: { regionText: 'Tokyo', city: 'Minato', street: '1-2-3 Roppongi, Room 405', district: '', postal: '106-0032' },
     kr: { regionText: 'Seoul', city: 'Gangnam-gu', street: '123 Teheran-ro, Unit 1502', district: '', postal: '06133' },
-    au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' },
-    us: { regionText: 'California', city: 'San Jose', street: '100 Example Street, Apt 4', district: '', postal: '95110' }
+    au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' }
   };
   return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX };
 })();
@@ -312,7 +311,7 @@ window.NT_KYC_HINTS = {
   },
   // country names in Vietnamese (English and Chinese come from countries.js)
   namesVi: { China: 'Trung Quốc', 'Hong Kong SAR': 'Hồng Kông', 'Macao SAR': 'Ma Cao', Malaysia: 'Malaysia', Singapore: 'Singapore', Thailand: 'Thái Lan', Vietnam: 'Việt Nam',
-    Indonesia: 'Indonesia', Philippines: 'Philippines', India: 'Ấn Độ', Japan: 'Nhật Bản', 'South Korea': 'Hàn Quốc', Australia: 'Úc', 'United States': 'Mỹ' },
+    Indonesia: 'Indonesia', Philippines: 'Philippines', India: 'Ấn Độ', Japan: 'Nhật Bản', 'South Korea': 'Hàn Quốc', Australia: 'Úc' },
   words: {
     front: ['mặt trước', 'front', '正面'], back: ['mặt sau', 'back', '背面'], photo_page: ['trang ảnh', 'photo page', '照片页'],
     expOptional: ['Có ngày, hoặc tick [[{l}]]', 'Date, or tick [[{l}]]', '填写日期，或勾选[[{l}]]'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
@@ -504,7 +503,6 @@ window.NT_KYC_STR = (() => {
     '+ Add district and postal code (optional)': '+ 添加区和邮政编码（选填）',
     'Declaration': '声明',
     'I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).': '本人不是美国公民或美国税务居民，也不是政治公众人物（PEP）。',
-    'You can\'t tick this because your nationality or country of residence is the United States.': '由于您的国籍或居住国家/地区为美国，无法勾选此项。',
     'A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.': '政治公众人物（PEP）指现任或曾任高级公职的人士（如部长、法官、高级军官或国有企业负责人），或其家庭成员、关系密切人士。',
     'One of these applies to me': '以上有一项适用于本人',
     'Add your building and unit number': '请补充楼栋和门牌号',
@@ -520,7 +518,6 @@ window.NT_KYC_STR = (() => {
     'Which of these applies to you?': '以下哪项适用于您？',
     'Select all that apply.': '请选择所有适用项。',
     'I am a US citizen or US tax resident': '本人是美国公民或美国税务居民',
-    'Based on your nationality or country of residence.': '根据您的国籍或居住国家/地区判定。',
     'I am a politically exposed person (PEP), or a family member or close associate of one': '本人是政治公众人物（PEP），或其家庭成员、关系密切人士',
     'We can\'t verify your account': '我们无法验证您的账户',
     'Based on your answers, we can\'t complete verification. We don\'t accept US citizens, US tax residents or politically exposed persons.': '根据您的回答，我们无法完成验证。我们不接受美国公民、美国税务居民或政治公众人物。',
@@ -718,8 +715,7 @@ window.NT_KYC_STR = (() => {
     'India': '印度',
     'Japan': '日本',
     'South Korea': '韩国',
-    'Australia': '澳大利亚',
-    'United States': '美国'
+    'Australia': '澳大利亚'
   };
   const t = {};
   Object.keys(D).forEach(k => { t[k] = { zh: D[k] }; });
