@@ -7285,7 +7285,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   }
   function signupBody() {
     const U = S.su, c = cty(U.cty);
-    if (U.blocked) return '<div class="ky-msg au-blk"><div class="au-blk-ic">' + ic('ban') + '</div><h1>Not available in your country</h1><p>We can\'t open an account for clients living in ' + c[1] + '.</p></div>' +
+    if (U.blocked) return '<div class="ky-msg au-blk"><div class="au-blk-ic">' + ic('ban') + '</div><h1>Not available in your country</h1><p>Our services aren\'t available to citizens or residents of your country.</p></div>' +
       btn('Change country of residence', 'unblock', true, 'su-go');
     const ctyF = '<div class="f-col"><div class="f-tf k-box k-bubble f-pf ky-tf au-cty ' + (U.err.cty ? 'k-ring f-ring-err' : 'k-rim') + '" role="button" tabindex="0" aria-haspopup="dialog" data-act="cty">' +
       (c ? '<img class="f-pp-flag" src="' + FLAGS[c[0]] + '" alt="">' : ic('globe')) + '<span class="f-tf-in"><span class="au-cty-v' + (c ? '' : ' is-empty') + '">' + (c ? c[1] : 'Country of residence') + '</span></span>' +
