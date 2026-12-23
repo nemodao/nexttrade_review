@@ -7445,7 +7445,8 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     if (!U.cty) U.err.cty = 'Please choose your country of residence';
     if (!emailOk(U.email)) U.err.email = 'Incorrect email format'; else if (taken.email) U.err.email = 'This email is already registered';
     if (!phoneOk(U.phone)) U.err.phone = 'Incorrect phone number format'; else if (taken.phone) U.err.phone = 'Phone number is already registered';
-    if (U.code.trim() && U.code.trim().toUpperCase() !== INVITE) U.err.code = 'Invalid Invite Code';
+    // invite code alone, or with a routing code after the last '-' (sample: NT8K2Q-A1); case ignored
+    if (U.code.trim() && !['', '-A1'].some(r => U.code.trim().toUpperCase() === INVITE + r)) U.err.code = 'Invalid Invite Code';
     const bad = Object.keys(U.err);
     if (bad.length) { post('signup_err', taken.email && U.err.email ? 'email_taken' : taken.phone && U.err.phone ? 'phone_taken' : bad[0]); body(); return; }
     post('signup_otp'); openOtp('su_email', mask(U.email.trim().toLowerCase()));
