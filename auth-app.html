@@ -6223,6 +6223,9 @@ body { padding: 12px; overflow: hidden; }
 .lg-go.b-disabled, .su-go.b-disabled, .pw-go.b-disabled { pointer-events: none; }
 .lg-fp { cursor: pointer; }
 .au-cty { cursor: pointer; }
+.au-pp { cursor: pointer; }
+.au-pp .ky-chev { flex: none; display: flex; color: var(--c-t2); margin-left: 2px; }
+.au-pp .ky-chev .k-icon { --k-icon: 14px; }
 .au-cty .f-pp-flag { margin-right: 2px; }
 .au-cty .au-cty-v { flex: 1; min-width: 0; font: var(--type-body); letter-spacing: var(--type-body-ls); color: var(--field-value-color); }
 .au-cty .au-cty-v.is-empty { color: var(--field-placeholder); }
@@ -7215,7 +7218,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     view: 'login',
     lg: { email: '', pw: '', eye: false, err: {}, fails: 0, locked: false },
     // Country of residence comes filled in from the IP (here China); when the IP gives nothing it stays empty and the client picks
-    su: { cty: 'cn', email: '', phone: '', pw: '', eye: false, inv: false, code: '', ok: false, err: {} },
+    su: { cty: 'cn', pc: '', email: '', phone: '', pw: '', eye: false, inv: false, code: '', ok: false, err: {} },
     fg: { email: '', pw: '', pw2: '', eye: false, eye2: false, err: {} },
     focus: '',
     known: FLOW === 'forgot',          // this phone has logged in to Lina's account before
@@ -7239,7 +7242,8 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (mode ? ' inputmode="' + mode + '"' : '') + ' aria-label="' + hint + '">';
   const field = (lead, input, trail, err) => '<div class="f-col"><div class="f-tf k-box k-bubble f-pf ky-tf ' + (err ? 'k-ring f-ring-err' : 'k-rim') + '">' + lead +
     '<span class="f-tf-in">' + input + '</span>' + (trail || '') + '</div>' + (err ? '<div class="f-err" role="alert">' + esc(err) + '</div>' : '') + '</div>';
-  const prefix = k => { const c = cty(k) || cty('cn'); return '<span class="f-pp"><img class="f-pp-flag" src="' + FLAGS[c[0]] + '" alt=""><span class="k-type-body f-t1">' + c[3] + '</span><span class="k-sep-v f-pp-sep"></span></span>'; };
+  // phone country code: follows the country of residence until the client picks another one
+  const phonePick = k => '<span class="f-pp au-pp" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Country code" data-act="pcty">' + (k ? '<img class="f-pp-flag" src="' + FLAGS[k] + '" alt=""><span class="k-type-body f-t1">' + cty(k)[3] + '</span>' : ic('smartphone')) + '<span class="ky-chev">' + ic('chevron-down') + '</span><span class="k-sep-v f-pp-sep"></span></span>';
   const eye = (k, on) => '<span class="f-btn lg-eye" role="button" tabindex="0" aria-label="' + (on ? 'Hide' : 'Show') + ' password" data-act="eye" data-v="' + k + '">' + ic(on ? 'eye-off' : 'eye') + '</span>';
   const btn = (label, act, on, cls) => '<div class="b-btn b-lg b-primary b-expand k-bubble k-press-brand k-held-drift ' + cls + (on ? ' k-rim-primary' : ' b-disabled') + '" role="button" tabindex="0" data-act="' + act + '"' +
     (on ? '' : ' aria-disabled="true"') + '><span class="b-label">' + label + '</span></div>';
@@ -7281,7 +7285,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
       (c ? '<img class="f-pp-flag" src="' + FLAGS[c[0]] + '" alt="">' : ic('globe')) + '<span class="f-tf-in"><span class="au-cty-v' + (c ? '' : ' is-empty') + '">' + (c ? c[1] : 'Country of residence') + '</span></span>' +
       '<span class="ky-chev">' + ic('chevron-down') + '</span></div>' + (U.err.cty ? '<div class="f-err" role="alert">' + U.err.cty + '</div>' : '') + '</div>';
     const em = field(ic('mail'), inp('su-email', U.email, 'Email', 'email', 'email'), '', U.err.email);
-    const tel = field(c ? prefix(c[0]) : ic('smartphone'), inp('su-phone', U.phone, 'Phone Number', 'tel', 'numeric'), '', U.err.phone);
+    const tel = field(phonePick(U.pc || U.cty), inp('su-phone', U.phone, 'Phone Number', 'tel', 'numeric'), '', U.err.phone);
     const pw = field(ic('lock'), inp('su-pw', U.pw, 'Password', U.eye ? 'text' : 'password'), eye('su', U.eye));
     const showRules = S.focus === 'su-pw' || U.pw;
     const invRow = '<div class="su-inv' + (U.inv ? ' is-open' : '') + '" role="button" tabindex="0" aria-expanded="' + U.inv + '" data-act="inv"><span class="su-chev">' + ic('chevron-down') + '</span><span>Invite Code (Optional)</span>' +
@@ -7307,10 +7311,11 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   // ---------- overlays: country sheet, code sheet, welcome, biometric popup, Face ID, toast ----------
   const optTick = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" fill="none" stroke="var(--option-radio-tick)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ctySheet() {
-    const rows = CTY.map(c => { const on = S.su.cty === c[0]; return '<div class="o-opt k-bubble k-press-neutral' + (on ? ' is-on' : ' k-rim') + '" role="radio" tabindex="0" aria-checked="' + on + '" data-act="cty-pick" data-v="' + c[0] + '">' +
-      '<img src="' + FLAGS[c[0]] + '" alt=""><span class="au-cn"><b>' + c[1] + '</b><span>' + c[2] + '</span></span><span class="o-radio' + (on ? ' is-on">' + optTick : '">') + '</span></div>'; }).join('');
+    const ph = S.sheet.k === 'pcty', cur = ph ? (S.su.pc || S.su.cty) : S.su.cty;
+    const rows = CTY.map(c => { const on = cur === c[0]; return '<div class="o-opt k-bubble k-press-neutral' + (on ? ' is-on' : ' k-rim') + '" role="radio" tabindex="0" aria-checked="' + on + '" data-act="cty-pick" data-v="' + c[0] + '">' +
+      '<img src="' + FLAGS[c[0]] + '" alt=""><span class="au-cn"><b>' + c[1] + '</b><span>' + (ph ? c[3] : c[2]) + '</span></span><span class="o-radio' + (on ? ' is-on">' + optTick : '">') + '</span></div>'; }).join('');
     return '<div class="au-ov"><div class="o-scrim" data-act="cty-close"></div><div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="ctyT"><div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div>' +
-      '<div class="au-ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic('globe') + '</div><div class="o-title" id="ctyT">Country of residence</div></div></div>' +
+      '<div class="au-ps-in"><div class="o-hero"><div class="k-box o-hero-ic">' + ic('globe') + '</div><div class="o-title" id="ctyT">' + (ph ? 'Country code' : 'Country of residence') + '</div></div></div>' +
       '<div class="au-ps-list" role="radiogroup" aria-labelledby="ctyT">' + rows + '</div><div class="au-ps-foot"></div></div></div>';
   }
   const OTPT = { su_email: ['mail', 'Verify your email', ''], device: ['mail', 'Verify this device', 'You are logging in on a new device.'],
@@ -7358,7 +7363,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     if (id) { const n = document.getElementById(id); if (n) { n.focus({ preventScroll: true }); try { if (s != null) n.setSelectionRange(s, e); } catch (x) {} } }
   }
   function paintOv() {
-    $o.innerHTML = S.sheet ? (S.sheet.k === 'cty' ? ctySheet() : otpSheet()) : S.ov === 'bio' ? document.getElementById('bp-tpl').innerHTML : S.ov === 'face' ? face(false) : S.ov === 'faceok' ? face(true) : '';
+    $o.innerHTML = S.sheet ? (S.sheet.k === 'cty' || S.sheet.k === 'pcty' ? ctySheet() : otpSheet()) : S.ov === 'bio' ? document.getElementById('bp-tpl').innerHTML : S.ov === 'face' ? face(false) : S.ov === 'faceok' ? face(true) : '';
     kit();
     if (S.sheet && S.sheet.k === 'otp' && !S.sheet.ok) { const i = document.getElementById('otp'); if (i && document.activeElement !== i) { i.focus({ preventScroll: true }); paintBoxes(); } }
   }
@@ -7384,7 +7389,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   function done(p) {
     S.sheet = null; paintOv();
     if (p === 'su_email') {
-      const U = S.su; users.push({ email: U.email.trim().toLowerCase(), cty: U.cty, phone: digits(U.phone), pw: U.pw });
+      const U = S.su; users.push({ email: U.email.trim().toLowerCase(), cty: U.cty, pc: U.pc || U.cty, phone: digits(U.phone), pw: U.pw });
       post('otp_ok_email'); post('account_created');
       S.known = true; S.bioOn = false; S.bioAsked = false;
       $t.innerHTML = welcome(); const w = $t.querySelector('.ot-win'); if (window.NTFW) NTFW.play(w);
@@ -7441,7 +7446,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   }
   function signup() {
     const U = S.su; U.err = {};
-    const taken = { email: users.some(u => u.email === U.email.trim().toLowerCase()), phone: users.some(u => u.phone === digits(U.phone)) };
+    const taken = { email: users.some(u => u.email === U.email.trim().toLowerCase()), phone: users.some(u => (u.pc || u.cty) === (U.pc || U.cty) && u.phone === digits(U.phone)) };
     if (!U.cty) U.err.cty = 'Please choose your country of residence';
     if (!emailOk(U.email)) U.err.email = 'Incorrect email format'; else if (taken.email) U.err.email = 'This email is already registered';
     if (!phoneOk(U.phone)) U.err.phone = 'Incorrect phone number format'; else if (taken.phone) U.err.phone = 'Phone number is already registered';
@@ -7479,7 +7484,8 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     if (a === 'bio-login') { scan(() => home('bio')); return; }
     if (a === 'cty') { S.sheet = { k: 'cty' }; paintOv(); return; }
     if (a === 'cty-close') { S.sheet = null; paintOv(); return; }
-    if (a === 'cty-pick') { S.su.cty = v; delete S.su.err.cty; S.sheet = null; paintOv(); body(); return; }
+    if (a === 'pcty') { S.sheet = { k: 'pcty' }; paintOv(); return; }
+    if (a === 'cty-pick') { if (S.sheet && S.sheet.k === 'pcty') S.su.pc = v; else { S.su.cty = v; delete S.su.err.cty; } S.sheet = null; paintOv(); body(); return; }
     if (a === 'inv') { S.su.inv = !S.su.inv; body(); if (S.su.inv) { const n = document.getElementById('su-code'); if (n) n.focus(); } return; }
     if (a === 'ok') { S.su.ok = !S.su.ok; body(); return; }
     if (a === 'signup-go') { signup(); return; }
