@@ -7353,7 +7353,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   function render() {
     if (ro) { ro.disconnect(); ro = null; }
     document.getElementById('au-hi').hidden = S.view === 'home';
-    if (S.view === 'home') { $v.innerHTML = '<iframe class="au-home" src="home.html?bare=1&amp;sb=1" title="NextTrade Home" tabindex="-1"></iframe>'; paintOv(); return; }
+    if (S.view === 'home') { $v.innerHTML = '<iframe class="au-home" src="home.html?bare=1&amp;sb=1&amp;state=' + (S.hs || 'real2') + '" title="NextTrade Home" tabindex="-1"></iframe>'; paintOv(); return; }
     const title = { login: 'Log In', signup: 'Sign Up', forgot: 'Reset Password' }[S.view];
     $v.innerHTML = '<div class="lg-scroll">' + block(title) + '<div class="' + PAGE[S.view] + '" id="au-page">' + BODY[S.view]() + '</div></div>';
     drawFlat();
@@ -7395,11 +7395,12 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   function done(p) {
     S.sheet = null; paintOv();
     if (p === 'su_email') {
-      const U = S.su; users.push({ email: U.email.trim().toLowerCase(), cty: U.cty, pc: U.pc || U.cty, phone: digits(U.phone), pw: U.pw });
+      const U = S.su; users.push({ fresh: true, email: U.email.trim().toLowerCase(), cty: U.cty, pc: U.pc || U.cty, phone: digits(U.phone), pw: U.pw });
       post('otp_ok_email'); post('account_created');
       S.known = true; S.bioOn = false; S.bioAsked = false;
       $t.innerHTML = welcome(); const w = $t.querySelector('.ot-win'); if (window.NTFW) NTFW.play(w);
-      setTimeout(() => { $t.innerHTML = ''; home('signup'); }, 3000);
+      // a new client has only the demo account: the real one opens at the first deposit
+      S.hs = 'demo'; setTimeout(() => { $t.innerHTML = ''; home('signup'); }, 3000);
       return;
     }
     if (p === 'device') { S.known = true; home('password'); return; }
@@ -7439,6 +7440,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     if (!L.pw) L.err.pw = 'Please enter your password';
     if (L.err.id || L.err.pw) { body(); return; }
     const u = findUser(L.email);
+    if (u && u.pw === L.pw) S.hs = u.fresh ? 'demo' : 'real2';
     if (u && u.pw === L.pw) {
       L.fails = 0; L.pw = '';
       if (!S.known) { post('device_otp'); openOtp('device', mask(u.email)); return; }
