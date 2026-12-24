@@ -7265,7 +7265,7 @@ window.NT_KYC_STR = (() => {
     'Photo is too large': '照片过大',
     'File type not supported': '不支持此文件格式',
     'Use a photo under 10 MB.': '请使用小于 10 MB 的照片。',
-    'Choose another photo.': '请选择其他照片。',
+    'This file can\'t be read as a photo.': '无法识别此文件为照片。',
     'Choose again': '重新选择',
     'Photos are still uploading.': '照片仍在上传中。',
     'Couldn\'t save your details': '无法保存您的资料',
@@ -8052,7 +8052,7 @@ window.NT_KYC_STR = (() => {
     else if (s === 'failed') tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">' + tr('Upload failed') + '</b><span>' + tr('Check your connection and try again.') + '</span></div>' + act('retry', 'Retry') + '</div>';
     else { const big = s === 'tooLarge';
       tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">' + tr(big ? 'Photo is too large' : 'File type not supported') + '</b><span>' +
-        tr(big ? 'Use a photo under 10 MB.' : 'Choose another photo.') + '</span></div>' + act('sheet', 'Choose again') + '</div>'; }
+        tr(big ? 'Use a photo under 10 MB.' : 'This file can\'t be read as a photo.') + '</span></div>' + act('sheet', 'Choose again') + '</div>'; }
     return '<div class="ky-side"><div class="ky-side-l">' + tr(SIDE_NAMES[k]) + '</div>' + tile + '</div>';
   }
 
