@@ -6213,7 +6213,7 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="2"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ka-sc">
       <button data-v="AddrEmpty">AddrEmpty · trống</button><button data-v="Address">Address · chưa tick cam kết</button><button data-v="AddrComplete">AddrComplete · đủ</button>
-      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button>
+      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrJP">AddrJP · tỉnh nhập chữ</button>
       <button data-v="AddrSaving">AddrSaving · đang lưu</button><button data-v="AddrSaveError">AddrSaveError · lưu lỗi</button>
     </div>
   </div>
@@ -7163,19 +7163,29 @@ window.NT_KYC_CFG = (() => {
     cn: { province: 'CN-GD', city: 'Shenzhen', street: 'Keyuan Road 88, Unit 1203', district: 'Nanshan', postal: '518057' },
     hk: { regionText: 'Hong Kong Island', city: 'Hong Kong', street: '18 Harbour Road, Flat 12A', district: 'Wan Chai', postal: '' },
     mo: { regionText: 'Macao Peninsula', city: 'Macao', street: '25 Avenida da Praia Grande, Flat 6B', district: '', postal: '' },
-    my: { regionText: 'Selangor', city: 'Petaling Jaya', street: '12 Jalan SS 2/24, Unit 5-3', district: '', postal: '47300' },
+    my: { province: 'MY-10', city: 'Petaling Jaya', street: '12 Jalan SS 2/24, Unit 5-3', district: '', postal: '47300' },
     sg: { regionText: 'Singapore', city: 'Singapore', street: '10 Orchard Road, #08-12', district: '', postal: '238841' },
-    th: { regionText: 'Bangkok', city: 'Bangkok', street: '99 Sukhumvit Road, Unit 12', district: 'Khlong Toei', postal: '10110' },
-    vn: { regionText: 'Ho Chi Minh City', city: 'Ho Chi Minh City', street: '12 Nguyen Hue Street, Unit 5', district: 'District 1', postal: '700000' },
-    id: { regionText: 'DKI Jakarta', city: 'Jakarta', street: 'Jalan Sudirman 25, Unit 8', district: 'Tanah Abang', postal: '10220' },
-    ph: { regionText: 'Metro Manila', city: 'Makati', street: '8 Ayala Avenue, Unit 1504', district: '', postal: '1226' },
-    in: { regionText: 'Maharashtra', city: 'Mumbai', street: '21 Marine Drive, Flat 4B', district: '', postal: '400020' },
-    jp: { regionText: 'Tokyo', city: 'Minato', street: '1-2-3 Roppongi, Room 405', district: '', postal: '106-0032' },
+    th: { province: 'TH-10', city: 'Bangkok', street: '99 Sukhumvit Road, Unit 12', district: 'Khlong Toei', postal: '10110' },
+    vn: { province: 'VN-SG', city: 'Ho Chi Minh City', street: '12 Nguyen Hue Street, Unit 5', district: 'District 1', postal: '700000' },
+    id: { province: 'ID-JK', city: 'Jakarta', street: 'Jalan Sudirman 25, Unit 8', district: 'Tanah Abang', postal: '10220' },
+    ph: { province: 'PH-00', city: 'Makati', street: '8 Ayala Avenue, Unit 1504', district: '', postal: '1226' },
+    in: { province: 'IN-MH', city: 'Mumbai', street: '21 Marine Drive, Flat 4B', district: '', postal: '400020' },
+    jp: { regionText: 'Tokyo', city: 'Shibuya', street: '2-21-1 Shibuya, Unit 1203', district: '', postal: '150-0002' },
     kr: { regionText: 'Seoul', city: 'Gangnam-gu', street: '123 Teheran-ro, Unit 1502', district: '', postal: '06133' },
     au: { regionText: 'New South Wales', city: 'Sydney', street: '10 George Street, Unit 7', district: '', postal: '2000' },
     us: { regionText: 'California', city: 'San Jose', street: '100 Example Street, Apt 4', district: '', postal: '95110' }
   };
-  return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX };
+  // first-level regions per country of residence (ISO 3166-2, same list as the backend region table); a country not listed gets a text field
+  const REGIONS_BY = {
+    CN: [['CN-BJ', 'Beijing'], ['CN-TJ', 'Tianjin'], ['CN-HE', 'Hebei'], ['CN-SX', 'Shanxi'], ['CN-NM', 'Inner Mongolia'], ['CN-LN', 'Liaoning'], ['CN-JL', 'Jilin'], ['CN-HL', 'Heilongjiang'], ['CN-SH', 'Shanghai'], ['CN-JS', 'Jiangsu'], ['CN-ZJ', 'Zhejiang'], ['CN-AH', 'Anhui'], ['CN-FJ', 'Fujian'], ['CN-JX', 'Jiangxi'], ['CN-SD', 'Shandong'], ['CN-HA', 'Henan'], ['CN-HB', 'Hubei'], ['CN-HN', 'Hunan'], ['CN-GD', 'Guangdong'], ['CN-GX', 'Guangxi'], ['CN-HI', 'Hainan'], ['CN-CQ', 'Chongqing'], ['CN-SC', 'Sichuan'], ['CN-GZ', 'Guizhou'], ['CN-YN', 'Yunnan'], ['CN-XZ', 'Xizang'], ['CN-SN', 'Shaanxi'], ['CN-GS', 'Gansu'], ['CN-QH', 'Qinghai'], ['CN-NX', 'Ningxia'], ['CN-XJ', 'Xinjiang']],
+    ID: [['ID-AC', 'Aceh'], ['ID-BA', 'Bali'], ['ID-BB', 'Bangka Belitung Islands'], ['ID-BT', 'Banten'], ['ID-BE', 'Bengkulu'], ['ID-JT', 'Central Java'], ['ID-KT', 'Central Kalimantan'], ['ID-PT', 'Central Papua'], ['ID-ST', 'Central Sulawesi'], ['ID-JI', 'East Java'], ['ID-KI', 'East Kalimantan'], ['ID-NT', 'East Nusa Tenggara'], ['ID-GO', 'Gorontalo'], ['ID-PE', 'Highland Papua'], ['ID-JK', 'Jakarta'], ['ID-JA', 'Jambi'], ['ID-LA', 'Lampung'], ['ID-MA', 'Maluku'], ['ID-KU', 'North Kalimantan'], ['ID-MU', 'North Maluku'], ['ID-SA', 'North Sulawesi'], ['ID-SU', 'North Sumatra'], ['ID-PA', 'Papua'], ['ID-RI', 'Riau'], ['ID-KR', 'Riau Islands'], ['ID-KS', 'South Kalimantan'], ['ID-PS', 'South Papua'], ['ID-SN', 'South Sulawesi'], ['ID-SS', 'South Sumatra'], ['ID-SG', 'Southeast Sulawesi'], ['ID-PD', 'Southwest Papua'], ['ID-YO', 'Special Region of Yogyakarta'], ['ID-JB', 'West Java'], ['ID-KB', 'West Kalimantan'], ['ID-NB', 'West Nusa Tenggara'], ['ID-PB', 'West Papua'], ['ID-SR', 'West Sulawesi'], ['ID-SB', 'West Sumatra']],
+    IN: [['IN-AN', 'Andaman and Nicobar Islands'], ['IN-AP', 'Andhra Pradesh'], ['IN-AR', 'Arunachal Pradesh'], ['IN-AS', 'Assam'], ['IN-BR', 'Bihar'], ['IN-CH', 'Chandigarh'], ['IN-CG', 'Chhattisgarh'], ['IN-DH', 'Dadra and Nagar Haveli and Daman and Diu'], ['IN-DL', 'Delhi'], ['IN-GA', 'Goa'], ['IN-GJ', 'Gujarat'], ['IN-HR', 'Haryana'], ['IN-HP', 'Himachal Pradesh'], ['IN-JK', 'Jammu and Kashmir'], ['IN-JH', 'Jharkhand'], ['IN-KA', 'Karnataka'], ['IN-KL', 'Kerala'], ['IN-LA', 'Ladakh'], ['IN-LD', 'Lakshadweep'], ['IN-MP', 'Madhya Pradesh'], ['IN-MH', 'Maharashtra'], ['IN-MN', 'Manipur'], ['IN-ML', 'Meghalaya'], ['IN-MZ', 'Mizoram'], ['IN-NL', 'Nagaland'], ['IN-OD', 'Odisha'], ['IN-PY', 'Puducherry'], ['IN-PB', 'Punjab'], ['IN-RJ', 'Rajasthan'], ['IN-SK', 'Sikkim'], ['IN-TN', 'Tamil Nadu'], ['IN-TS', 'Telangana'], ['IN-TR', 'Tripura'], ['IN-UP', 'Uttar Pradesh'], ['IN-UK', 'Uttarakhand'], ['IN-WB', 'West Bengal']],
+    MY: [['MY-01', 'Johor'], ['MY-02', 'Kedah'], ['MY-03', 'Kelantan'], ['MY-14', 'Kuala Lumpur'], ['MY-15', 'Labuan'], ['MY-04', 'Malacca'], ['MY-05', 'Negeri Sembilan'], ['MY-06', 'Pahang'], ['MY-07', 'Penang'], ['MY-08', 'Perak'], ['MY-09', 'Perlis'], ['MY-16', 'Putrajaya'], ['MY-12', 'Sabah'], ['MY-13', 'Sarawak'], ['MY-10', 'Selangor'], ['MY-11', 'Terengganu']],
+    PH: [['PH-ABR', 'Abra'], ['PH-AGN', 'Agusan del Norte'], ['PH-AGS', 'Agusan del Sur'], ['PH-AKL', 'Aklan'], ['PH-ALB', 'Albay'], ['PH-ANT', 'Antique'], ['PH-APA', 'Apayao'], ['PH-AUR', 'Aurora'], ['PH-BAS', 'Basilan'], ['PH-BAN', 'Bataan'], ['PH-BTN', 'Batanes'], ['PH-BTG', 'Batangas'], ['PH-BEN', 'Benguet'], ['PH-BIL', 'Biliran'], ['PH-BOH', 'Bohol'], ['PH-BUK', 'Bukidnon'], ['PH-BUL', 'Bulacan'], ['PH-CAG', 'Cagayan'], ['PH-CAN', 'Camarines Norte'], ['PH-CAS', 'Camarines Sur'], ['PH-CAM', 'Camiguin'], ['PH-CAP', 'Capiz'], ['PH-CAT', 'Catanduanes'], ['PH-CAV', 'Cavite'], ['PH-CEB', 'Cebu'], ['PH-NCO', 'Cotabato'], ['PH-COM', 'Davao de Oro'], ['PH-DAV', 'Davao del Norte'], ['PH-DAS', 'Davao del Sur'], ['PH-DVO', 'Davao Occidental'], ['PH-DAO', 'Davao Oriental'], ['PH-DIN', 'Dinagat Islands'], ['PH-EAS', 'Eastern Samar'], ['PH-GUI', 'Guimaras'], ['PH-IFU', 'Ifugao'], ['PH-ILN', 'Ilocos Norte'], ['PH-ILS', 'Ilocos Sur'], ['PH-ILI', 'Iloilo'], ['PH-ISA', 'Isabela'], ['PH-KAL', 'Kalinga'], ['PH-LUN', 'La Union'], ['PH-LAG', 'Laguna'], ['PH-LAN', 'Lanao del Norte'], ['PH-LAS', 'Lanao del Sur'], ['PH-LEY', 'Leyte'], ['PH-MGN', 'Maguindanao del Norte'], ['PH-MGS', 'Maguindanao del Sur'], ['PH-MAD', 'Marinduque'], ['PH-MAS', 'Masbate'], ['PH-00', 'Metro Manila'], ['PH-MSC', 'Misamis Occidental'], ['PH-MSR', 'Misamis Oriental'], ['PH-MOU', 'Mountain Province'], ['PH-NEC', 'Negros Occidental'], ['PH-NER', 'Negros Oriental'], ['PH-NSA', 'Northern Samar'], ['PH-NUE', 'Nueva Ecija'], ['PH-NUV', 'Nueva Vizcaya'], ['PH-MDC', 'Occidental Mindoro'], ['PH-MDR', 'Oriental Mindoro'], ['PH-PLW', 'Palawan'], ['PH-PAM', 'Pampanga'], ['PH-PAN', 'Pangasinan'], ['PH-QUE', 'Quezon'], ['PH-QUI', 'Quirino'], ['PH-RIZ', 'Rizal'], ['PH-ROM', 'Romblon'], ['PH-WSA', 'Samar'], ['PH-SAR', 'Sarangani'], ['PH-SIG', 'Siquijor'], ['PH-SOR', 'Sorsogon'], ['PH-SCO', 'South Cotabato'], ['PH-SLE', 'Southern Leyte'], ['PH-SUK', 'Sultan Kudarat'], ['PH-SLU', 'Sulu'], ['PH-SUN', 'Surigao del Norte'], ['PH-SUR', 'Surigao del Sur'], ['PH-TAR', 'Tarlac'], ['PH-TAW', 'Tawi-Tawi'], ['PH-ZMB', 'Zambales'], ['PH-ZAN', 'Zamboanga del Norte'], ['PH-ZAS', 'Zamboanga del Sur'], ['PH-ZSI', 'Zamboanga Sibugay']],
+    TH: [['TH-37', 'Amnat Charoen'], ['TH-15', 'Ang Thong'], ['TH-10', 'Bangkok'], ['TH-38', 'Bueng Kan'], ['TH-31', 'Buriram'], ['TH-24', 'Chachoengsao'], ['TH-18', 'Chai Nat'], ['TH-36', 'Chaiyaphum'], ['TH-22', 'Chanthaburi'], ['TH-50', 'Chiang Mai'], ['TH-57', 'Chiang Rai'], ['TH-20', 'Chonburi'], ['TH-86', 'Chumphon'], ['TH-46', 'Kalasin'], ['TH-62', 'Kamphaeng Phet'], ['TH-71', 'Kanchanaburi'], ['TH-40', 'Khon Kaen'], ['TH-81', 'Krabi'], ['TH-52', 'Lampang'], ['TH-51', 'Lamphun'], ['TH-42', 'Loei'], ['TH-16', 'Lopburi'], ['TH-58', 'Mae Hong Son'], ['TH-44', 'Maha Sarakham'], ['TH-49', 'Mukdahan'], ['TH-26', 'Nakhon Nayok'], ['TH-73', 'Nakhon Pathom'], ['TH-48', 'Nakhon Phanom'], ['TH-30', 'Nakhon Ratchasima'], ['TH-60', 'Nakhon Sawan'], ['TH-80', 'Nakhon Si Thammarat'], ['TH-55', 'Nan'], ['TH-96', 'Narathiwat'], ['TH-39', 'Nong Bua Lamphu'], ['TH-43', 'Nong Khai'], ['TH-12', 'Nonthaburi'], ['TH-13', 'Pathum Thani'], ['TH-94', 'Pattani'], ['TH-82', 'Phang Nga'], ['TH-93', 'Phatthalung'], ['TH-56', 'Phayao'], ['TH-67', 'Phetchabun'], ['TH-76', 'Phetchaburi'], ['TH-66', 'Phichit'], ['TH-65', 'Phitsanulok'], ['TH-14', 'Phra Nakhon Si Ayutthaya'], ['TH-54', 'Phrae'], ['TH-83', 'Phuket'], ['TH-25', 'Prachinburi'], ['TH-77', 'Prachuap Khiri Khan'], ['TH-85', 'Ranong'], ['TH-70', 'Ratchaburi'], ['TH-21', 'Rayong'], ['TH-45', 'Roi Et'], ['TH-27', 'Sa Kaeo'], ['TH-47', 'Sakon Nakhon'], ['TH-11', 'Samut Prakan'], ['TH-74', 'Samut Sakhon'], ['TH-75', 'Samut Songkhram'], ['TH-19', 'Saraburi'], ['TH-91', 'Satun'], ['TH-17', 'Sing Buri'], ['TH-33', 'Sisaket'], ['TH-90', 'Songkhla'], ['TH-64', 'Sukhothai'], ['TH-72', 'Suphan Buri'], ['TH-84', 'Surat Thani'], ['TH-32', 'Surin'], ['TH-63', 'Tak'], ['TH-92', 'Trang'], ['TH-23', 'Trat'], ['TH-34', 'Ubon Ratchathani'], ['TH-41', 'Udon Thani'], ['TH-61', 'Uthai Thani'], ['TH-53', 'Uttaradit'], ['TH-95', 'Yala'], ['TH-35', 'Yasothon']],
+    VN: [['VN-44', 'An Giang'], ['VN-56', 'Bắc Ninh'], ['VN-59', 'Cà Mau'], ['VN-CT', 'Cần Thơ'], ['VN-04', 'Cao Bằng'], ['VN-DN', 'Đà Nẵng'], ['VN-33', 'Đắk Lắk'], ['VN-71', 'Điện Biên'], ['VN-39', 'Đồng Nai'], ['VN-45', 'Đồng Tháp'], ['VN-30', 'Gia Lai'], ['VN-23', 'Hà Tĩnh'], ['VN-HP', 'Hải Phòng'], ['VN-HN', 'Hanoi'], ['VN-SG', 'Ho Chi Minh City'], ['VN-26', 'Huế'], ['VN-66', 'Hưng Yên'], ['VN-34', 'Khánh Hòa'], ['VN-01', 'Lai Châu'], ['VN-35', 'Lâm Đồng'], ['VN-09', 'Lạng Sơn'], ['VN-02', 'Lào Cai'], ['VN-22', 'Nghệ An'], ['VN-18', 'Ninh Bình'], ['VN-68', 'Phú Thọ'], ['VN-29', 'Quảng Ngãi'], ['VN-13', 'Quảng Ninh'], ['VN-25', 'Quảng Trị'], ['VN-05', 'Sơn La'], ['VN-37', 'Tây Ninh'], ['VN-69', 'Thái Nguyên'], ['VN-21', 'Thanh Hóa'], ['VN-07', 'Tuyên Quang'], ['VN-49', 'Vĩnh Long']]
+  };
+  return { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX, REGIONS_BY };
 })();
 
 /* NextTrade KYC: the phone's strings in 中文. One table for both pages (kyc.html and kyc-business.html).
@@ -7422,13 +7432,322 @@ window.NT_KYC_STR = (() => {
     'Forex / CFDs': '外汇 / 差价合约',
     'Crypto': '加密货币',
     'None': '无',
-    'Beijing': '北京',
-    'Shanghai': '上海',
-    'Guangdong': '广东',
-    'Zhejiang': '浙江',
-    'Jiangsu': '江苏',
-    'Fujian': '福建',
-    'Sichuan': '四川',
+    // ---------- regions (first-level, names as in the backend region table) ----------
+    'Beijing': '北京市',
+    'Tianjin': '天津市',
+    'Hebei': '河北省',
+    'Shanxi': '山西省',
+    'Inner Mongolia': '内蒙古自治区',
+    'Liaoning': '辽宁省',
+    'Jilin': '吉林省',
+    'Heilongjiang': '黑龙江省',
+    'Shanghai': '上海市',
+    'Jiangsu': '江苏省',
+    'Zhejiang': '浙江省',
+    'Anhui': '安徽省',
+    'Fujian': '福建省',
+    'Jiangxi': '江西省',
+    'Shandong': '山东省',
+    'Henan': '河南省',
+    'Hubei': '湖北省',
+    'Hunan': '湖南省',
+    'Guangdong': '广东省',
+    'Guangxi': '广西壮族自治区',
+    'Hainan': '海南省',
+    'Chongqing': '重庆市',
+    'Sichuan': '四川省',
+    'Guizhou': '贵州省',
+    'Yunnan': '云南省',
+    'Xizang': '西藏自治区',
+    'Shaanxi': '陕西省',
+    'Gansu': '甘肃省',
+    'Qinghai': '青海省',
+    'Ningxia': '宁夏回族自治区',
+    'Xinjiang': '新疆维吾尔自治区',
+    'Aceh': '亚齐省',
+    'Bali': '巴厘省',
+    'Bangka Belitung Islands': '邦加-勿里洞省',
+    'Banten': '万丹省',
+    'Bengkulu': '明古鲁省',
+    'Central Java': '中爪哇省',
+    'Central Kalimantan': '中加里曼丹省',
+    'Central Papua': '中巴布亚省',
+    'Central Sulawesi': '中苏拉威西省',
+    'East Java': '东爪哇省',
+    'East Kalimantan': '东加里曼丹省',
+    'East Nusa Tenggara': '东努沙登加拉省',
+    'Gorontalo': '哥伦打洛省',
+    'Highland Papua': '高地巴布亚省',
+    'Jakarta': '雅加达',
+    'Jambi': '占碑省',
+    'Lampung': '楠榜省',
+    'Maluku': '马鲁古省',
+    'North Kalimantan': '北加里曼丹省',
+    'North Maluku': '北马鲁古省',
+    'North Sulawesi': '北苏拉威西省',
+    'North Sumatra': '北苏门答腊省',
+    'Papua': '巴布亚省',
+    'Riau': '廖内省',
+    'Riau Islands': '廖内群岛省',
+    'South Kalimantan': '南加里曼丹省',
+    'South Papua': '南巴布亚省',
+    'South Sulawesi': '南苏拉威西省',
+    'South Sumatra': '南苏门答腊省',
+    'Southeast Sulawesi': '东南苏拉威西省',
+    'Southwest Papua': '西南巴布亚省',
+    'Special Region of Yogyakarta': '日惹特区',
+    'West Java': '西爪哇省',
+    'West Kalimantan': '西加里曼丹省',
+    'West Nusa Tenggara': '西努沙登加拉省',
+    'West Papua': '西巴布亚省',
+    'West Sulawesi': '西苏拉威西省',
+    'West Sumatra': '西苏门答腊省',
+    'Andaman and Nicobar Islands': '安达曼-尼科巴群岛',
+    'Andhra Pradesh': '安得拉邦',
+    'Arunachal Pradesh': '阿鲁纳恰尔邦',
+    'Assam': '阿萨姆邦',
+    'Bihar': '比哈尔邦',
+    'Chandigarh': '昌迪加尔',
+    'Chhattisgarh': '切蒂斯格尔邦',
+    'Dadra and Nagar Haveli and Daman and Diu': '达德拉-纳加尔哈维利-达曼-第乌',
+    'Delhi': '德里',
+    'Goa': '果阿邦',
+    'Gujarat': '古吉拉特邦',
+    'Haryana': '哈里亚纳邦',
+    'Himachal Pradesh': '喜马偕尔邦',
+    'Jammu and Kashmir': '查谟和克什米尔',
+    'Jharkhand': '贾坎德邦',
+    'Karnataka': '卡纳塔克邦',
+    'Kerala': '喀拉拉邦',
+    'Ladakh': '拉达克',
+    'Lakshadweep': '拉克沙群岛',
+    'Madhya Pradesh': '中央邦',
+    'Maharashtra': '马哈拉施特拉邦',
+    'Manipur': '曼尼普尔邦',
+    'Meghalaya': '梅加拉亚邦',
+    'Mizoram': '米佐拉姆邦',
+    'Nagaland': '那加兰邦',
+    'Odisha': '奥里萨邦',
+    'Puducherry': '本地治里',
+    'Punjab': '旁遮普邦',
+    'Rajasthan': '拉贾斯坦邦',
+    'Sikkim': '锡金邦',
+    'Tamil Nadu': '泰米尔纳德邦',
+    'Telangana': '特仑甘纳邦',
+    'Tripura': '特里普拉邦',
+    'Uttar Pradesh': '北方邦',
+    'Uttarakhand': '北阿坎德邦',
+    'West Bengal': '西孟加拉邦',
+    'Johor': '柔佛州',
+    'Kedah': '吉打州',
+    'Kelantan': '吉兰丹州',
+    'Kuala Lumpur': '吉隆坡',
+    'Labuan': '纳闽',
+    'Malacca': '马六甲州',
+    'Negeri Sembilan': '森美兰州',
+    'Pahang': '彭亨州',
+    'Penang': '槟城州',
+    'Perak': '霹雳州',
+    'Perlis': '玻璃市州',
+    'Putrajaya': '布城',
+    'Sabah': '沙巴州',
+    'Sarawak': '砂拉越州',
+    'Selangor': '雪兰莪州',
+    'Terengganu': '登嘉楼州',
+    'Abra': '阿布拉省',
+    'Agusan del Norte': '北阿古桑省',
+    'Agusan del Sur': '南阿古桑省',
+    'Aklan': '阿克兰省',
+    'Albay': '阿尔拜省',
+    'Antique': '安蒂克省',
+    'Apayao': '阿巴尧省',
+    'Aurora': '奥罗拉省',
+    'Basilan': '巴西兰省',
+    'Bataan': '巴丹省',
+    'Batanes': '巴坦群岛省',
+    'Batangas': '八打雁省',
+    'Benguet': '本格特省',
+    'Biliran': '比利兰省',
+    'Bohol': '保和省',
+    'Bukidnon': '布基农省',
+    'Bulacan': '布拉干省',
+    'Cagayan': '卡加延省',
+    'Camarines Norte': '北甘马粦省',
+    'Camarines Sur': '南甘马粦省',
+    'Camiguin': '甘米银省',
+    'Capiz': '卡皮斯省',
+    'Catanduanes': '卡坦端内斯省',
+    'Cavite': '甲米地省',
+    'Cebu': '宿务省',
+    'Cotabato': '哥打巴托省',
+    'Davao de Oro': '金达沃省',
+    'Davao del Norte': '北达沃省',
+    'Davao del Sur': '南达沃省',
+    'Davao Occidental': '西达沃省',
+    'Davao Oriental': '东达沃省',
+    'Dinagat Islands': '迪纳加特群岛省',
+    'Eastern Samar': '东萨马省',
+    'Guimaras': '吉马拉斯省',
+    'Ifugao': '伊富高省',
+    'Ilocos Norte': '北伊罗戈省',
+    'Ilocos Sur': '南伊罗戈省',
+    'Iloilo': '伊洛伊洛省',
+    'Isabela': '伊莎贝拉省',
+    'Kalinga': '卡林阿省',
+    'La Union': '拉乌尼翁省',
+    'Laguna': '内湖省',
+    'Lanao del Norte': '北拉瑙省',
+    'Lanao del Sur': '南拉瑙省',
+    'Leyte': '莱特省',
+    'Maguindanao del Norte': '北马京达瑙省',
+    'Maguindanao del Sur': '南马京达瑙省',
+    'Marinduque': '马林杜克省',
+    'Masbate': '马斯巴特省',
+    'Metro Manila': '马尼拉大都会',
+    'Misamis Occidental': '西米萨米斯省',
+    'Misamis Oriental': '东米萨米斯省',
+    'Mountain Province': '高山省',
+    'Negros Occidental': '西内格罗斯省',
+    'Negros Oriental': '东内格罗斯省',
+    'Northern Samar': '北萨马省',
+    'Nueva Ecija': '新怡诗夏省',
+    'Nueva Vizcaya': '新比斯开省',
+    'Occidental Mindoro': '西民都洛省',
+    'Oriental Mindoro': '东民都洛省',
+    'Palawan': '巴拉望省',
+    'Pampanga': '邦板牙省',
+    'Pangasinan': '班诗兰省',
+    'Quezon': '奎松省',
+    'Quirino': '季里诺省',
+    'Rizal': '黎刹省',
+    'Romblon': '朗布隆省',
+    'Samar': '萨马省',
+    'Sarangani': '萨兰加尼省',
+    'Siquijor': '锡基霍尔省',
+    'Sorsogon': '索索贡省',
+    'South Cotabato': '南哥打巴托省',
+    'Southern Leyte': '南莱特省',
+    'Sultan Kudarat': '苏丹库达拉省',
+    'Sulu': '苏禄省',
+    'Surigao del Norte': '北苏里高省',
+    'Surigao del Sur': '南苏里高省',
+    'Tarlac': '丹辘省',
+    'Tawi-Tawi': '塔威塔威省',
+    'Zambales': '三描礼士省',
+    'Zamboanga del Norte': '北三宝颜省',
+    'Zamboanga del Sur': '南三宝颜省',
+    'Zamboanga Sibugay': '三宝颜锡布格省',
+    'Amnat Charoen': '安纳乍伦府',
+    'Ang Thong': '红统府',
+    'Bangkok': '曼谷',
+    'Bueng Kan': '汶干府',
+    'Buriram': '武里南府',
+    'Chachoengsao': '北柳府',
+    'Chai Nat': '猜纳府',
+    'Chaiyaphum': '猜也蓬府',
+    'Chanthaburi': '尖竹汶府',
+    'Chiang Mai': '清迈府',
+    'Chiang Rai': '清莱府',
+    'Chonburi': '春武里府',
+    'Chumphon': '春蓬府',
+    'Kalasin': '加拉信府',
+    'Kamphaeng Phet': '甘烹碧府',
+    'Kanchanaburi': '北碧府',
+    'Khon Kaen': '孔敬府',
+    'Krabi': '甲米府',
+    'Lampang': '南邦府',
+    'Lamphun': '南奔府',
+    'Loei': '黎府',
+    'Lopburi': '华富里府',
+    'Mae Hong Son': '夜丰颂府',
+    'Maha Sarakham': '马哈沙拉堪府',
+    'Mukdahan': '穆达汉府',
+    'Nakhon Nayok': '那空那育府',
+    'Nakhon Pathom': '佛统府',
+    'Nakhon Phanom': '那空拍侬府',
+    'Nakhon Ratchasima': '那空叻差是玛府',
+    'Nakhon Sawan': '那空沙旺府',
+    'Nakhon Si Thammarat': '那空是贪玛叻府',
+    'Nan': '难府',
+    'Narathiwat': '陶公府',
+    'Nong Bua Lamphu': '农磨兰普府',
+    'Nong Khai': '廊开府',
+    'Nonthaburi': '暖武里府',
+    'Pathum Thani': '巴吞他尼府',
+    'Pattani': '北大年府',
+    'Phang Nga': '攀牙府',
+    'Phatthalung': '博他仑府',
+    'Phayao': '帕尧府',
+    'Phetchabun': '碧差汶府',
+    'Phetchaburi': '碧差汶里府',
+    'Phichit': '披集府',
+    'Phitsanulok': '彭世洛府',
+    'Phra Nakhon Si Ayutthaya': '大城府',
+    'Phrae': '帕府',
+    'Phuket': '普吉府',
+    'Prachinburi': '巴真府',
+    'Prachuap Khiri Khan': '巴蜀府',
+    'Ranong': '拉廊府',
+    'Ratchaburi': '叻丕府',
+    'Rayong': '罗勇府',
+    'Roi Et': '黎逸府',
+    'Sa Kaeo': '沙缴府',
+    'Sakon Nakhon': '色军府',
+    'Samut Prakan': '北榄府',
+    'Samut Sakhon': '沙没沙空府',
+    'Samut Songkhram': '夜功府',
+    'Saraburi': '北标府',
+    'Satun': '沙敦府',
+    'Sing Buri': '信武里府',
+    'Sisaket': '四色菊府',
+    'Songkhla': '宋卡府',
+    'Sukhothai': '素可泰府',
+    'Suphan Buri': '素攀府',
+    'Surat Thani': '素叻他尼府',
+    'Surin': '素林府',
+    'Tak': '达府',
+    'Trang': '董里府',
+    'Trat': '桐艾府',
+    'Ubon Ratchathani': '乌汶府',
+    'Udon Thani': '乌隆府',
+    'Uthai Thani': '乌泰他尼府',
+    'Uttaradit': '程逸府',
+    'Yala': '也拉府',
+    'Yasothon': '益梭通府',
+    'An Giang': '安江省',
+    'Bắc Ninh': '北宁市',
+    'Cà Mau': '金瓯省',
+    'Cần Thơ': '芹苴市',
+    'Cao Bằng': '高平省',
+    'Đà Nẵng': '岘港市',
+    'Đắk Lắk': '多乐省',
+    'Điện Biên': '奠边省',
+    'Đồng Nai': '同奈市',
+    'Đồng Tháp': '同塔省',
+    'Gia Lai': '嘉莱省',
+    'Hà Tĩnh': '河静省',
+    'Hải Phòng': '海防市',
+    'Hanoi': '河内市',
+    'Ho Chi Minh City': '胡志明市',
+    'Huế': '顺化市',
+    'Hưng Yên': '兴安省',
+    'Khánh Hòa': '庆和省',
+    'Lai Châu': '莱州省',
+    'Lâm Đồng': '林同省',
+    'Lạng Sơn': '谅山省',
+    'Lào Cai': '老街省',
+    'Nghệ An': '乂安省',
+    'Ninh Bình': '宁平省',
+    'Phú Thọ': '富寿省',
+    'Quảng Ngãi': '广义省',
+    'Quảng Ninh': '广宁市',
+    'Quảng Trị': '广治省',
+    'Sơn La': '山罗省',
+    'Tây Ninh': '西宁省',
+    'Thái Nguyên': '太原省',
+    'Thanh Hóa': '清化省',
+    'Tuyên Quang': '宣光省',
+    'Vĩnh Long': '永隆省',
     // ---------- results ----------
     'We\'ve received your details': '我们已收到您的资料',
     'We\'ve received your updates': '我们已收到您的更新',
@@ -7582,7 +7901,7 @@ window.NT_KYC_STR = (() => {
   if (ML !== 'en') setLang();
 
   // ---------- configuration (document types per nationality), shared with the Business page ----------
-  const { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX } = window.NT_KYC_CFG;
+  const { T, BY, COUNTRIES, GROUP_NAME, SAMPLES, PASS_SAMPLE, PASS_EXAMPLE, ADDR_EX, REGIONS_BY } = window.NT_KYC_CFG;
   const country = name => COUNTRIES.find(c => c[0] === name) || COUNTRIES[0];
   const SIDE_NAMES = { front: 'Front side', back: 'Back side', photo_page: 'Photo page' };
 
@@ -7837,7 +8156,7 @@ window.NT_KYC_STR = (() => {
     return pickSheet('globe', tr(res ? 'Country of residence' : 'Nationality'), 'cpclose', search, list, true);
   }
   // drop-down lists: field key → [list, icon, title, state object]
-  const DD = { province: () => [REGIONS, 'map-pin', 'Province / State', S.a], occupation: () => [OCC, 'briefcase', 'Occupation', S.f],
+  const DD = { province: () => [regionsOf(S.resName), 'map-pin', 'Province / State', S.a], occupation: () => [OCC, 'briefcase', 'Occupation', S.f],
     income: () => [INC, 'wallet', 'Annual income (before tax)', S.f], experience: () => [EXP, 'chart-candlestick', 'Experience trading leveraged products (forex, CFDs, futures)', S.f] };
   // ---------- date sheet: day / month / year wheels + Done (date of birth from ~1990, expiry from this year) ----------
   const DP_ROW = 44, DP_TITLE = { dob: 'Date of birth', expiry: 'Expiry date' };
@@ -7910,19 +8229,20 @@ window.NT_KYC_STR = (() => {
   }
 
   // ---------- step 2 · address + declaration ----------
-  const REGIONS = [['CN-BJ', 'Beijing'], ['CN-SH', 'Shanghai'], ['CN-GD', 'Guangdong'], ['CN-ZJ', 'Zhejiang'], ['CN-JS', 'Jiangsu'], ['CN-FJ', 'Fujian'], ['CN-SC', 'Sichuan']];
+  // countries with a region list get a drop-down; any other country gets a text field
+  const regionsOf = name => REGIONS_BY[resCode(name)] || null;
   const ADDR = {
     CN: { province: 'CN-GD', regionText: '', city: 'Shenzhen', district: 'Nanshan', street: '88 Keyuan South Road, Building 3, Unit 1201', postal: '518057' },
-    MY: { province: '', regionText: 'Selangor', city: 'Petaling Jaya', district: '', street: '12 Jalan SS 2/24, Block B, Unit 5-3', postal: '47300' },
+    JP: { province: '', regionText: 'Tokyo', city: 'Shibuya', district: '', street: '2-21-1 Shibuya, Unit 1203', postal: '150-0002' },
     US: { province: '', regionText: 'California', city: 'San Jose', district: '', street: '100 Example Street, Apt 4', postal: '95110' }
   };
-  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrSaving: 'saving', AddrSaveError: 'saveError' };
-  const RES_OF = { AddrMY: 'Malaysia' };
+  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrJP: 'complete', AddrSaving: 'saving', AddrSaveError: 'saveError' };
+  const RES_OF = { AddrJP: 'Japan' };
   // countries the company does not serve (sample company: the US): picking one as nationality or residence opens the block screen, nothing is saved
   const BLOCKED = ['United States'];
-  const resCode = name => name === 'China' ? 'CN' : name === 'United States' ? 'US' : name === 'Malaysia' ? 'MY' : 'TEXT';
+  const resCode = name => (country(name)[2] || '').toUpperCase();
   function addrState(resName, sc, fix) {
-    const code = resCode(resName), d = ADDR[code] || Object.assign({}, ADDR.MY, { regionText: '', city: '', street: '', postal: '' });
+    const code = resCode(resName), d = ADDR[code] || { province: '', regionText: '', city: '', district: '', street: '', postal: '' };
     let st = Object.assign({ showMore: false, declared: false, cityTouched: true, streetTouched: true, regionTouched: true, blur: {} }, d);
     if (fix) st.street = '88 Keyuan South Road';
     if (sc === 'empty') st = { province: '', regionText: '', city: '', district: '', street: '', postal: '', showMore: false, declared: false, cityTouched: false, streetTouched: false, regionTouched: false, blur: {} };
@@ -7933,7 +8253,7 @@ window.NT_KYC_STR = (() => {
   const resetAddr = (sc, resName) => { S.resName = resName || 'China'; S.a = addrState(S.resName, SC_ADDR[sc] || 'sample', S.afix); S.abusy = SC_ADDR[sc] === 'saving'; S.abanner = SC_ADDR[sc] === 'saveError' ? 'saveError' : null; };
   function avals() {
     const st = S.a, fix = S.afix, code = resCode(S.resName), sc = st.sc;
-    const hasList = code === 'CN';
+    const list = regionsOf(S.resName), hasList = !!list;
     const region = hasList ? st.province : st.regionText.trim();
     const cityError = sc === 'errors' && st.cityTouched && !st.city.trim() ? 'Enter your city.' : '';
     const streetTrim = st.street.trim();
@@ -7947,7 +8267,7 @@ window.NT_KYC_STR = (() => {
     if (!fix && !st.declared) missing.push('declaration tick');
     const ok = missing.length === 0 && !S.abusy;
     const reason = missing.length ? tr('Still needed: {x}.', { x: trList(missing) }) : '';
-    const regionName = hasList ? tr((REGIONS.find(r => r[0] === st.province) || [])[1] || '–') : (st.regionText || '–');
+    const regionName = hasList ? tr((list.find(r => r[0] === st.province) || [])[1] || '–') : (st.regionText || '–');
     return { code, hasList, cityError, streetError, regionError, ok, reason, regionName, fix };
   }
   function addrScreen() {
@@ -7961,7 +8281,7 @@ window.NT_KYC_STR = (() => {
         ro('District', st.district || '–') + ro('Postal code', st.postal || '–') + '<div class="ky-ro-n">' + tr('To change these, contact support.') + '</div></div>'
       : '<div class="f-col ky-grp"><span class="ky-grp-l">' + tr('Country of residence') + '</span><div class="f-vf k-box k-rim ky-res"><span class="f-vf-val"><img class="f-flag" src="' + FL[c[2]] + '" alt="">' + esc(cn(S.resName)) + '</span>' +
         '<span class="ky-act k-bubble k-press-neutral" role="button" data-act="rescountry">' + tr('Change') + '</span></div></div>' +
-        (v.hasList ? tf({ id: 'province', f: 'province', obj: 'a', select: REGIONS, label: 'Province / State', value: st.province })
+        (v.hasList ? tf({ id: 'province', f: 'province', obj: 'a', select: regionsOf(S.resName), label: 'Province / State', value: st.province })
           : tf({ id: 'regionText', f: 'regionText', obj: 'a', label: 'Province / State', value: st.regionText, bad: !!v.regionError, err: v.regionError, attrs: ' autocomplete="address-level1" data-touch="regionTouched" data-blur="region"' })) +
         tf({ id: 'city', f: 'city', obj: 'a', label: 'City', value: st.city, bad: !!v.cityError, err: v.cityError, attrs: ' autocomplete="address-level2" data-touch="cityTouched"' }) + street +
         (st.showMore ? tf({ id: 'district', f: 'district', obj: 'a', label: opt('District'), value: st.district, attrs: ' autocomplete="address-level3"' }) +
@@ -8268,7 +8588,7 @@ window.NT_KYC_STR = (() => {
       case 'expiry': { if (v.t.expiry === 'none') return null; const x = pass ? PASS_EXAMPLE.expiry : sm.expiry || '2035-05-15';
         return [fmtDate(x), () => { d.expiry = x; d.longTerm = false; d.expTouched = true; S.dp = null; }]; }
       case 'photos': return ['photos', () => { v.t.sides.forEach(k => { if (!['uploaded', 'uploading'].includes(d.uploads[k])) upload(k); }); S.sheet = null; }];
-      case 'province': return avals().hasList ? [tr((REGIONS.find(r => r[0] === ax.province) || [])[1]), () => { a.province = ax.province; S.dd = null; }]
+      case 'province': return avals().hasList ? [tr((regionsOf(S.resName).find(r => r[0] === ax.province) || [])[1]), () => { a.province = ax.province; S.dd = null; }]
         : [ax.regionText, () => { a.regionText = ax.regionText; a.regionTouched = true; }];
       case 'city': case 'street': return [ax[f], () => { a[f] = ax[f]; a[f + 'Touched'] = true; a.blur[f] = true; }];
       case 'district': case 'postal': return ax[f] ? [ax[f], () => { a[f] = ax[f]; a.showMore = true; }] : null;
@@ -8566,7 +8886,8 @@ window.NT_KYC_STR = (() => {
     ['Đủ và đã tick, Continue bật · AddrComplete', 'Tình huống <code>AddrComplete</code>'],
     ['Lỗi field: thiếu thành phố, địa chỉ quá ngắn · AddrErrors', 'Tình huống <code>AddrErrors</code>; hoặc xoá City / gõ địa chỉ ngắn rồi rời ô'],
     ['Nước có danh sách tỉnh (ô chọn) · Address (Trung Quốc)', 'Tình huống <code>Address</code> (cư trú China)'],
-    ['Nước chưa có danh sách tỉnh (ô nhập chữ) · AddrMY', 'Tình huống <code>AddrMY</code>'],
+    ['Nước có danh sách tỉnh (CN, ID, IN, MY, PH, TH, VN): ô chọn tỉnh', 'Đổi nước cư trú ở Address sang một nước trong nhóm này'],
+    ['Nước chưa có danh sách tỉnh (ô nhập chữ) · AddrJP', 'Tình huống <code>AddrJP</code>'],
     ['Mở quận/huyện + mã bưu chính (tuỳ chọn)', 'Màn phụ <code>+ District / postal code</code>; hoặc bấm "+ Add district and postal code" trong máy'],
     ['Đổi nước cư trú · CountryPickerResidence', 'Màn phụ <code>CountryPickerResidence</code>; hoặc bấm Change'],
     ['Chọn nước cư trú là nước bị chặn (công ty mẫu: Mỹ): màn chặn, không lưu · CountryBlockedResidence', 'Màn phụ <code>CountryBlockedResidence</code>; hoặc bấm Change, chọn United States. Back về Bước 2, nước cư trú giữ giá trị cũ'],
