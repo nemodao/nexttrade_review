@@ -7265,7 +7265,7 @@ window.NT_KYC_STR = (() => {
     'Photo is too large': '照片过大',
     'File type not supported': '不支持此文件格式',
     'Use a photo under 10 MB.': '请使用小于 10 MB 的照片。',
-    'Use a JPG, PNG or HEIC photo.': '请使用 JPG、PNG 或 HEIC 格式的照片。',
+    'Choose another photo.': '请选择其他照片。',
     'Choose again': '重新选择',
     'Photos are still uploading.': '照片仍在上传中。',
     'Couldn\'t save your details': '无法保存您的资料',
@@ -7300,7 +7300,6 @@ window.NT_KYC_STR = (() => {
     'Add front side': '添加正面',
     'Add back side': '添加背面',
     'Add photo page': '添加资料页',
-    '{d}. JPG, PNG or HEIC, up to 10 MB.': '{d}。JPG、PNG 或 HEIC，最大 10 MB。',
     'Take a photo': '拍照',
     'Choose from photos': '从相册选择',
     'Close camera': '关闭相机',
@@ -8053,7 +8052,7 @@ window.NT_KYC_STR = (() => {
     else if (s === 'failed') tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">' + tr('Upload failed') + '</b><span>' + tr('Check your connection and try again.') + '</span></div>' + act('retry', 'Retry') + '</div>';
     else { const big = s === 'tooLarge';
       tile = '<div class="ky-up is-bad k-box k-ring f-ring-err" role="alert">' + ic('circle-alert') + '<div class="ky-up-tx"><b class="is-bad">' + tr(big ? 'Photo is too large' : 'File type not supported') + '</b><span>' +
-        tr(big ? 'Use a photo under 10 MB.' : 'Use a JPG, PNG or HEIC photo.') + '</span></div>' + act('sheet', 'Choose again') + '</div>'; }
+        tr(big ? 'Use a photo under 10 MB.' : 'Choose another photo.') + '</span></div>' + act('sheet', 'Choose again') + '</div>'; }
     return '<div class="ky-side"><div class="ky-side-l">' + tr(SIDE_NAMES[k]) + '</div>' + tile + '</div>';
   }
 
@@ -8120,7 +8119,7 @@ window.NT_KYC_STR = (() => {
     if (S.sheet) {
       const side = S.sheet, pass = side === 'photo_page';
       const title = tr(pass ? 'Add photo page' : side === 'back' ? 'Add back side' : 'Add front side');
-      const sub = tr('{d}. JPG, PNG or HEIC, up to 10 MB.', { d: tr(pass ? 'Passport' : vals().t.label) });
+      const sub = tr(pass ? 'Passport' : vals().t.label);
       const row = (icn, l, a) => '<div class="f-sheet k-box k-rim k-bubble k-press-neutral" role="button" data-act="' + a + '"><span class="f-sr-lead">' + ic(icn) + '</span><span class="k-type-list-row f-t1 f-grow">' + tr(l) + '</span>' +
         ic('chevron-right', '--k-icon:16px;color:var(--c-t3)') + '</div>';
       return '<div class="ky-ov"><div class="o-scrim" data-act="shclose"></div><div class="o-sheet" data-ground="box" role="dialog" aria-label="' + title + '"><div class="ky-sh">' +
