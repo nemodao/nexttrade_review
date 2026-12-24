@@ -217,8 +217,8 @@ window.NT_KYC_CFG = (() => {
 window.NT_KYC_HINTS = {
   // field: [title, what to enter] × [vi, en, zh]
   fields: {
-    nationality: [['Quốc tịch', 'Nationality', '国籍'], ['Nước ghi trên hộ chiếu hoặc căn cước. Quốc tịch quyết định giấy tờ nào được chấp nhận.',
-      'Country on the passport or national ID. It decides which ID documents are accepted.', '护照或身份证上的国家。它决定可以使用哪些证件。']],
+    nationality: [['Quốc tịch', 'Nationality', '国籍'], ['Nước ghi trên hộ chiếu hoặc căn cước. Quốc tịch quyết định giấy tờ nào được chấp nhận. Chọn nước bị chặn (công ty mẫu: Mỹ) thì hiện màn chặn, không đi tiếp được.',
+      'Country on the passport or national ID. It decides which ID documents are accepted. Picking a blocked country (sample company: the US) opens the block screen; the client can\'t go on.', '护照或身份证上的国家。它决定可以使用哪些证件。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
     docType: [['Loại giấy tờ', 'Document type', '证件类型'], ['Căn cước của nước đó, hoặc Passport. Passport dùng được cho mọi nước.',
       'National ID of that country, or Passport. Passport works for every country.', '该国的身份证，或护照。护照适用于所有国家。']],
     number: [['Số giấy tờ', 'ID number', '证件号码'], ['Nhập đúng như in trên giấy tờ. Định dạng tuỳ theo nước (xem bên dưới).',
@@ -235,8 +235,8 @@ window.NT_KYC_HINTS = {
     expiry: [['Ngày hết hạn', 'Expiry date', '有效期至'], ['Như trên giấy tờ. Một số căn cước không có hạn: tick ô "không thời hạn". Passport luôn cần ngày.',
       'As on the document. Some national IDs have no expiry; tick the "no expiry" option. Passport always needs a date.',
       '与证件一致。部分身份证没有有效期，请勾选“无有效期”。护照必须填写日期。']],
-    residence: [['Nước cư trú', 'Country of residence', '居住国家'], ['Nơi khách đang sống. Tự điền theo quốc tịch, đổi được. Người cư trú ở Mỹ không tiếp tục được.',
-      'Where the client lives now. Pre-filled from nationality, can be changed. US residents can\'t continue.', '客户目前居住的国家。默认与国籍相同，可以更改。美国居民无法继续。']],
+    residence: [['Nước cư trú', 'Country of residence', '居住国家'], ['Nơi khách đang sống. Tự điền theo nước khách chọn lúc đăng ký hoặc ở bước nạp, đổi được. Chọn nước bị chặn (công ty mẫu: Mỹ) thì hiện màn chặn, không đi tiếp được.',
+      'Where the client lives now. Pre-filled from the country chosen at sign-up or at deposit, can be changed. Picking a blocked country (sample company: the US) opens the block screen; the client can\'t go on.', '客户目前居住的国家。默认为注册时或入金时选择的国家，可以更改。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
     province: [['Tỉnh / bang', 'Province / state', '省 / 州'], ['Trung Quốc: chọn trong danh sách. Các nước khác: tự gõ.',
       'China: pick from the list. Other countries: type it.', '中国：从列表中选择。其他国家：自行输入。']],
     city: [['Thành phố', 'City', '城市'], ['Thành phố hoặc thị trấn.', 'City or town.', '城市或城镇。']],
@@ -504,7 +504,6 @@ window.NT_KYC_STR = (() => {
     '+ Add district and postal code (optional)': '+ 添加区和邮政编码（选填）',
     'Declaration': '声明',
     'I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).': '本人不是美国公民或美国税务居民，也不是政治公众人物（PEP）。',
-    'You can\'t tick this because your nationality or country of residence is the United States.': '由于您的国籍或居住国家/地区为美国，无法勾选此项。',
     'A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.': '政治公众人物（PEP）指现任或曾任高级公职的人士（如部长、法官、高级军官或国有企业负责人），或其家庭成员、关系密切人士。',
     'One of these applies to me': '以上有一项适用于本人',
     'Add your building and unit number': '请补充楼栋和门牌号',
@@ -520,9 +519,10 @@ window.NT_KYC_STR = (() => {
     'Which of these applies to you?': '以下哪项适用于您？',
     'Select all that apply.': '请选择所有适用项。',
     'I am a US citizen or US tax resident': '本人是美国公民或美国税务居民',
-    'Based on your nationality or country of residence.': '根据您的国籍或居住国家/地区判定。',
     'I am a politically exposed person (PEP), or a family member or close associate of one': '本人是政治公众人物（PEP），或其家庭成员、关系密切人士',
     'We can\'t verify your account': '我们无法验证您的账户',
+    'Not available in your country': '您所在的国家/地区暂不支持',
+    'Our services aren\'t available to citizens or residents of your country.': '我们的服务不向您所在国家/地区的公民或居民开放。',
     'Based on your answers, we can\'t complete verification. We don\'t accept US citizens, US tax residents or politically exposed persons.': '根据您的回答，我们无法完成验证。我们不接受美国公民、美国税务居民或政治公众人物。',
     'After reviewing your details, we can\'t complete verification for your account.': '经审核，我们无法完成您账户的验证。',
     'Withdrawals need a verified account.': '出金需要已验证的账户。',
@@ -758,6 +758,12 @@ window.NT_KYC_STR = (() => {
     nowDone: ['Đã nộp', 'Submitted', '已提交'],
     nowNe: ['Không đủ điều kiện', 'Not eligible', '不符合条件'],
     neH: ['Vì sao dừng ở đây', 'Why it stops here', '为什么在这里结束'],
+    blkH: ['Nước bị chặn', 'A blocked country', '受限国家'],
+    blk1: ['Bạn vừa chọn United States. Công ty mẫu không phục vụ công dân hoặc người cư trú ở Mỹ, nên app hiện màn chặn, giống màn chặn lúc đăng ký và nạp lần đầu. Nước này không được lưu.',
+      'You picked United States. The sample company does not serve citizens or residents of the US, so the app shows the block screen, the same one as at sign-up and the first deposit. The country is not saved.',
+      '你选择了 United States。示例公司不为美国公民或居民提供服务，因此 App 显示拦截页面，与注册和首次入金时相同。该国家不会被保存。'],
+    blk2: ['Bấm [[Back]] để quay lại form: ô nước vẫn giữ giá trị cũ. Chọn nước khác để làm tiếp.', 'Tap [[Back]] to return to the form: the country field keeps its old value. Pick another country to go on.',
+      '点[[Back]]返回表单：国家栏位保留原来的值。选择其他国家即可继续。'],
     ne1: ['Bạn đã chọn [[One of these applies to me]] ở phần cam kết: công dân hoặc người cư trú thuế Mỹ, hoặc người có ảnh hưởng chính trị (PEP). App không nhận các trường hợp này nên dừng xác minh tại đây.',
       'You picked [[One of these applies to me]] in the declaration: a US citizen or US tax resident, or a politically exposed person (PEP). The app does not accept these, so verification stops here.',
       '你在声明中选择了[[One of these applies to me]]：美国公民或美国税务居民，或政治公众人物（PEP）。应用不接受这些情况，因此验证在此结束。'],
@@ -989,6 +995,7 @@ window.NT_KYC_STR = (() => {
       (inForm ? (st.field === 'nationality' ? hintCard() + scaleCard() : st.field && H.fields[st.field] ? hintCard() : overviewCard())
         : st.sub || st.pair ? resultCards()
         : st.view === 'ne' ? '<section class="bz-card bz-hl"><h2>' + t('neH') + '</h2><p>' + fx(t('ne1')) + '</p><p>' + fx(t('ne2')) + '</p></section>'
+        : st.view === 'blocked' ? '<section class="bz-card bz-hl"><h2>' + t('blkH') + '</h2><p>' + fx(t('blk1')) + '</p><p>' + fx(t('blk2')) + '</p></section>'
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + fx(t('intro1')) + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>') +
       // step 1: the nationality and name the client gave on the form before the first deposit (a KYC draft), filled in on the phone

@@ -6199,7 +6199,7 @@ html[data-biz] .dev { margin: 0; }
       <button data-v="CountryPicker">CountryPicker</button><button data-v="CountryPickerNoResult">CountryPickerNoResult</button><button data-v="NationalityConfirm">NationalityConfirm</button>
       <button data-v="UploadSheet">UploadSheet</button><button data-v="UploadSheetBack">UploadSheetBack</button><button data-v="UploadSheetPassport">UploadSheetPassport</button>
       <button data-v="Camera">Camera</button><button data-v="CameraBack">CameraBack</button><button data-v="CameraPassport">CameraPassport</button><button data-v="CameraReview">CameraReview</button>
-      <button data-v="CameraDenied">CameraDenied</button>
+      <button data-v="CameraDenied">CameraDenied</button><button data-v="CountryBlocked">CountryBlocked</button>
     </div>
   </div>
   <div class="rv-row" data-step="1"><span class="rv-lab">Quốc tịch</span>
@@ -6213,14 +6213,14 @@ html[data-biz] .dev { margin: 0; }
   <div class="rv-row" data-step="2"><span class="rv-lab">Tình huống</span>
     <div class="rv-seg" id="ka-sc">
       <button data-v="AddrEmpty">AddrEmpty · trống</button><button data-v="Address">Address · chưa tick cam kết</button><button data-v="AddrComplete">AddrComplete · đủ</button>
-      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button><button data-v="AddrUS">AddrUS · Mỹ, cam kết bị khoá</button>
+      <button data-v="AddrErrors">AddrErrors · lỗi field</button><button data-v="AddrMY">AddrMY · tỉnh nhập chữ</button>
       <button data-v="AddrSaving">AddrSaving · đang lưu</button><button data-v="AddrSaveError">AddrSaveError · lưu lỗi</button>
     </div>
   </div>
   <div class="rv-row" data-step="2"><span class="rv-lab">Màn phụ</span>
     <div class="rv-seg" id="ka-aux">
       <button data-v="AddMore">+ District / postal code</button><button data-v="CountryPickerResidence">CountryPickerResidence</button>
-      <button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="DeclarationAppliesUS">DeclarationAppliesUS</button><button data-v="NotEligible">NotEligible</button>
+      <button data-v="CountryBlockedResidence">CountryBlockedResidence</button><button data-v="DeclarationApplies">DeclarationApplies</button><button data-v="NotEligible">NotEligible</button>
     </div>
   </div>
   <div class="rv-row" data-step="3"><span class="rv-lab">Tình huống</span>
@@ -7335,7 +7335,6 @@ window.NT_KYC_STR = (() => {
     '+ Add district and postal code (optional)': '+ 添加区和邮政编码（选填）',
     'Declaration': '声明',
     'I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).': '本人不是美国公民或美国税务居民，也不是政治公众人物（PEP）。',
-    'You can\'t tick this because your nationality or country of residence is the United States.': '由于您的国籍或居住国家/地区为美国，无法勾选此项。',
     'A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.': '政治公众人物（PEP）指现任或曾任高级公职的人士（如部长、法官、高级军官或国有企业负责人），或其家庭成员、关系密切人士。',
     'One of these applies to me': '以上有一项适用于本人',
     'Add your building and unit number': '请补充楼栋和门牌号',
@@ -7351,9 +7350,10 @@ window.NT_KYC_STR = (() => {
     'Which of these applies to you?': '以下哪项适用于您？',
     'Select all that apply.': '请选择所有适用项。',
     'I am a US citizen or US tax resident': '本人是美国公民或美国税务居民',
-    'Based on your nationality or country of residence.': '根据您的国籍或居住国家/地区判定。',
     'I am a politically exposed person (PEP), or a family member or close associate of one': '本人是政治公众人物（PEP），或其家庭成员、关系密切人士',
     'We can\'t verify your account': '我们无法验证您的账户',
+    'Not available in your country': '您所在的国家/地区暂不支持',
+    'Our services aren\'t available to citizens or residents of your country.': '我们的服务不向您所在国家/地区的公民或居民开放。',
     'Based on your answers, we can\'t complete verification. We don\'t accept US citizens, US tax residents or politically exposed persons.': '根据您的回答，我们无法完成验证。我们不接受美国公民、美国税务居民或政治公众人物。',
     'After reviewing your details, we can\'t complete verification for your account.': '经审核，我们无法完成您账户的验证。',
     'Withdrawals need a verified account.': '出金需要已验证的账户。',
@@ -7916,22 +7916,24 @@ window.NT_KYC_STR = (() => {
     MY: { province: '', regionText: 'Selangor', city: 'Petaling Jaya', district: '', street: '12 Jalan SS 2/24, Block B, Unit 5-3', postal: '47300' },
     US: { province: '', regionText: 'California', city: 'San Jose', district: '', street: '100 Example Street, Apt 4', postal: '95110' }
   };
-  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrUS: 'sample', AddrSaving: 'saving', AddrSaveError: 'saveError' };
-  const RES_OF = { AddrMY: 'Malaysia', AddrUS: 'United States' };
+  const SC_ADDR = { AddrEmpty: 'empty', Address: 'sample', AddrComplete: 'complete', AddrErrors: 'errors', AddrMY: 'complete', AddrSaving: 'saving', AddrSaveError: 'saveError' };
+  const RES_OF = { AddrMY: 'Malaysia' };
+  // countries the company does not serve (sample company: the US): picking one as nationality or residence opens the block screen, nothing is saved
+  const BLOCKED = ['United States'];
   const resCode = name => name === 'China' ? 'CN' : name === 'United States' ? 'US' : name === 'Malaysia' ? 'MY' : 'TEXT';
   function addrState(resName, sc, fix) {
     const code = resCode(resName), d = ADDR[code] || Object.assign({}, ADDR.MY, { regionText: '', city: '', street: '', postal: '' });
     let st = Object.assign({ showMore: false, declared: false, cityTouched: true, streetTouched: true, regionTouched: true, blur: {} }, d);
     if (fix) st.street = '88 Keyuan South Road';
     if (sc === 'empty') st = { province: '', regionText: '', city: '', district: '', street: '', postal: '', showMore: false, declared: false, cityTouched: false, streetTouched: false, regionTouched: false, blur: {} };
-    if (sc === 'complete' || sc === 'saving' || sc === 'saveError') st.declared = code !== 'US';
-    if (sc === 'errors') Object.assign(st, { city: '', street: 'Rd 8', regionText: '', declared: code !== 'US' });
+    if (sc === 'complete' || sc === 'saving' || sc === 'saveError') st.declared = true;
+    if (sc === 'errors') Object.assign(st, { city: '', street: 'Rd 8', regionText: '', declared: true });
     st.sc = sc; return st;
   }
   const resetAddr = (sc, resName) => { S.resName = resName || 'China'; S.a = addrState(S.resName, SC_ADDR[sc] || 'sample', S.afix); S.abusy = SC_ADDR[sc] === 'saving'; S.abanner = SC_ADDR[sc] === 'saveError' ? 'saveError' : null; };
   function avals() {
     const st = S.a, fix = S.afix, code = resCode(S.resName), sc = st.sc;
-    const hasList = code === 'CN', usLocked = !fix && (code === 'US' || S.natName === 'United States');
+    const hasList = code === 'CN';
     const region = hasList ? st.province : st.regionText.trim();
     const cityError = sc === 'errors' && st.cityTouched && !st.city.trim() ? 'Enter your city.' : '';
     const streetTrim = st.street.trim();
@@ -7942,11 +7944,11 @@ window.NT_KYC_STR = (() => {
     if (!region) missing.push('province or state');
     if (!st.city.trim()) missing.push('city');
     if (streetTrim.length < 5) missing.push('street address');
-    if (!fix && !usLocked && !st.declared) missing.push('declaration tick');
-    const ok = missing.length === 0 && !S.abusy && !usLocked;
-    const reason = usLocked ? '' : missing.length ? tr('Still needed: {x}.', { x: trList(missing) }) : '';
+    if (!fix && !st.declared) missing.push('declaration tick');
+    const ok = missing.length === 0 && !S.abusy;
+    const reason = missing.length ? tr('Still needed: {x}.', { x: trList(missing) }) : '';
     const regionName = hasList ? tr((REGIONS.find(r => r[0] === st.province) || [])[1] || '–') : (st.regionText || '–');
-    return { code, hasList, usLocked, cityError, streetError, regionError, ok, reason, regionName, fix };
+    return { code, hasList, cityError, streetError, regionError, ok, reason, regionName, fix };
   }
   function addrScreen() {
     const st = S.a, v = avals(), c = country(S.resName);
@@ -7966,9 +7968,7 @@ window.NT_KYC_STR = (() => {
           tf({ id: 'postal', f: 'postal', obj: 'a', label: opt('Postal code'), value: st.postal, attrs: ' inputmode="' + (v.hasList ? 'numeric' : 'text') + '" autocomplete="postal-code"' })
           : '<div class="ky-more k-bubble k-press-neutral" role="button" data-act="more">' + tr('+ Add district and postal code (optional)') + '</div>') +
         '<div class="ky-decl"><h2>' + tr('Declaration') + '</h2>' +
-        (v.usLocked ? '<div class="ky-chk is-off" aria-disabled="true">' + check(false) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>' +
-            '<div class="ky-lock" role="status">' + ic('lock') + '<span>' + tr('You can\'t tick this because your nationality or country of residence is the United States.') + '</span></div>'
-          : '<div class="ky-chk" role="button" data-act="declare">' + check(st.declared) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>') +
+        '<div class="ky-chk" role="button" data-act="declare">' + check(st.declared) + '<span>' + tr('I am not a US citizen or US tax resident, and I am not a politically exposed person (PEP).') + '</span></div>' +
         '<div class="ky-hint" style="padding-left:0">' + tr('A PEP holds, or held, a senior public role (such as minister, judge, senior military officer or head of a state-owned company), or is a family member or close associate of one.') + '</div>' +
         '<span class="ky-link k-bubble k-press-neutral" role="button" data-act="applies">' + tr('One of these applies to me') + '</span></div>';
     const cta = v.fix ? 'Save fix' : 'Continue';
@@ -7981,14 +7981,21 @@ window.NT_KYC_STR = (() => {
   }
   function declSheet() {
     if (!S.decl) return '';
-    const locked = avals().usLocked, any = S.decl.us || S.decl.pep;
+    const any = S.decl.us || S.decl.pep;
     const row = (k, inner, off) => '<div class="f-opt k-box k-bubble f-po ky-dopt ' + (S.decl[k] ? 'k-ring f-ring-sel-o' : 'k-rim') + (off ? ' is-off' : '') + '" role="checkbox" aria-checked="' + S.decl[k] + '"' +
       (off ? ' aria-disabled="true"' : ' data-act="decl" data-v="' + k + '"') + '>' + check(S.decl[k]) + '<span class="ky-dopt-t">' + inner + '</span></div>';
     return '<div class="ky-ov"><div class="o-scrim" data-act="declno"></div><div class="o-sheet" data-ground="box" role="dialog" aria-labelledby="sheetTitle"><div class="ky-sh">' +
       '<div class="o-grip" aria-hidden="true">' + '<i></i>'.repeat(5) + '</div><div class="ky-sh-h"><div class="o-title" id="sheetTitle">' + tr('Which of these applies to you?') + '</div><div class="o-hero-t">' + tr('Select all that apply.') + '</div></div>' +
-      '<div class="ky-rows">' + row('us', '<span>' + tr('I am a US citizen or US tax resident') + '</span>' + (locked ? '<small>' + tr('Based on your nationality or country of residence.') + '</small>' : ''), locked) +
+      '<div class="ky-rows">' + row('us', '<span>' + tr('I am a US citizen or US tax resident') + '</span>') +
       row('pep', '<span>' + tr('I am a politically exposed person (PEP), or a family member or close associate of one') + '</span>') + '</div>' +
       '<div class="ky-btns" style="margin-top:0">' + (any ? btn('Continue', 'declyes') : btn('Continue', null, 'off')) + btn('Cancel', 'declno', 'glass') + '</div><div class="ky-sh-foot"></div></div></div></div>';
+  }
+  // a blocked nationality or residence: the block screen shared with sign-up and the first deposit; Back returns to the step, the old value kept
+  function blockedScreen() {
+    return '<div class="ky">' + head('chevron-left', 'blkback', 'Verify identity', 'Back') +
+      '<div class="ky-scroll"><div class="ky-msg"><div class="nt-hero is-warn"><div class="nt-disc k-rim is-warn">' + ic('ban') + '</div></div><h1>' + tr('Not available in your country') + '</h1>' +
+      '<p>' + tr('Our services aren\'t available to citizens or residents of your country.') + '</p></div></div>' +
+      '<div class="ky-foot">' + btn('Contact support', 'support') + '</div></div>';
   }
   function neScreen() {
     const ans = S.neSrc !== 'review';
@@ -8197,9 +8204,9 @@ window.NT_KYC_STR = (() => {
     const isApp = ['start', 'profile', 'home'].includes(S.view), fr = root.querySelector('.ky-app-fr');
     if (isApp && fr && fr.getAttribute('src') === appSrc()) { lastView = S.view; marks(); if (BIZ) post(); return; }
     let html = S.view === 'country' ? docScreen() : S.view === 'rcountry' ? addrScreen() : S.view === 'camera' ? cameraScreen() : S.view === 'denied' ? deniedScreen()
-      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'home' || S.view === 'start' || S.view === 'profile' ? appScreen() : docScreen();
+      : S.view === 'addr' ? addrScreen() : S.view === 'ne' ? neScreen() : S.view === 'blocked' ? blockedScreen() : S.view === 'fin' ? finScreen() : S.view === 'submitted' ? submittedScreen() : S.view === 'approved' ? approvedScreen() : S.view === 'rej' ? rejScreen() : S.view === 'load' ? loadScreen() : S.view === 'home' || S.view === 'start' || S.view === 'profile' ? appScreen() : docScreen();
     // results: Submitted / Approved, and Not eligible when opened as a result (from step 2 it stays step 2)
-    S.step = S.view === 'load' ? 'l' : S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
+    S.step = S.view === 'blocked' ? (S.blkFrom === 'addr' ? 2 : 1) : S.view === 'load' ? 'l' : S.view === 'rej' || (S.afix && S.view === 'addr') || (S.dfix && ['doc', 'camera', 'denied'].includes(S.view)) ? 'x' : ['submitted', 'approved'].includes(S.view) || (S.view === 'ne' && S.inRes) ? 'r' : S.view === 'fin' ? 3 : ['addr', 'rcountry', 'ne'].includes(S.view) ? 2 : 1; scr.dataset.step = S.step;
     if (S.view !== 'doc') S.dp = null;   // the date sheet belongs to step 1's screen
     const sh = S.view === 'country' || S.view === 'rcountry' ? countrySheet() : S.dp ? dateSheet() : ddSheet();
     if (sh) html = html.replace(/<\/div>$/, sh + '</div>');
@@ -8393,6 +8400,7 @@ window.NT_KYC_STR = (() => {
       case 'country': S.view = 'country'; S.cq = ''; break;
       case 'cpclose': S.view = S.view === 'rcountry' ? 'addr' : 'doc'; break;
       case 'pickc': { const name = el.dataset.v;
+        if (BLOCKED.includes(name)) { S.blkFrom = S.view === 'rcountry' ? 'addr' : 'doc'; S.view = 'blocked'; break; }
         if (S.view === 'rcountry') { S.view = 'addr'; if (name !== S.resName) { S.resName = name; Object.assign(S.a, { province: '', regionText: '' }); } break; }
         S.view = 'doc'; if (name !== S.natName) { if (hasDocDetails()) S.pop = name; else setNat(name); } } break;
       case 'rescountry': S.view = 'rcountry'; S.cq = ''; break;
@@ -8407,11 +8415,12 @@ window.NT_KYC_STR = (() => {
       case 'ddpick': { const o = DD[S.dd]()[3]; o[S.dd] = el.dataset.v; S.dd = null; } break;
       case 'more': S.a.showMore = true; break;
       case 'declare': S.a.declared = !S.a.declared; break;
-      case 'applies': S.decl = { us: avals().usLocked, pep: false }; break;
+      case 'applies': S.decl = { us: false, pep: false }; break;
       case 'decl': S.decl[el.dataset.v] = !S.decl[el.dataset.v]; break;
       case 'declno': S.decl = null; break;
       case 'declyes': S.decl = null; S.neSrc = 'answers'; S.view = 'ne'; break;
       case 'neback': S.view = 'addr'; S.inRes = false; break;
+      case 'blkback': S.view = S.blkFrom || 'doc'; break;
       case 'done': if (!BIZ) return; S.view = 'start'; S.inRes = false; break;
       case 'aback': S.view = 'doc'; break;
       case 'afixback': toHub(null); break;
@@ -8486,6 +8495,7 @@ window.NT_KYC_STR = (() => {
     else if (/^UploadSheet/.test(v)) { S.view = 'doc'; S.sheet = side; }
     else if (/^Camera/.test(v) && v !== 'CameraDenied') { S.view = 'camera'; S.cam = { side: v === 'CameraReview' ? 'front' : side, captured: v === 'CameraReview' }; }
     else if (v === 'CameraDenied') { S.view = 'denied'; S.cam = { side: 'front', captured: false }; }
+    else if (v === 'CountryBlocked') { S.view = 'blocked'; S.blkFrom = 'doc'; }
   }
   // a scenario whose difference lies below the fold scrolls there, so every review choice shows on the screen
   const SC_AT = { Document: '.ky-sides', DocPhotoError: '.ky-sides' };
@@ -8507,13 +8517,13 @@ window.NT_KYC_STR = (() => {
     else if (v === 'Approved') S.view = 'approved';
     else { S.view = 'ne'; S.neSrc = v === 'NotEligibleReview' ? 'review' : 'answers'; } });
   bind('kf-sc', v => { S.view = 'fin'; resetFin(v); }, v => v === 'FinComplete' ? '.ky-agree' : null);
-  bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl', AddrUS: '.ky-lock' })[v] || null);
+  bind('ka-sc', v => { S.asc = v; S.aaux = null; S.afix = false; S.decl = null; S.view = 'addr'; resetAddr(v, RES_OF[v]); }, v => ({ Address: '.ky-decl' })[v] || null);
   function applyAAux(v) {
     S.aaux = v; S.decl = null; S.afix = false; S.view = 'addr';
     if (v === 'AddMore') S.a.showMore = true;
     else if (v === 'CountryPickerResidence') { S.view = 'rcountry'; S.cq = ''; }
-    else if (v === 'DeclarationApplies') { if (resCode(S.resName) === 'US') resetAddr('Address'); S.decl = { us: false, pep: false }; }
-    else if (v === 'DeclarationAppliesUS') { resetAddr('AddrUS', 'United States'); S.decl = { us: true, pep: false }; }
+    else if (v === 'DeclarationApplies') S.decl = { us: false, pep: false };
+    else if (v === 'CountryBlockedResidence') { S.view = 'blocked'; S.blkFrom = 'addr'; }
     else if (v === 'NotEligible') { S.view = 'ne'; S.neSrc = 'answers'; }
   }
   bind('ka-aux', applyAAux, v => v === 'AddMore' ? '#district' : null);
@@ -8548,6 +8558,7 @@ window.NT_KYC_STR = (() => {
     ['Thêm ảnh: chọn nguồn · UploadSheet / Back / Passport', 'Màn phụ <code>UploadSheet</code>, <code>UploadSheetBack</code>, <code>UploadSheetPassport</code>; hoặc bấm "Add photo" / Retake'],
     ['Camera: khung thẻ / hộ chiếu / xem lại · Camera, CameraBack, CameraPassport, CameraReview', 'Màn phụ tương ứng; hoặc UploadSheet → Take a photo → bấm chụp → Use photo'],
     ['Camera bị tắt quyền · CameraDenied', 'Màn phụ <code>CameraDenied</code>'],
+    ['Chọn quốc tịch là nước bị chặn (công ty mẫu: Mỹ): màn chặn, không lưu · CountryBlocked', 'Màn phụ <code>CountryBlocked</code>; hoặc bấm ô Nationality, chọn United States. Back về Bước 1, quốc tịch giữ giá trị cũ'],
   ];
   const MAP2 = [
     ['Trống · AddrEmpty', 'Bước 2, tình huống <code>AddrEmpty</code>; hoặc đi từ Bước 1 bấm Continue'],
@@ -8558,8 +8569,8 @@ window.NT_KYC_STR = (() => {
     ['Nước chưa có danh sách tỉnh (ô nhập chữ) · AddrMY', 'Tình huống <code>AddrMY</code>'],
     ['Mở quận/huyện + mã bưu chính (tuỳ chọn)', 'Màn phụ <code>+ District / postal code</code>; hoặc bấm "+ Add district and postal code" trong máy'],
     ['Đổi nước cư trú · CountryPickerResidence', 'Màn phụ <code>CountryPickerResidence</code>; hoặc bấm Change'],
-    ['Quốc tịch hoặc nơi cư trú là Mỹ: cam kết bị khoá · AddrUS', 'Tình huống <code>AddrUS</code>'],
-    ['"One of these applies to me" · DeclarationApplies / DeclarationAppliesUS', 'Màn phụ <code>DeclarationApplies</code>, <code>DeclarationAppliesUS</code>; hoặc bấm link trong máy'],
+    ['Chọn nước cư trú là nước bị chặn (công ty mẫu: Mỹ): màn chặn, không lưu · CountryBlockedResidence', 'Màn phụ <code>CountryBlockedResidence</code>; hoặc bấm Change, chọn United States. Back về Bước 2, nước cư trú giữ giá trị cũ'],
+    ['"One of these applies to me" · DeclarationApplies', 'Màn phụ <code>DeclarationApplies</code>; hoặc bấm link trong máy'],
     ['Đang lưu · AddrSaving / Lưu lỗi · AddrSaveError', 'Tình huống <code>AddrSaving</code>, <code>AddrSaveError</code> (bấm Try again → lưu lại)'],
     ['Bị chặn do tự khai · NotEligible', 'Màn phụ <code>NotEligible</code>; hoặc trong sheet tick một dòng → Continue. "Change my answers" về lại Address'],
   ];
