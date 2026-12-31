@@ -7221,7 +7221,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
   const S = {
     view: 'login',
     lg: { email: '', pw: '', eye: false, err: {}, fails: 0, locked: false },
-    // Country of residence comes filled in from the IP (here China); when the IP gives nothing it stays empty and the client picks
+    // Country of residence comes filled in from the IP (here China); when the IP gives nothing it stays empty and the customer picks
     su: { cty: 'cn', pc: '', email: '', phone: '', pw: '', eye: false, inv: false, code: '', ok: false, err: {} },
     fg: { email: '', pw: '', pw2: '', eye: false, eye2: false, err: {} },
     focus: '',
@@ -7246,7 +7246,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
     '" autocomplete="off" autocapitalize="off" spellcheck="false"' + (mode ? ' inputmode="' + mode + '"' : '') + ' aria-label="' + hint + '">';
   const field = (lead, input, trail, err) => '<div class="f-col"><div class="f-tf k-box k-bubble f-pf ky-tf ' + (err ? 'k-ring f-ring-err' : 'k-rim') + '">' + lead +
     '<span class="f-tf-in">' + input + '</span>' + (trail || '') + '</div>' + (err ? '<div class="f-err" role="alert">' + esc(err) + '</div>' : '') + '</div>';
-  // phone country code: follows the country of residence until the client picks another one
+  // phone country code: follows the country of residence until the customer picks another one
   const phonePick = k => '<span class="f-pp au-pp" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Country code" data-act="pcty">' + (k ? '<img class="f-pp-flag" src="' + FLAGS[k] + '" alt=""><span class="k-type-body f-t1">' + cty(k)[3] + '</span>' : ic('smartphone')) + '<span class="ky-chev">' + ic('chevron-down') + '</span><span class="k-sep-v f-pp-sep"></span></span>';
   const eye = (k, on) => '<span class="f-btn lg-eye" role="button" tabindex="0" aria-label="' + (on ? 'Hide' : 'Show') + ' password" data-act="eye" data-v="' + k + '">' + ic(on ? 'eye-off' : 'eye') + '</span>';
   const btn = (label, act, on, cls) => '<div class="b-btn b-lg b-primary b-expand k-bubble k-press-brand k-held-drift ' + cls + (on ? ' k-rim-primary' : ' b-disabled') + '" role="button" tabindex="0" data-act="' + act + '"' +
@@ -7399,7 +7399,7 @@ const IC = {"smartphone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cur
       post('otp_ok_email'); post('account_created');
       S.known = true; S.bioOn = false; S.bioAsked = false;
       $t.innerHTML = welcome(); const w = $t.querySelector('.ot-win'); if (window.NTFW) NTFW.play(w);
-      // a new client has only the demo account: the real one opens at the first deposit
+      // a new customer has only the demo account: the real one opens at the first deposit
       S.hs = 'demo'; setTimeout(() => { $t.innerHTML = ''; home('signup'); }, 3000);
       return;
     }

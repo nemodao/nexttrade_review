@@ -244,24 +244,24 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 window.NT_APP = {
   ui: {
     brand: ['App · trải nghiệm chung', 'App · free experience', 'App · 自由体验'],
-    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the client; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
+    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the customer; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
     light: ['Sáng', 'Light', '浅色'], dark: ['Tối', 'Dark', '深色'],
     goto: ['Đi tới màn', 'Go to a screen', '前往页面'],
     now: ['Bạn đang xem', 'You\'re viewing', '你正在查看'],
     free: ['Tự do khám phá', 'Explore freely', '自由探索'],
     cases: ['Có tình huống', 'With scenarios', '有场景'],
     who: ['Bạn đang là', 'You are', '你的身份'],
-    whoN: ['Đổi loại khách thì Home, Markets, Position và Profile đổi theo.', 'Change the client type and Home, Markets, Position and Profile change with it.', '切换客户类型后，Home、Markets、Position 和 Profile 会随之变化。'],
-    shows: ['Với khách này, màn hiện', 'For this client, the screen shows', '对此客户，页面显示'],
-    same: ['Màn này giống nhau với mọi khách đã đăng nhập.', 'This screen is the same for every logged-in client.', '所有已登录客户看到的此页面都相同。'],
+    whoN: ['Đổi loại khách thì Home, Markets, Position và Profile đổi theo.', 'Change the customer type and Home, Markets, Position and Profile change with it.', '切换客户类型后，Home、Markets、Position 和 Profile 会随之变化。'],
+    shows: ['Với khách này, màn hiện', 'For this customer, the screen shows', '对此客户，页面显示'],
+    same: ['Màn này giống nhau với mọi khách đã đăng nhập.', 'This screen is the same for every logged-in customer.', '所有已登录客户看到的此页面都相同。'],
     tryH: ['Thử bấm', 'Try tapping', '试着点击'],
     other: ['Phần của nghiệp vụ khác', 'Parts owned by other flows', '其他业务的部分'],
     otherP: ['Nút như [[Log In]], [[Verify identity]], [[Deposit]], [[Withdrawal]] thuộc luồng riêng. Bấm vào sẽ hiện hộp giới thiệu, dẫn sang canvas nghiệp vụ của luồng đó; từ canvas bấm từng luồng để trải nghiệm. Đăng ký và đăng nhập chưa có canvas nên dẫn thẳng sang trang trải nghiệm.', 'Buttons such as [[Log In]], [[Verify identity]], [[Deposit]] and [[Withdrawal]] belong to their own flows. Tapping one opens an intro box that leads to that flow\'s business canvas; from the canvas, tap a flow to try it. Sign up and log in has no canvas yet, so it leads straight to its walkthrough.', '[[Log In]]、[[Verify identity]]、[[Deposit]]、[[Withdrawal]] 等按钮属于各自的流程。点击会弹出介绍框，引导至该流程的业务画布；在画布中点击某个流程即可体验。注册与登录尚无画布，直接进入体验页。'],
     holdH: ['Trang web trong app', 'Web pages inside the app', 'App 内网页'],
     holdP: ['Các màn giữ thiết kế app hiện tại (Trading Signal, Economic News, Notification, Search…) đã dựng lại để bấm thử. Nút dẫn tới trang web trong app (Economic Calendar, Top Trader, Loyalty…) mở một màn giữ chỗ có nút [[Quay lại]]. Bạn không bị kẹt ở đâu cả.', 'Screens kept from the current app (Trading Signal, Economic News, Notification, Search…) are drawn so you can try them. Buttons that lead to a web page inside the app (Economic Calendar, Top Trader, Loyalty…) open a placeholder with a [[Back]] button. You never get stuck.', '沿用现有 App 设计的页面（Trading Signal、Economic News、Notification、Search…）已重新绘制，可直接试用。指向 App 内网页的按钮（Economic Calendar、Top Trader、Loyalty…）会打开带 [[返回]] 按钮的占位页。你不会被卡住。'],
     scH: ['Chọn tình huống', 'Pick a scenario', '选择场景'],
-    scN: ['Màn này tự lên tình huống đang chọn. Danh sách đổi theo loại khách (chọn ở dưới).', 'The screen starts the chosen scenario by itself. The list changes with the client type (picked below).', '此页面会自动进入所选场景。列表随客户类型变化（在下方选择）。'],
-    scFtd: ['Khách chưa nạp tiền chưa đặt lệnh được: chỉ có tình huống này. Chọn loại khách khác để xem các tình huống đặt lệnh.', 'A client who hasn\'t deposited can\'t place orders yet: this is the only scenario. Pick another client type for the order scenarios.', '未入金的客户还不能下单：只有此场景。切换其他客户类型可查看下单场景。'],
+    scN: ['Màn này tự lên tình huống đang chọn. Danh sách đổi theo loại khách (chọn ở dưới).', 'The screen starts the chosen scenario by itself. The list changes with the customer type (picked below).', '此页面会自动进入所选场景。列表随客户类型变化（在下方选择）。'],
+    scFtd: ['Khách chưa nạp tiền chưa đặt lệnh được: chỉ có tình huống này. Chọn loại khách khác để xem các tình huống đặt lệnh.', 'A customer who hasn\'t deposited can\'t place orders yet: this is the only scenario. Pick another customer type for the order scenarios.', '未入金的客户还不能下单：只有此场景。切换其他客户类型可查看下单场景。'],
     steps: ['Các bước', 'Steps', '步骤'],
     of: ['Bước {a} / {b}', 'Step {a} of {b}', '第 {a} / {b} 步'],
     scDone: ['Xong tình huống ✓', 'Scenario done ✓', '场景完成 ✓'],
@@ -364,10 +364,10 @@ window.NT_APP = {
           ['The full price list, with no account bar at the bottom.', 'The [[Favorite]] tab is always empty: a guest has no list of their own.'],
           ['完整的报价列表，底部没有账户栏。', '[[Favorite]] 标签始终为空，因为访客还没有自己的列表。']],
         kyc: [['Thanh tài khoản [[Demo]] #9100231 ở đáy (Equity, Profit).', 'Khách chưa có tài khoản thật nên app dùng tài khoản Demo.'],
-          ['The [[Demo]] account bar #9100231 at the bottom (Equity, Profit).', 'The client has no real account yet, so the app uses the Demo account.'],
+          ['The [[Demo]] account bar #9100231 at the bottom (Equity, Profit).', 'The customer has no real account yet, so the app uses the Demo account.'],
           ['底部显示 [[Demo]] 账户栏 #9100231（Equity、Profit）。', '客户还没有真实账户，所以 App 使用 Demo 账户。']],
         demo: [['Thanh tài khoản [[Demo]] #9100231 ở đáy, vì khách đang chọn tài khoản Demo.'],
-          ['The [[Demo]] account bar #9100231 at the bottom, because the client picked the Demo account.'],
+          ['The [[Demo]] account bar #9100231 at the bottom, because the customer picked the Demo account.'],
           ['底部显示 [[Demo]] 账户栏 #9100231，因为客户当前选择了 Demo 账户。']],
         real: [['Thanh tài khoản [[Real]] #7100231 ở đáy (Equity, Profit).'],
           ['The [[Real]] account bar #7100231 at the bottom (Equity, Profit).'],
@@ -404,7 +404,7 @@ window.NT_APP = {
     order: {
       name: ['Đặt lệnh', 'Place an order', '下单'],
       st: {
-        kyc: [['Lệnh đặt trên tài khoản [[Demo]] #9100231 (khách chưa có tài khoản thật).'], ['Orders go to the [[Demo]] account #9100231 (the client has no real account yet).'], ['订单下在 [[Demo]] 账户 #9100231（客户还没有真实账户）。']],
+        kyc: [['Lệnh đặt trên tài khoản [[Demo]] #9100231 (khách chưa có tài khoản thật).'], ['Orders go to the [[Demo]] account #9100231 (the customer has no real account yet).'], ['订单下在 [[Demo]] 账户 #9100231（客户还没有真实账户）。']],
         demo: [['Lệnh đặt trên tài khoản [[Demo]] #9100231.'], ['Orders go to the [[Demo]] account #9100231.'], ['订单下在 [[Demo]] 账户 #9100231。']],
         real: [['Lệnh đặt trên tài khoản [[Real]] #7100231.'], ['Orders go to the [[Real]] account #7100231.'], ['订单下在 [[Real]] 账户 #7100231。']]
       },
@@ -463,7 +463,7 @@ window.NT_APP = {
       try: { all: [['Cuộn đọc bài. Nút tròn góc trên để quay lại.'], ['Scroll to read. The round button at the top goes back.'], ['滚动阅读。左上角圆形按钮返回。']] } },
     notif: { name: ['Thông báo', 'Notification', '通知'],
       try: { all: [['Tab [[Activity]] / [[Promotion]], số trên tab là thông báo chưa đọc.', 'Chạm một thông báo: chấm đỏ mất, số giảm.', 'Nút ✓ góc trên: đánh dấu đã đọc tất cả.', 'Khách chưa có tài khoản real chỉ thấy thông báo chung (không có nạp tiền, khớp lệnh).'],
-        ['The [[Activity]] / [[Promotion]] tabs; the number on a tab counts unread items.', 'Tap a notification: its red dot goes and the number drops.', 'The ✓ button at the top: marks all as read.', 'A client without a real account sees only general notices (no deposit or filled order).'],
+        ['The [[Activity]] / [[Promotion]] tabs; the number on a tab counts unread items.', 'Tap a notification: its red dot goes and the number drops.', 'The ✓ button at the top: marks all as read.', 'A customer without a real account sees only general notices (no deposit or filled order).'],
         ['[[Activity]] / [[Promotion]] 标签，标签上的数字是未读数量。', '点击一条通知：红点消失，数字减少。', '右上角 ✓ 按钮：全部标为已读。', '没有真实账户的客户只看到一般通知（没有入金、成交）。']] } },
     search: { name: ['Tìm kiếm', 'Search', '搜索'],
       try: { all: [['Gõ vào ô [[Quick Search...]] (ví dụ "usd", "gold"): danh sách lọc theo mã hoặc tên; không khớp thì hiện [[No search records]].', 'Ngôi sao: thêm hoặc bỏ khỏi danh sách yêu thích.', 'Chạm [[XAUUSD]]: mở màn chi tiết mã.'],
@@ -475,7 +475,7 @@ window.NT_APP = {
         ['Email 行的 [[CONNECT]]：App 打开邮件应用，新建发给客服的邮件。', '下方是公司信息（现有 App 仍显示 TBC）。']] } },
     info: { name: ['Thông tin của bạn', 'Your Information', '您的信息'],
       try: { all: [['Biểu tượng sao chép ở mỗi dòng: chép giá trị.', 'Đổi loại khách sang chưa KYC: tên và các dòng giấy tờ thành "—".'],
-        ['The copy icon on each row copies the value.', 'Switch the client to not verified: the name and ID rows show "—".'],
+        ['The copy icon on each row copies the value.', 'Switch the customer to not verified: the name and ID rows show "—".'],
         ['每行的复制图标：复制该值。', '把客户类型切换为未完成 KYC：姓名和证件行显示 "—"。']] } },
     language: { name: ['Ngôn ngữ', 'Language', '语言'],
       try: { all: [['Chọn một ngôn ngữ: app đổi ngay, không cần xác nhận. (Trang này giữ tiếng Anh để dễ theo dõi.)'], ['Pick a language: the app switches at once, no confirm step. (This walkthrough stays in English.)'], ['选择一种语言：App 立即切换，无需确认。（本演示保持英文。）']] } },
@@ -548,7 +548,7 @@ window.NT_APP = {
           { t: ['Thông báo lỗi [[The market is currently closed.]] / [[Please try again later]]. Vé lệnh giữ nguyên để đặt lại sau.', 'The error [[The market is currently closed.]] / [[Please try again later]]. The ticket stays as it is, to try again later.', '错误提示 [[The market is currently closed.]] / [[Please try again later]]。下单页保持不变，可稍后再下单。'], a: ['err'] }
         ] },
       acct: { n: ['Chưa nạp tiền / chưa có tài khoản', 'Not funded / no trading account', '未入金 / 无交易账户'],
-        sit: ['Tài khoản chưa nạp lần nào, hoặc khách không còn tài khoản giao dịch nào đang hoạt động. Bấm đặt lệnh sẽ hiện sheet hướng dẫn thay vì đặt lệnh.', 'The account was never funded, or the client has no active trading account. The order button shows a guiding sheet instead of placing the order.', '账户从未入金，或客户没有可用的交易账户。点击下单会弹出引导面板，而不是下单。'],
+        sit: ['Tài khoản chưa nạp lần nào, hoặc khách không còn tài khoản giao dịch nào đang hoạt động. Bấm đặt lệnh sẽ hiện sheet hướng dẫn thay vì đặt lệnh.', 'The account was never funded, or the customer has no active trading account. The order button shows a guiding sheet instead of placing the order.', '账户从未入金，或客户没有可用的交易账户。点击下单会弹出引导面板，而不是下单。'],
         v: { unfunded: ['Tài khoản chưa nạp', 'Account not funded', '账户未入金'], none: ['Không có tài khoản giao dịch', 'No trading account', '无交易账户'] },
         s: [
           { t: ['Bấm nút đặt lệnh: sheet [[This account has not been funded]] (hoặc [[No trading account]]) hiện.', 'Tap the order button: the [[This account has not been funded]] sheet (or [[No trading account]]) opens.', '点击下单按钮：弹出 [[This account has not been funded]] 面板（或 [[No trading account]]）。'], a: ['sheet'] },
@@ -616,9 +616,9 @@ window.NT_APP = {
 <script>/* NextTrade app walkthrough (app-flow.html): explore Home, Markets, Product details, Order, Position and Profile freely.
    The phone loads each approved screen page in an iframe (same pages as prototype.html), shows only its phone and drives
    it through the page's own review buttons, so every state is the approved one. The guide on the right follows the screen
-   on the phone: the client type picker where the screen changes with it, what this client sees, what to try.
+   on the phone: the customer type picker where the screen changes with it, what this customer sees, what to try.
    Buttons that belong to another flow (log in, KYC, deposit, withdrawal) open an intro box that leads to that flow's
-   business canvas and walkthrough instead of opening it. Nothing is stored; the address keeps screen, client and language. */
+   business canvas and walkthrough instead of opening it. Nothing is stored; the address keeps screen, customer and language. */
 (() => {
   const D = window.NT_APP, LANGS = ['vi', 'en', 'zh'];
   const $ = id => document.getElementById(id);
@@ -634,7 +634,7 @@ window.NT_APP = {
   const L = () => LANGS.indexOf(G.lang), x = a => a ? a[L()] : '', t = k => x(D.ui[k]);
   const fill = (s, o) => { for (const k in o) s = s.split('{' + k + '}').join(o[k]); return s; };
 
-  // ---------- the screens: file, phone selector, the page's own review groups for mode / mockup language / client
+  // ---------- the screens: file, phone selector, the page's own review groups for mode / mockup language / customer
   const MK = { guest: 'guest', demo: 'kyc', kyc: 'kyc', ftd: 'real', reward: 'real', real1: 'real', demosel: 'demo' };
   const PF = { guest: 'guest', demo: 'unver', kyc: 'unver', ftd: 'ver', reward: 'ver', real1: 'ver', demosel: 'ver' };
   const MKT = { frame: '#scr', mode: 'modes', stage: ['states', MK] };

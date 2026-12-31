@@ -6894,7 +6894,7 @@ document.addEventListener('click', e => {
 </script>
 <script>/* app-kept.html: taps that stay inside a screen (filters, tabs, read, star, copy, language, chart timeframes) and a toast.
    Moving between screens (back, details, Copy Signal, a symbol) belongs to the walkthrough page that shows this one
-   (app-flow.html); it calls window.__kept.fill(kind, key) to open a detail and window.__kept.ctx({stage}) for the client. */
+   (app-flow.html); it calls window.__kept.fill(kind, key) to open a detail and window.__kept.ctx({stage}) for the customer. */
 (() => {
   const D = window.KEPT_DATA, IC = window.KEPT_ICONS;
   const scr = k => document.querySelector('.kp-scr[data-k="' + k + '"]');
@@ -7051,7 +7051,7 @@ document.addEventListener('click', e => {
     if (k === 'chartfull') { const t = el('.kp-tf'); if (t) { s.querySelectorAll('.kp-tf').forEach(x => x.classList.toggle('is-on', x === t)); draw(s.querySelector('.kp-chart'), t.dataset.tf); return; } }
   });
 
-  // ---------- open a detail; the walkthrough's client
+  // ---------- open a detail; the walkthrough's customer
   function fill(kind, key) {
     const s = scr(kind); if (!s) return;
     key = String(key || '').trim();
