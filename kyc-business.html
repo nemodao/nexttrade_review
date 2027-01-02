@@ -84,7 +84,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-oa.is-off { cursor: default; opacity: .55; }
 .bz-oa.is-again { background: #232327; box-shadow: none; margin-top: 4px; }
 .bz-oa.is-again:hover { background: #2C2C30; }
-/* a result with its two ways in: the client's app, and how staff handle it in the back office */
+/* a result with its two ways in: the customer's app, and how staff handle it in the back office */
 .bz-oc { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; background: #0E1E22; box-shadow: inset 0 0 0 1px #24474F; color: #C7C7CC; }
 .bz-oc b { font-weight: 600; color: #fff; }
 .bz-oc > span { font-size: 13px; line-height: 19px; }
@@ -104,7 +104,7 @@ a.bz-oa:hover { background: #12333A; box-shadow: inset 0 0 0 1px #17B6D3; }
 .bz-ml > span { font-size: 13px; line-height: 18px; color: #A6A6AB; }
 .bz-ml .bz-seg { background: #232327; }
 .bz-ml .bz-seg button { padding: 7px 10px; }
-/* a result that needs the client: Home and Profile side by side (each the app's page, screen only, in a phone frame) */
+/* a result that needs the customer: Home and Profile side by side (each the app's page, screen only, in a phone frame) */
 .bz-main { flex-wrap: wrap; }
 .bz-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .bz-pair[hidden], .bz-ph[hidden] { display: none; }
@@ -228,7 +228,7 @@ window.NT_KYC_HINTS = {
   // field: [title, what to enter] × [vi, en, zh]
   fields: {
     nationality: [['Quốc tịch', 'Nationality', '国籍'], ['Nước ghi trên hộ chiếu hoặc căn cước. Quốc tịch quyết định giấy tờ nào được chấp nhận. Chọn nước bị chặn (công ty mẫu: Mỹ) thì hiện màn chặn, không đi tiếp được.',
-      'Country on the passport or national ID. It decides which ID documents are accepted. Picking a blocked country (sample company: the US) opens the block screen; the client can\'t go on.', '护照或身份证上的国家。它决定可以使用哪些证件。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
+      'Country on the passport or national ID. It decides which ID documents are accepted. Picking a blocked country (sample company: the US) opens the block screen; the customer can\'t go on.', '护照或身份证上的国家。它决定可以使用哪些证件。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
     docType: [['Loại giấy tờ', 'Document type', '证件类型'], ['Căn cước của nước đó, hoặc Passport. Passport dùng được cho mọi nước.',
       'National ID of that country, or Passport. Passport works for every country.', '该国的身份证，或护照。护照适用于所有国家。']],
     number: [['Số giấy tờ', 'ID number', '证件号码'], ['Nhập đúng như in trên giấy tờ. Định dạng tuỳ theo nước (xem bên dưới).',
@@ -246,7 +246,7 @@ window.NT_KYC_HINTS = {
       'As on the document. Some national IDs have no expiry; tick the "no expiry" option. Passport always needs a date.',
       '与证件一致。部分身份证没有有效期，请勾选“无有效期”。护照必须填写日期。']],
     residence: [['Nước cư trú', 'Country of residence', '居住国家'], ['Nơi khách đang sống. Tự điền theo nước khách chọn lúc đăng ký hoặc ở bước nạp, đổi được. Chọn nước bị chặn (công ty mẫu: Mỹ) thì hiện màn chặn, không đi tiếp được.',
-      'Where the client lives now. Pre-filled from the country chosen at sign-up or at deposit, can be changed. Picking a blocked country (sample company: the US) opens the block screen; the client can\'t go on.', '客户目前居住的国家。默认为注册时或入金时选择的国家，可以更改。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
+      'Where the customer lives now. Pre-filled from the country chosen at sign-up or at deposit, can be changed. Picking a blocked country (sample company: the US) opens the block screen; the customer can\'t go on.', '客户目前居住的国家。默认为注册时或入金时选择的国家，可以更改。选择受限国家（示例公司：美国）会显示拦截页面，无法继续。']],
     province: [['Tỉnh / bang', 'Province / state', '省 / 州'], ['Trung Quốc, Indonesia, Ấn Độ, Malaysia, Philippines, Thái Lan, Việt Nam: chọn trong danh sách. Các nước khác: tự gõ.',
       'China, Indonesia, India, Malaysia, the Philippines, Thailand, Vietnam: pick from the list. Other countries: type it.', '中国、印度尼西亚、印度、马来西亚、菲律宾、泰国、越南：从列表中选择。其他国家：自行输入。']],
     city: [['Thành phố', 'City', '城市'], ['Thành phố hoặc thị trấn.', 'City or town.', '城市或城镇。']],
@@ -254,7 +254,7 @@ window.NT_KYC_HINTS = {
     district: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
     postal: [['Quận / huyện, mã bưu chính', 'District / postal code', '区 / 邮政编码'], ['Không bắt buộc.', 'Optional.', '选填。']],
     declaration: [['Cam kết', 'Declaration', '声明'], ['Khách xác nhận không phải công dân Mỹ / người cư trú thuế Mỹ và không phải người có ảnh hưởng chính trị (PEP). Nếu có một mục đúng, luồng dừng lại (không đủ điều kiện).',
-      'Client confirms they are not a US citizen / US tax resident and not a politically exposed person. If one applies, the flow stops (not eligible).',
+      'Customer confirms they are not a US citizen / US tax resident and not a politically exposed person. If one applies, the flow stops (not eligible).',
       '客户确认自己不是美国公民 / 美国税务居民，也不是政治公众人物（PEP）。如有任一情况，流程将停止（不符合条件）。']],
     occupation: [['Nghề nghiệp', 'Occupation', '职业'], ['Chọn một. [[Other (please specify)]] cần mô tả ngắn.', 'Pick one. [[Other (please specify)]] needs a short description.', '选择一项。选[[Other (please specify)]]需简短说明。']],
     income: [['Thu nhập năm', 'Annual income', '年收入'], ['Tính bằng USD. Tài khoản chỉ dùng USD.', 'In USD. Accounts are USD only.', '以美元计。账户仅支持美元。']],
@@ -317,7 +317,7 @@ window.NT_KYC_HINTS = {
     VN: ['Tên viết không dấu.', 'Name without accents.', '姓名不带重音符号。'],
     MY: ['Ngày sinh tự điền từ số căn cước.', 'Date of birth fills in from the number.', '出生日期根据号码自动填写。'],
     TH: ['Dùng tên tiếng Anh in trên thẻ.', 'Use the English name printed on the card.', '使用卡上印的英文姓名。'],
-    IN: ['Thẻ không in giới tính; khách tự chọn.', 'Gender is not printed; the client picks it.', '卡上没有性别信息，由客户自行选择。'],
+    IN: ['Thẻ không in giới tính; khách tự chọn.', 'Gender is not printed; the customer picks it.', '卡上没有性别信息，由客户自行选择。'],
     OTHER: ['Chỉ dùng Passport.', 'Passport only.', '仅限护照。']
   },
   // country names in Vietnamese (English and Chinese come from countries.js)
@@ -328,8 +328,8 @@ window.NT_KYC_HINTS = {
     expOptional: ['Có ngày, hoặc tick [[{l}]]', 'Date, or tick [[{l}]]', '填写日期，或勾选[[{l}]]'], expShort: ['Có ngày, hoặc không thời hạn', 'Date, or no expiry', '填写日期，或无有效期'], expNone: ['Không hỏi', 'Not asked', '不填写'], expRequired: ['Bắt buộc có ngày', 'Required date', '必须填写日期'],
     forCountry: ['Với {c}', 'For {c}', '{c}的证件要求'], doc: ['Giấy tờ', 'Document', '证件'], fmt: ['Định dạng số', 'Number format', '号码格式'], sides: ['Ảnh', 'Photos', '照片'],
     exp: ['Hạn', 'Expiry', '有效期'], note: ['Lưu ý', 'Note', '提示'], example: ['Ví dụ', 'Example', '示例'], fill: ['Điền ví dụ', 'Fill example', '填入示例'], predep: ['Điền như đã khai ở bước nạp', 'Fill as given at deposit', '按入金时填写的内容填入'], predepH: ['Khách đã khai ở bước nạp tiền?', 'Already given at deposit?', '入金时已填写？'],
-    predep1: ['Nếu khách đã điền tên, quốc tịch và nước cư trú trước lần nạp đầu, các ô này được điền sẵn ở đây. Khách vẫn sửa được.', 'If the client gave their name, nationality and country of residence before their first deposit, these fields are filled in here. The client can still change them.', '如果客户在首次入金前已填写姓名、国籍和居住国家，这里会自动填入，客户仍可修改。'],
-    predep2: ['Nếu chưa, form để trống và khách điền như thường.', 'If not, the form starts empty and the client fills it in as usual.', '如果没有，表单为空，客户照常填写。'],
+    predep1: ['Nếu khách đã điền tên, quốc tịch và nước cư trú trước lần nạp đầu, các ô này được điền sẵn ở đây. Khách vẫn sửa được.', 'If the customer gave their name, nationality and country of residence before their first deposit, these fields are filled in here. The customer can still change them.', '如果客户在首次入金前已填写姓名、国籍和居住国家，这里会自动填入，客户仍可修改。'],
+    predep2: ['Nếu chưa, form để trống và khách điền như thường.', 'If not, the form starts empty and the customer fills it in as usual.', '如果没有，表单为空，客户照常填写。'],
     photosEx: ['ảnh mẫu cho mọi mặt cần chụp', 'sample photos for every side needed', '为所有需要的面添加示例照片'],
     fromId: ['Tự điền từ số giấy tờ; không cần nhập.', 'Fills in from the ID number; nothing to type.', '根据证件号码自动填写，无需输入。'],
     required: ['Bắt buộc', 'Required', '必填'], optional: ['Không bắt buộc', 'Optional', '选填'],
@@ -338,7 +338,7 @@ window.NT_KYC_HINTS = {
     scaleLead: ['Mỗi nước đã cấu hình nhận một loại giấy tờ riêng.', 'Each configured country accepts its own ID document.', '每个已配置的国家接受各自的身份证件。'],
     inviteLead: ['Quan tâm thị trường ngoài Trung Quốc? Thử một trong các nước này:', 'Interested in markets beyond China? Try one of these:', '对中国以外的市场感兴趣？试试以下国家：'],
     otherPass: ['Nước khác: dùng Passport.', 'Any other country: Passport.', '其他国家：使用护照。'],
-    future: ['Bước tiếp theo, chúng tôi dự định thử một công cụ quét giấy tờ của khách và tự điền thông tin.', 'Next, we plan to try a tool that scans the client\'s ID and fills in the details automatically.',
+    future: ['Bước tiếp theo, chúng tôi dự định thử một công cụ quét giấy tờ của khách và tự điền thông tin.', 'Next, we plan to try a tool that scans the customer\'s ID and fills in the details automatically.',
       '下一步，我们计划试用一款扫描客户证件并自动填写信息的工具。'],
     numH: ['Thử kiểm tra số giấy tờ', 'Try the number check', '试一试号码校验'],
     numLead: ['Copy một số rồi dán vào ô [[Document number]] trên điện thoại.', 'Copy a number and paste it into [[Document number]] on the phone.', '复制一个号码，粘贴到手机上的[[Document number]]输入框。'],
@@ -434,7 +434,7 @@ window.NT_KYC_STR = (() => {
     'Photo is too large': '照片过大',
     'File type not supported': '不支持此文件格式',
     'Use a photo under 10 MB.': '请使用小于 10 MB 的照片。',
-    'Choose another photo.': '请选择其他照片。',
+    'This file can\'t be read as a photo.': '无法识别此文件为照片。',
     'Choose again': '重新选择',
     'Photos are still uploading.': '照片仍在上传中。',
     'Couldn\'t save your details': '无法保存您的资料',
@@ -1053,7 +1053,7 @@ window.NT_KYC_STR = (() => {
     title: ['Xác minh danh tính · bản trải nghiệm', 'Identity verification walkthrough', '身份验证体验版'],
     flow: ['Luồng KYC (toàn bộ) ↗', 'The whole KYC flow ↗', '完整 KYC 流程 ↗'],
     below: ['Gợi ý ở bên dưới ↓', 'Tips are below ↓', '提示在下方 ↓'],
-    sub: ['Tự điền như một khách hàng thật', 'Fill it in as a real client would', '像真实客户一样填写'],
+    sub: ['Tự điền như một khách hàng thật', 'Fill it in as a real customer would', '像真实客户一样填写'],
     introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
     intro1: ['Ở Home, bấm [[@Verify identity]] trên thẻ Welcome Bonus rồi tự điền 3 bước tới khi nộp xong. Mọi nút đều hoạt động như app thật.',
       'On Home, tap [[@Verify identity]] on the Welcome Bonus card, then fill in the 3 steps until you submit. Everything works as in the real app.',
@@ -1062,7 +1062,7 @@ window.NT_KYC_STR = (() => {
       'Errors show only when something you enter is actually wrong. Change the phone\'s language with the switch above; switching keeps what you\'ve filled in.',
       '只有输入确实有误时才会显示错误。可用上方开关切换手机界面语言，切换不会丢失已填写的内容。'],
     mlH: ['Ngôn ngữ trên điện thoại', 'Phone language', '手机界面语言'],
-    rulesH: ['Ai được làm gì', 'What clients can do', '客户权限'],
+    rulesH: ['Ai được làm gì', 'What customers can do', '客户权限'],
     rule1: ['Ai cũng có thể nạp tiền và giao dịch ngay, trước khi xác minh.', 'Anyone can deposit and trade right away, before verification.', '任何人在验证前都可以立即入金和交易。'],
     rule2: ['Rút tiền chỉ mở sau khi hồ sơ được duyệt.', 'Withdrawals open only after verification is approved.', '验证通过后才能出金。'],
     stepsH: ['3 bước', '3 steps', '3 个步骤'],
@@ -1090,7 +1090,7 @@ window.NT_KYC_STR = (() => {
     // after Submitted: the results, each in a new tab
     outH: ['Sau khi nộp', 'What happens next', '提交之后'],
     outLead: ['Thẻ KYC ở Profile đang là [[Under review]]. Sau khi duyệt, khách nhận email kết quả và thấy một trong các tình huống dưới trong app. Mỗi tình huống mở trong tab mới, tab này giữ nguyên để thử tình huống khác.',
-      'The KYC tag on Profile shows [[Under review]]. After the review, the client gets the result by email and sees one of these in the app. Each one opens in a new tab; this tab stays as it is so you can try another.',
+      'The KYC tag on Profile shows [[Under review]]. After the review, the customer gets the result by email and sees one of these in the app. Each one opens in a new tab; this tab stays as it is so you can try another.',
       '个人中心的 KYC 标签显示[[Under review]]。审核后，客户会收到结果邮件，并在 App 中看到以下其中一种情况。每种情况会在新标签页中打开，本页保持不变，方便试其他情况。'],
     subH: ['Đã nộp', 'Submitted', '已提交'],
     subT: ['Bấm [[Done]]: app về Profile, thẻ KYC hiện [[Under review]]. Các tình huống sau khi duyệt sẽ hiện ở đây.', 'Tap [[Done]]: the app goes to Profile, where the KYC tag shows [[Under review]]. What can happen after the review shows here next.', '点击[[Done]]：App 进入个人中心，KYC 标签显示[[Under review]]。审核后的各种情况会显示在这里。'],
@@ -1103,12 +1103,12 @@ window.NT_KYC_STR = (() => {
     homeOk: ['Đã duyệt: thẻ Welcome Bonus không nhắc xác minh nữa (bỏ nút và dòng nhắc), phần còn lại giữ nguyên. Bấm tab Profile để quay lại.', 'Approved: the Welcome Bonus card no longer asks for verification (no button, no reminder line); the rest stays. Tap the Profile tab to go back.', '已通过：迎新奖金卡片不再提示验证（去掉按钮和提示文字），其余保持不变。点击“个人中心”标签返回。'],
     tabT: ['Bấm tab Home ở dưới để xem thẻ Welcome Bonus theo trạng thái này.', 'Tap the Home tab at the bottom to see the Welcome Bonus card in this status.', '点击底部的“首页”标签，查看此状态下的迎新奖金卡片。'],
     simL: ['Mô phỏng: hỗ trợ chuyển hồ sơ về chờ duyệt', 'Simulate: support moves it back to review', '模拟：客服将资料转回审核'],
-    simT: ['Ảnh đã sửa xong. Khách không tự nộp lại được: còn yêu cầu chung, chỉ đội hỗ trợ đóng được. Hỗ trợ xử lý xong sẽ chuyển hồ sơ về chờ duyệt trong CRM.', 'The photo is fixed. The client can\'t resubmit: the general request is still open and only support can clear it. Once support is done, they move the case back to review in the CRM.', '照片已修改。客户无法自行重新提交：通用要求仍未处理，只有客服能完成。客服处理完后，会在 CRM 中将资料转回审核。'],
+    simT: ['Ảnh đã sửa xong. Khách không tự nộp lại được: còn yêu cầu chung, chỉ đội hỗ trợ đóng được. Hỗ trợ xử lý xong sẽ chuyển hồ sơ về chờ duyệt trong CRM.', 'The photo is fixed. The customer can\'t resubmit: the general request is still open and only support can clear it. Once support is done, they move the case back to review in the CRM.', '照片已修改。客户无法自行重新提交：通用要求仍未处理，只有客服能完成。客服处理完后，会在 CRM 中将资料转回审核。'],
     simD: ['Hỗ trợ đã chuyển hồ sơ về chờ duyệt: Home và Profile hết thông báo, Profile hiện [[Under review]].', 'Support has moved the case back to review: the notices are gone from Home and Profile, and Profile shows [[Under review]].', '客服已将资料转回审核：首页和个人中心的提示消失，个人中心显示[[Under review]]。'],
-    pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The client sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
+    pairT: ['Khách thấy cảnh báo ở đầu cả Home và Profile. Bấm [[{c}]] ở màn nào cũng mở luồng xử lý trong tab mới; tab này giữ nguyên để quay lại.', 'The customer sees the warning at the top of both Home and Profile. Tapping [[{c}]] on either opens the flow in a new tab; this tab stays as it is to come back to.', '客户会在首页和个人中心顶部看到提醒。在任一页面点击[[{c}]]，会在新标签页中打开对应的处理流程；本页保持不变，方便返回。'],
     nowProfile: ['Profile', 'Profile', '个人中心'],
-    // each result has two ways in — the client's app, and the back office side (bo-guide.html)
-    cx: ['Trải nghiệm của khách', 'Client experience', '客户体验'],
+    // each result has two ways in — the customer's app, and the back office side (bo-guide.html)
+    cx: ['Trải nghiệm của khách', 'Customer experience', '客户体验'],
     sx: ['Nhân viên xử lý thế nào', 'How staff handle it', '员工如何处理'],
     sxSub: ['Back office (CRM)', 'Back office (CRM)', 'Back office (CRM)'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
@@ -1131,19 +1131,19 @@ window.NT_KYC_STR = (() => {
       ['Người duyệt chấp nhận hồ sơ. Rút tiền mở ngay.', 'The reviewer approves the details. Withdrawals open right away.', '审核通过，立即开放出金。'],
       ['Bấm [[Done]] để về Home: rút tiền đã mở.', 'Tap [[Done]] to see Home with withdrawals open.', '点击[[Done]]回到首页：出金已开放。']],
     ['fix', ['Từ chối: sửa thông tin', 'Rejected: fix details', '被拒：修改资料'],
-      ['Thông tin không khớp giấy tờ hoặc ảnh mờ. Khách sửa địa chỉ và chụp lại 1 ảnh.', 'Details don\'t match the ID, or a photo is blurry. The client fixes the address and retakes one photo.', '资料与证件不符或照片模糊。客户修改地址并重拍一张照片。'],
+      ['Thông tin không khớp giấy tờ hoặc ảnh mờ. Khách sửa địa chỉ và chụp lại 1 ảnh.', 'Details don\'t match the ID, or a photo is blurry. The customer fixes the address and retakes one photo.', '资料与证件不符或照片模糊。客户修改地址并重拍一张照片。'],
       ['Bấm [[Start fixing ({n} items)]]: lưu địa chỉ, chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]]. Trạng thái về lại [[Under review]].', 'Tap [[Start fixing ({n} items)]]: save the address, retake the photo, tick the box, then [[Resubmit for review]]. The status goes back to [[Under review]].', '点击[[Start fixing ({n} items)]]：保存地址、重拍照片、勾选确认后点击[[Resubmit for review]]。状态回到[[Under review]]。']],
     ['single', ['Từ chối: chụp lại ảnh', 'Rejected: retake a photo', '被拒：重拍照片'],
-      ['Ảnh mờ, loá hoặc mất góc. Khách chỉ chụp lại 1 ảnh.', 'A photo is blurry, has glare or a cut-off corner. The client retakes just that photo.', '照片模糊、反光或缺角。客户只需重拍这一张。'],
+      ['Ảnh mờ, loá hoặc mất góc. Khách chỉ chụp lại 1 ảnh.', 'A photo is blurry, has glare or a cut-off corner. The customer retakes just that photo.', '照片模糊、反光或缺角。客户只需重拍这一张。'],
       ['Bấm [[Fix this item]], chụp lại ảnh, tick xác nhận rồi [[Resubmit for review]].', 'Tap [[Fix this item]], retake the photo, tick the box, then [[Resubmit for review]].', '点击[[Fix this item]]，重拍照片，勾选确认后点击[[Resubmit for review]]。']],
     ['general', ['Từ chối: yêu cầu chung', 'Rejected: general request', '被拒：一般要求'],
-      ['Có điểm không ăn khớp cần đội hỗ trợ trao đổi với khách. App chỉ còn nút liên hệ hỗ trợ; khách không tự nộp lại được.', 'Some details don\'t add up and Support needs to talk to the client. The app only offers Contact support; the client can\'t resubmit on their own.', '有些资料对不上，客服需要与客户沟通。App 只提供联系客服；客户无法自行重新提交。'],
+      ['Có điểm không ăn khớp cần đội hỗ trợ trao đổi với khách. App chỉ còn nút liên hệ hỗ trợ; khách không tự nộp lại được.', 'Some details don\'t add up and Support needs to talk to the customer. The app only offers Contact support; the customer can\'t resubmit on their own.', '有些资料对不上，客服需要与客户沟通。App 只提供联系客服；客户无法自行重新提交。'],
       ['Trang này giải thích lý do. Không có gì để sửa trong app: nút duy nhất là [[Contact support]].', 'This page explains the reason. There is nothing to fix in the app: the only button is [[Contact support]].', '此页说明原因。App 内无可修改项：唯一的按钮是[[Contact support]]。']],
     ['expired', ['Cần giấy tờ mới', 'New ID document needed', '需要新证件'],
-      ['Giấy tờ hết hạn trước khi khách nộp lại. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired before the client resubmitted. The client resubmits the document part: type, number, expiry date, photos.', '证件在客户重新提交前已过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
+      ['Giấy tờ hết hạn trước khi khách nộp lại. Khách nộp lại phần giấy tờ: loại, số, hạn, ảnh.', 'The ID expired before the customer resubmitted. The customer resubmits the document part: type, number, expiry date, photos.', '证件在客户重新提交前已过期。客户重新提交证件信息：类型、号码、有效期、照片。'],
       ['Bấm [[Fix this item]], nhập giấy tờ còn hạn (số, hạn, ảnh) rồi [[Resubmit for review]].', 'Tap [[Fix this item]], enter a valid document (number, expiry date, photos), then [[Resubmit for review]].', '点击[[Fix this item]]，填写有效证件（号码、有效期、照片）后点击[[Resubmit for review]]。']],
     ['locked', ['Liên hệ hỗ trợ để tiếp tục', 'Contact support to continue', '联系客服以继续'],
-      ['Mục cần sửa bị khoá sau lần nộp đầu, ví dụ quốc tịch. Khách liên hệ hỗ trợ; nhân viên sửa giúp trên back office.', 'The item to fix is locked after the first submission, for example nationality. The client contacts support; staff fix it in the back office.', '需修改的项目在首次提交后已锁定（例如国籍）。客户联系客服，由工作人员在 back office 中修改。'],
+      ['Mục cần sửa bị khoá sau lần nộp đầu, ví dụ quốc tịch. Khách liên hệ hỗ trợ; nhân viên sửa giúp trên back office.', 'The item to fix is locked after the first submission, for example nationality. The customer contacts support; staff fix it in the back office.', '需修改的项目在首次提交后已锁定（例如国籍）。客户联系客服，由工作人员在 back office 中修改。'],
       ['Không có gì để sửa trong app: chỉ còn [[Contact support]].', 'There is nothing to fix in the app: the only way on is [[Contact support]].', 'App 内无法修改：只能[[Contact support]]。']],
     ['closed', ['Đóng hồ sơ', 'Close the submission', '关闭提交'],
       ['Không đủ điều kiện: giấy tờ giả, thực ra là Mỹ hoặc PEP, hoặc dưới 18 tuổi. Chỉ còn liên hệ hỗ trợ.', 'Not eligible: a fake document, actually a US person or PEP, or under 18. Only contacting support is left.', '不符合条件：证件伪造、实为美国人士或政治公众人物，或未满 18 岁。只能联系客服。'],
@@ -1263,7 +1263,7 @@ window.NT_KYC_STR = (() => {
     st.simDone = true; $('bz-ph').hidden = true; $('bz-pair').hidden = false; const zh = ml === 'zh' ? '&lang=zh' : '';
     $('bz-p1').src = 'home.html?bare=1&sb=1&state=kyc&kst=rev' + zh; $('bz-p2').src = 'profile.html?bare=1&sb=1&st=rev' + zh; dispatchEvent(new Event('resize')); render();
   }
-  // a result that needs the client: Home and Profile side by side, each with the warning card on top (in the phone's language);
+  // a result that needs the customer: Home and Profile side by side, each with the warning card on top (in the phone's language);
   // its button (or the bonus card's, or the KYC tag) opens the flow on the walkthrough's phone
   // owner 16 Dec: compact cards, one short line each (the reason is on the page the button opens); [line, button, 'cs' when only support can clear it]
   const WARN = { fix: ['Fix {n} items to get verified', 'Fix now'],
@@ -1316,7 +1316,7 @@ window.NT_KYC_STR = (() => {
         : st.view === 'blocked' ? '<section class="bz-card bz-hl"><h2>' + t('blkH') + '</h2><p>' + fx(t('blk1')) + '</p><p>' + fx(t('blk2')) + '</p></section>'
         : '<section class="bz-card"><h2>' + t('introH') + '</h2><p>' + fx(t('intro1')) + '</p><p>' + t('intro2') + '</p></section>' +
           '<section class="bz-card"><h2>' + t('rulesH') + '</h2><ul class="bz-rules"><li>' + t('rule1') + '</li><li>' + t('rule2') + '</li></ul></section>') +
-      // step 1: the nationality and name the client gave on the form before the first deposit (a KYC draft), filled in on the phone
+      // step 1: the nationality and name the customer gave on the form before the first deposit (a KYC draft), filled in on the phone
       (inForm && st.step === 1 && !st.sub && !st.pair ? '<div class="bz-pre"><h3>' + w('predepH') + '</h3><p>' + w('predep1') + '</p><p>' + w('predep2') + '</p><button class="bz-fill" id="bz-pre">' + w('predep') + '</button></div>' : '');
     const fb = $('bz-fill'); if (fb) fb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'fill', field: st.field }, '*'));
     const pb = $('bz-pre'); if (pb) pb.addEventListener('click', () => $('bz-fr').contentWindow.postMessage({ cmd: 'predep' }, '*'));
