@@ -7328,7 +7328,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   // withdrawal experience pages: flow=r1 (withdraw) / r2 (add a withdrawal account), pay-flow.html?f=r1|r2
   const FLOW = BIZ && /^[123]$/.test(q.get('flow') || '') ? +q.get('flow') : BIZ && /^r[12]$/.test(q.get('flow') || '') ? q.get('flow') : 0;
   const WF = FLOW === 'r1' || FLOW === 'r2';
-  // "View as the client" (back-office pages R5–R7): pay.html?biz=1&wst=under_review|completed|rejected|refunded&amt&from&to&intl=1&reason&note[&ord]
+  // "View as the customer" (back-office pages R5–R7): pay.html?biz=1&wst=under_review|completed|rejected|refunded&amt&from&to&intl=1&reason&note[&ord]
   // one withdrawal status screen built from the address; nothing on it does anything
   const GVS = { under_review: 'review', completed: 'completed', rejected: 'rejected', refunded: 'failed', unsuccessful: 'systemError' };   // unsuccessful = the MT5 debit failed (node 7/8)
   const GV = BIZ && !FLOW && Object.prototype.hasOwnProperty.call(GVS, q.get('wst')) ? GVS[q.get('wst')] : '';
@@ -7383,7 +7383,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
 
   // ---------- D0 · your name (first deposit only, before the amount) ----------
   // nationality first (sheet with search, as KYC); CN: name in 中文 + Pinyin, others: full name in English; then the country of residence,
-  // filled in from sign-up (same sheet). Shown only before the client has a KYC file; saving makes it a KYC draft. US in either: no deposit
+  // filled in from sign-up (same sheet). Shown only before the customer has a KYC file; saving makes it a KYC draft. US in either: no deposit
   const NATS = [['CN', 'China', '中国'], ['HK', 'Hong Kong SAR', '中国香港'], ['MY', 'Malaysia', '马来西亚'], ['SG', 'Singapore', '新加坡'], ['TH', 'Thailand', '泰国'], ['US', 'United States', '美国'], ['VN', 'Vietnam', '越南']];
   const SC_D0 = { DepositName: 'empty', DepositNameSheet: 'sheet', DepositNameCn: 'cn', DepositNameFilled: 'row', DepositNameError: 'error' };
   const resetD0 = v => { const k = SC_D0[v] || 'empty'; S.d0 = v;
@@ -7712,8 +7712,8 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   };
   const FILLED = { cnBank: { bank: 'CCB', card: '6217 0012 3456 7788', branch: 'Shanghai Xuhui Branch' }, alipay: { alipay: '13812345678' }, intl: { country: 'SG', bankName: 'DBS Bank', accountNo: '072 345 7781', swift: 'DBSSSGSG' }, usdt: { network: 'TRC20', address: 'TXa3bH7mQp2LwR5sNcV8yKdE4fGjZt9kQe' } };
   const BAD = { cnBank: { bank: 'ICBC', card: '6222 0212 34', branch: '' }, alipay: { alipay: '1381234' }, intl: { country: 'MY', bankName: '', accountNo: '51', swift: 'MBBEMY' }, usdt: { network: 'TRC20', address: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F' } };
-  // an account number / card / wallet already added (by this client or another): blocked on Continue, error under the number field (M1).
-  // Counted only while that account is Approved (M3): under review, re-review, deactivated, rejected or removed ones can be added again. Other clients' approved numbers: sample.
+  // an account number / card / wallet already added (by this customer or another): blocked on Continue, error under the number field (M1).
+  // Counted only while that account is Approved (M3): under review, re-review, deactivated, rejected or removed ones can be added again. Other customers' approved numbers: sample.
   const NUMF = { cnBank: 'card', alipay: 'alipay', intl: 'accountNo', usdt: 'address' };
   const TAKEN = ['6222021234561234', '13600002468', '5550123456', 'tqh4nz8rkw2ycvx5p3jm7ldsbgf6ea9u1k'];
   const numKey = x => clean(x).toLowerCase();
@@ -7918,7 +7918,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     W20261205000005: { amount: '150.00 USD', paidOut: '¥1,065.00', created: '5 Dec 2026, 17:40' },
     W20261201000002: { amount: '300.00 USD', paidOut: '¥2,130.00', created: '1 Dec 2026, 16:48' },
     W20261215000009: { amount: '100.00 USD', paidOut: '100.00 USDT', created: '15 Dec 2026, 09:30', intl: true } };
-  // an open order (awaiting review, approved and waiting, at the PSP, incident) reopened from History is always "under review"; the client never sees "incident"
+  // an open order (awaiting review, approved and waiting, at the PSP, incident) reopened from History is always "under review"; the customer never sees "incident"
   const SC_C4 = { WithdrawStatus: ['submitted'], WithdrawStatusUnderReview: ['review', 'W20261213000004'], WithdrawStatusCompleted: ['completed', 'W20261201000002'], WithdrawStatusRejected: ['rejected', 'W20261205000005'],
     WithdrawStatusSystemError: ['systemError', 'W20261211000008'], WithdrawStatusFailed: ['failed', 'W20261210000006'],
     WithdrawStatusIntlSubmitted: ['submitted', 'W20261215000009'], WithdrawStatusIntl: ['completed', 'W20261215000009'] };
@@ -7949,7 +7949,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function profHook() {
     const f = root.querySelector('.py-pos iframe'); if (!f) return;
     f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
-      // experience pages: the sample client (CHEN JIAHUI, client 100412) instead of the Profile page's own sample
+      // experience pages: the sample customer (CHEN JIAHUI, customer 100412) instead of the Profile page's own sample
       // the Client Center row is named after the list it opens: "Withdrawal accounts" (was "Your Bank Accounts", 20 Dec)
       { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) { let v = n.nodeValue.replace(/Your Bank Accounts/g, 'Withdrawal accounts'); if (FLOW) v = v.replace(/Rina Pratama/g, 'CHEN JIAHUI').replace(/95012345/g, '100412'); if (v !== n.nodeValue) n.nodeValue = v; } }
       d.addEventListener('click', e => {
@@ -7963,7 +7963,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   function posHook() {
     const f = root.querySelector('.py-pos iframe'); if (!f) return;
     f.addEventListener('load', () => { let d; try { d = f.contentDocument; } catch (e) { return; } if (!d) return;
-      // experience pages: the Position page shows the sample client's account (Real 8800123)
+      // experience pages: the Position page shows the sample customer's account (Real 8800123)
       if (FLOW) { const w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.indexOf('7100231') >= 0) n.nodeValue = n.nodeValue.replace(/7100231/g, '8800123'); }
       d.addEventListener('click', e => { const tab = e.target.closest('.r-tb-item'), tl = tab && tab.querySelector('.r-tb-label');
         if (tl && tl.textContent.trim() === 'Profile') { e.preventDefault(); e.stopPropagation(); act('go-prof'); render(); return; }
@@ -8019,7 +8019,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   }
   // the amount screen: Real 8800123 picked, empty, the first-deposit box until a deposit is paid
   function bizD1(fromName) { resetD1('DepositEmpty'); S.d1 = null; S.bonus = !B.deposited; S.fromName = !!fromName; }
-  // ---------- experience pages (flow=1|2|3): the client 陈佳慧 CHEN JIAHUI (China), Real 8800123 and Real 8800456 ----------
+  // ---------- experience pages (flow=1|2|3): the customer 陈佳慧 CHEN JIAHUI (China), Real 8800123 and Real 8800456 ----------
   // simulations the viewer can't do in the app
   const FL_CN = '陈佳慧', FL_PY = 'CHEN JIAHUI';
   function flowSim(a) {
@@ -8027,7 +8027,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     if (a === 'returning_client') { named(); B.nat = 'CN'; B.deposited = true; S.view = 'pos'; }
     else if (a === 'staff_set_us') { if (!B.named) { named(); B.deposited = true; } B.nat = 'US'; S.view = 'pos'; }   // the nationality in the KYC file
     else if (a === 'staff_reset_vn') { if (!B.named) { named(); B.deposited = true; } B.nat = 'CN'; S.view = 'pos'; }
-    // the client has picked Bank transfer, then it is switched off for China: Continue shows the banner, the sheet no longer lists it
+    // the customer has picked Bank transfer, then it is switched off for China: Continue shows the banner, the sheet no longer lists it
     else if (a === 'method_unavailable') { SIM.bankOff = true; S.pm = 'bank'; if (S.chk === 'method') S.chk = ''; }
     else if (a === 'account_inactive') SIM.accOff = 'a1';
     else if (a === 'upload_error') SIM.upErr = true;
@@ -8146,7 +8146,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
   const BZO = BIZ && Object.prototype.hasOwnProperty.call(OUTS, q.get('o')) ? q.get('o') : null;
   const DEP_TAG = { success: ['Completed', 'up'], review: ['Under review', 'warn'], refunded: ['Refunded', 'neutral'] };
   const WD_TAG = { completed: ['Completed', 'up'], rejected: ['Rejected', 'down'], failed: ['Unsuccessful', 'down'] };
-  // a made-up client name per country, for result tabs with no saved entries
+  // a made-up customer name per country, for result tabs with no saved entries
   const SAMPLE_NAME = { VN: 'NGUYEN VAN AN', MY: 'AMIR HAKIM', SG: 'TAN WEI JIE', HK: 'CHAN KA MING', TH: 'SOMCHAI DEE' };
   function bzOpen(o) {
     let b = null; try { b = BZK && JSON.parse(localStorage.getItem('ntpay:' + BZK)); } catch (e) {}
@@ -8254,7 +8254,7 @@ const IC = {"x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor
     let ss = null, se = null; try { if (id) { ss = a.selectionStart; se = a.selectionEnd; } } catch (e) {}
     const sc = root.querySelector('.ky-scroll'), top = sc ? sc.scrollTop : 0;
     if (S.view !== 'wform') S.dd = null;
-    // no nationality yet (withdraw before any deposit): a client from China, as the panel says
+    // no nationality yet (withdraw before any deposit): a customer from China, as the panel says
     if (BIZ) S.intl = B.named ? B.nat !== 'CN' : false;
     // replacing the screen removes the focused field: Chrome then fires focusout, which is not the viewer leaving it
     redraw = true;
