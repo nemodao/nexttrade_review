@@ -183,7 +183,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 //   `intro` = the 3 opening cards, each [[vi paras], [en paras], [zh paras]]:
 //     `sit` = the situation, `how` = how it's handled, `do` = what you'll do below (lead line, then the tasks, unnumbered);
 //   `kt` = an extra sentence for the closing box (or null); `red` = the red note under the phone { h, items } (or null).
-// Step: `node` = node number(s); `at` = where it happens (app / ptp = Pass to Pay page / bank = the client's bank / ptpapp = Pass to Pay page → app);
+// Step: `node` = node number(s); `at` = where it happens (app / ptp = Pass to Pay page / bank = the customer's bank / ptpapp = Pass to Pay page → app);
 //   `sec` = a sub-heading shown before the step; `title` = text after the node in the step heading;
 //   `tr` = a transition line in italics at the top of the block (only where the place changes);
 //   `l` = lines [key, vi, en, zh], key: see / tap / res / do / '' (no label);
@@ -195,7 +195,7 @@ window.NT_FLOW = {
     key: ['vi', 'en', 'zh'],
     brand: ['Nạp tiền · trải nghiệm app', 'Deposit · app experience', '入金 · App 体验'],
     brandW: ['Rút tiền · trải nghiệm app', 'Withdrawal · app experience', '出金 · App 体验'],
-    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the client; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
+    sub: ['Bạn là khách, điện thoại chạy như app thật', 'You\'re the customer; the phone works like the real app', '你是客户，手机就像真实 App 一样运行'],
     now: ['Bạn đang xem', 'You\'re viewing', '你正在查看'],
     flowN: ['Luồng {n}', 'Flow {n}', '流程 {n}'],
     sep: ['App và back office là 2 demo riêng: thao tác bên này không hiện sang bên kia.', 'The app and the back office are 2 separate demos: what you do in one doesn\'t show up in the other.', 'App 和 back office 是 2 个独立的演示：在一边的操作不会显示到另一边。'],
@@ -226,9 +226,9 @@ window.NT_FLOW = {
       cm: ['Chú thích', 'Explanation', '说明']
     },
     at: {
-      app: ['App · Bạn là khách', 'App · You\'re the client', 'App · 你是客户'],
+      app: ['App · Bạn là khách', 'App · You\'re the customer', 'App · 你是客户'],
       ptp: ['Ngoài hệ thống · Trang Pass to Pay', 'Outside our system · Pass to Pay page', '系统外 · Pass to Pay 页面'],
-      bank: ['Ngoài hệ thống · Ngân hàng của khách', 'Outside our system · The client\'s bank', '系统外 · 客户的银行'],
+      bank: ['Ngoài hệ thống · Ngân hàng của khách', 'Outside our system · The customer\'s bank', '系统外 · 客户的银行'],
       ptpapp: ['Trang Pass to Pay → App', 'Pass to Pay page → App', 'Pass to Pay 页面 → App']
     },
     ktH: ['Bạn đã trải nghiệm xong luồng này.', 'You\'ve finished this flow.', '你已完成这个流程的体验。'],
@@ -240,7 +240,7 @@ window.NT_FLOW = {
     noUs: ['Bạn chưa thử tình huống quốc tịch Mỹ. Bấm "Làm lại từ đầu" để thử, hoặc "Bước tiếp" để bỏ qua.', 'You haven\'t tried the US nationality case. Click "Start over" to try it, or "Next step" to skip it.', '你还没有尝试美国国籍的情况。点击"从头再来"去尝试，或点击"下一步"跳过。'],
     left: ['Còn {n} lỗi chưa thử: {x}. Thử xong, bấm [[Continue]] để kết thúc luồng.', '{n} errors not tried yet: {x}. When you\'ve tried them, tap [[Continue]] to finish the flow.', '还有 {n} 个错误未尝试：{x}。试完后，点击 [[Continue]] 结束流程。'],
     pairL: ['Trang Pass to Pay: thanh toán thành công', 'Pass to Pay page: payment successful', 'Pass to Pay 页面：付款成功'],
-    pairR: ['App: Pass to Pay đưa khách về', 'App: Pass to Pay brings the client back', 'App：Pass to Pay 将客户带回'],
+    pairR: ['App: Pass to Pay đưa khách về', 'App: Pass to Pay brings the customer back', 'App：Pass to Pay 将客户带回'],
     pairA: ['Return to app', 'Return to app', 'Return to app'],
     others: ['Luồng khác', 'Other flows', '其他流程'],
     chkH: ['4 lỗi của bước kiểm', 'The 4 check errors', '检查步骤的 4 种错误'],
@@ -272,7 +272,7 @@ window.NT_FLOW = {
             'Tình huống 2: nạp từ lần thứ 2 khi đã được KYC, thử trường hợp nhân viên đã đổi quốc tịch của bạn thành Mỹ.',
             'Nhập số tiền, chọn tài khoản và phương thức.',
             'Bấm Continue, rồi lần lượt bật các lỗi của bước kiểm.'],
-          ['You play the client CHEN JIAHUI:',
+          ['You play the customer CHEN JIAHUI:',
             'Situation 1: make a first deposit, enter your nationality, full name and country of residence, and try United States to see the block.',
             'Situation 2: deposit from the 2nd time on once KYC is done, and try the case where staff have changed your nationality to US.',
             'Enter the amount, pick the account and the method.',
@@ -287,7 +287,7 @@ window.NT_FLOW = {
       // end box: paragraphs per language
       kt: [
         ["Trên thực tế, ấn nút \"Continue\" sẽ đưa bạn đến trang tiếp theo để tiến hành thanh toán.", "Nhưng luồng này sẽ chỉ dừng ở đây để bạn hiểu các tình huống khách gặp phải trước khi bấm nút \"Continue\" này.", "Để trải nghiệm sau nút \"Continue\", hãy quay lại Canvas và tiếp tục với luồng 2, xong luồng 2 đến luồng 3.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
-        ["In the real app, tapping \"Continue\" takes you to the next page to make the payment.", "But this flow stops here, so you can understand the situations a client runs into before tapping that \"Continue\" button.", "To see what comes after \"Continue\", go back to the Canvas and carry on with flow 2, then flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["In the real app, tapping \"Continue\" takes you to the next page to make the payment.", "But this flow stops here, so you can understand the situations a customer runs into before tapping that \"Continue\" button.", "To see what comes after \"Continue\", go back to the Canvas and carry on with flow 2, then flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
         ["实际上，点击 \"Continue\" 会带你进入下一页进行付款。", "不过这个流程只到这里为止，好让你了解客户在点击这个 \"Continue\" 按钮之前会遇到的各种情况。", "想体验 \"Continue\" 之后的部分，请回到 Canvas，继续流程 2，完成流程 2 后再进入流程 3。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
       ],
       red: null,
@@ -316,26 +316,26 @@ window.NT_FLOW = {
           ],
           notes: [
             ['chọn [[United States]] ở ô [[Country of residence]] cũng bị chặn như trên.', 'choosing [[United States]] in [[Country of residence]] is blocked the same way.', '在 [[Country of residence]] 中选择 [[United States]] 也会同样被拦截。'],
-            ['sau khi lưu, màn nạp không hỏi lại. Khi làm KYC, khách thấy sẵn thông tin này và sửa được.', 'once saved, the deposit screens don\'t ask again. When doing KYC, the client sees these details already filled in and can change them.', '保存后，入金页面不会再询问。做 KYC 时，客户会看到这些信息已预先填好，并且可以修改。']
+            ['sau khi lưu, màn nạp không hỏi lại. Khi làm KYC, khách thấy sẵn thông tin này và sửa được.', 'once saved, the deposit screens don\'t ask again. When doing KYC, the customer sees these details already filled in and can change them.', '保存后，入金页面不会再询问。做 KYC 时，客户会看到这些信息已预先填好，并且可以修改。']
           ] },
         { node: '4', at: 'app', act: 'open_deposit',
           sec: ['Tình huống 2 · Nạp tiền từ lần thứ 2 khi đã được KYC', 'Situation 2 · Depositing from the 2nd time on, once KYC is done', '情境 2 · 完成 KYC 后，第 2 次及以后入金'],
           l: [
             ['', 'Giả sử bạn đã nạp lần đầu và đã được KYC, nên tên và quốc tịch đã có.', 'Suppose you have made your first deposit and KYC is done, so your name and nationality are already on file.', '假设你已完成首次入金并已通过 KYC，因此姓名和国籍已经有了。'],
             ['sim', 'returning_client',
-              ['chuyển sang khách đã được KYC', 'switch to a client whose KYC is done', '切换为已通过 KYC 的客户'],
+              ['chuyển sang khách đã được KYC', 'switch to a customer whose KYC is done', '切换为已通过 KYC 的客户'],
               ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
             ['res', 'vào thẳng màn nhập số tiền, không hỏi tên.', 'you go straight to the amount screen, with no name question.', '直接进入金额输入页面，不再询问姓名。']
           ] },
         { node: '5', at: 'app', act: 'us_blocked',
           l: [
-            ['', 'Giả sử nhân viên vừa sửa quốc tịch trong hồ sơ KYC của bạn thành Mỹ trên back office, ví dụ khi phát hiện khách khai sai.', 'Suppose staff have just changed the nationality in your KYC file to US in the back office, for example after finding the client declared it wrongly.', '假设员工刚在 back office 中把你 KYC 资料里的国籍改为美国，例如发现客户填错时。'],
+            ['', 'Giả sử nhân viên vừa sửa quốc tịch trong hồ sơ KYC của bạn thành Mỹ trên back office, ví dụ khi phát hiện khách khai sai.', 'Suppose staff have just changed the nationality in your KYC file to US in the back office, for example after finding the customer declared it wrongly.', '假设员工刚在 back office 中把你 KYC 资料里的国籍改为美国，例如发现客户填错时。'],
             ['sim', 'staff_set_us',
               ['nhân viên đổi quốc tịch trong hồ sơ KYC thành United States', 'staff change the nationality in the KYC file to United States', '员工将 KYC 资料中的国籍改为 United States'],
               ['Bấm xong, điện thoại về màn Position.', 'Once clicked, the phone goes back to the Position screen.', '点击后，手机回到 Position 页面。']],
             ['tap', '[[Deposit]].', '[[Deposit]].', '[[Deposit]]。'],
-            ['res', 'màn "Not available in your country" hiện ngay. Từ lúc nhân viên lưu, mỗi lần khách mở Nạp đều bị chặn.', 'the "Not available in your country" screen appears right away. From the moment staff save, every time the client opens Deposit they are blocked.', '立即出现 "Not available in your country" 页面。从员工保存的那一刻起，客户每次打开入金都会被拦截。'],
+            ['res', 'màn "Not available in your country" hiện ngay. Từ lúc nhân viên lưu, mỗi lần khách mở Nạp đều bị chặn.', 'the "Not available in your country" screen appears right away. From the moment staff save, every time the customer opens Deposit they are blocked.', '立即出现 "Not available in your country" 页面。从员工保存的那一刻起，客户每次打开入金都会被拦截。'],
             ['sim', 'staff_reset_vn',
               ['trả quốc tịch về China', 'set the nationality back to China', '将国籍改回 China'],
               ['', '', '']],
@@ -366,7 +366,7 @@ window.NT_FLOW = {
           l: [
             ['chk', 'us', 'Quốc tịch Mỹ', 'US nationality', '美国国籍'],
             ['', 'Bạn đã thử ở bước 3 và 5. Không cần thử lại.', 'You already tried this in steps 3 and 5. No need to try it again.', '你已在第 3 步和第 5 步试过。无需再试。'],
-            ['chk', 'method', 'Phương thức không dành cho nước của khách', 'A method not available for the client\'s country', '支付方式不对客户所在国家开放'],
+            ['chk', 'method', 'Phương thức không dành cho nước của khách', 'A method not available for the customer\'s country', '支付方式不对客户所在国家开放'],
             ['tap', 'ô [[Payment method]], chọn [[Bank transfer]].', '[[Payment method]], choose [[Bank transfer]].', '[[Payment method]]，选择 [[Bank transfer]]。'],
             ['', 'Giả sử ngay sau đó công ty tạm tắt Bank transfer cho China.', 'Suppose right after that the company temporarily turns off Bank transfer for China.', '假设就在这之后，公司暂时对 China 关闭了 Bank transfer。'],
             ['sim', 'method_unavailable',
@@ -410,7 +410,7 @@ window.NT_FLOW = {
       intro: {
         sit: [
           ['Đây là cách nạp chính. Khách trả tiền trên trang của cổng thanh toán Pass to Pay. Cổng báo về hệ thống, hệ thống tự kiểm rồi tự cộng tiền.'],
-          ['This is the main way to deposit. The client pays on the page of the Pass to Pay payment gateway. The gateway reports back to the system, which checks the payment and adds the money on its own.'],
+          ['This is the main way to deposit. The customer pays on the page of the Pass to Pay payment gateway. The gateway reports back to the system, which checks the payment and adds the money on its own.'],
           ['这是主要的入金方式。客户在 Pass to Pay 支付网关的页面上付款。网关将结果回传给系统，系统自动检查并自动入账。']
         ],
         do: [
@@ -419,7 +419,7 @@ window.NT_FLOW = {
             'Thoát giữa chừng, xem lệnh chờ thanh toán.',
             'Hiểu chuyện gì xảy ra nếu bạn bỏ hẳn.',
             'Quay lại trả tiền, và xem Pass to Pay đưa bạn về app.'],
-          ['You play the client CHEN JIAHUI:',
+          ['You play the customer CHEN JIAHUI:',
             'Pick Pass to Pay and tap Continue to create the order.',
             'Leave halfway and see the order waiting for payment.',
             'Understand what happens if you give up for good.',
@@ -433,7 +433,7 @@ window.NT_FLOW = {
       },
       kt: [
         ["Trên thực tế, sau khi khách trả tiền thành công trên Pass to Pay, hệ thống sẽ tự kiểm và tự cộng tiền vào tài khoản giao dịch. Khách không phải làm gì thêm.", "Luồng này dừng ở đây để bạn hiểu khách đi qua trang Pass to Pay thế nào: thoát giữa chừng, quay lại trả tiền, rồi về app.", "Để trải nghiệm cách nạp bằng chuyển khoản, hãy quay lại Canvas và tiếp tục với luồng 3.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
-        ["In the real app, once the client has paid on Pass to Pay, the system checks the payment and adds the money to the trading account on its own. The client doesn't need to do anything else.", "This flow stops here so you can see how a client goes through the Pass to Pay page: leaving halfway, coming back to pay, then returning to the app.", "To try depositing by bank transfer, go back to the Canvas and carry on with flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["In the real app, once the customer has paid on Pass to Pay, the system checks the payment and adds the money to the trading account on its own. The customer doesn't need to do anything else.", "This flow stops here so you can see how a customer goes through the Pass to Pay page: leaving halfway, coming back to pay, then returning to the app.", "To try depositing by bank transfer, go back to the Canvas and carry on with flow 3.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
         ["实际上，客户在 Pass to Pay 付款成功后，系统会自动检查并自动把钱加到交易账户中。客户不需要再做任何操作。", "这个流程到这里为止，好让你了解客户如何经过 Pass to Pay 页面：中途退出、回来付款，然后回到 App。", "想体验银行转账入金，请回到 Canvas，继续流程 3。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
       ],
       red: null,
@@ -460,7 +460,7 @@ window.NT_FLOW = {
         { node: '12', at: 'app', read: true,
           tr: ['Bạn đã về app.', 'You\'re back in the app.', '你已回到 App。'],
           l: [
-            ['see', 'lệnh ở [[Awaiting payment]], có nút [[Continue payment]]. Không có nút huỷ: khách thoát ra thì lệnh vẫn nằm đó.', 'the order in [[Awaiting payment]], with a [[Continue payment]] button. There\'s no cancel button: if the client leaves, the order just stays there.', '订单处于 [[Awaiting payment]]，并有 [[Continue payment]] 按钮。没有取消按钮：客户退出后，订单仍然留在那里。']
+            ['see', 'lệnh ở [[Awaiting payment]], có nút [[Continue payment]]. Không có nút huỷ: khách thoát ra thì lệnh vẫn nằm đó.', 'the order in [[Awaiting payment]], with a [[Continue payment]] button. There\'s no cancel button: if the customer leaves, the order just stays there.', '订单处于 [[Awaiting payment]]，并有 [[Continue payment]] 按钮。没有取消按钮：客户退出后，订单仍然留在那里。']
           ] },
         { node: '13', at: 'app', read: true,
           l: [
@@ -476,7 +476,7 @@ window.NT_FLOW = {
           ] },
         { node: '14', at: 'ptp', act: 'ptp_paid',
           // important note, always shown at the end of this step
-          imp: {"h": ["Chú thích quan trọng", "Important note", "重要说明"], "p": ["Tại thời điểm này, ta chưa có tài liệu API cụ thể từ phía Pass to Pay. Giả định: tỷ giá do Pass to Pay tự quản lý.", "At this point we don't have specific API documents from Pass to Pay yet. Assumption: Pass to Pay manages the exchange rate itself.", "目前我们还没有 Pass to Pay 方面的具体 API 文档。假设：汇率由 Pass to Pay 自行管理。"], "items": [["F8Link-G chỉ báo số tiền bằng USD. Pass to Pay tự xử lý tỷ giá (ví dụ quy ra ¥ cho khách Trung Quốc).", "Về sau, Pass to Pay chỉ cần gửi cho F8Link-G đúng số tiền USD mà khách đã yêu cầu nạp ban đầu.", "Nghĩa là F8Link-G không phải lo rủi ro tỷ giá: chỉ nhận tiền USD, khớp với tài khoản giao dịch của khách."], ["F8Link-G only states the amount in USD. Pass to Pay handles the exchange rate itself (for example, converting to ¥ for a Chinese client).", "Later, Pass to Pay only needs to send F8Link-G exactly the USD amount the client originally asked to deposit.", "This means F8Link-G doesn't have to worry about exchange-rate risk: it only receives USD, matching the client's trading account."], ["F8Link-G 只告知以 USD 计的金额。汇率由 Pass to Pay 自行处理（例如为中国客户换算成 ¥）。", "之后，Pass to Pay 只需向 F8Link-G 发送客户最初申请入金的 USD 金额即可。", "也就是说，F8Link-G 不必担心汇率风险：只收 USD，与客户的交易账户一致。"]]},
+          imp: {"h": ["Chú thích quan trọng", "Important note", "重要说明"], "p": ["Tại thời điểm này, ta chưa có tài liệu API cụ thể từ phía Pass to Pay. Giả định: tỷ giá do Pass to Pay tự quản lý.", "At this point we don't have specific API documents from Pass to Pay yet. Assumption: Pass to Pay manages the exchange rate itself.", "目前我们还没有 Pass to Pay 方面的具体 API 文档。假设：汇率由 Pass to Pay 自行管理。"], "items": [["F8Link-G chỉ báo số tiền bằng USD. Pass to Pay tự xử lý tỷ giá (ví dụ quy ra ¥ cho khách Trung Quốc).", "Về sau, Pass to Pay chỉ cần gửi cho F8Link-G đúng số tiền USD mà khách đã yêu cầu nạp ban đầu.", "Nghĩa là F8Link-G không phải lo rủi ro tỷ giá: chỉ nhận tiền USD, khớp với tài khoản giao dịch của khách."], ["F8Link-G only states the amount in USD. Pass to Pay handles the exchange rate itself (for example, converting to ¥ for a Chinese customer).", "Later, Pass to Pay only needs to send F8Link-G exactly the USD amount the customer originally asked to deposit.", "This means F8Link-G doesn't have to worry about exchange-rate risk: it only receives USD, matching the customer's trading account."], ["F8Link-G 只告知以 USD 计的金额。汇率由 Pass to Pay 自行处理（例如为中国客户换算成 ¥）。", "之后，Pass to Pay 只需向 F8Link-G 发送客户最初申请入金的 USD 金额即可。", "也就是说，F8Link-G 不必担心汇率风险：只收 USD，与客户的交易账户一致。"]]},
           
           l: [
             ['tap', 'chọn [[Alipay 支付宝]], rồi bấm [[Pay ¥3,650.00]].', 'choose [[Alipay 支付宝]], then tap [[Pay ¥3,650.00]].', '选择 [[Alipay 支付宝]]，然后点击 [[Pay ¥3,650.00]]。'],
@@ -503,8 +503,8 @@ window.NT_FLOW = {
         sit: [
           ['Khách tự chuyển khoản từ ngân hàng vào tài khoản của công ty, rồi gửi biên lai (proof) lên app.',
             'Khác luồng Pass to Pay, [[lệnh chỉ được tạo khi khách bấm Submit]], kèm biên lai.'],
-          ['The client makes a transfer from their bank to the company\'s account, then sends the receipt (proof) in the app.',
-            'Unlike the Pass to Pay flow, [[the order is only created when the client taps Submit]], with the receipt.'],
+          ['The customer makes a transfer from their bank to the company\'s account, then sends the receipt (proof) in the app.',
+            'Unlike the Pass to Pay flow, [[the order is only created when the customer taps Submit]], with the receipt.'],
           ['客户自行从银行转账到公司账户，然后在 App 中提交回单（proof）。',
             '与 Pass to Pay 流程不同，[[只有当客户点击 Submit 时才会创建订单]]，并附上回单。']
         ],
@@ -514,7 +514,7 @@ window.NT_FLOW = {
             'Đọc và copy thông tin chuyển khoản.',
             'Chuyển khoản ở ngân hàng (ngoài app).',
             'Tải biên lai lên, gửi, và xem trạng thái.'],
-          ['You play the client CHEN JIAHUI:',
+          ['You play the customer CHEN JIAHUI:',
             'Pick Bank transfer.',
             'Read and copy the transfer details.',
             'Make the transfer at the bank (outside the app).',
@@ -528,7 +528,7 @@ window.NT_FLOW = {
       },
       kt: [
         ["Trên thực tế, sau khi khách gửi biên lai, nhân viên back office sẽ kiểm và duyệt lệnh. Duyệt xong, hệ thống cộng tiền và gửi email cho khách.", "Luồng này dừng ở đây để bạn hiểu khách cần làm gì khi chuyển khoản: lấy thông tin, ghi đúng Reference, rồi gửi biên lai.", "Bạn đã đi xong 3 luồng trên app. Để xem nhân viên back office xử lý lệnh nạp thế nào, hãy quay lại Canvas và tiếp tục với luồng 4, rồi lần lượt đến luồng 8.", "Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Deposit."],
-        ["In the real app, once the client sends the receipt, back office staff check and approve the order. After approval, the system adds the money and emails the client.", "This flow stops here so you can see what a client needs to do for a bank transfer: get the details, enter the right Reference, then send the receipt.", "You've now finished the 3 app flows. To see how back office staff handle a deposit order, go back to the Canvas and carry on with flow 4, then on through to flow 8.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
+        ["In the real app, once the customer sends the receipt, back office staff check and approve the order. After approval, the system adds the money and emails the customer.", "This flow stops here so you can see what a customer needs to do for a bank transfer: get the details, enter the right Reference, then send the receipt.", "You've now finished the 3 app flows. To see how back office staff handle a deposit order, go back to the Canvas and carry on with flow 4, then on through to flow 8.", "Rest assured: once you've gone through all the flows, you'll have covered 100% of the basic cases you'll meet in Deposit."],
         ["实际上，客户提交回单后，back office 员工会检查并审批订单。审批通过后，系统入账并给客户发送邮件。", "这个流程到这里为止，好让你了解客户银行转账时需要做什么：获取转账信息、填写正确的 Reference，然后提交回单。", "你已完成 App 上的 3 个流程。想看 back office 员工如何处理入金订单，请回到 Canvas，继续流程 4，然后依次到流程 8。", "请放心：走完所有流程后，你就覆盖了 Deposit 中会遇到的 100% 基本情况。"]
       ],
       red: {
@@ -539,7 +539,7 @@ window.NT_FLOW = {
             'Trong mockup này, để mô phỏng đơn giản, ta giả định khách chuyển [[USD]] từ ngân hàng vào tài khoản giao dịch [[USD]].'],
           ['International brokers usually don\'t offer manual bank transfers, because it\'s very hard to fix the exchange rate when the money arrives, and hard to manage the risk.',
             'Just take a rough look. Don\'t dwell on questions like how the exchange rate is worked out: there are no requirements or concrete business model yet. When there are, we\'ll go into more detail.',
-            'In this mockup, to keep the simulation simple, we assume the client sends [[USD]] from their bank to a [[USD]] trading account.'],
+            'In this mockup, to keep the simulation simple, we assume the customer sends [[USD]] from their bank to a [[USD]] trading account.'],
           ['跨国交易平台通常不提供手动转账流程，因为收款时很难锁定汇率，风险也难以管理。',
             '请只做大致了解。不必深究汇率如何计算等问题：目前还没有具体的需求和业务模式。有了之后，我们会做得更细。',
             '在这个 mockup 中，为了简化模拟，我们假设客户从银行转 [[USD]] 到 [[USD]] 交易账户。']
@@ -562,12 +562,12 @@ window.NT_FLOW = {
             ['', '• [[Reference]]: [[100412 8800123]].', '• [[Reference]]: [[100412 8800123]].', '• [[Reference]]：[[100412 8800123]]。'],
             ['tap', '[[Copy]] cạnh [[Reference]].', '[[Copy]] next to [[Reference]].', '[[Reference]] 旁边的 [[Copy]]。'],
             ['res', 'chữ đổi thành "Copied".', 'the text changes to "Copied".', '文字变为 "Copied"。'],
-            ['cm', 'field [[Reference]] giúp hệ thống xác định tài khoản nào đang nạp tiền. Khách ghi Reference vào mục ghi chú chuyển tiền, nên nó hiện trên biên lai ngân hàng.', 'the [[Reference]] field lets the system tell which account the money is for. The client writes the Reference in the transfer note, so it shows on the bank receipt.', '[[Reference]] 字段帮助系统识别是哪个账户在入金。客户把 Reference 写在转账备注里，因此它会显示在银行回单上。']
+            ['cm', 'field [[Reference]] giúp hệ thống xác định tài khoản nào đang nạp tiền. Khách ghi Reference vào mục ghi chú chuyển tiền, nên nó hiện trên biên lai ngân hàng.', 'the [[Reference]] field lets the system tell which account the money is for. The customer writes the Reference in the transfer note, so it shows on the bank receipt.', '[[Reference]] 字段帮助系统识别是哪个账户在入金。客户把 Reference 写在转账备注里，因此它会显示在银行回单上。']
           ] },
         { node: '17', at: 'bank', read: true,
           tr: ['Bước này diễn ra ngoài app.', 'This step happens outside the app.', '这一步在 App 外进行。'],
           l: [
-            ['', 'Khách mở app ngân hàng, chuyển đúng số USD, và dán Reference vào nội dung chuyển khoản.', 'The client opens their banking app, sends the exact USD amount, and pastes the Reference into the transfer description.', '客户打开银行 App，转入准确的 USD 金额，并把 Reference 粘贴到转账附言中。'],
+            ['', 'Khách mở app ngân hàng, chuyển đúng số USD, và dán Reference vào nội dung chuyển khoản.', 'The customer opens their banking app, sends the exact USD amount, and pastes the Reference into the transfer description.', '客户打开银行 App，转入准确的 USD 金额，并把 Reference 粘贴到转账附言中。'],
             ['', 'Màn hình không đổi.', 'The screen doesn\'t change.', '页面不变。']
           ] },
         { node: '18', at: 'app', act: 'proof_ok',
@@ -605,9 +605,9 @@ window.NT_FLOW = {
             '• Số tiền có hợp lệ không.',
             '• Tài khoản nhận còn dùng được không.',
             'Lệnh chỉ thành công khi trừ được tiền trong MT5.'],
-          ['The client wants to withdraw money from their trading account to an approved withdrawal account.',
+          ['The customer wants to withdraw money from their trading account to an approved withdrawal account.',
             'Before an order is created, the app and the system check several layers:',
-            '• Whether the client is allowed to withdraw.',
+            '• Whether the customer is allowed to withdraw.',
             '• Whether the amount is valid.',
             '• Whether the receiving account can still be used.',
             'The order only succeeds once the money is taken from MT5.'],
@@ -625,7 +625,7 @@ window.NT_FLOW = {
             'Xác nhận, nhập mã email, thử lỗi tài khoản nhận.',
             'Gửi lệnh thành công.',
             'Thử trường hợp MT5 lỗi khi trừ tiền.'],
-          ['You play the client CHEN JIAHUI:',
+          ['You play the customer CHEN JIAHUI:',
             'Open Withdraw and try the 2 cases where you are blocked.',
             'Enter an amount and try the 3 input errors.',
             'Confirm, enter the email code, and try the receiving account error.',
@@ -646,8 +646,8 @@ window.NT_FLOW = {
           'Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Withdrawal.',
           'Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.'],
         ['In practice, the 500.00 USD order you just sent is reviewed by the system or by back office, and only then is the money sent to the receiving account.',
-          'This flow shows you the checks before a withdrawal order is created, and what the client sees when the system fails. On the back office side, this failed order shows a system error as its reason.',
-          'Next, go back to the Canvas and carry on with flow R2, to see how a client adds a withdrawal account.',
+          'This flow shows you the checks before a withdrawal order is created, and what the customer sees when the system fails. On the back office side, this failed order shows a system error as its reason.',
+          'Next, go back to the Canvas and carry on with flow R2, to see how a customer adds a withdrawal account.',
           'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Withdrawal.',
           'To try this flow again, reload the page. The simulated situations go back to the start.'],
         ['实际上，刚提交的 500.00 USD 订单会由系统或 back office 审核，之后资金才会转到收款账户。',
@@ -755,7 +755,7 @@ window.NT_FLOW = {
       intro: {
         sit: [
           ['Khách chỉ rút được về tài khoản nhận tiền đã được back office duyệt. Tài khoản phải đúng tên khách đã KYC.'],
-          ['A client can only withdraw to a withdrawal account that back office has approved. The account must be in the name the client used for KYC.'],
+          ['A customer can only withdraw to a withdrawal account that back office has approved. The account must be in the name the customer used for KYC.'],
           ['客户只能出金到 back office 已审核通过的收款账户。该账户必须与客户 KYC 的姓名一致。']
         ],
         do: [
@@ -763,7 +763,7 @@ window.NT_FLOW = {
             'Thêm một thẻ ngân hàng, được duyệt, dùng nó ở màn Rút.',
             'Thêm một tài khoản Alipay qua nút Manage ở bảng chọn tài khoản nhận, bị từ chối.',
             'Vào lại từ trang Profile, xem lý do và thêm tài khoản khác.'],
-          ['You play the client CHEN JIAHUI, who has no withdrawal account yet:',
+          ['You play the customer CHEN JIAHUI, who has no withdrawal account yet:',
             'Add a bank card, get it approved, and use it on the Withdraw screen.',
             'Add an Alipay account with the Manage button in the To account picker, and get it rejected.',
             'Come back in from the Profile page, see the reason and add another account.'],
@@ -780,7 +780,7 @@ window.NT_FLOW = {
           'Bạn hãy yên tâm là khi đi đủ các luồng, bạn sẽ cover 100% các case cơ bản sẽ gặp ở Withdrawal.',
           'Muốn thử lại luồng này, hãy tải lại trang. Các tình huống giả lập sẽ về ban đầu.'],
         ['In practice, accounts are reviewed by back office staff.',
-          'This flow shows you how a client adds a withdrawal account, and that only an approved account can be withdrawn to.',
+          'This flow shows you how a customer adds a withdrawal account, and that only an approved account can be withdrawn to.',
           'Next, go back to the Canvas and carry on with flow R3, to see how back office reviews this account.',
           'Rest assured: once you\'ve gone through all the flows, you\'ll have covered 100% of the basic cases you\'ll meet in Withdrawal.',
           'To try this flow again, reload the page. The simulated situations go back to the start.'],
@@ -847,7 +847,7 @@ window.NT_FLOW = {
           ] },
         { node: '22 → 24 → 22', at: 'app', act: 'add_new_from_rejected',
           l: [
-            ['', 'Giả sử hôm sau khách mở app và vào từ trang Profile.', 'Suppose the next day the client opens the app and comes in from the Profile page.', '假设第二天客户打开 App，从 Profile 页面进入。'],
+            ['', 'Giả sử hôm sau khách mở app và vào từ trang Profile.', 'Suppose the next day the customer opens the app and comes in from the Profile page.', '假设第二天客户打开 App，从 Profile 页面进入。'],
             ['tap', '[[Back]] về màn Position, rồi mở trang Profile.', '[[Back]] to the Position screen, then open the Profile page.', '[[Back]] 回到 Position 页面，然后打开 Profile 页面。'],
             ['tap', '[[Withdrawal accounts]] trong nhóm Client Center.', '[[Withdrawal accounts]] in the Client Center group.', 'Client Center 组中的 [[Withdrawal accounts]]。'],
             ['res', 'cùng danh sách tài khoản nhận tiền như khi bấm [[Manage]].', 'the same list of withdrawal accounts as with [[Manage]].', '与点击 [[Manage]] 时相同的收款账户列表。'],

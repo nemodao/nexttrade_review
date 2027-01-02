@@ -197,23 +197,23 @@ window.BZH = (() => {
     cnName: ['Tên chữ Hán + Pinyin', 'Chinese characters + Pinyin', '汉字 + 拼音'], otName: ['Tên tiếng Anh', 'Name in English', '英文姓名'],
     cnPay: ['Alipay, WeChat Pay, UnionPay, thẻ ngân hàng', 'Alipay, WeChat Pay, UnionPay, bank card', '支付宝、微信支付、云闪付、银行卡'], otPay: ['Visa / Mastercard, USDT', 'Visa / Mastercard, USDT', 'Visa / Mastercard、USDT'],
     cnAcc: ['Thẻ ngân hàng, Alipay', 'Bank card, Alipay', '银行卡、支付宝'], otAcc: ['Chuyển khoản quốc tế (USD), USDT', 'International bank transfer (USD), USDT', '国际银行转账（美元）、USDT'],
-    inv: ['Thử như khách đến từ:', 'Try as a client from:', '以下列国家客户身份体验：'],
+    inv: ['Thử như khách đến từ:', 'Try as a customer from:', '以下列国家客户身份体验：'],
     us: ['Hoa Kỳ: không nạp được.', 'United States: deposits are not available.', '美国：暂不支持入金。'],
-    natLater: ['Quốc tịch được chọn ở màn “Your name” khi nạp lần đầu. Trước đó, điện thoại hiển thị một khách từ Trung Quốc.', 'Nationality is set on “Your name” at your first deposit. Until then the phone shows a client from China.', '国籍在首次入金时的 “Your name” 页面设置。在此之前，手机显示的是一位来自中国的客户。'],
+    natLater: ['Quốc tịch được chọn ở màn “Your name” khi nạp lần đầu. Trước đó, điện thoại hiển thị một khách từ Trung Quốc.', 'Nationality is set on “Your name” at your first deposit. Until then the phone shows a customer from China.', '国籍在首次入金时的 “Your name” 页面设置。在此之前，手机显示的是一位来自中国的客户。'],
     outH: ['Tiếp theo có thể xảy ra', 'What can happen next', '接下来可能发生'],
-    outLead: ['Mỗi nút mở một tab mới với dữ liệu bạn vừa nhập. Kết quả được báo cho khách qua email.', 'Each button opens a new tab with what you just entered. The client gets the result by email.', '每个按钮都会在新标签页中打开，并使用你刚填写的内容。结果会通过邮件通知客户。'],
+    outLead: ['Mỗi nút mở một tab mới với dữ liệu bạn vừa nhập. Kết quả được báo cho khách qua email.', 'Each button opens a new tab with what you just entered. The customer gets the result by email.', '每个按钮都会在新标签页中打开，并使用你刚填写的内容。结果会通过邮件通知客户。'],
     outNow: ['Tab này đang mở', 'This tab shows', '本标签页显示'],
-    outSample: ['Tab này không tìm thấy dữ liệu bạn nhập, nên điện thoại dùng khách mẫu.', 'This tab has no entries of yours, so the phone uses a sample client.', '本标签页没有你填写的内容，因此手机使用示例客户。'],
+    outSample: ['Tab này không tìm thấy dữ liệu bạn nhập, nên điện thoại dùng khách mẫu.', 'This tab has no entries of yours, so the phone uses a sample customer.', '本标签页没有你填写的内容，因此手机使用示例客户。'],
     when: ['Khi', 'When', '何时'], open: ['đang xem', 'open here', '正在查看'],
     nextDep: ['Tiếp theo: bấm Deposit để nạp lần đầu.', 'Next: tap Deposit to make a first deposit.', '下一步：点击 Deposit 进行首次入金。'],
     nextAcc: ['Tiếp theo: bấm Withdrawal để thêm tài khoản nhận tiền.', 'Next: tap Withdrawal to add an account.', '下一步：点击 Withdrawal 添加收款账户。'],
     nextWd: ['Tiếp theo: bấm Withdrawal để rút tiền.', 'Next: tap Withdrawal to withdraw.', '下一步：点击 Withdrawal 出金。'],
     nextDone: ['Bạn đã đi hết hành trình. Mở một kết quả ở trên, hoặc thử quốc gia khác.', 'You\'ve done the whole journey. Open a result, or try another country.', '你已完成整个流程。可以查看结果，或换一个国家试试。']
   };
-  // the results after a submit: key → [group, name on the phone, what the client sees VI/EN/ZH, when it happens VI/EN/ZH]
+  // the results after a submit: key → [group, name on the phone, what the customer sees VI/EN/ZH, when it happens VI/EN/ZH]
   const OUT = [
     ['depOk', 'dep', 'Deposit completed', ['Tiền vào tài khoản Real.', 'The money is in the Real account.', '资金已到 Real 账户。'], ['Thanh toán xong.', 'The payment went through.', '付款成功。']],
-    ['depReview', 'dep', 'Under review', ['Đã trả tiền, lệnh chờ kiểm tra.', 'Paid; the order is being checked.', '已付款，订单正在审核。'], ['Tên người trả không khớp tên khách.', 'The payer\'s name doesn\'t match the client\'s.', '付款人姓名与客户姓名不一致。']],
+    ['depReview', 'dep', 'Under review', ['Đã trả tiền, lệnh chờ kiểm tra.', 'Paid; the order is being checked.', '已付款，订单正在审核。'], ['Tên người trả không khớp tên khách.', 'The payer\'s name doesn\'t match the customer\'s.', '付款人姓名与客户姓名不一致。']],
     ['depRefund', 'dep', 'Deposit refunded', ['Tiền trả về tài khoản đã trả.', 'The money goes back to the account it was paid from.', '资金退回付款账户。'], ['Kiểm tra xong, không nhận.', 'Checked and not accepted.', '审核后未被接受。']],
     ['accOk', 'acc', 'Account approved', ['Dùng được để rút.', 'Ready to use for withdrawals.', '可用于出金。'], ['Đã duyệt.', 'Approved.', '审核通过。']],
     ['accRej', 'acc', 'Account rejected', ['Lý do và nút thêm tài khoản mới.', 'The reason, and a button to add a new account.', '显示原因，并可添加新账户。'], ['Ảnh không đủ thông tin.', 'The photo doesn\'t show enough.', '截图信息不足。']],
@@ -230,7 +230,7 @@ window.BZH = (() => {
   const $ = id => document.getElementById(id);
   const TX = {
     title: ['Nạp & rút · bản trải nghiệm', 'Deposit and withdrawal walkthrough', '入金与出金体验版'],
-    sub: ['Tự làm như một khách hàng thật', 'Play a client from start to finish', '像真实客户一样操作'],
+    sub: ['Tự làm như một khách hàng thật', 'Play a customer from start to finish', '像真实客户一样操作'],
     below: ['Gợi ý ở bên dưới ↓', 'Tips are below ↓', '提示在下方 ↓'],
     introH: ['Bạn sẽ làm gì', 'What you\'ll do', '体验内容'],
     intro1: ['Trên điện thoại, bấm “Deposit” để nạp lần đầu, rồi “Withdrawal” để thêm tài khoản nhận tiền và rút. Mọi nút đều hoạt động như app thật.',
@@ -240,7 +240,7 @@ window.BZH = (() => {
       'Errors show only when something you enter is actually wrong. The nationality you pick on “Your name” decides what comes next.',
       '只有输入确实有误时才会显示错误。你在 “Your name” 选择的国籍会决定后续步骤。'],
     rulesH: ['Cần biết', 'Good to know', '须知'],
-    rule1: ['Khách chỉ nhập số tiền bằng USD.', 'Clients enter amounts in USD only.', '客户只需输入美元金额。'],
+    rule1: ['Khách chỉ nhập số tiền bằng USD.', 'Customers enter amounts in USD only.', '客户只需输入美元金额。'],
     rule2: ['Nạp tiền không cần xác minh danh tính.', 'Deposits don\'t need identity verification.', '入金无需身份验证。'],
     rule3: ['Rút tiền cần xác minh danh tính và một tài khoản nhận tiền đã được duyệt.', 'Withdrawals need identity verification and an approved withdrawal account.', '出金需要完成身份验证，并有一个已审核通过的收款账户。'],
     rule4: ['Trang thanh toán màu cam là trang của đối tác thanh toán (Pass to Pay), không phải của app.', 'The orange payment page belongs to the payment partner (Pass to Pay), not to the app.', '橙色的支付页面属于支付合作方（Pass to Pay），不是 App 的页面。'],
@@ -256,15 +256,15 @@ window.BZH = (() => {
     aWd: ['Rút tiền', 'Withdraw', '出金'],
     aHist: ['Lịch sử giao dịch', 'Transaction history', '交易记录'],
     natNone: ['Chưa chọn quốc tịch', 'No nationality yet', '尚未选择国籍'],
-    natCn: ['Khách Trung Quốc', 'Client from China', '中国客户'],
-    natOther: ['Khách nước khác', 'Client from another country', '其他国家的客户'],
-    stateH: ['Bạn là khách ở tình huống nào?', 'Which client are you?', '你是哪种情况的客户？'],
+    natCn: ['Khách Trung Quốc', 'Customer from China', '中国客户'],
+    natOther: ['Khách nước khác', 'Customer from another country', '其他国家的客户'],
+    stateH: ['Bạn là khách ở tình huống nào?', 'Which customer are you?', '你是哪种情况的客户？'],
     stateLead: ['Chọn một tình huống, điện thoại chạy đúng tình huống đó. Quốc tịch và tên bạn đã nhập vẫn giữ.',
       'Pick one and the phone runs that case. Your nationality and name stay as entered.', '选择一种情况，手机会按该情况运行。你已填写的国籍和姓名保持不变。'],
     again: ['Thử quốc gia khác', 'Try another country', '换一个国家试试'],
     againD: ['Về trang Position ở tab này, xoá sạch dữ liệu để làm lại từ đầu.', 'Back to the Position page in this tab, with everything cleared, to start again.', '在本标签页回到 Position 页面，清空所有内容，从头开始。']
   };
-  // the customer states for the withdraw part: [key, name, what the client sees]
+  // the customer states for the withdraw part: [key, name, what the customer sees]
   const STATES = [
     ['notVerified', ['Chưa xác minh danh tính', 'Not verified yet', '尚未验证身份'], ['Màn “Verify your identity first”; nút mở bản KYC ở tab mới.', '“Verify your identity first”; the button opens the KYC walkthrough in a new tab.', '“Verify your identity first”；按钮会在新标签页打开 KYC 体验版。']],
     ['review', ['Xác minh đang chờ duyệt', 'Verification under review', '验证审核中'], ['“You can withdraw once it\'s approved.”', '“You can withdraw once it\'s approved.”', '“You can withdraw once it\'s approved.”']],
